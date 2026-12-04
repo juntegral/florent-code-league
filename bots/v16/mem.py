@@ -9,7 +9,7 @@ import ledger
 import log
 import symm
 import tmpl
-from const import (CD, D8, E_EMPTY, E_TI, E_UNK, E_VOLT, E_WALL, E_VOID, ENV_CODE, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE, K_SPLIT,
+from const import (CD, D8, LINE_CAP, E_EMPTY, E_TI, E_UNK, E_VOLT, E_WALL, E_VOID, ENV_CODE, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE, K_SPLIT,
                    KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS, DIR8, K_SENT, K_GUN)
 
 
@@ -577,7 +577,7 @@ class Mem:
                     load[i] = load.get(i, 0) + 1
         for i, rr in self.full.items():
             if self.round - rr <= 150:
-                load[i] = max(load.get(i, 0), 4)
+                load[i] = max(load.get(i, 0), LINE_CAP)
         self._load, self._inlet, self._load_r = load, inlet, self.round
         return load, inlet
 

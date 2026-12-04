@@ -18,7 +18,7 @@ chain_field(): multi-source breadth-first from every receiver (own conveyors, th
 can be built on; each tile gets the direction its conveyor would face (toward the receiver it came from)."""
 from collections import deque
 
-from const import CD, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_BAR, K_CONV, K_CORE, K_MINE, K_NONE, K_SPIKE, T_ENEMY, \
+from const import CD, LINE_CAP, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_BAR, K_CONV, K_CORE, K_MINE, K_NONE, K_SPIKE, T_ENEMY, \
     T_OWN
 
 INF = 9999
@@ -279,7 +279,7 @@ def chain_field(mem, cap=30, danger=None, lines=True):
     for c in (mem.order(mem.net) if lines else ()):
         d = mem.net[c]
         ld = load.get(inlet.get(c), 0)
-        if c in conn and c not in mem.broken and ld < 4 and c not in dist:
+        if c in conn and c not in mem.broken and ld < LINE_CAP and c not in dist:
             dist[c] = 0
             cost[c] = 2 * ld
             dx, dy = CD[d]

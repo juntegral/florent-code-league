@@ -24,6 +24,11 @@ CD = ((0, -1), (1, 0), (0, 1), (-1, 0))
 OPP = (2, 3, 0, 1)
 D8 = ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))
 
+# A harvester gives one stack every HARV_EVERY rounds (docs/florent-docs.md 1223, R-HAR-02, probe P22) and a conveyor moves
+# one stack a round, so one line into a core inlet carries the stacks of LINE_CAP harvesters; more only queue.
+HARV_EVERY = 4
+LINE_CAP = HARV_EVERY
+
 # stances (team-wide, computed by the core; docs/build-v16-2026-12-02.md 3)
 OPEN, EXPAND, DEFEND, SIEGE, RACE = 0, 1, 2, 3, 4
 STANCE_NAME = ("OPEN", "EXPAND", "DEFEND", "SIEGE", "RACE")

@@ -22,7 +22,7 @@ RACE_KEEP = 1        # builders that always stay on a race map (2 elsewhere)
 # Its stacks queue behind the others (a conveyor moves one a round), so a pulse there gains about 5 instead of 7.5,
 # but stock left at r1000 is worth nothing (dev head b226 B CUTT: two harvesters on one line, no pulse all game,
 # 4,419 in stock, lost 2,470 to 2,530 collected; b214 A v75 3,804 in stock). E5: dev set 54-42 -> 57-39.
-PULSE_SHARED = 3
+PULSE_SHARED = LINE_CAP - 1   # a pulsed stack needs a free slot on the line: below LINE_CAP others
 PULSE_TRAPPED = 20  # rounds in a row with no path to the pulse harvester before a walled-in keeper leaves (s_pulse)
 PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
 
@@ -518,7 +518,7 @@ class EconMixin:
                 if m.bk[rcv] == K_CONV and m.bt[rcv] == T_OWN:
                     load, inl = m.loads()
                     i = inl.get(rcv)
-                    if i is not None and load.get(i, 0) >= 4:
+                    if i is not None and load.get(i, 0) >= LINE_CAP:
                         job["refull"] = job.get("refull", 0) + 1
                         job["path"] = None
                         self.mark(ct, "ECON.full", m.xy(rcv), load.get(i, 0))
@@ -708,7 +708,7 @@ class EconMixin:
                     continue
             cands.append(o)
         cands = m.order(cands)
-        # No ore left and an own Ti harvester whose every line already carries 5+ harvesters (a line takes one stack a
+        # No ore left and an own Ti harvester whose every line already carries more than LINE_CAP harvesters (a line takes one stack a
         # round, a harvester gives one every 4: 4 fill it, mem.loads): it gets a line of its own to a free core inlet
         # (core tiles only as receivers: joining a line with room filled the lines the pulses used, b123 B seed 1:
         # 0 pulses, 34,399 unspent, 44,250 -> 34,450 collected). Only once s_pulse found no line with room to pulse
@@ -718,8 +718,18 @@ class EconMixin:
         # a line with room). b083 seed 1: 13 harvesters on 2 inlets (loads 9 and 7), 5 inlets free, 20 Ti/round
         # collected before and during a 200-pulse burst, 11,611 Ti unspent, 18,810 vs 19,750 collected; varanger
         # loads 3-11, 34,279 unspent; rob sweep: 7 of 23 tiebreak losses with 2,000+ Ti unspent.
+        # ... and, without waiting for pulse_none, when ore is left but no chain reaches any of it (ore_cost 'inf': our
+        # own lines wall in the core sides): no new harvester can take those inlets either. Server varanger r200:
+        # 14 harvesters on 3 inlets, 39 Ti a round against 67.5 for Coreflood on 7, 28k unspent at r800
+        # (experiments/2026-12-04-weak/race.txt, chains_varanger.txt). Over LINE_CAP a line only queues stacks.
+        field = nav.chain_field(m, 40, self.danger) if (cands or orphans) else None
+        ccost = {}
+        for o in cands:
+            ccost[o] = nav.ore_cost(m, field, o)[0]
+        reach = any(L < nav.INF for L in ccost.values())
         crowded = []
-        if not cands and not orphans and getattr(self, "relieve_r", -1) <= r and r - getattr(self, "pulse_none", -99) <= 3:
+        if not reach and not orphans and getattr(self, "relieve_r", -1) <= r and \
+                (cands or r - getattr(self, "pulse_none", -99) <= 3):
             conn = m.connected()
             load, inlet = m.loads()
             for o in m.order(m.harv):
@@ -728,11 +738,10 @@ class EconMixin:
                 if self.ban.get(("ore", o), -1) > r or m.spike_danger(o):
                     continue
                 lds = [load.get(inlet.get(v), 0) for v, d in m.nb4(o) if v in conn]
-                if lds and min(lds) > 4:
+                if lds and min(lds) > LINE_CAP:
                     crowded.append(o)
-        if not cands and not orphans and not crowded:
+        if not reach and not orphans and not crowded:
             return None
-        field = nav.chain_field(m, 40, self.danger)
         ofield = nav.chain_field(m, 40, self.danger, lines=False) if crowded else None
         for o in crowded:
             L, start = nav.ore_cost(m, ofield, o)
@@ -764,7 +773,7 @@ class EconMixin:
         ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         best, bsc, bL = None, None, 0
         for o in cands:
-            L, start = nav.ore_cost(m, field, o)
+            L = ccost[o]
             if L >= nav.INF:
                 continue
             # Titanium first: until 3 Ti harvesters stand, Voltium (ammo only, usually mid-map) gets no bonus. Server
