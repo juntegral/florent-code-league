@@ -114,9 +114,11 @@ class DefenseMixin:
         it waited, top teams 0.91-1.00, and spent most of the wait on harvesters (212 per 100 rounds, v115;
         experiments/2026-12-03-v16/answer_wait.py)."""
         base = 0
-        if self.alarm >= 100 or (r >= 80 and self.race()):
-            # from r80 the price of one counter-sentinel always stays in the stock (dev b072 B vs v15: 17 harvesters
-            # to 9 and ahead on titanium, lost at r246 to two healed sentinels with 122 Ti in hand against a 138 one)
+        if self.alarm >= 100:
+            # dev b072 B vs v15: 17 harvesters to 9 and ahead on titanium, lost at r246 to two healed sentinels with
+            # 122 Ti in hand against a 138 one. Not on a race map (no enemy can reach us, race()): there the reserve
+            # only stopped the last pulses (local b48 vs v75, seed 1: pulsing stopped at r980 with 79 Ti, the
+            # harvester at 29 plus a 55 reserve; 11,000 collected against 11,070, the same in all six b48 games)
             base = min(220, ct.get_sentinel_cost() + 10)
         if not spike and self.spike_need:
             base += ct.get_spike_cost()
