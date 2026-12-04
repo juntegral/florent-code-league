@@ -452,13 +452,8 @@ def chain_field(mem, cap=30, danger=None, lines=True, expo=None):
             du = dist[u]
             if du >= cap:
                 continue
-            ux, uy = u % W, u // W
             ou = out.get(u, -1)
-            for d, dx, dy in mem.cd4:
-                vx, vy = ux + dx, uy + dy
-                if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                    continue
-                v = vy * W + vx
+            for v, d in mem.nb4(u):
                 if v == ou or (v in cost and cost[v] <= k + 1):
                     continue
                 if v in dist and dist[v] == 0:
