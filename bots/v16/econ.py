@@ -409,7 +409,7 @@ class EconMixin:
                 # from (4,10) at r25, first conveyor at the core r29).
                 if job.get("out") is None:
                     if job.get("path") is None:
-                        self.plan_chain(job)
+                        self.plan_chain(ct, job)
                     pth = job["path"]
                     job["out"] = not pth or m.man(here, pth[-1][0]) <= m.man(here, o)
                     # ... but an ore an enemy builder can reach (one tile a round from its core) before our chain is
@@ -460,7 +460,7 @@ class EconMixin:
         the harvester (s_econ); returns None once every conveyor stands, so the caller builds the harvester."""
         m = self.mem
         if job.get("path") is None:
-            self.plan_chain(job)
+            self.plan_chain(ct, job)
         path = job["path"]
         end = -1 if out else 0                # the end of the plan built next
         while path:
@@ -659,15 +659,27 @@ class EconMixin:
             self.mark(ct, "ECON.drop", self.mem.xy(j["o"]), why)
         self.job = None
 
-    def plan_chain(self, job):
+    def plan_chain(self, ct, job):
         m = self.mem
+        o = job["o"]
         field = nav.chain_field(m, 40, self.danger, lines=not job.get("own"))
-        L, start = nav.ore_cost(m, field, job["o"])
+        L, start = nav.ore_cost(m, field, o)
         if start is None or L >= nav.INF:
             job["path"] = []
             job["nochain"] = L >= nav.INF
             return
-        job["path"] = nav.chain_path(m, field, start)
+        path = nav.chain_path(m, field, start)
+        # A chain that would close a free core inlet off from all ore (nav.seals) goes to the core instead when that
+        # chain closes none; else it stays (the harvester is worth its stacks now).
+        if not job.get("own") and nav.seals(m, path, o):
+            ofield = nav.chain_field(m, 40, self.danger, lines=False)
+            L2, s2 = nav.ore_cost(m, ofield, o)
+            if L2 < nav.INF and (s2 is None or not nav.seals(m, nav.chain_path(m, ofield, s2), o)):
+                path = nav.chain_path(m, ofield, s2) if s2 is not None else []
+                self.mark(ct, "ECON.unseal", m.xy(o), "L=%d" % L2)
+            else:
+                self.mark(ct, "ECON.seal", m.xy(o))
+        job["path"] = path
 
     def pick_ore(self, ct, r):
         m = self.mem

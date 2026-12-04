@@ -18,8 +18,8 @@ chain_field(): multi-source breadth-first from every receiver (own conveyors, th
 can be built on; each tile gets the direction its conveyor would face (toward the receiver it came from)."""
 from collections import deque
 
-from const import CD, LINE_CAP, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_BAR, K_CONV, K_CORE, K_MINE, K_NONE, K_SPIKE, T_ENEMY, \
-    T_OWN
+from const import CD, LINE_CAP, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE, \
+    T_ENEMY, T_OWN
 
 INF = 9999
 
@@ -321,6 +321,65 @@ def chain_field(mem, cap=30, danger=None, lines=True):
                 buckets.setdefault(kv, []).append(v)
         k += 1
     return dist, face, cost
+
+
+def open_inlets(mem, block=(), skip=None):
+    """The free core inlets (tiles beside the own core a new chain could still end on) whose region of chain tiles, not
+    crossing `block`, touches ore a chain could serve (unbuilt, or an own harvester, other than `skip`) or unseen
+    ground. A chain that leaves fewer of them shuts core sides off for good: our lines are walls to our own chains
+    (chain_ok). Server varanger / local gotland v75 A r300: 2 inlets carrying 6 harvesters each, the other 6 inlets
+    closed in by our own lines with 19-31 ore unreachable to r1000, 20 Ti a round against v75's 40 on 5 inlets
+    (scratchpad h89/dbg_got_A.r26)."""
+    if mem.core is None:
+        return set()
+    W, H = mem.W, mem.H
+    env, bk, bt = mem.env, mem.bk, mem.bt
+    coreset = set(mem.core_tiles(mem.core))
+    inl = []
+    for c in coreset:
+        for v, d in mem.nb4(c):
+            if v not in coreset and v not in block and v not in inl and chain_ok(mem, v, None):
+                inl.append(v)
+    comp = {}
+    out = set()
+    for s0 in inl:
+        if s0 in comp:
+            continue
+        comp[s0] = s0
+        q = [s0]
+        live = False
+        while q:
+            u = q.pop()
+            if env[u] == E_UNK:
+                live = True
+            ux, uy = u % W, u // W
+            for d, dx, dy in mem.cd4:
+                vx, vy = ux + dx, uy + dy
+                if vx < 0 or vy < 0 or vx >= W or vy >= H:
+                    continue
+                v = vy * W + vx
+                if v in comp or v in block or v in coreset:
+                    continue
+                e = env[v]
+                if e == E_TI or e == E_VOLT:
+                    if v != skip and (bk[v] == K_NONE or (bk[v] == K_HARV and bt[v] == T_OWN)):
+                        live = True
+                    continue
+                if chain_ok(mem, v, None):
+                    comp[v] = s0
+                    q.append(v)
+        if live:
+            out.update(i for i in inl if comp.get(i) == s0)
+    return out
+
+
+def seals(mem, path, o):
+    """True when building `path` (chain_path tiles) for ore o closes an inlet that is open now (open_inlets), the
+    inlet the path itself ends on aside."""
+    if not path:
+        return False
+    blk = {t for t, d in path}
+    return bool(open_inlets(mem, (), o) - blk - open_inlets(mem, blk, o))
 
 
 def ore_cost(mem, field, o):
