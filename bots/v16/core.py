@@ -8,7 +8,7 @@ import econ
 import log
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
-                   T_OWN, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
+                   T_OWN, TH_SENTRY, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
 from mem import Mem
 
 HOME_D2 = 100          # a threat this close to the core (squared) is a home threat
@@ -26,6 +26,8 @@ HOLD = 80              # rounds no replacement is spawned after two young deaths
 # came 111-568 rounds after entry, and TF puppet dovre A's core kill (r467, sentinels from r429) became a tiebreak when
 # the siege never came back. A look costs the even builders at most SIEGE_LOOK rounds each (raid.py siege_live).
 SIEGE_IDLE = 100
+SENTRY_GAP = 60       # rounds before a post may get another sentry (the first one died or never got there)
+SENTRY_MAX = 12       # builders alive above which no sentry is spawned
 
 
 class Core:
@@ -55,6 +57,7 @@ class Core:
         self.ammo_after = 0      # ammo after last turn's conversion (a drop since = our turrets fired)
         self.last_spend = -1000
         self.left = -1000        # round SIEGE was last left
+        self.posts = {}          # sentry post (x, y) -> round its sentry was spawned
         self.last_flag = -1000   # last round a builder reported siege work (claim bit 26)
         try:
             self.island = ct.get_pit() is not None and not ct.pit_crossable()
@@ -97,7 +100,7 @@ class Core:
                 b.put_threat(ct, r, TH_WALL, x, y)
         for (kind, x, y, a, d) in b.threats(r, 3):
             i = m.idx(x, y)
-            if kind in (TH_LINE, TH_HARV):
+            if kind in (TH_LINE, TH_HARV, TH_SENTRY):
                 continue
             if m.core_d2(i, m.core) <= HOME_D2:
                 threat += 1
@@ -309,8 +312,21 @@ class Core:
         m = self.mem
         alone = self.heal >= 3 and r - self.last_hit < 6 and ti >= cost + 10 and \
             not any(m.core_cheb(i, m.core) <= 3 for i in m.obot)
+        # a sentry asked for by a builder whose ledger says it pays (ledger.sentry_pays, builder.want_sentry): one per
+        # post per SENTRY_GAP rounds, at most SENTRY_MAX builders alive (the unit cap is 50 with turrets)
+        post = None
+        if not alone and not (self.spike_open and ti < cost + ct.get_spike_cost()):
+            for (kind, x, y, a, d) in self.board.threats(r, 3):
+                if kind != TH_SENTRY or alive >= SENTRY_MAX:
+                    continue
+                if any(max(abs(x - px), abs(y - py)) <= 3 and r - pr < SENTRY_GAP for (px, py), pr in self.posts.items()):
+                    continue
+                post = (x, y)
+                break
         if alone:
             log.dl(ct, "SPAWN.alone", "ti=%d" % ti, "alive=%d" % alive)
+        elif post is not None:
+            log.dl(ct, "SPAWN.sentry", post, "ti=%d" % ti, "alive=%d" % alive)
         elif self.spike_open and alive >= 2 and ti < cost + ct.get_spike_cost():
             return
         elif not econ.spawn_want(self, r, ti, threat, cost, alive):
@@ -323,6 +339,8 @@ class Core:
         tgt = (2 * ec[0] + 2, 2 * ec[1] + 2) if ec else (m.W, m.H)
         if self.heal >= 3:
             tgt = (2 * cx + 2, 2 * cy + 2)     # any ring tile will do
+        if post is not None:
+            tgt = (2 * post[0] + 1, 2 * post[1] + 1)   # the sentry post, in the same doubled coordinates
         best, bd = None, None
         for dx in range(-1, 3):
             for dy in range(-1, 3):
@@ -335,7 +353,7 @@ class Core:
                 if not ct.can_spawn(q):
                     continue
                 d = (2 * x + 1 - tgt[0]) ** 2 + (2 * y + 1 - tgt[1]) ** 2
-                if (self.spawned % 2) == 1:
+                if (self.spawned % 2) == 1 and post is None:
                     d = -d if self.spawned > 2 else d
                 if m.spike_danger(m.idx(x, y)):
                     # a ring tile an enemy spike reaches comes last: server v133 Fable lofoten A, spike (4,2) by the
@@ -352,4 +370,6 @@ class Core:
         self.spawned += 1
         self.spawn_rounds.append(r)
         self.spawn_rounds = self.spawn_rounds[-6:]
-        self.board.put_spawn(ct, self.spawned, r)
+        self.board.put_spawn(ct, self.spawned, r, post)
+        if post is not None:
+            self.posts[post] = r

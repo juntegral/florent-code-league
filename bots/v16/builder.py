@@ -26,6 +26,7 @@ from defense import DefenseMixin
 from econ import EconMixin
 from raid import RaidMixin
 from prune import PruneMixin
+from sentry import SentryMixin
 from fcode import Direction
 
 DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
@@ -38,7 +39,7 @@ HOME_POCKET = 6      # the fallback walk holds a builder this close to our core 
 STILL_MAX = 40       # rounds without a move or an action over 16 tiles from the core before a recall (turn)
 
 
-class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
+class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
     def __init__(self, ct):
         self.mem = Mem(ct)
         self.board = Board()
@@ -52,6 +53,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         self.djob = None
         self.ban = {}
         self.born = ct.get_current_round()
+        self.sentry = None                # post tile of a sentry builder (sentry.py), None for a mobile one
         self.expl = None
         self.stats = {}
         self.fixed = 0
@@ -213,6 +215,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             self.idx = n if ((r - 1 - rr) & 1023) <= 1 and n > 0 else (ct.get_id() % 8) + 1
             self.slot = (self.idx - 1) % 8
         m.sense(ct, r)
+        self.sentry_check(ct, r)
         self._ct = ct
         self.alarm = 0
         self.spike_need = getattr(self, "spike_need", False)
@@ -259,6 +262,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             dz.update(self.tban)
         self.danger = dz
         self.report(ct, r)
+        if self.sentry is None and r % 2 == 0:
+            self.want_sentry(ct, r)
         self.unblock(ct)
         self.prune(ct, r)            # own spikes whose job is done: destroyed (free), prune.py
         if r % 5 == 0:
@@ -267,8 +272,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
-        for step in (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
-                     self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes, self.s_explore):
+        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair,
+                 self.s_ring, self.s_siege, self.s_raid, self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes,
+                 self.s_explore)
+        if self.sentry is not None:
+            # a sentry leaves its post only on its triggers (sentry.py); the core's own fire still calls it (s_healcore)
+            steps = (self.s_safety, self.s_healcore, self.s_trap, self.s_sentry)
+        for step in steps:
             res = step(ct, r)
             if res:
                 if isinstance(res, tuple):
