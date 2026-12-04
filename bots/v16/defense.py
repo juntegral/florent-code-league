@@ -165,7 +165,9 @@ class DefenseMixin:
         for i, (k, rr) in m.ebuild.items():
             if r - rr > 30:
                 continue
-            if i in m.net or (i in m.ore and self.near_core(i, 8)) or self.near_core(i, 1):
+            if self.near_core(i, 1):
+                add(i, "ring", 50)
+            elif i in m.net or (i in m.ore and self.near_core(i, 8)):
                 add(i, "wall", 25)
         for i in m.ebot:
             if self.near_core(i, 2):
@@ -181,19 +183,19 @@ class DefenseMixin:
                 k = m.bk[t] if m.bt[t] == T_ENEMY else K_SENT
                 add(t, "turret", 100 if self.hits_core(t, k) else 55)
             elif kind == TH_WALL:
-                add(t, "wall", 25)
+                add(t, "ring" if self.near_core(t, 1) else "wall", 50 if self.near_core(t, 1) else 25)
             elif kind == TH_BOT and self.near_core(t, 2):
                 add(t, "bot", 50)
         return [(u, t, kind) for t, (u, kind) in out.items()]
 
-    CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1}
+    CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1, "ring": 2}
 
     def s_defend(self, ct, r):
         m = self.mem
         here = self.me(ct)
         tl = self.threat_list(r)
         self.alarm = max([u for u, t, kind in tl] or [0])
-        self.spike_need = any(kind == "spike" and u >= 45 and not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN
+        self.spike_need = any(kind in ("spike", "ring") and u >= 45 and not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN
                                                                      for j in m.nb8(t)) for u, t, kind in tl)
         if not tl:
             if self.djob is not None and self.djob["k"] == "def":
@@ -211,7 +213,7 @@ class DefenseMixin:
             # target the round after picking it and took it again the round after that (local lofoten A CUTT r101-139:
             # (4,1) <-> (5,7) every round, no side spike; the spike lived 290 rounds 2 tiles from our core; server
             # v119 Clankers aland/dovre/fano: spikes 2 tiles from our core lived 600-900 rounds)
-            free = kind in ("spike", "turret") and dd <= 22 and (t == cur or (
+            free = kind in ("spike", "turret", "ring") and dd <= 22 and (t == cur or (
                 not any(m.cheb(c, t) <= 2 for c in dclaims) and self.nearest_free(r, t, dd)))
             if self.busy_chain() and u < 50 and dd > 6 and not free:
                 continue
@@ -240,6 +242,8 @@ class DefenseMixin:
             return self.act_turret(ct, r, t)
         if bk == "bot":
             return self.act_bot(ct, r, t)
+        if bk == "ring":
+            return self.act_ring(ct, r, t)
         return self.act_hit(ct, r, t)
 
     def nearest_free(self, r, t, dd):
@@ -267,6 +271,51 @@ class DefenseMixin:
         if self.go(ct, self.stand_tiles(t)):
             return (t, J_DEF)
         return False
+
+    def act_ring(self, ct, r, e):
+        """Enemy building on our core's inlet ring (Chebyshev 1 of the core): our spike on a tile beside it, off the
+        ring and off our lines, then hits. Server v119/v120 (experiments/2026-12-04-v16/ring_block.py): in 11 of 70
+        games vs Fable and Merch, 3-9 enemy barriers / conveyors on our 8 inlets for 200-900 rounds, our income
+        0-1.5 a round (Fable aland A: 8 barriers from r75, 250 collected to the end at r398, four builders at home).
+        Builder hits (2 for 2 Ti) lose to a healer's 4 a heal (docs/florent-docs.md 1430); a spike hits every enemy
+        piece on its 8 tiles for 12 every 4 rounds and never ours, and may stand beside our own core (1121, 1125),
+        so one off-ring spike hits two or three ring tiles and the healer beside them."""
+        m = self.mem
+        here = self.me(ct)
+        if e in m.vis and m.bt[e] != T_ENEMY:
+            m.ebuild.pop(e, None)
+            self.djob = None
+            return False
+        ours = [j for j in m.nb8(e) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN]
+        healers = [i for i in m.ebot if m.man(i, e) == 1]
+        if not ours:
+            ring = [j for j, (k, rr) in m.ebuild.items() if r - rr <= 30 and self.near_core(j, 1)]
+            best, bsc, bstand = None, None, None
+            for s in m.nb8(e):
+                if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s) or m.env[s] in (E_TI, E_VOLT):
+                    continue
+                stands = self.stand_tiles(s)
+                if not stands:
+                    continue
+                sc = (-sum(1 for j in ring if m.cheb(s, j) <= 1), min(m.man(here, v) for v in stands))
+                if bsc is None or sc < bsc:
+                    best, bsc, bstand = s, sc, stands
+            afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True)
+            if best is not None and afford:
+                if here in bstand:
+                    q = m.pos(best)
+                    if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(q):
+                        ct.destroy(q)
+                    if ct.can_build_spike(q):
+                        ct.build_spike(q)
+                        self.mark(ct, "DEF.ring_spike", m.xy(best), "vs", m.xy(e), "covers=%d" % -bsc[0])
+                        log.dot(ct, q, (255, 128, 0))
+                    return (e, J_DEF)
+                if self.go(ct, bstand):
+                    return (e, J_DEF)
+            if healers and best is not None:
+                return False         # hits lose to the healer: the titanium waits for the spike (spike_need)
+        return self.act_hit(ct, r, e)
 
     def act_turret(self, ct, r, t):
         """Enemy sentinel / gunner / launcher: our sentinel on its line when we hold ammo, our spike beside it, hits."""
