@@ -1,6 +1,6 @@
 {
  "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
- "active": 149,
+ "active": 150,
  "versions": {
   "1": {
    "bot": "bots/submit_v1",
@@ -726,5 +726,11 @@
   "uploaded": "2026-12-04T18:21Z",
   "note": "v148 + option 2 flow-beats-heal Voltium need (36c5954, 2d66206), CHARGE switch off (26e3af2), route enemy mines attacked (c249a90); local v75 62: 30-32, 0 TB 0 TLE 0 V16ERR; ACTIVE from upload",
   "server_top5b": "17/35 (TF A 6 WWWWLWW, Fable B 3, Merch B 2, Coreflood A 2, jazz B 4); same seat: TF A v148 5->6, Fable B v147 1->3"
+ },
+ "150": {
+  "commit": "44f2f18",
+  "name": "v16-bundle150",
+  "uploaded": "2026-12-04T18:50Z",
+  "note": "v149 + mine hits held out (7341fb1) + placement exposure (b6cac51) + econ trap fixes deadline/zeroinc/noheal (32db170, 9a87dc4, 44f2f18); local v75 62: 35-27, 0 TB 0 TLE 0 V16ERR; ACTIVE from upload"
  }
 }
