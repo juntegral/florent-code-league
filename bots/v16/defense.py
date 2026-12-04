@@ -405,19 +405,27 @@ class DefenseMixin:
                 continue
             sc = u - dd + (15 if t == cur else 0)
             cands.append((sc, t, kind, u))
-        # best score first (ties: the order of the list); a target this builder cannot act on (no site, no safe stand
-        # and under the HP for a risky one, no titanium and nothing to heal...) is set aside for one enemy spike strike
-        # cycle and the next is tried this round. Before, only a DEF.far banned a target: the builder kept the target
-        # it could not act on (+15 for the current one) and never tried the others. Health check: sognefjord A, one
-        # builder at (7,18) on enemy spike (5,14) for 250 rounds with 15-135 Ti (5 buildable sites, every safe stand
-        # inside another enemy spike's reach, HP under 28); andoya A 100 rounds on (1,9); sognefjord 4 builders
-        # still r500-r900 while Ti rose 152 -> 1,067. Two tries a round at most (CPU: each may walk a field).
+        # best score first (ties: the order of the list). When the first cannot be acted on this round the second is
+        # tried too (two a round at most, CPU: each may walk a field); the job moves to it only if it acts. A target
+        # the builder has failed to act on for a whole enemy spike strike cycle in a row (no site, every safe stand in
+        # another enemy spike's reach and HP under 28, no titanium and nothing to heal...) is set aside for one cycle.
+        # Before, only a DEF.far banned a target: the builder kept the one it could not act on (+15 for the current
+        # one) and never tried the others. Health check: sognefjord A, one builder at (7,18) on enemy spike (5,14) for
+        # 250 rounds with 15-135 Ti (5 buildable sites, every safe stand inside another enemy spike's reach, HP under
+        # 28); andoya A 100 rounds on (1,9); sognefjord 4 builders still r500-r900 while Ti rose 152 -> 1,067. A ban on
+        # the first failure was too soon: a side spike just built is tended from the next round on (local fano B vs
+        # v75 seed 1 r53-r55: two builders banned spike (2,10) the round our side spike stood, neither tended it).
         cands.sort(key=lambda c: -c[0])
-        for sc, t, bk, u in cands[:2]:
+        if not hasattr(self, "dfail"):
+            self.dfail = {}
+        job0 = self.djob
+        for n, (sc, t, bk, u) in enumerate(cands[:2]):
             if t != cur:
                 self.djob = {"k": "def", "t": t, "kind": bk, "t0": r}
-                self.mark(ct, "DEF.pick", bk, m.xy(t), "score=%d" % sc)
-                cur = t
+                if n == 0:
+                    self.mark(ct, "DEF.pick", bk, m.xy(t), "score=%d" % sc)
+            if n == 0:
+                job0 = self.djob
             self.far = False
             # a turret on our core is worth the long walk round: local lofoten B vs v75 (1e783ba) r810-848, two
             # sentinels beside our core (20,26)/(21,26), three builders 9-12 tiles off all DEF.far (detour over 10),
@@ -433,16 +441,26 @@ class DefenseMixin:
                 res = self.act_hit(ct, r, t)
             self.detour_cap = None
             if res:
+                self.dfail.pop(t, None)
+                if n > 0:
+                    self.mark(ct, "DEF.pick", bk, m.xy(t), "score=%d" % sc)
                 return res
             if self.far:
                 self.ban[("far", t)] = r + 30
                 self.mark(ct, "DEF.far", bk, m.xy(t))
-            else:
+                if job0 is not None and job0.get("t") == t:
+                    job0 = None
+                continue
+            f0 = self.dfail.get(t)
+            f0 = r if f0 is None or f0[1] < r - 1 else f0[0]
+            self.dfail[t] = (f0, r)
+            if r - f0 >= SPIKE_STRIKE:
                 self.ban[("noact", t)] = r + SPIKE_STRIKE
+                self.dfail.pop(t, None)
                 self.mark(ct, "DEF.noact", bk, m.xy(t))
-            if self.djob is not None and self.djob.get("t") == t:
-                self.djob = None
-            cur = None
+                if job0 is not None and job0.get("t") == t:
+                    job0 = None
+        self.djob = job0
         return False
 
     def nearest_free(self, r, t, dd):
