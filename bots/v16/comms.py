@@ -57,8 +57,21 @@ class Board:
         v = self.words[S_SPAWN]
         return ((v >> 19) & 31, (v >> 24) & 31) if (v >> 18) & 1 else None
 
-    def put_spawn(self, ct, n, r, post=None):
+    def spawn_reinf(self):
+        """((x, y) of the raid target, reason code 1-3) when the last spawn was a reinforcement raider (bits 29-30, the
+        target in the post bits 19-28 with bit 18 clear; raid.py want_reinf / core_reinf), else None."""
+        v = self.words[S_SPAWN]
+        rc = (v >> 29) & 3
+        if not rc or (v >> 18) & 1:
+            return None
+        return ((v >> 19) & 31, (v >> 24) & 31), rc
+
+    def put_spawn(self, ct, n, r, post=None, reinf=None):
+        """post: a sentry's post (bit 18). reinf: ((x, y), reason 1-3) of a reinforcement raider (bits 29-30)."""
         sv = 0 if post is None else (1 | ((post[0] & 31) << 1) | ((post[1] & 31) << 6))
+        if post is None and reinf is not None:
+            (x, y), rc = reinf
+            sv = ((x & 31) << 1) | ((y & 31) << 6) | ((rc & 3) << 11)
         self.put(ct, S_SPAWN, (n & 255) | ((r & 1023) << 8) | (sv << 18))
 
     # enemy core

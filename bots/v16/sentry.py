@@ -41,8 +41,8 @@ def core_post(board, posts, r, alive):
     if alive >= SENTRY_MAX:
         return None
     for (kind, x, y, a, d) in board.threats(r, 3):
-        if kind != TH_SENTRY:
-            continue
+        if kind != TH_SENTRY or d:
+            continue                  # d 1-3: a reinforcement raider asked for (raid.py want_reinf), not a post
         if any(max(abs(x - px), abs(y - py)) <= 3 and r - pr < SENTRY_GAP for (px, py), pr in posts.items()):
             continue
         return (x, y)

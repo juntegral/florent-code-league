@@ -6,6 +6,7 @@ from fcode import GameConstants, Position
 
 import econ
 import log
+import raid
 import sentry
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
@@ -64,6 +65,7 @@ class Core:
         self.left = -1000        # round SIEGE was last left
         self.posts = {}          # sentry post (x, y) -> round its sentry was spawned (sentry.core_post)
         self.last_flag = -1000   # last round a builder reported siege work (claim bit 26)
+        self.last_reinf = -1000  # round the last reinforcement raider was spawned (raid.core_reinf)
         try:
             self.island = ct.get_pit() is not None and not ct.pit_crossable()
         except Exception:
@@ -326,10 +328,22 @@ class Core:
         post = None
         if not alone and not (self.spike_open and ti < cost + ct.get_spike_cost()):
             post = sentry.core_post(self.board, self.posts, r, alive)
+        # a reinforcement raider asked for by a builder whose crisis check and calculator say it pays (raid.want_reinf);
+        # it keeps a spike's price beyond the builder (its first act) and waits like a sentry for an open home spike.
+        # Not while a threat is at home or the core needs heals (the builder budget's E4 rule, econ.spawn_want: that Ti
+        # answers it). First try without it, local dovre vs v75 seed 1: a second raider at r68 on "cut" while v75's
+        # rush was on our lines (want_reinf asks for none then either)
+        reinf = None
+        if not alone and post is None and not self.island and not self.home and self.heal == 0 \
+                and ti >= cost + ct.get_spike_cost():
+            reinf = raid.core_reinf(self.board, r, alive, self.last_reinf)
         if alone:
             log.dl(ct, "SPAWN.alone", "ti=%d" % ti, "alive=%d" % alive)
         elif post is not None:
             log.dl(ct, "SPAWN.sentry", post, "ti=%d" % ti, "alive=%d" % alive)
+        elif reinf is not None:
+            log.dl(ct, "SPAWN.reinf", reinf[0], "why=%s" % raid.R_NAME.get(reinf[1], reinf[1]), "ti=%d" % ti,
+                   "alive=%d" % alive)
         elif self.spike_open and alive >= 2 and ti < cost + ct.get_spike_cost():
             return
         elif not econ.spawn_want(self, r, ti, threat, cost, alive):
@@ -344,6 +358,8 @@ class Core:
             tgt = (2 * cx + 2, 2 * cy + 2)     # any ring tile will do
         if post is not None:
             tgt = (2 * post[0] + 1, 2 * post[1] + 1)   # the sentry post, in the same doubled coordinates
+        elif reinf is not None:
+            tgt = (2 * reinf[0][0] + 1, 2 * reinf[0][1] + 1)   # the ring tile toward the side it is sent to
         best, bd = None, None
         for dx in range(-1, 3):
             for dy in range(-1, 3):
@@ -356,7 +372,7 @@ class Core:
                 if not ct.can_spawn(q):
                     continue
                 d = (2 * x + 1 - tgt[0]) ** 2 + (2 * y + 1 - tgt[1]) ** 2
-                if (self.spawned % 2) == 1 and post is None:
+                if (self.spawned % 2) == 1 and post is None and reinf is None:
                     d = -d if self.spawned > 2 else d
                 if m.spike_danger(m.idx(x, y)):
                     # a ring tile an enemy spike reaches comes last: server v133 Fable lofoten A, spike (4,2) by the
@@ -373,6 +389,9 @@ class Core:
         self.spawned += 1
         self.spawn_rounds.append(r)
         self.spawn_rounds = self.spawn_rounds[-6:]
-        self.board.put_spawn(ct, self.spawned, r, post)
+        self.board.put_spawn(ct, self.spawned, r, post, reinf)
         if post is not None:
             self.posts[post] = r
+        if reinf is not None:
+            self.last_reinf = r
+            self.board.clear_threat(ct, reinf[0][0], reinf[0][1])

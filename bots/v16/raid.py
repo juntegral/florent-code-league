@@ -1,6 +1,7 @@
 """Enemy-side domain of the v16 builder (RaidMixin): the early raider and the sentinel siege of the enemy core.
 Owned store use: claim job J_SIEGE, claim bit 26. Builders: number RAID_IDX is the raider (all game; RAID_IDX2
-too from RAID_LATE; boards without a pit); number % 2 == 0 sieges in the SIEGE stance (core.py) while it has
+too from RAID_LATE; boards without a pit; and a reinforcement raider the core spawned on a builder's request, want_reinf /
+core_reinf); number % 2 == 0 sieges in the SIEGE stance (core.py) while it has
 siege work (siege_live). Both count as away for the defence (siege_member). Order in the chain: s_siege, s_raid.
 docs/build-v16-2026-12-02.md 7, 8.
 
@@ -11,6 +12,7 @@ heal 4 HP for 1 Ti (Builder Bot); harvester 30 HP, conveyor 20 HP (unit table); 
 from fcode import EntityType  # noqa: F401
 
 import hop
+import ledger
 import log  # noqa: F401
 import nav  # noqa: F401
 import tmpl
@@ -45,12 +47,22 @@ RAID_BACK = 8         # walk (Manhattan) the raider goes back to guard a contest
 SIEGE_KEEP = 60       # rounds a builder keeps the role after its last siege sentinel
 SIEGE_LOOK = 100      # rounds of siege work a builder gets per SIEGE period without a sentinel of its own
 FIRE_NEED = 3         # the core's heal need from which siege work pauses (core_fire)
+# reinforcement raiders (user 2026-12-04 17:2x, docs/RULINGS.md: "계산기 + 위기 감지", the empty side, a stuck raider's
+# trigger keeps its job and the reinforcement carries the raid on). A builder asks with a TH_SENTRY word whose dir field
+# is the reason (R_*); the core spawns one (core_reinf) and puts target and reason in its spawn word (comms.put_spawn).
+R_LEAD, R_CUT, R_STUCK = 1, 2, 3
+R_NAME = {R_LEAD: "lead", R_CUT: "cut", R_STUCK: "stuck"}
+REINF_GAP = 6         # rounds between two reinforcement spawns: the request word lives 3 rounds (core reads threats(r, 3))
+#                       and the new raider's claim shows 2 rounds after its birth (R-STORE-03), so it is counted by then
+REINF_TREND = 40      # rounds back the lead is compared with (the slope of the ledger's tiebreak lead)
 
 
 class RaidMixin:
     def raider(self):
         """The raider while its raid is open: opening builder RAID_IDX on a board without a pit (walking only: a bot
         can never walk across a pit, docs "Islands")."""
+        if getattr(self, "reinf", None) is not None:
+            return self.mem.pit is None       # a reinforcement raider (want_reinf / reinf_check): all its life
         if self.idx != RAID_IDX:
             # from RAID_LATE a second raider (TF: 4+ builders spiked our lines in aland A; our first raider died at
             # r260 / r34 / r152 in server aland / dovre / lofoten A and no one took its place)
@@ -176,6 +188,9 @@ class RaidMixin:
                         return (t, J_SIEGE)
                     guard[t] = gcap                   # no walk to it: not guarded again (step 0)
                     rj = self.rj = None
+        # 1b a reinforcement raider walks (hops when the Ti is there) to the side it was sent to first
+        if getattr(self, "rtgt", None) is not None and self.reinf_walk(ct, r, here):
+            return (here, J_SIEGE)
         # 2 the best spot by enemy harvesters / lines (my own map); none while RAID_LIVE raid spikes stand
         cost = ct.get_spike_cost()
         for t in list(rsp):
@@ -311,6 +326,198 @@ class RaidMixin:
         if self.raid_bar(ct, here, ec, keep, resv):
             return (here, J_SIEGE)
         return False
+
+    # ================================================================ reinforcement raiders
+    def reinf_check(self, ct, r):
+        """Our first rounds: the core's spawn word says we were spawned as a reinforcement raider, with its target."""
+        if getattr(self, "reinf", None) is not None or r - self.born > 2 or self.sentry is not None:
+            return
+        b = self.board
+        n, rr = b.spawn()
+        got = b.spawn_reinf()
+        m = self.mem
+        if got is None or ((self.born - rr) & 1023) > 1 or not m.inb(got[0][0], got[0][1]):
+            return
+        (x, y), rc = got
+        self.reinf = rc
+        self.rtgt = m.idx(x, y)
+        self.rtgt0 = r
+        self.job = None
+        self.djob = None
+        self.mark(ct, "RAID.reinf", "why=%s" % R_NAME.get(rc, rc), "to=%d,%d" % (x, y))
+
+    def reinf_walk(self, ct, r, here):
+        """Walk (launcher hops with Ti beyond a spike and the reserve, a round priced at our income) to within 2 of
+        the target; done there, or after 2 x RAID_WALK rounds (a far side on a 32-wide map is ~40 steps)."""
+        m = self.mem
+        t = self.rtgt
+        if m.cheb(here, t) <= 2 or r - self.rtgt0 > 2 * RAID_WALK:
+            self.mark(ct, "RAID.reinf_at" if m.cheb(here, t) <= 2 else "RAID.reinf_gone", m.xy(t),
+                      "rounds=%d" % (r - self.rtgt0))
+            self.rtgt = None
+            return False
+        W = m.W
+        tx, ty = t % W, t // W
+        goals = set()
+        for dx in range(-2, 3):
+            for dy in range(-2, 3):
+                if m.inb(tx + dx, ty + dy):
+                    v = m.idx(tx + dx, ty + dy)
+                    if m.walkable(v) and v not in self.danger and v not in m.obot:
+                        goals.add(v)
+        hop_ti = 0
+        try:
+            spare = ct.get_global_resources() - ct.get_spike_cost() - self.reserve(ct, r)
+            if spare >= ct.get_launcher_cost():
+                hop_ti = spare
+        except Exception:
+            hop_ti = 0
+        return self.go(ct, goals, hop_ti=hop_ti, hop_lam=max(1.0, ledger.our_income(m)))
+
+    def raid_out(self, r, ec):
+        """Our raiders out now: fresh claims of job J_SIEGE on the enemy half (the raiders claim J_SIEGE all game;
+        siege builders in SIEGE count too, which only asks for fewer), plus this builder when it raids."""
+        m = self.mem
+        n = 1 if self.raider() else 0
+        tiles = []
+        for (x, y, j) in self.board.claims(r, 2, self.slot):
+            if j == J_SIEGE and m.inb(x, y):
+                i = m.idx(x, y)
+                if m.core_d2(i, ec) < m.core_d2(i, m.core):
+                    n += 1
+                    tiles.append(i)
+        return n, tiles
+
+    def reinf_pays(self, ct, r, n_out):
+        """The calculator (user: "계산기"): one more raider pays when the enemy income it can still cut over its horizon
+        beats its price. All in Ti, from this unit's ledger (ledger.values):
+          pool     = the enemy harvest income still flowing (linked enemy harvesters x 2.5 x yield; cut ones excluded);
+          c        = what one raider keeps cut: our cut on them over the raiders out (theirs_cut / n_out), at least
+                     one Ti harvester's 2.5 a round (a raid spike needs prey >= 3, one Ti harvester: raid_prey);
+          marginal = min(c, pool - n_out x c): what is left after the raiders out take theirs;
+          damage   = marginal x T, T = min(rounds left, RAID_KEEP) (a line spike's cut lasts a median 86 rounds);
+          price    = builder cost + its spikes (marginal / 2.5 spike prices, at least one) + its +20% scale tax on
+                     everything we build over T: our income x T x 0.2 / (scale + 0.2) (as ledger.sentry_pays;
+                     docs/florent-docs.md 1334).
+        Returns (pays, damage, price)."""
+        m = self.mem
+        left = max(0, 1000 - r)
+        if left <= 0:
+            return False, 0, 0
+        v = ledger.values(m, r)
+        pool = v[1]
+        c = max(ledger.RATE, v[2] / max(1, n_out))
+        marginal = min(c, max(0.0, pool - n_out * c))
+        if marginal <= 0:
+            return False, 0, 0
+        T = min(left, RAID_KEEP)
+        scale = ct.get_scale_percent() / 100.0
+        # the tax base is what we spend a round: our income. A raider's own ledger has seen few of our harvesters (it
+        # left at birth), so there the larger of our income and the enemy's estimate stands in (asks less, not more)
+        inc = ledger.our_income(m)
+        if self.raider():
+            inc = max(inc, ledger.enemy_income_est(m))
+        price = ct.get_builder_bot_cost() + ct.get_spike_cost() * max(1.0, marginal / ledger.RATE) \
+            + inc * T * 0.2 / (scale + 0.2)
+        damage = marginal * T
+        return damage > price, int(damage), int(price)
+
+    def reinf_target(self, r, ec, crowd):
+        """WHERE (user: "예상못할만한 반대편", the side the enemy builders left empty): the known enemy line piece on
+        their half (else the image of our ore there, once the symmetry is settled) farthest across the core-to-core
+        axis from the mean of crowd (enemy builders in sight and our raiders out); prey weight, then the distance from
+        the enemy core (far lines: long walks for their menders), break ties. None when nothing is known."""
+        m = self.mem
+        W = m.W
+        cx, cy = m.core[0] + 0.5, m.core[1] + 0.5
+        ax, ay = ec[0] + 0.5 - cx, ec[1] + 0.5 - cy
+
+        def lat(i):
+            return (i % W - cx) * (-ay) + (i // W - cy) * ax
+
+        mu = sum(lat(i) for i in crowd) / len(crowd) if crowd else None
+        cands = {}
+        for i, (k, rr) in m.ebuild.items():
+            if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY and m.core_d2(i, ec) < m.core_d2(i, m.core):
+                cands[i] = 6 if (k == K_HARV and m.env[i] == E_VOLT) else (3 if k == K_HARV else 1)
+        if not cands and len(m.syms) == 1:
+            for o in m.ore:
+                j = m.image(o, m.syms[0])
+                if m.core_d2(j, ec) < m.core_d2(j, m.core):
+                    cands[j] = 3
+        if not cands:
+            return None
+        norm = max(1.0, (ax * ax + ay * ay) ** 0.5)
+        best, bk = None, None
+        for i in m.order(cands):
+            # lateral distance in whole tiles from the crowd's mean (3-tile bands: a builder's reach of a few steps)
+            key = (int(abs(lat(i) - mu) / norm) // 3 if mu is not None else 0, cands[i], min(m.core_cheb(i, ec), 12))
+            if bk is None or key > bk:
+                best, bk = i, key
+        return best
+
+    def want_reinf(self, ct, r):
+        """WHEN (user: "우리팀이 좀 불리해질것 같을때", a raider that waits on its trigger): on odd rounds a builder asks the
+        core for a reinforcement raider when one of these holds and reinf_pays says yes:
+          stuck - this raider has held / guarded one spike past RAID_HOLD (hurt or contested): its job stays there;
+          lead  - a home builder while no raider of ours is out: its ledger lead projected to r1000 at the slope of
+                  the last REINF_TREND rounds is below 0 (nobody watches their half; its enemy side is the mirror prior);
+          cut   - a home builder: they keep more of our income cut than it knows we keep of theirs (cut_lead < 0).
+        Each unit's ledger knows the half it has seen: a raider's has few of our harvesters (its lead read -235 at r51
+        on TF puppet lofoten A, its "lead" fired at once), a home builder's few of our cuts on them; so the raider asks
+        only when stuck and the home builders on lead / cut.
+        One request word at a time (the TH_SENTRY threat slot with dir = reason)."""
+        m = self.mem
+        hist = getattr(self, "lhist", None)
+        if hist is None:
+            hist = self.lhist = []
+        if r % 10 == 0:
+            hist.append((r, ledger.lead(m)))
+            del hist[:-(REINF_TREND // 10 + 1)]
+        if r % 2 == 0 or r < 20 or self.sentry is not None or m.core is None or m.pit is not None:
+            return
+        if self.home or self.heal_need:
+            return                            # the core spawns none then (core.spawn): no word to hold a threat slot
+        ec = m.enemy_core_guess()
+        if ec is None:
+            return
+        for (kind, x, y, a, d) in self.board.threats(r, 2):
+            if kind == TH_SENTRY and d:
+                return                        # a request stands
+        raid = self.raider()
+        why = 0
+        rj = getattr(self, "rj", None)
+        if raid and rj is not None and rj["s"] == "hold" and r - rj["t0"] > RAID_HOLD:
+            why = R_STUCK
+        n_out, tiles = self.raid_out(r, ec)
+        if not why and not raid and n_out == 0 and hist and r - hist[0][0] >= REINF_TREND:
+            r0, l0 = hist[0]
+            ld = ledger.lead(m)
+            slope = (ld - l0) / float(r - r0)
+            if slope < 0 and ld + slope * (1000 - r) < 0:
+                why = R_LEAD
+        if not why and not raid and ledger.cut_lead(m) < 0:
+            why = R_CUT
+        if not why:
+            return
+        if ct.get_global_resources() < ct.get_builder_bot_cost() + ct.get_spike_cost():
+            return
+        n_eff = n_out - 1 if why == R_STUCK else n_out   # the stuck raider cuts nothing new
+        ok, dmg, price = self.reinf_pays(ct, r, max(0, n_eff))
+        if not ok:
+            if r - getattr(self, "rwant_r", -99) >= 50:
+                self.rwant_r = r
+                self.mark(ct, "RAID.want_no", "why=%s" % R_NAME[why], "out=%d" % n_out, "dmg=%d" % dmg,
+                          "price=%d" % price)
+            return
+        crowd = list(m.ebot) + tiles + ([self.me(ct)] if raid else [])
+        t = self.reinf_target(r, ec, crowd)
+        if t is None:
+            t = m.idx(ec[0], ec[1])           # nothing known of their lines: toward their core (s_raid looks there)
+        x, y = m.xy(t)
+        self.board.put_threat(ct, r, TH_SENTRY, x, y, why)
+        self.mark(ct, "RAID.want", "why=%s" % R_NAME[why], "to=%d,%d" % (x, y), "out=%d" % n_out, "dmg=%d" % dmg,
+                  "price=%d" % price, "lead=%d" % ledger.lead(m))
 
     def raid_walk(self, ct, r, goals, tag):
         """A step toward goals; goals walked toward for RAID_WALK rounds without being reached are given up (local
@@ -689,3 +896,17 @@ class RaidMixin:
             self.siege_seen = self.since
             self.lfail = 0
         return False
+
+
+def core_reinf(board, r, alive, last):
+    """The core's pick for a reinforcement raider: the freshest request word (TH_SENTRY with dir = reason, last 3
+    rounds) once REINF_GAP rounds have passed since the last one, while fewer than sentry.SENTRY_MAX builders live.
+    Returns ((x, y), reason) or None."""
+    import sentry
+    if alive >= sentry.SENTRY_MAX or r - last < REINF_GAP:
+        return None
+    best = None
+    for (kind, x, y, a, d) in board.threats(r, 3):
+        if kind == TH_SENTRY and d and (best is None or a < best[0]):
+            best = (a, (x, y), d)
+    return None if best is None else (best[1], best[2])

@@ -217,6 +217,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
             self.slot = (self.idx - 1) % 8
         m.sense(ct, r)
         self.sentry_check(ct, r)
+        self.reinf_check(ct, r)       # raid.py: spawned as a reinforcement raider
         self._ct = ct
         self.alarm = 0
         self.spike_need = getattr(self, "spike_need", False)
@@ -264,6 +265,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
         self.danger = dz
         self.report(ct, r)
         self.want_sentry(ct, r)
+        self.want_reinf(ct, r)        # raid.py: ask for a reinforcement raider (crisis + calculator)
         self.unblock(ct)
         self.prune(ct, r)            # own spikes whose job is done: destroyed (free), prune.py
         if r % 5 == 0:
