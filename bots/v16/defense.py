@@ -448,6 +448,9 @@ class DefenseMixin:
         here = self.me(ct)
         if e in m.vis and not (m.bk[e] == K_SPIKE and m.bt[e] == T_ENEMY):
             m.eturret.pop(e, None)
+            hs = self.__dict__.get("spk_healed", {})
+            hs.pop(e, None)
+            hs.pop(("one", e), None)
             self.mark(ct, "DEF.spike_gone", m.xy(e))
             self.djob = None
             return False
@@ -457,7 +460,16 @@ class DefenseMixin:
         # docs/florent-docs.md 1708, 1430): a healed enemy spike outlives one side spike, so a second goes beside it.
         # Top teams' server games on fano (scratchpad knife/duel.txt): one side spike kills 55-80% of enemy spikes,
         # median 25-49 rounds; two or more kill 93-100%, median 9-16 rounds; v16 put a second one 1 time in 38.
-        if ours and (len(ours) >= 2 or not healers):
+        # a healer is not always in sight when we look: an enemy spike seen healed once, or still standing 12 rounds
+        # (three of our strikes, 36 of its 40 HP) after our spike went beside it, is a healed one (2026-12-04, server
+        # v130 top-5: 170 enemy spikes by our core, 55 got two of ours; 9 answered by one stood 600+ rounds).
+        hs = self.__dict__.setdefault("spk_healed", {})
+        if healers:
+            hs[e] = r
+        if ours:
+            hs.setdefault(("one", e), r)
+        healed = e in hs or r - hs.get(("one", e), r) >= 12
+        if ours and (len(ours) >= 2 or not healed):
             return self.tend_spike(ct, e, ours[0])
         afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True)
         # a stand inside an enemy spike's reach is taken only when no safe one exists, the titanium is there now (the
@@ -484,8 +496,12 @@ class DefenseMixin:
             if not stands:
                 continue
             hit_h = sum(1 for h in healers if m.cheb(s, h) <= 1)
+            # the enemy healer heals from a tile orthogonally next to its spike (docs/florent-docs.md 1028): count the
+            # ones our spikes (this one and those already there) leave out of reach
+            open_h = sum(1 for v, d in m.nb4(e) if v != s and m.walkable(v)
+                         and not any(m.cheb(v, j) <= 1 for j in ours + [s]))
             dist = min(m.man(here, v) for v in stands)
-            sc = (rk, -hit_h, dist)
+            sc = (rk, -hit_h, dist, open_h)
             if bscore is None or sc < bscore:
                 best, bscore, bstand, risky = s, sc, stands, rk
         if best is None or not afford:
@@ -498,7 +514,7 @@ class DefenseMixin:
                 ct.destroy(p)
             if ct.can_build_spike(p):
                 ct.build_spike(p)
-                self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[1]),
+                self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[1]), "open=%d" % bscore[3],
                           "risky=%d" % risky)
                 log.dot(ct, p, (255, 0, 255))
             return (e, J_DEF)        # wait for titanium where we stand
