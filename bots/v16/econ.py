@@ -667,7 +667,8 @@ class EconMixin:
     def plan_chain(self, ct, job):
         m = self.mem
         o = job["o"]
-        field = nav.chain_field(m, 40, self.danger, lines=not job.get("own"))
+        expo = nav.expose_ctx(m, ct.get_harvester_cost(), ct.get_conveyor_cost())   # ECON.expose (nav.expose_ctx)
+        field = nav.chain_field(m, 40, self.danger, lines=not job.get("own"), expo=expo)
         L, start = nav.ore_cost(m, field, o)
         if start is None or L >= nav.INF:
             job["path"] = []
@@ -681,7 +682,7 @@ class EconMixin:
         # health check 2026-12-04 (experiments/2026-12-04-health/results.txt 1): b076 A ECON.seal r16-r194 with the
         # chain built anyway, 5 of 8 inlets sealed, 14.8 Ti a round at r200; gotland A 6 sealed, 20 a round all game.
         if not job.get("own") and nav.seals(m, path, o):
-            ofield = nav.chain_field(m, 40, self.danger, lines=False)
+            ofield = nav.chain_field(m, 40, self.danger, lines=False, expo=expo)
             L2, s2 = nav.ore_cost(m, ofield, o)
             if L2 < nav.INF and (s2 is None or not nav.seals(m, nav.chain_path(m, ofield, s2), o)):
                 path = nav.chain_path(m, ofield, s2) if s2 is not None else []
@@ -694,6 +695,13 @@ class EconMixin:
                 return
             else:
                 self.mark(ct, "ECON.seal", m.xy(o))
+        if expo is not None and path:
+            t1, d1 = path[-1]                  # the receiver the chain joins: its line shares nothing with itself
+            rcv = m.idx(t1 % m.W + CD[d1][0], t1 // m.W + CD[d1][1])
+            plid = m.loads()[1].get(rcv) if m.bk[rcv] == K_CONV else ("new",)
+            xt = sum(nav.expose_ti(m, expo, t, False, plid) for t, d in path)
+            if xt > 0:
+                self.mark(ct, "ECON.expose", m.xy(o), "chain", "ti=%d" % xt, "n=%d" % len(path))
         job["path"] = path
 
     def pick_ore(self, ct, r):
@@ -752,7 +760,8 @@ class EconMixin:
         # own lines wall in the core sides): no new harvester can take those inlets either. Server varanger r200:
         # 14 harvesters on 3 inlets, 39 Ti a round against 67.5 for Coreflood on 7, 28k unspent at r800
         # (experiments/2026-12-04-weak/race.txt, chains_varanger.txt). Over LINE_CAP a line only queues stacks.
-        field = nav.chain_field(m, 40, self.danger) if (cands or orphans) else None
+        expo = nav.expose_ctx(m, ct.get_harvester_cost(), ct.get_conveyor_cost()) if cands else None
+        field = nav.chain_field(m, 40, self.danger, expo=expo) if (cands or orphans) else None
         ccost = {}
         for o in cands:
             ccost[o] = nav.ore_cost(m, field, o)[0]
@@ -817,6 +826,7 @@ class EconMixin:
         best, bsc, bL = None, None, 0
         # ore left by plan_chain because every route to it closes a free inlet (ban "seal") comes only after the rest
         sealed = {o for o in cands if self.ban.get(("seal", o), -1) > r}
+        b0, bxo = None, 0.0
         for o in cands:
             L = ccost[o]
             if L >= nav.INF:
@@ -839,12 +849,34 @@ class EconMixin:
             sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
             if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
                 sc += 8
+            # ECON.expose (nav.expose_ctx): a harvester beside our standing pieces shares spike sites with them; one
+            # enemy spike there kills both (samso B r48: (17,16) and (18,16)). The expected Ti killed beyond one piece,
+            # in this score's conveyor units (3 a conveyor; a conveyor step = its price + RATE, nav.expose_ctx)
+            xo = 0.0
+            if expo is not None:
+                lid = ("new",)
+                for v, d in m.nb4(o):
+                    if v in m.connected() and m.loads()[1].get(v) is not None:
+                        lid = m.loads()[1][v]
+                        break
+                xo = nav.expose_ti(m, expo, o, True, lid)
+                # ... and beside ore another builder claimed and has not built yet (samso B r15 / r16: (17,16) and
+                # (18,16) picked by two builders in two rounds)
+                for c in claimed:
+                    xo += nav.expose_pair(m, expo, o, c)
+            sc0 = sc
+            sc += 3 * xo / expo["step"] if xo else 0
             # short of the Voltium flow that beats the enemy core's heal (volt_need, ECON.vflow): Voltium first
+            key0 = (o in sealed, not (vflow and m.env[o] == E_VOLT), sc0)
             sc = (o in sealed, not (vflow and m.env[o] == E_VOLT), sc)
             if bsc is None or sc < bsc:
-                best, bsc, bL = o, sc, L
+                best, bsc, bL, bxo = o, sc, L, xo
+            if b0 is None or key0 < b0[0]:
+                b0 = (key0, o, xo)
         if best is None:
             return None
+        if b0 is not None and b0[1] != best:
+            self.mark(ct, "ECON.expose", m.xy(best), "over", m.xy(b0[1]), "ti=%d/%d" % (bxo, b0[2]))
         seal_ok = best in sealed
         self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc[2], "seal" if seal_ok else "",
                   "vflow" if vflow and m.env[best] == E_VOLT else "")

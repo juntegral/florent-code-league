@@ -19,7 +19,7 @@ can be built on; each tile gets the direction its conveyor would face (toward th
 from collections import deque
 
 from const import CD, LINE_CAP, E_TI, E_UNK, E_VOLT, E_VOID, E_WALL, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE, \
-    T_ENEMY, T_OWN
+    K_SPLIT, T_ENEMY, T_OWN
 
 INF = 9999
 
@@ -253,7 +253,160 @@ def chain_ok(mem, v, danger):
     return True
 
 
-def chain_field(mem, cap=30, danger=None, lines=True):
+# ---------------------------------------------------------------- placement exposure to enemy spikes (ECON.expose)
+# An enemy spike strikes all 8 tiles around it for 12 every 4 rounds (docs/florent-docs.md 1121, 1370): a conveyor
+# (20 HP) and a harvester (30 HP) beside it die before our answer clears it (ledger RESPONSE + SPIKE_LIFE rounds). So
+# one spike site touching several of our pieces kills them all with one spike. Server v148 tiebreak losses
+# (experiments/2026-12-04-v148econ/spikes.txt, scene_samso.txt): enemy spikes beside our harvester clusters and inlets
+# at r39-65, Coreflood samso B spike (17,15) r48 killed harvesters (17,16) and (18,16) together; 1,144 of our line
+# pieces died beside enemy spikes in 13 tiebreak losses.
+# A spike site: a tile an enemy builder can build a spike on: no building of either team, not wall / void, not in the
+# 4x4 block around our core (no spike may touch an enemy core, docs 1125), with a tile beside it to stand on.
+# Empty ore is a site: the engine builds a spike on ORE_TITANIUM (fcode 2.6.0, scratchpad oretest: can_build_spike
+# True and build_spike done on (11,5) / (8,1) fano).
+# The Ti one spike there kills (ledger terms): each piece's rebuild price (harvester / conveyor cost at our scale) plus
+# RATE x T for every harvester flow it stops (T = ledger.RESPONSE + ledger.SPIKE_LIFE: the rounds until our answer
+# clears it): a harvester in reach stops its own flow, a conveyor in reach stops its line's (one harvester at least:
+# the lower bound) unless a harvester of that line is already counted. Shared exposure is what the spike kills beyond
+# the one piece it needed anyway (value - the largest single piece): two harvesters = harvester + RATE x T; a
+# harvester and its own chain = one conveyor; a harvester and another line = conveyor + RATE x T; one piece = 0.
+# It is weighted by the chance an enemy builder reaches the site before our defence answers: it walks
+# depth = (enemy walk - our walk) / 2 rounds inside our side (from the midline where both walks are equal) and our
+# defence answers within ledger.RESPONSE rounds, so p = min(1, RESPONSE / depth): 1 up to the midline and RESPONSE
+# rounds past it, falling toward 0 far behind our lines (the economy keeps its speed where no enemy can come). Model
+# (hypothesis): the server data has kills at our core's inlets too (d_ourcore 2), so p does not reach 0 there.
+def expose_ctx(mem, hc, cc):
+    """Hot spike sites (sites beside our pieces, p > 0) with their kill summary, or None. Cached 10 rounds per mem."""
+    import ledger
+    if mem.core is None:
+        return None
+    key = (mem.round // 10, hc, cc)
+    if getattr(mem, "_expo_key", None) == key:
+        return mem._expo
+    W, H = mem.W, mem.H
+    env, bk, bt = mem.env, mem.bk, mem.bt
+    ec = mem.enemy_core_guess()
+    if ec is None:
+        import symm
+        ec = symm.core_image(W, H, mem.core, mem.syms[0])
+    # the two walk fields change only with terrain seen and are the costly part (a TLE at r37 / r40 on aland B when
+    # rebuilt every 10 rounds with the sites): kept 50 rounds, or until the enemy core guess changes
+    fkey = (mem.round // 50, ec)
+    if getattr(mem, "_expo_fkey", None) == fkey:
+        ours, theirs = mem._expo_f
+    else:
+        ours = walk_dist_field(mem, mem.idx(*mem.core), W * H)
+        theirs = walk_dist_field(mem, mem.idx(*ec), W * H) if ec is not None and mem.inb(*ec) else {}
+        mem._expo_fkey, mem._expo_f = fkey, (ours, theirs)
+    RT = ledger.RATE * (ledger.RESPONSE + ledger.SPIKE_LIFE)
+    conn = mem.connected()
+    load, inlet = mem.loads()
+    hlid = {}
+    for h in mem.harv:
+        if bk[h] == K_HARV and bt[h] == T_OWN:
+            lid = ("h", h)
+            for v, d in mem.nb4(h):
+                if v in conn and inlet.get(v) is not None:
+                    lid = inlet[v]
+                    break
+            hlid[h] = lid
+    sites = {}
+    seen = set()
+    for t in list(hlid) + [c for c in mem.net if bk[c] in (K_CONV, K_SPLIT) and bt[c] == T_OWN]:
+        for s in mem.nb8(t):
+            if s in seen:
+                continue
+            seen.add(s)
+            if env[s] == E_WALL or env[s] == E_VOID or bk[s] != K_NONE or mem.core_cheb(s, mem.core) <= 1:
+                continue
+            if not any(env[u] != E_WALL and env[u] != E_VOID and bk[u] in (K_NONE, K_CONV, K_SPLIT)
+                       for u, _ in mem.nb4(s)):
+                continue
+            de = theirs.get(s)
+            if de is None:
+                continue
+            depth = (de - ours.get(s, de)) / 2.0
+            p = 1.0 if depth <= ledger.RESPONSE else ledger.RESPONSE / depth
+            nh, hl, cl, sc, mx = 0, set(), set(), 0.0, 0.0
+            for u in mem.nb8(s):
+                if bt[u] != T_OWN:
+                    continue
+                if u in hlid:
+                    nh += 1
+                    hl.add(hlid[u])
+                    sc += hc
+                    mx = max(mx, hc + RT)
+                elif bk[u] in (K_CONV, K_SPLIT) and u in mem.net:
+                    sc += cc
+                    lid = inlet.get(u) if u in conn else None
+                    if lid is not None:
+                        cl.add(lid)
+                    mx = max(mx, cc + (RT if lid is not None else 0))
+            sites[s] = (p, nh, hl, cl, sc, mx)
+    near = set()                        # tiles beside a site with our pieces: elsewhere a new piece shares nothing
+    for s0, e in sites.items():
+        if e[1] or e[3] or e[4]:
+            near.update(mem.nb8(s0))
+    ctx = {"sites": sites, "RT": RT, "hc": hc, "cc": cc, "step": cc + ledger.RATE, "ours": ours, "theirs": theirs,
+           "resp": ledger.RESPONSE, "near": near, "memo": {}}
+    mem._expo_key, mem._expo = key, ctx
+    return ctx
+
+
+def expose_pair(mem, ctx, o, c):
+    """Harvester on o beside ore c another builder has claimed (not built yet, so not in ctx's sites): the spike sites
+    the two share, each p x (harvester + RATE x T) (two harvesters, one spike: the second piece's value)."""
+    if ctx is None or mem.cheb(o, c) > 2:
+        return 0.0
+    env, bk = mem.env, mem.bk
+    ours, theirs, resp = ctx["ours"], ctx["theirs"], ctx["resp"]
+    out = 0.0
+    nc = set(mem.nb8(c))
+    for s in mem.nb8(o):
+        if s not in nc or s == c or env[s] == E_WALL or env[s] == E_VOID or bk[s] != K_NONE or \
+                mem.core_cheb(s, mem.core) <= 1:
+            continue
+        de = theirs.get(s)
+        if de is None:
+            continue
+        depth = (de - ours.get(s, de)) / 2.0
+        out += (1.0 if depth <= resp else resp / depth) * (ctx["hc"] + ctx["RT"])
+    return out
+
+
+def _shared(RT, nh, hl, cl, sc, mx):
+    return sc + RT * (nh + len(cl - hl)) - mx
+
+
+def expose_ti(mem, ctx, v, harv, lid):
+    """Expected Ti a spike kills beyond one piece because a new piece on tile v (harvester when harv, else a conveyor of
+    line lid) shares a spike site with our standing pieces: sum over the sites beside v of p x the shared-value rise."""
+    if ctx is None or v not in ctx["near"]:
+        return 0.0
+    mk = (v, harv, lid)
+    memo = ctx["memo"]
+    if mk in memo:                      # chain_field asks the same tiles on every call while ctx lasts (10 rounds)
+        return memo[mk]
+    sites, RT = ctx["sites"], ctx["RT"]
+    out = 0.0
+    for s in mem.nb8(v):
+        e = sites.get(s)
+        if e is None:
+            continue
+        p, nh, hl, cl, sc, mx = e
+        if nh == 0 and not cl and sc == 0:
+            continue
+        before = _shared(RT, nh, hl, cl, sc, mx)
+        if harv:
+            after = _shared(RT, nh + 1, hl | {lid}, cl, sc + ctx["hc"], max(mx, ctx["hc"] + RT))
+        else:
+            after = _shared(RT, nh, hl, cl | {lid}, sc + ctx["cc"], max(mx, ctx["cc"] + RT))
+        out += p * max(0.0, after - before)
+    memo[mk] = out
+    return out
+
+
+def chain_field(mem, cap=30, danger=None, lines=True, expo=None):
     """dist: dict tile -> conveyors needed from that tile to a receiver (0 = the tile is a receiver);
     face: dict tile -> card dir index its conveyor faces; cost: dict tile -> dist plus the price of the receiver it
     reaches. Receivers: the own core's tiles (price 0) and own conveyors on a line with spare room (price 2 per
@@ -267,12 +420,14 @@ def chain_field(mem, cap=30, danger=None, lines=True):
     face = {}
     cost = {}
     out = {}
+    lid = {}                                    # tile -> line its chain joins (ECON.expose: same line shares nothing)
     buckets = {}
     if mem.core is not None:
         for j in mem.order(mem.core_tiles(mem.core)):   # seat-frame order: equal chains go symmetric
             dist[j] = 0
             cost[j] = 0
             out[j] = -1
+            lid[j] = ("new",)                   # a chain to a core tile is a line of its own
             buckets.setdefault(0, []).append(j)
     conn = mem.connected()
     load, inlet = mem.loads()
@@ -289,10 +444,11 @@ def chain_field(mem, cap=30, danger=None, lines=True):
             dx, dy = CD[d]
             cx, cy = c % W + dx, c // W + dy
             out[c] = cy * W + cx if (0 <= cx < W and 0 <= cy < H) else -1
+            lid[c] = inlet.get(c)
             buckets.setdefault(cost[c], []).append(c)
     k = 0
     top = 2 * cap + 3 * CLEAR_COST
-    while k <= top:
+    while k <= top:                     # exposure steps count against top too: the search stays as bounded as before
         lst = buckets.pop(k, None)
         if not lst:
             k += 1
@@ -317,10 +473,16 @@ def chain_field(mem, cap=30, danger=None, lines=True):
                 if not chain_ok(mem, v, danger):
                     continue
                 kv = k + 1 + (CLEAR_COST if mem.bk[v] in (K_SPIKE, K_BAR) else 0)
+                if expo is not None:
+                    # ECON.expose: a conveyor that shares a spike site with our other lines costs the expected Ti a
+                    # spike there kills beyond one piece, in conveyor steps (a step = its price + the harvester one
+                    # round later, RATE): expose_ti / (conveyor cost + RATE)
+                    kv += int(round(expose_ti(mem, expo, v, False, lid.get(u)) / expo["step"]))
                 if v in cost and cost[v] <= kv:
                     continue
                 dist[v] = du + 1
                 cost[v] = kv
+                lid[v] = lid.get(u)
                 face[v] = (d + 2) % 4          # v faces back toward u
                 buckets.setdefault(kv, []).append(v)
         k += 1
