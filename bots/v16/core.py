@@ -214,6 +214,10 @@ class Core:
                 d = (x - tgt[0]) ** 2 + (y - tgt[1]) ** 2
                 if (self.spawned % 2) == 1:
                     d = -d if self.spawned > 2 else d
+                if m.spike_danger(m.idx(x, y)):
+                    # a ring tile an enemy spike reaches comes last: server v133 Fable lofoten A, spike (4,2) by the
+                    # core (1,1); 9 builders spawned at (3,3) from r420 each died there 12 rounds later (~300 Ti)
+                    d += 1 << 20
                 if d < bd:
                     best, bd = q, d
         if best is None:
