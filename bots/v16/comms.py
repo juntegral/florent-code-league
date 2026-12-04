@@ -136,9 +136,11 @@ class Board:
                 n += 1
         return n
 
-    def put_claim(self, ct, slot, r, x, y, job, hint=0):
+    def put_claim(self, ct, slot, r, x, y, job, hint=0, siege=False):
+        """Bit 26: siege work in SIEGE, a buildable siege tile held outside it (raid.py s_siege; core.py stance).
+        Bits 27-31: ore hint cell (hint_grid)."""
         self.put(ct, S_CLAIM0 + slot, 1 | ((x & 63) << 1) | ((y & 63) << 7) | ((r & 1023) << 13) | ((job & 7) << 23)
-                 | ((hint & 63) << 26))
+                 | ((1 if siege else 0) << 26) | ((hint & 31) << 27))
 
     def hints(self, r, max_age, skip=-1):
         """Ore-hint cell codes (hint_grid) carried by the fresh claim words of the other builders."""
@@ -147,21 +149,29 @@ class Board:
             if k == skip:
                 continue
             v = self.words[S_CLAIM0 + k]
-            if (v & 1) and (v >> 26) & 63 and age(r, (v >> 13) & 1023) <= max_age:
-                out.append((v >> 26) & 63)
+            if (v & 1) and (v >> 27) & 31 and age(r, (v >> 13) & 1023) <= max_age:
+                out.append((v >> 27) & 31)
         return out
 
+    def siege_flags(self, r, max_age=2):
+        n = 0
+        for k in range(N_CLAIM):
+            v = self.words[S_CLAIM0 + k]
+            if (v & 1) and (v >> 26) & 1 and age(r, (v >> 13) & 1023) <= max_age:
+                n += 1
+        return n
 
-# ---------------------------------------------------------------- ore hints (claim word bits 26-31)
+
+# ---------------------------------------------------------------- ore hints (claim word bits 27-31; bit 26 is the siege flag)
 # A builder learns ore only from its own sight (get_tile_env raises outside vision), so a new builder starts with none.
-# Each builder puts one cell holding an ore it knows and does not take into the 6 free bits of its claim word; the
-# others walk to such a cell when they know no ore to take (econ.chase_hint). 6 bits = 63 cells: square cells of side
-# 5 cover 30x30 (docs/florent-docs.md 1384) in 6x6 and aland's 32x32 in 7x7, the side grows on a larger map; a builder
-# at the cell's centre sees all of it (vision r^2 20, the corner is at r^2 8). get_tile_env raises outside vision
+# Each builder puts one cell holding an ore it knows and does not take into 5 free bits of its claim word; the
+# others walk to such a cell when they know no ore to take (econ.chase_hint). 5 bits = 31 cells: square cells of side
+# 6-7 cover 30x30 in 5x5 and aland's 32x32 in 5x5 (side 7), the side grows on a larger map; a builder at the centre of a
+# side-7 cell sees all of it (vision r^2 20, the corner is at r^2 18). get_tile_env raises outside vision
 # (probe 2026-12-04), so the store is the only way to share the map.
 def hint_grid(W, H):
     cs = 5
-    while ((W + cs - 1) // cs) * ((H + cs - 1) // cs) > 63:
+    while ((W + cs - 1) // cs) * ((H + cs - 1) // cs) > 31:
         cs += 1
     return cs, (W + cs - 1) // cs
 

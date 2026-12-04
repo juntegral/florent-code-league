@@ -1,8 +1,8 @@
 """Enemy-side domain of the v16 builder (RaidMixin): the early raider and the sentinel siege of the enemy core.
-Owned store use: claim job J_SIEGE. Builders: number RAID_IDX is the raider (all game; RAID_IDX2 too from RAID_LATE;
-boards without a pit); number
-% 2 == 0 sieges in the SIEGE stance (core.py). Both count as away for the defence (siege_member). Order in the chain:
-s_siege, s_raid. docs/build-v16-2026-12-02.md 7, 8.
+Owned store use: claim job J_SIEGE, claim bit 26. Builders: number RAID_IDX is the raider (all game; RAID_IDX2
+too from RAID_LATE; boards without a pit); number % 2 == 0 sieges in the SIEGE stance (core.py) while it has
+siege work (siege_live). Both count as away for the defence (siege_member). Order in the chain: s_siege, s_raid.
+docs/build-v16-2026-12-02.md 7, 8.
 
 Rules used (docs/florent-docs.md): a spike hits every enemy on its 8 neighbours for 12 every 4 rounds and may not be
 built on a tile touching an enemy core (Spike; R-SPK-02/03); builder build / heal are on orthogonal neighbours only,
@@ -31,6 +31,10 @@ RAID_LOOK = 100       # rounds before the raider looks again at an enemy harvest
 RAID_LIVE = 4         # raid spikes alive at most (+10% to every price each; TF late: 5-7 alive aland/lofoten A, 1 dovre)
 RAID_KEEP = 80        # a raid spike stands at least this long (TF line spikes: median life 86)
 RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF line spikes: median life 86)
+# siege role (server v130/v133 top-5, 40 games with SIEGE, scratchpad agI/sent.py, first.py): 132 of 149 gaps between
+# our successive siege sentinels were <= 60 rounds (next 86); the first one came a median 36, p90 90 rounds after entry
+SIEGE_KEEP = 60       # rounds a builder keeps the role after its last siege sentinel
+SIEGE_LOOK = 100      # rounds of siege work a builder gets per SIEGE period without a sentinel of its own
 
 
 class RaidMixin:
@@ -405,7 +409,103 @@ class RaidMixin:
         return False
 
     def siege_role(self):
-        return self.phase == SIEGE and self.idx is not None and self.idx % 2 == 0 and not self.raider()
+        """An even builder sieges only while it has siege work (siege_live), else it works as an odd one (econ, home
+        defence, core heals). Server v130/v133 top-5: with the role for every even builder for the rest of the game, 7
+        losses had SIEGE on and 0 siege sentinels; even builders acted in 2.2% of their rounds against 7.9% for odd
+        ones (Fable aland A, 9 of them died, lost on tiebreak by 140 Ti; scratchpad agC/siege3.py)."""
+        if self.phase != SIEGE or self.idx is None or self.idx % 2 != 0 or self.raider():
+            return False
+        ct = self._ct
+        r = ct.get_current_round()
+        c = getattr(self, "_srole", None)
+        if c is None or c[0] != r:
+            c = (r, self.siege_live(ct, r))
+            self._srole = c
+        return c[1]
+
+    def siege_live(self, ct, r):
+        """Siege work: (1) a sentinel of ours placed in the last SIEGE_KEEP rounds (heal it), (2) a hurt own siege
+        sentinel beside us, (3) a buildable siege tile known (siege_pick), (4) look once per SIEGE period: walk over
+        while this builder has not been by the enemy core. At most SIEGE_LOOK rounds of (2)-(4) per period without a
+        sentinel of its own. Apart from these, two guards by our siege sentinels (siege_guard)."""
+        m = self.mem
+        ec = m.enemy_core_guess()
+        if ec is None:
+            return False
+        last = getattr(self, "siege_last", -1000)
+        if r - last <= SIEGE_KEEP or self.siege_guard(r, ec):
+            return True
+        # SIEGE_LOOK rounds of siege work in this period with no sentinel of ours: done for the period (local dovre
+        # TOPR seed 1: 2-4 builders walked between targets by the enemy core r125-r425 and built none)
+        sw = getattr(self, "swork", None)
+        if sw is not None and sw[0] == self.since and r - max(sw[1], last) > SIEGE_LOOK:
+            return False
+        live = self.siege_work(ct, r, ec)
+        if live and (sw is None or sw[0] != self.since):
+            self.swork = (self.since, r)
+        return live
+
+    def siege_guard(self, r, ec):
+        """Two builders stand by our siege sentinels while one lives (step 3 stays by them, step 1 heals them), outside
+        the work budget. TF puppet dovre B (us B): two builders stood by our sentinel (3,8) r500-r700 and it shot the
+        core dead at r709; with none there the enemy put a sentinel on (3,13) that killed it at r636 (core 500 at
+        r1000)."""
+        m = self.mem
+        mine = [t for t in self.siege_tiles(ec) if m.bk[t] == K_SENT and m.bt[t] == T_OWN]
+        if not mine:
+            return False
+        n = 0
+        for (x, y, j) in self.board.claims(r, 2, self.slot):
+            if j == J_SIEGE and m.inb(x, y) and any(m.cheb(m.idx(x, y), t) <= 2 for t in mine):
+                n += 1
+        return n < 2
+
+    def siege_work(self, ct, r, ec):
+        m = self.mem
+        here = self.me(ct)
+        tiles = self.siege_tiles(ec)
+        for t in tiles:
+            if m.bk[t] == K_SENT and m.bt[t] == T_OWN and m.cheb(here, t) <= 2:
+                bid = m.bid.get(t)
+                try:
+                    if bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid):
+                        return True
+                except Exception:
+                    pass
+        if self.siege_pick(ct, here, tiles, r) is not None:
+            return True
+        if m.core_cheb(here, ec) <= 5:
+            self.siege_seen = self.since     # looked in this SIEGE period
+        # look: not yet by the enemy core in this period (a builder spawned late looks too: TF puppet dovre A, the
+        # siege sentinels that killed the core at r467 came from builders born r230-r420, 277 rounds into SIEGE)
+        return getattr(self, "siege_seen", -1) != self.since
+
+    def siege_pick(self, ct, here, tiles, r):
+        """The siege sentinel tile to build next and its stand tiles, or None: fewer than 6 of ours on the lines, ammo
+        for 3 shots in hand (with ammo >= 30 at build 2 of 140 siege sentinels fired no shot, with < 30 27 of 41;
+        scratchpad agI/sent.py), a known, buildable, safe, not banned non-ore tile with a free stand tile. The tiles
+        (siege_tiles) need no tightening: all 181 server v130/v133 top-5 siege sentinels stood on a core line in reach
+        and 4,610 of their 4,642 shots hit the core; TF dovre A's 13 sentinels / 32 shots was ammo, not placement."""
+        m = self.mem
+        if not hasattr(self, "siege_ban"):
+            self.siege_ban = {}
+        mine = sum(1 for t in tiles if m.bk[t] == K_SENT and m.bt[t] == T_OWN)
+        if mine >= 6 or ct.get_global_ammo() < 30:
+            return None
+        best, bsc, bst = None, None, None
+        for t, (fd, n) in tiles.items():
+            if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
+                continue
+            if m.env[t] in (E_TI, E_VOLT) or self.siege_ban.get(t) == self.since:
+                continue
+            stands = self.stand_tiles(t)
+            if not stands:
+                continue
+            dist = min(m.man(here, v) for v in stands)
+            sc = dist - 4 * n
+            if bsc is None or sc < bsc:
+                best, bsc, bst = t, sc, stands
+        return None if best is None else (best, bst)
 
     def siege_member(self):
         """Builders on enemy-side duty (the defence reads this: they answer only threats on our core): the siege
@@ -435,14 +535,19 @@ class RaidMixin:
 
     def s_siege(self, ct, r):
         """SIEGE stance, siege builders: sentinels on the enemy core's lines, healed by us (the RUSHT / v15 strike form
-        that beat our defence in every dev game; docs/build-v16-2026-12-02.md 4.3)."""
+        that beat our defence in every dev game; docs/build-v16-2026-12-02.md 4.3). Claim bit 26 (self.sflag): in SIEGE
+        this builder does siege work (the core's leave clock starts at the first one); outside it, a builder near the
+        enemy core holds a buildable siege tile (the core's re-entry)."""
         if not self.siege_role():
+            m = self.mem
+            ec = m.enemy_core_guess()
+            if self.phase == EXPAND and ec is not None and m.core_cheb(self.me(ct), ec) <= 7 \
+                    and self.siege_pick(ct, self.me(ct), self.siege_tiles(ec), r):
+                self.sflag = r
             return False
         m = self.mem
         here = self.me(ct)
         ec = m.enemy_core_guess()
-        if ec is None:
-            return False
         ectiles = set(m.core_tiles(ec))
         # 1 heal a hurt own sentinel / spike next to us (by the enemy core only)
         for v, d in m.nb4(here):
@@ -452,44 +557,42 @@ class RaidMixin:
                     if bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid) and ct.can_heal(m.pos(v)):
                         ct.heal(m.pos(v))
                         self.mark(ct, "SIEGE.heal", m.xy(v))
+                        self.sflag = r
                         return (v, J_SIEGE)
                 except Exception:
                     pass
-        # 2 a sentinel on a core line
+        # 2 a sentinel on a core line (siege_pick: ammo >= 30, as the counter-sentinel, defense.py; server v130/v133
+        # top-5 70 games: 37 of our 191 sentinels were built with ammo < 10 in 9 games, TF dovre A 0 shots from 5)
         tiles = self.siege_tiles(ec)
         mine = [t for t in tiles if m.bk[t] == K_SENT and m.bt[t] == T_OWN]
-        # only with ammo for 3 shots in hand (as the counter-sentinel, defense.py): the stance stays SIEGE once ammo
-        # reached SIEGE_AMMO, and a sentinel without ammo never fires while it adds 20% to every price. Server v130/v133
-        # top-5 70 games: 37 of our 191 sentinels were built with ammo < 10, in 9 games (TF dovre A: 17 sentinels, ammo
-        # 0 from r600, 0 shots from 5 of them by the enemy core).
-        if len(mine) < 6 and ct.get_global_ammo() >= 30:
-            best, bsc, bst = None, None, None
-            for t, (fd, n) in tiles.items():
-                if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
-                    continue
-                if m.env[t] in (E_TI, E_VOLT):
-                    continue
-                stands = self.stand_tiles(t)
-                if not stands:
-                    continue
-                dist = min(m.man(here, v) for v in stands)
-                sc = dist - 4 * n
-                if bsc is None or sc < bsc:
-                    best, bsc, bst = t, sc, stands
-            if best is not None:
-                fd = tiles[best][0]
-                if here in bst:
-                    p = m.pos(best)
-                    if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
-                        ct.destroy(p)
-                    if ct.can_build_sentinel(p, fd):
-                        ct.build_sentinel(p, fd)
-                        self.mark(ct, "SIEGE.sentinel", m.xy(best), fd.value)
-                        log.dot(ct, p, (0, 255, 255))
-                    return (best, J_SIEGE)
-                if self.go(ct, bst):
-                    return (best, J_SIEGE)
-        # 3 stay by our sentinels (to heal them) or walk toward the enemy core
+        pick = self.siege_pick(ct, here, tiles, r)
+        if pick is not None:
+            best, bst = pick
+            fd = tiles[best][0]
+            if here in bst:
+                p = m.pos(best)
+                if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
+                    ct.destroy(p)
+                if ct.can_build_sentinel(p, fd):
+                    ct.build_sentinel(p, fd)
+                    self.siege_last = r
+                    self.mark(ct, "SIEGE.sentinel", m.xy(best), fd.value)
+                    log.dot(ct, p, (0, 255, 255))
+                self.sflag = r
+                return (best, J_SIEGE)
+            if self.go(ct, bst):
+                self.sflag = r
+                self.sfail = 0
+                return (best, J_SIEGE)
+            # no walk to it 4 turns running (one blocked step is often a unit in the way): the tile is dropped for this
+            # SIEGE period, so siege_live does not keep the role on a tile we cannot reach (local aland v75: a 100-round
+            # ban drew two builders from home toward the enemy core for 8 rounds every 100)
+            self.sfail = getattr(self, "sfail", 0) + 1
+            if self.sfail >= 4:
+                self.siege_ban[best] = self.since
+                self.sfail = 0
+                self.mark(ct, "SIEGE.ban", m.xy(best))
+        # 3 stay by our sentinels (to heal them) or walk toward the enemy core (looking, siege_live 4)
         if mine:
             stands = set()
             for t in mine:
@@ -497,7 +600,10 @@ class RaidMixin:
             if here in stands:
                 return (here, J_SIEGE)
             if self.go(ct, stands):
-                return (here, J_SIEGE)
+                # claimed on the sentinel, so the walk counts toward its two guards (siege_guard)
+                return (min(mine, key=lambda t: m.man(here, t)), J_SIEGE)
+        if getattr(self, "siege_seen", -1) == self.since:
+            return False
         goals = set()
         for t, (fd, n) in tiles.items():
             if n >= 4 and m.walkable(t) and t not in self.danger:
@@ -508,5 +614,14 @@ class RaidMixin:
                     if v not in ectiles:
                         goals.add(v)
         if self.go(ct, goals):
+            self.lfail = 0
+            self.sflag = r                   # siege work under way: holds the core's SIEGE leave clock (core.py)
             return (here, J_SIEGE)
+        # at the core lines, or no walk there 4 turns running (one blocked step is often a unit in the way): done
+        # looking (the old step 3 kept pulling such builders back to the lines after econ stepped them off; they
+        # shuttled there with nothing to do, server v130/v133 agC losses.md 2)
+        self.lfail = getattr(self, "lfail", 0) + 1
+        if here in goals or self.lfail >= 4:
+            self.siege_seen = self.since
+            self.lfail = 0
         return False

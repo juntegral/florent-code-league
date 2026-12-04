@@ -287,7 +287,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             self.djob = None
             self.mark(ct, "RECALL", "d=%d" % m.core_cheb(here, m.core))
         x, y = m.xy(claim[0])
-        b.put_claim(ct, self.slot, r, x, y, claim[1], hint)
+        b.put_claim(ct, self.slot, r, x, y, claim[1], hint, getattr(self, "sflag", -1) == r)
 
     def note_throw(self, ct, r, src):
         """We jumped more than one step without a hop of our own: an enemy launcher beside src threw us. The tiles

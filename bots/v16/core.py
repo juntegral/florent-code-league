@@ -16,6 +16,16 @@ SIEGE_AMMO = 120
 SIEGE_R = 50
 QUICK = 20             # a spawn dead within this many rounds died young (track_spawns)
 HOLD = 80              # rounds no replacement is spawned after two young deaths in a row (spawn)
+# SIEGE is left after this many rounds with no ammo spent and no siege work, or 2x with no ammo spent; RACE is then
+# reachable. Server v130/v133 top-5, games with siege sentinels: 14 of 1,934 gaps between our ammo spends after entry
+# were >= 100 rounds (p99 69), and 28 of 32 first siege sentinels came within 90 rounds of entry; the 7 losses with
+# SIEGE and no siege sentinel went 473-869 rounds with ammo in hand and no sentinel shot (scratchpad agI/shotgap.py,
+# first.py, sent.py). Re-entry: 2x this many rounds after
+# leaving on a report of a buildable siege tile (claim bit 26, raid.py s_siege; local dovre TOPR seed 1 re-entered the
+# round after leaving on a tile the builders could not use), else 3x as a new look: 3 of 32 server first siege sentinels
+# came 111-568 rounds after entry, and TF puppet dovre A's core kill (r467, sentinels from r429) became a tiebreak when
+# the siege never came back. A look costs the even builders at most SIEGE_LOOK rounds each (raid.py siege_live).
+SIEGE_IDLE = 100
 
 
 class Core:
@@ -42,6 +52,10 @@ class Core:
         self.heal = 0
         self.pulse = 0
         self.island = False
+        self.ammo_after = 0      # ammo after last turn's conversion (a drop since = our turrets fired)
+        self.last_spend = -1000
+        self.left = -1000        # round SIEGE was last left
+        self.last_flag = -1000   # last round a builder reported siege work (claim bit 26)
         try:
             self.island = ct.get_pit() is not None and not ct.pit_crossable()
         except Exception:
@@ -113,8 +127,22 @@ class Core:
         if phase == OPEN and (r >= 30 or threat):
             phase = EXPAND
         ammo = ct.get_global_ammo()
-        if phase == EXPAND and r >= SIEGE_R and ammo >= SIEGE_AMMO and not self.island:
+        if ammo < self.ammo_after or ammo < SIEGE_AMMO:
+            self.last_spend = r  # the idle clock runs only with SIEGE_AMMO in hand: short of it the siege waits on
+            # Voltium, not on a tile (TF puppet dovre B: our siege sentinel's shots waited on ammo 0-10 from r500)
+        if phase == EXPAND and r >= SIEGE_R and ammo >= SIEGE_AMMO and not self.island and r < 940 \
+                and (self.left < 0 or r - self.left >= 3 * SIEGE_IDLE
+                     or (r - self.left >= 2 * SIEGE_IDLE and b.siege_flags(r) > 0)):
             phase = SIEGE        # our own sentinels on the enemy core's lines once ammo is in hand
+        elif phase == SIEGE:
+            # siege work (claim bit 26) holds the clock, up to 2x: local tjorn CUTT, the siege builders learned the
+            # enemy core at r125 (SIEGE from r50) and walked over, first sentinel r155, SIEGE left r153 without it
+            if b.siege_flags(r) > 0:
+                self.last_flag = r
+            idle = r - max(self.since, self.last_spend)
+            if idle >= 2 * SIEGE_IDLE or (idle >= SIEGE_IDLE and r - self.last_flag >= SIEGE_IDLE):
+                phase = EXPAND
+                self.left = r
         if phase == EXPAND and r >= 940:
             phase = RACE
         if phase != self.phase:
@@ -170,6 +198,7 @@ class Core:
                 ct.convert_ammo(v)
         except Exception:
             pass
+        self.ammo_after = ct.get_global_ammo()
 
     def hits_core(self, t, k):
         m = self.mem
