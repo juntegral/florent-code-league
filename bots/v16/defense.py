@@ -1148,6 +1148,30 @@ class DefenseMixin:
             hurt = False
         if not hurt:
             return False       # our spike is whole: work meanwhile, come back when it is hit (a heal is 4 HP, 1 Ti)
+        # the strike race is ours without the heal: our spikes beside e kill it in ceil(he / (12 n)) strikes, the enemy
+        # spikes beside s kill s in ceil(hs / (12 k)); both strike every SPIKE_FIRE_COOLDOWN rounds (12 each,
+        # docs/florent-docs.md 1708). Two strikes ahead (one of slack for the reload timing) the builder leaves to
+        # answer the next spike. Server v152 vs the top five (35 games, experiments/2026-12-04-defloop/tendneed.py):
+        # 5,559 heals on our spikes beside an enemy spike, 1,089 with the race already two strikes ours, while 306 of
+        # 604 enemy spikes that killed our pieces waited 10+ rounds unanswered with a spike's price in hand
+        # (answerwait.py); local v75 aland A r105-r128: two of our four builders healed side spikes 20 rounds while
+        # (8,3) (3 tiles from our core) waited 61 rounds for its answer
+        try:
+            hs = ct.get_hp(bid)
+            he = self.SPK_HP
+            ebid = m.bid.get(e)
+            if ebid is not None and e in m.vis:
+                he = ct.get_hp(ebid)
+            n = sum(1 for q in m.nb8(e) if m.bk[q] == K_SPIKE and m.bt[q] == T_OWN)
+            k = sum(1 for i, (kk, _) in m.eturret.items() if kk == K_SPIKE and m.cheb(i, s) <= 1)
+            if n and k and -(-he // (self.SPK_DMG * n)) + 2 <= -(-hs // (self.SPK_DMG * k)):
+                if self.ban.get(("tendskip", s), -1) <= m.round:
+                    self.ban[("tendskip", s)] = m.round + 10
+                    self.mark(ct, "DEF.tendskip", m.xy(s), "vs", m.xy(e), "hp=%d" % hs, "ehp=%d" % he,
+                              "n=%d" % n, "k=%d" % k)
+                return False
+        except Exception:
+            pass
         if self.spare(ct, m.round) < 1:
             return False       # the zero-income hold (hold): the harvester's price first
         dist = min([m.man(here, v) for v in stand] or [0])
