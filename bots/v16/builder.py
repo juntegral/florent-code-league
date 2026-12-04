@@ -461,11 +461,11 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             e[0] = [10000]
             self._cpu_in = None
         last = getattr(self, "_cpu_last", None)
+        el = cpu()
         for step in steps:
             nm = step.__name__
             e = cst.get(nm)
             if e is not None and e[0]:
-                el = cpu()
                 need = max(e[0])
                 if el + need > CPU_LIMIT_US and e[1] < e[2]:
                     e[1] += 1
@@ -480,12 +480,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                         break
                     continue
                 e[1] = 0
-            t0 = cpu()
+            t0 = el
             self._cpu_in = nm
             res = step(ct, r)
             self._cpu_in = None
+            el = cpu()
             e = cst.setdefault(nm, [[], 0, CPU_SKIP_MAX])
-            e[0] = ([c for c in e[0] if c != 10000] + [cpu() - t0])[-CPU_WIN:]
+            e[0] = ([c for c in e[0] if c != 10000] + [el - t0])[-CPU_WIN:]
             e[2] = CPU_SKIP_MAX
             if res:
                 if isinstance(res, tuple):
