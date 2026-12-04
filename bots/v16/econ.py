@@ -544,7 +544,12 @@ class EconMixin:
             # ... unless our core is sealed (defense.threat_list, self.unseal): no line reaches it until the wall goes, so
             # the stock is kept for the spike beside the wall (reserve with spike_need; server v137 Merch hallands A
             # r130-r1000 and local puppet mt137_hallands_A: 114 conveyors built while sealed, 190 Ti collected)
-            keep = self.reserve(ct, r) if self.earning() or self.unseal else 0
+            # ... and not for the conveyor that links a standing harvester of ours to the core (the last one of the
+            # path): it pays back at once (10 Ti every 4 rounds, docs/florent-docs.md 1219) and so brings the side spike's
+            # price sooner than waiting for it does. Server v140 Merch hallands B r42-r46: the builder by (26,26) held a
+            # 7 Ti conveyor for the 48 Ti spike price five rounds while that line was dead (user ruling 2026-12-04 16:2x H6)
+            last = len(path) == 1 and m.bk[o] == K_HARV and m.bt[o] == T_OWN
+            keep = self.reserve(ct, r) if (self.earning() or self.unseal) and not last else 0
             if ct.get_global_resources() < ct.get_conveyor_cost() + keep:
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
