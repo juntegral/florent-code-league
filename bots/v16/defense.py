@@ -489,8 +489,13 @@ class DefenseMixin:
             if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.sent_sites(i):
                 add(i, "site", 60)
                 continue
+            # only while it stands (2+ rounds on one tile, where it builds from): a walking one was chased tile by tile
+            # and the chaser left its line (local fano A vs v75 seed 1, H1 first cut 7ad48d1: builder 889640730 took
+            # spiker (9,6) over its fresh spike (8,6) at r29 and followed it r35-r49 instead of going back to its ore
+            # at r38 as the base did; won r135 in the base, core lost r483; dovre B W -> L alike)
             e = m.spiker.get(uid)
-            if e is not None and (self.near_assets(i, assets, 4) or any(m.cheb(i, b) <= 4 for b in lost)):
+            if e is not None and r - e[3] >= 2 and \
+                    (self.near_assets(i, assets, 4) or any(m.cheb(i, b) <= 4 for b in lost)):
                 add(i, "bot", 60 if e[0] >= 2 else 55)
                 self.spk_t[i] = e
         for kind, t, d in self.threats(r):
@@ -1544,6 +1549,10 @@ class DefenseMixin:
             guard = sum(1 for j in m.nb8(s) if m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_HARV, K_CORE))
             dist = min(m.man(here, v) for v in stands)
             sc = dist - 2 * min(guard, 3)
+            if sp is not None:
+                # for a spiker the tile that also reaches enemy spikes first: one spike hits all 8 tiles round it
+                # (R-SPK-03, spike_beside), so it strikes the builder and the spike it stands by
+                sc = (-sum(1 for j in m.nb8(s) if m.bk[j] == K_SPIKE and m.bt[j] == T_ENEMY), sc)
             if bsc is None or sc < bsc:
                 best_s, bsc, bst = s, sc, stands
         if best_s is None:
