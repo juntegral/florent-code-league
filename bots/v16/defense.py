@@ -474,6 +474,13 @@ class DefenseMixin:
                 add(i, "bot", 55)
             elif self.near_assets(i, assets, 1):
                 add(i, "bot", 35)
+            # an enemy builder one step from a stand of an open sentinel site on our core (sent_sites): before, nothing
+            # answered it until the sentinel stood and shot. Server d147-d152 (experiments/2026-12-04-sentdef): 140
+            # enemy sentinels shot our core; their builder was in our sight a median 36 rounds before building (126 of
+            # 140 3+ rounds), 125 tiles were empty ground, our builder within 5 tiles in 130, our spike beside the tile
+            # at its birth in 2. It stood on its build stand a median 1 round: the answer has to come on the walk in.
+            if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.sent_sites(i):
+                add(i, "site", 60)
         for kind, t, d in self.threats(r):
             if t in out:
                 continue
@@ -486,13 +493,46 @@ class DefenseMixin:
                 add(t, "wall", 25)
             elif kind == TH_BOT and self.near_core(t, 2):
                 add(t, "bot", 50)
+            elif kind == TH_BOT and not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(t)) and \
+                    self.sent_sites(t):
+                add(t, "site", 60)
         # equal scores in s_defend go to the first listed: turrets / spikes, then walls, then bots (the order the
         # sources are read above), and within one kind the seat-frame order (mem.set_frame), not the order the engine
         # listed the pieces in (absolute)
-        rank = {"spike": 0, "turret": 0, "wall": 1, "bot": 2}
+        rank = {"spike": 0, "turret": 0, "wall": 1, "site": 2, "bot": 2}
         return sorted(((u, t, kind) for t, (u, kind) in out.items()), key=lambda x: (rank[x[2]], m.ck(x[1])))
 
-    CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1}
+    CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1, "site": 1}
+
+    def sent_sites(self, e):
+        """Open sentinel sites of our core an enemy builder on tile e can build on after at most one step: tiles on a
+        sentinel line to one of our core tiles (hits_core: 5 straight / 4 diagonal, r2 32, docs/florent-docs.md 1092),
+        buildable empty ground (not ore, no unit), with e on one of its stands or one step from one (Manhattan 2 or
+        less: builds are orthogonal only, docs 1004, and a builder moves one tile a round), not yet covered by a spike
+        of ours. Only on our half: e within Chebyshev 6 of our core (sentinel reach 5 + its stand; all 140 measured
+        stands were within 6)."""
+        m = self.mem
+        if m.core is None or m.core_cheb(e, m.core) > 6:
+            return []
+        ec = m.enemy_core_guess()
+        if ec is not None and m.core_d2(e, ec) <= m.core_d2(e, m.core):
+            return []
+        core = set(m.core_tiles(m.core))
+        ex, ey = m.xy(e)
+        out = []
+        for dy in (-2, -1, 0, 1, 2):
+            for dx in (-2, -1, 0, 1, 2):
+                if abs(dx) + abs(dy) > 2 or not m.inb(ex + dx, ey + dy):
+                    continue
+                s = m.idx(ex + dx, ey + dy)
+                if s == e or s in core or s in m.ebot or s in m.obot or m.env[s] != E_EMPTY or m.bk[s] != K_NONE:
+                    continue
+                # a site with our spike beside it is covered: a sentinel there and its stand's builder take the spike
+                if any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(s)):
+                    continue
+                if self.hits_core(s, K_SENT):
+                    out.append(s)
+        return out
 
     def s_defend(self, ct, r):
         m = self.mem
@@ -565,8 +605,11 @@ class DefenseMixin:
             # while ours is whole). Local v16 (af13246) vs TF puppet tf140 lofoten A: the raider stood at (5,25) with
             # 42-170 Ti 3 tiles from enemy spike (5,22) on our harvester for 435 rounds (side spike after 435 rounds);
             # siege skips were 1,245 of the builder-rounds within 8 tiles before our side spike in 46 puppet games.
+            # ... and an enemy builder walking up to a sentinel site of our core within 5 steps (sent_sites): local aland
+            # A vs v75 r420-424, the one builder by our core (a raid reinforcement 2-4 tiles from the enemy builder)
+            # walked off to the raid, the four sentinels went up at r424-435 and killed the core at r449
             if self.siege_member() and (u < 100 or dd > 8) and \
-                    not (kind == "spike" and dd <= 5 and self.spike_holds(t) >= 2):
+                    not (kind == "spike" and dd <= 5 and self.spike_holds(t) >= 2) and not (kind == "site" and dd <= 5):
                 continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game
             # b151 B vs v15: all builders in spike fights, 1-3 harvesters for 250 rounds against 12), or one that
@@ -610,6 +653,8 @@ class DefenseMixin:
                 res = self.act_turret(ct, r, t)
             elif bk == "bot":
                 res = self.act_bot(ct, r, t)
+            elif bk == "site":
+                res = self.act_site(ct, r, t)
             else:
                 res = self.act_hit(ct, r, t)
             self.detour_cap = None
@@ -742,7 +787,7 @@ class DefenseMixin:
             return pk[0]
         return None
 
-    def spike_beside(self, ct, t, tag, own=False):
+    def spike_beside(self, ct, t, tag, own=False, healers=()):
         """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a
         line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there.
         own: also on a tile holding our own conveyor / launcher / barrier / splitter, destroyed first (destroy is free,
@@ -790,7 +835,12 @@ class DefenseMixin:
             # builder 1 step from a stand of (14,18) beside sentinel (14,17) walked off to (15,16), 10 steps, for its
             # 3 neighbours against 2; it came back and built only at r180)
             steps = dist + (4 if cut else 0) + (3 if mine else 0)
-            sc = (0, int(inl), steps, -hits) if field is not None else (int(mine), int(inl), -hits, steps)
+            # healers: the enemy builders beside a healed turret. One spike strikes 3 a round on the turret against a
+            # healer's 4 a heal (docs/florent-docs.md 1119, 1430), so it never falls while its healer lives: the site
+            # that also reaches the healer's tile comes before a shorter walk (server d147-d152: 41 of 140 sentinels
+            # on our core healed, 336 heals, every healer Chebyshev 1 from its sentinel; experiments/2026-12-04-sentdef)
+            hh = sum(1 for j in healers if m.cheb(j, s) <= 1)
+            sc = (0, int(inl), -hh, steps, -hits) if field is not None else (int(mine), int(inl), -hits, steps)
             cands[s] = (sc, stands, steps)
             if bsc is None or sc < bsc:
                 best, bsc, bstand = s, sc, stands
@@ -806,7 +856,8 @@ class DefenseMixin:
                 ct.destroy(q)
             if ct.can_build_spike(q):
                 ct.build_spike(q)
-                self.mark(ct, tag, m.xy(best), "vs", m.xy(t))
+                self.mark(ct, tag, m.xy(best), "vs", m.xy(t), "healers=%d/%d" % (
+                    sum(1 for j in healers if m.cheb(j, best) <= 1), len(healers)))
                 log.dot(ct, q, (255, 0, 0))
                 return (t, J_DEF)
             return False
@@ -894,7 +945,10 @@ class DefenseMixin:
             if cs:
                 return cs
         if nspk < 2 and ti >= ct.get_spike_cost():
-            res = self.spike_beside(ct, t, "DEF.spike_by_turret", own=self.hits_core(t, m.bk[t]))
+            oncore = self.hits_core(t, m.bk[t])
+            hl = tuple(j for j in m.nb8(t) if j in m.ebot) if healed else ()
+            res = self.spike_beside(ct, t, "DEF.sentspike" if oncore and m.bk[t] == K_SENT else "DEF.spike_by_turret",
+                                    own=oncore, healers=hl)
             if res:
                 return res
         # beside an unhealed one we hit it now (2 for 2 Ti) instead of walking off to a counter-sentinel tile we cannot
@@ -1299,6 +1353,57 @@ class DefenseMixin:
                 ct.build_spike(p)
                 self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e))
                 log.dot(ct, p, (255, 128, 0))
+                return (e, J_DEF)
+            return False
+        if self.go(ct, bst):
+            return (e, J_DEF)
+        return False
+
+    def act_site(self, ct, r, e):
+        """Enemy builder walking up to an open sentinel site of our core (sent_sites): our spike on a tile beside it
+        (Chebyshev 1: 12 to it every 4 rounds, docs/florent-docs.md 1121), the tile covering the most of those sites
+        (the site itself, which it denies, or one of its 8 neighbours, so a sentinel built there and the healer on its
+        stand are in reach), then the shortest walk. The spike is the one act_turret builds beside the sentinel once it
+        stands; built now it is the same price, and the sentinel's 18 every 2 rounds on the core (docs 1092) while our
+        builder walks up and the spike's 4 strikes clear its 40 HP are not taken. Price as that spike's in act_turret:
+        the stock less the zero-income hold (spare). The counter-sentinel reserve is not kept from it: that reserve
+        is there for the sentinel this spike stops from standing (local aland A vs v75: Ti 72-122 r418-424 against a
+        spike + reserve over that while the builders of four sentinels on our core walked in)."""
+        m = self.mem
+        here = self.me(ct)
+        if any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(e)):
+            return False
+        sites = self.sent_sites(e)
+        if not sites:
+            return False
+        if self.spare(ct, r) < ct.get_spike_cost():
+            return False
+        best, bsc, bst, bcov = None, None, None, 0
+        for s in m.nb8(e):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or s == here or m.env[s] in (E_TI, E_VOLT):
+                continue
+            if self.cuts(s) or self.inlet(s):
+                continue
+            stands = self.stand_tiles(s)
+            if not stands:
+                continue
+            cov = sum(1 for x in sites if x == s or m.cheb(x, s) == 1)
+            if not cov:
+                continue
+            dist = min(m.man(here, v) for v in stands)
+            sc = (-cov, dist, m.ck(s))
+            if bsc is None or sc < bsc:
+                best, bsc, bst, bcov = s, sc, stands, cov
+        if best is None or bsc[1] > 12:       # spike_beside's walk limit
+            return False
+        if here in bst:
+            p = m.pos(best)
+            if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
+                ct.destroy(p)
+            if ct.can_build_spike(p):
+                ct.build_spike(p)
+                self.mark(ct, "DEF.sentsite", m.xy(best), "vs", m.xy(e), "cover=%d" % bcov, "sites=%d" % len(sites))
+                log.dot(ct, p, (255, 0, 255))
                 return (e, J_DEF)
             return False
         if self.go(ct, bst):
