@@ -51,11 +51,6 @@ def spawn_want(core, r, ti, threat, cost, alive):
     if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
             and not core.island:
         return True                                   # unspent titanium: more hands
-    # titanium unspent before r80 with every builder busy: one or two more hands for the ores nobody walks to. Server
-    # v131 Clankers tjorn A: 250-354 Ti held r40-r100 with three builders on home defence, our first far-corner
-    # harvester r137 (Clankers on the mirror ores r46-59); local tjorn A TOPR: first far ore picked r91.
-    if 30 <= r < 80 and alive < b0 + 2 and ti >= cost + 150 + 20 * alive and core.board.idle_claims(r) == 0:
-        return True
     return False
 
 
