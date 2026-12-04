@@ -434,6 +434,24 @@ class DefenseMixin:
                     add(i, "turret", 100)
                 elif self.near_assets(i, assets, 3):
                     add(i, "turret", 60)
+        # an enemy spike whose 8 tiles touch one of our core's inlets (or the core) shuts every line that would come in
+        # there, so it ranks with a sealed inlet's wall (90) and passes the "own job first" filters of s_defend
+        # (self.inspk: tile -> urgency it had before). Server v150-v153 vs top 5 (experiments/2026-12-04-ideas
+        # batch4.md): 210 such spikes in losses, our side spike on 53% (median 31 rounds after), 154 unanswered for 30
+        # rounds with Ti, a builder within 3 tiles and a safe side tile mostly there; in wins 32 of 35 (median 11).
+        # Not while a line of ours comes in on an inlet out of every enemy spike's 8 tiles: titanium still flows.
+        self.inspk = {}
+        if m.core is not None:
+            core = set(m.core_tiles(m.core))
+            spk = [j for j, (k, _) in m.eturret.items() if k == K_SPIKE]
+            fed = any(self.inlet(j) and m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_SPLIT) and
+                      not any(m.cheb(j, s) <= 1 for s in spk) for c in core for j, _ in m.nb4(c))
+            if not fed:
+                for i in spk:
+                    if i in out and out[i][1] == "spike" and out[i][0] < 90 and \
+                            any(j in core or self.inlet(j) for j in m.nb8(i)):
+                        self.inspk[i] = out[i][0]
+                        add(i, "spike", 90)
         # our core sealed: every inlet behind enemy buildings (mem.inlet_routes 0, mem.unseal_tiles). No line
         # can feed the core until one goes, so these rank above the opening ore walk (s_defend: first) and a relink.
         # Server v137 Fable lofoten A: barriers on 6 of 8 inlets r46-r81 (the other two in the map corner behind
@@ -584,9 +602,16 @@ class DefenseMixin:
             if getattr(self, "_nd", (None, 0))[0] is not j:
                 self._nd = (j, r)
             near_done = r - self._nd[1] <= 2
+        self.inwhy = {}
         for u, t, kind in tl:
-            if near_done and u < 100:
+            # an inlet spike (threat_list: self.inspk) passes the "own job first" filters below like a threat at 100;
+            # inwhy: the filter that held it off before (its old urgency), for the DEF.inletspike mark
+            u0 = self.inspk.get(t)
+            hot = u >= 100 or u0 is not None
+            if near_done and not hot:
                 continue
+            if u0 is not None and near_done:
+                self.inwhy[t] = "near_done"
             dd = m.man(here, t)
             if dd > (30 if u >= 100 else 22 if u >= 50 else 12):
                 continue
@@ -615,10 +640,12 @@ class DefenseMixin:
             # took the unlinked harvester, 0 Ti collected to r80. Server v137 TF fano A: the same sentinel r9, first
             # shot r23, 10 Ti collected all game, core killed r136.
             # ... nor past a spiker within 5 steps (threat_list): it is the one that kills the line being built
-            if first and (u < 100 or kind == "turret" and not self.heal_need) and \
+            if first and (not hot or kind == "turret" and not self.heal_need) and \
                     not (kind == "spike" and self.spike_holds(t)) and t not in self.unstarve and \
                     not (dd <= 5 and t in self.spk_t):
                 continue
+            if u0 is not None and first and not self.spike_holds(t) and t not in self.inwhy:
+                self.inwhy[t] = "first"
             # ... except an enemy spike on a harvester of ours on our half (spike_holds 2) within 5 steps: the builder is
             # at home then, not on enemy-side duty, and goes back to it once the side spike stands (act_spike gives it up
             # while ours is whole). Local v16 (af13246) vs TF puppet tf140 lofoten A: the raider stood at (5,25) with
@@ -627,7 +654,7 @@ class DefenseMixin:
             # ... and an enemy builder walking up to a sentinel site of our core within 5 steps (sent_sites): local aland
             # A vs v75 r420-424, the one builder by our core (a raid reinforcement 2-4 tiles from the enemy builder)
             # walked off to the raid, the four sentinels went up at r424-435 and killed the core at r449
-            if self.siege_member() and (u < 100 or dd > 8) and \
+            if self.siege_member() and (not hot or dd > 8) and \
                     not (kind == "spike" and dd <= 5 and self.spike_holds(t) >= 2) and not (kind == "site" and dd <= 5):
                 continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game
@@ -635,6 +662,9 @@ class DefenseMixin:
             # nobody answers and they are the nearest free builder to
             if not self.guard() and u < 55 and dd > 5 and not free:
                 continue
+            if u0 is not None and t not in self.inwhy:
+                self.inwhy[t] = "siege" if self.siege_member() else "role" if (
+                    not self.guard() and u0 < 55 and dd > 5 and not free) else "rank"
             cap = 5 if u >= 100 else 3 if t in self.unstarve else 2 if t in self.spk_t else self.CAP.get(kind, 2)
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
                 continue
@@ -681,6 +711,9 @@ class DefenseMixin:
                 self.dfail.pop(t, None)
                 if n > 0:
                     self.mark(ct, "DEF.pick", bk, m.xy(t), "score=%d" % sc)
+                if t in self.inspk and (t != cur or n > 0):
+                    self.mark(ct, "DEF.inletspike", m.xy(t), "pick=1", "was=%d" % self.inspk[t],
+                              "held=%s" % self.inwhy.get(t, "-"))
                 return res
             if self.far:
                 self.ban[("far", t)] = r + 30
