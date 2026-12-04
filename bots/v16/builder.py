@@ -302,7 +302,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
-        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_wallsite, self.s_standmine,
+        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_standmine, self.s_wallsite,
                  self.s_repair,
                  self.s_ring, self.s_siege, self.s_raid, self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes,
                  self.s_explore)
@@ -409,6 +409,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         enemy builder (first try) laid 36 a game against CUTT and killed none (its builders stand and cut)."""
         m = self.mem
         prev = self.eprev
+        self.eprev_last = prev            # last round's enemy builder tiles (standmine.py: walking in)
         self.eprev = {u: i for i, u in m.ebot.items()}
         if not m.ebot or not ct.can_act() or self.spare(ct, r) < ct.get_mine_cost():
             return False

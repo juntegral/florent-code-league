@@ -21,18 +21,23 @@ Rule:
     end of the game, the form of wallsite._wl_price) and no mine of ours is on a stand of that site yet (one layer; a
     barrier of H12 on the site is the second); highest value first;
   - when (v149 loss health check, experiments/2026-12-04-v149health: 249 mines laid in 18 losses, 3 went off, 142
-    cleared by enemy builder hits; the spiking builder stood on its stand 1 round before building in 203 of 270): only
-    late, never ahead. An enemy builder on our half walking in (its Manhattan distance to the stand fell since last
-    round) within two strike cycles (2 x wallsite.REACH walk steps) and our builder at the stand's side before it: our builder
-    walks there and holds; the mine goes down when the enemy is one step off and stepping in (committed: the mine kills
-    it, value = the site's value) or when the delay a found mine costs (CLEAR = 3 builder hits of the threat's life
-    ledger.RESPONSE + SPIKE_LIFE) alone beats the price;
+    cleared by enemy builder hits; the spiking builder stood on its stand 1 round before building in 203 of 270): late.
+    An enemy builder on our half walking in (its Manhattan distance to the stand fell since last round) within two
+    strike cycles (2 x wallsite.REACH walk steps) and our builder at the stand's side before it: our builder walks
+    there and holds (a J_DEF claim only while that enemy is in range); the mine goes down when the enemy is COMMIT (2)
+    steps off or less and stepping in (committed: the mine kills it, value = the site's value) or when the delay a found
+    mine costs (CLEAR = 3 builder hits of the threat's life ledger.RESPONSE + SPIKE_LIFE) alone beats the price;
+  - pre-laid only on repeat sites (an enemy spike has stood on the site before) and only while no enemy builder is in
+    sight (_sm_prelay, mode "repeat"), our builder within ledger.RESPONSE steps;
   - repeat tiles: a threat site where an enemy spike has stood before (270 spikes on 159 tiles, one 12 times) gets a
     barrier (15 builder hits to clear, 5x a found mine) when its value beats the barrier price (wallsite._wl_price) and
     our builder is within ledger.RESPONSE steps; mark DEF.repeatwall;
   - hard (wallsite._wl_hard_ok): only an empty tile, not ore, not beside unbuilt ore, not our core's ring, not our line /
     lost line / own planned chain, no unit on it; not a tile whose block cuts a walk or a line (builder.cuts), not one
     whose block closes an open inlet (wallsite._wl_inlets_ok), not inside an enemy spike's reach (self.danger);
+  - order: s_standmine runs before s_wallsite (a committed builder killed beats a barrier it can clear), and returns
+    False at once unless a walking-in enemy is in range or a repeat site is open; walking in is read from
+    builder.s_trap's last-round enemy tiles (eprev_last).
   - H12: a site with a J_DEF claim of another builder within Chebyshev 1 is left to it, and our claim on the stand keeps
     H12's other builders off the site the same way.
 Marks: DEF.threat (top site, value, sites over the price; when the top changes), DEF.standmine (stand, site, value,
@@ -46,6 +51,7 @@ from wallsite import REACH, _bfs
 THREAT_EVERY = 5   # rounds the threat map is kept (expose_ctx's own cache is 10; the ledger values change with our line)
 TOP = 12           # sites of the map looked at per turn (CPU), highest value first
 CLEAR = -(-GameConstants.MINE_MAX_HP // GameConstants.BUILDER_BOT_ATTACK_DAMAGE)   # 3 builder hits clear a found mine
+COMMIT = 2         # walk steps from the stand at which a walking-in enemy builder counts as committed (coordinator)
 TRY = 3            # stands checked against the costly walk / inlet tests per turn (as s_wallsite)
 
 
@@ -89,10 +95,7 @@ class StandMineMixin:
     def s_standmine(self, ct, r):
         m = self.mem
         ec = m.enemy_core_guess()
-        prev = getattr(self, "_sm_prev", (None, {}))
-        seen = {u: e for e, u in m.ebot.items()}
-        self._sm_prev = (r, seen)
-        last = prev[1] if prev[0] == r - 1 else {}
+        last = getattr(self, "eprev_last", None) or {}     # unit -> tile last round (builder.s_trap keeps it)
         spiked = getattr(self, "_sm_spiked", None)
         if spiked is None:
             spiked = self._sm_spiked = set()
@@ -125,9 +128,11 @@ class StandMineMixin:
         res = self._sm_repeat(ct, r, m, tmap, spiked, mine, dclaims, plan, keep)
         if res:
             return res
+        if not m.ebot:
+            return self._sm_prelay(ct, r, m, tmap, spiked, mine, dclaims, plan, price)
         raiders = [e for e in m.ebot if ec is None or m.core_d2(e, m.core) < m.core_d2(e, ec)]
         if not raiders:
-            return False              # no pre-laying: mines laid ahead are found and cleared (v149 losses: 142 of 249)
+            return False
         efield = [(e, _bfs(m, e, (), 400)) for e in raiders]
         life = ledger.RESPONSE + ledger.SPIKE_LIFE
         before = None
@@ -154,10 +159,13 @@ class StandMineMixin:
                 walking = q is not None and m.man(q, v) > m.man(e, v)
                 if not walking:
                     continue
-                # a builder one step from the stand and stepping toward it is committed: the mine kills it and the
-                # spike is not built (value vv). Further out it may probe and clear the mine (MINE_HP / builder hit =
-                # 3 rounds): the mine buys that delay of the threat's life.
-                gain = vv if de <= 1 else vv * CLEAR / life
+                # a builder two steps or less from the stand and stepping toward it is committed: it stood on its
+                # stand 1 round before building in 203 of 270 v149 spikes, so it does not stop to probe; the mine
+                # kills it and the spike is not built (value vv). Further out it may probe and clear the mine
+                # (MINE_HP / builder hit = 3 rounds): the mine buys that delay of the threat's life. Our builder holds
+                # the stand's side (its J_DEF claim) only while such an enemy is in range: the next turn without one
+                # drops it.
+                gain = vv if de <= COMMIT else vv * CLEAR / life
                 if tried >= TRY:
                     return False
                 tried += 1
@@ -165,7 +173,38 @@ class StandMineMixin:
                     before = nav.open_inlets(m)
                 if self.cuts(v) or not self._wl_inlets_ok(m, v, before):
                     continue
-                return self._sm_build(ct, r, v, s, val, price, "kill" if de <= 1 else "delay", gain > price)
+                return self._sm_build(ct, r, v, s, val, price, "kill" if de <= COMMIT else "delay", gain > price)
+        return False
+
+    def _sm_prelay(self, ct, r, m, tmap, spiked, mine, dclaims, plan, price):
+        """With no enemy builder in sight (none can watch it go in), a mine on the enemy's stand of a threat site where an
+        enemy spike has stood before: they reuse the tiles (v149 losses: 270 spikes on 159 tiles), so the next builder
+        walks the same way in. Only where no barrier went (a repeat site H12 / _sm_repeat could wall is walled)."""
+        if not spiked:
+            return False
+        before = None
+        tried = 0
+        for val, s, pref, guarded in tmap[:TOP]:
+            if val <= price:
+                break
+            if guarded or s not in spiked or m.bk[s] != K_NONE or any(m.cheb(c, s) <= 1 for c in dclaims):
+                continue
+            for v in sorted(pref, key=lambda q: m.ck(q)):
+                if val / len(pref) <= price:
+                    break
+                if m.bk[v] != K_NONE or v in self.danger or not self._wl_hard_ok(m, v, plan):
+                    continue
+                sides = [u for u, d in m.nb4(v) if u in mine]
+                if not sides or min(mine[u] for u in sides) > ledger.RESPONSE:
+                    continue
+                if tried >= TRY:
+                    return False
+                tried += 1
+                if before is None:
+                    before = nav.open_inlets(m)
+                if self.cuts(v) or not self._wl_inlets_ok(m, v, before):
+                    continue
+                return self._sm_build(ct, r, v, s, val, price, "repeat", True)
         return False
 
     def _sm_repeat(self, ct, r, m, tmap, spiked, mine, dclaims, plan, keep):

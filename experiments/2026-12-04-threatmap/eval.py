@@ -1,10 +1,11 @@
 """Threat-map stand mines (bots/v16/standmine.py) against HEAD in local replays. Standard library only.
-  python3 -I experiments/2026-12-04-threatmap/eval.py REPLAY...   (file <tag>_<map>_<seed>_<SEAT>.r26, SEAT = ours)
+  python3 -I experiments/2026-12-04-threatmap/eval.py REPLAY...   (file ..._<SEAT>.r26 or ..._<SEAT>_<seed>.replay26, SEAT = ours)
 Per game: result, turns, our Ti collected at r200 / r400 (titanium_collected, -1 when the game ended earlier), our line
 pieces (conveyor / harvester / splitter) removed in a round an enemy spike within Chebyshev 1 fired (spikes.py rule,
 experiments/2026-12-04-v148econ), our mines laid, enemy builders killed by our mines, our builders killed by their
 mines."""
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -19,8 +20,8 @@ def ch(a, b):
 
 
 for path in sys.argv[1:]:
-    base = os.path.basename(path)[:-4]
-    us = base[-1]
+    base = os.path.basename(path).rsplit(".", 1)[0]
+    us = re.findall(r"_([AB])(?:_\d+)?$", base)[-1]
     th = "B" if us == "A" else "A"
     d = decode(path, with_entities=True)
     ev, life, rows = d["events"], d["lifetimes"], d["rounds"]
