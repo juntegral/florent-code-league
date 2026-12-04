@@ -129,6 +129,25 @@ class DefenseMixin:
         m = self.mem
         return m.core is not None and any(m.man(i, c) == 1 for c in m.core_tiles(m.core))
 
+    def spike_holds(self, i):
+        """Enemy spike on tile i: 2 when a harvester tile of ours (standing or lost) on our half is beside it, 1 when only
+        a lost line tile of ours is (m.broken), else 0."""
+        m = self.mem
+        if m.core is None:
+            return 0
+        res = 0
+        ec = None
+        for j in m.nb8(i):
+            if j in m.harv and (j in m.broken or (m.bk[j] == K_HARV and m.bt[j] == T_OWN)):
+                if ec is None:
+                    ec = m.enemy_core_guess() or ()
+                if not ec or m.core_d2(j, m.core) <= m.core_d2(j, ec):
+                    return 2
+                res = 1
+            elif j in m.broken:
+                res = 1
+        return res
+
     def near_core(self, i, rad):
         m = self.mem
         return m.core is not None and m.core_cheb(i, m.core) <= rad
@@ -160,9 +179,23 @@ class DefenseMixin:
             if t not in out or out[t][0] < u:
                 out[t] = (u, kind)
         for i, (k, rr) in m.eturret.items():
-            if r - rr > 25:
+            lost = self.spike_holds(i) if k == K_SPIKE else 0
+            # a spike does not move: one that killed our pieces is remembered until seen gone (the pieces that gave us
+            # sight of it are dead, so it is rarely seen again; 25 rounds unseen dropped it while it held the line)
+            if r - rr > (150 if lost else 25):
                 continue
             if k == K_SPIKE:
+                if lost:
+                    # an enemy spike beside a line tile or harvester of ours it has killed (m.broken): it holds that
+                    # piece dead, but own_assets() leaves broken tiles out, so once its kills were done it left this
+                    # list. Server v130/v133 vs top 5 (70 games, scratchpad agB/spikecls.py): 334 of 1,088 enemy spikes
+                    # by our core or lines got no spike of ours beside them in their life (median life 387 rounds with
+                    # Ti for a spike in hand most of the time, 222 without), 119,000 spike-rounds on our lost lines;
+                    # r50-400 our harvesters killed 207 vs theirs 113, 95% beside an enemy spike, 40% of those ore
+                    # tiles never rebuilt in 300 rounds, the spike living a median 59 rounds more (scratchpad
+                    # expan/afterspike.py). Beside a harvester tile of ours (standing or lost) on our half it ranks with
+                    # a turret by our pieces (55: any builder within reach goes, not only the nearest free one).
+                    add(i, "spike", 55 if lost >= 2 else 50)
                 if self.near_assets(i, assets, 1) or self.near_core(i, 3):
                     add(i, "spike", 50)
                 elif self.near_assets(i, assets, 2):
@@ -478,8 +511,21 @@ class DefenseMixin:
         # dead, and repair clears our spike off the tile once no enemy spike reaches it (econ.s_repair). v75 local 62
         # games: 2629 builder rounds with titanium and no site, 1813 of them with a lost line tile free beside the
         # enemy spike (2026-12-03, debug marks).
+        # A side tile splits our walks only through tiles no builder walks while enemy spikes stand (their reach):
+        # in 1-wide corridors every side tile was refused as a cut. Local v75 tjorn seed 1 (this code with a mark on
+        # this branch): 667 rounds with titanium (192-1,406 against a 97-111 price) and no site, the side tiles refused
+        # 2,019 times as cuts, 1,211 as occupied, 150 for no stand; enemy spikes (6,13) and (10,17) two and six tiles
+        # from our core lived 130 and 800+ rounds. Server v130/v133 vs top 5: 90 of 149 enemy spikes on our core
+        # inlets (born before r400) got their side spike after 10+ rounds or never, while a builder of ours had come
+        # within 2 tiles in 84 of them (median 7 rounds after the spike: scratchpad agB/inlet.py). Our spike left
+        # cutting a walk once nothing enemy is in its reach is taken down (unblock).
+        reach = set()
+        for j, (k, _) in m.eturret.items():
+            if k == K_SPIKE:
+                reach.add(j)
+                reach.update(m.nb8(j))
         for s in m.nb8(e):
-            if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s, line=False):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s, line=False, blocked=reach):
                 continue
             if m.env[s] in (E_TI, E_VOLT):
                 continue
@@ -512,6 +558,31 @@ class DefenseMixin:
         if self.go(ct, bstand, avoid_danger=not risky):
             return (e, J_DEF)
         return False
+
+    def unblock(self, ct):
+        """Our spike orthogonally next to this builder that splits our walks (cuts) with no enemy building or bot in its
+        reach and no enemy spike within 2: destroyed (free, no cooldown: docs/florent-docs.md 1040), which also takes
+        its +10% off the cost scale. act_spike builds side spikes on corridor tiles an enemy spike's reach already
+        closes; this opens the corridor again once that spike is gone."""
+        m = self.mem
+        here = self.me(ct)
+        for v, d in m.nb4(here):
+            if not (m.bk[v] == K_SPIKE and m.bt[v] == T_OWN):
+                continue
+            if any((m.bt[j] == T_ENEMY and m.bk[j] != K_NONE) or j in m.ebot for j in m.nb8(v)):
+                continue
+            if any(k == K_SPIKE and m.cheb(v, j) <= 2 for j, (k, _) in m.eturret.items()):
+                continue
+            if not self.cuts(v, line=False):
+                continue
+            p = m.pos(v)
+            try:
+                if ct.can_destroy(p):
+                    ct.destroy(p)
+                    self.mark(ct, "DEF.unblock", m.xy(v))
+                    return
+            except Exception:
+                pass
 
     def tend_spike(self, ct, e, s):
         """Our side spike s against enemy spike e: heal it from outside e's reach while it is hurt."""

@@ -86,6 +86,17 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         if cap is not None and res[1] > min(m.man(here, g) for g in goals) + cap:
             self.far = True
             return False
+        # nav.walk falls back to a walk through the danger when no safe one exists; from a safe tile that first step into
+        # an enemy spike's reach is not taken: s_safety steps the builder out again the next round and the walk sends it
+        # back, one hit (12) every 4 rounds until it dies. Local v16 vs v75 dovre seed 1: 9 of 12 builders killed by
+        # spikes stepped (5,5)<->(6,5) under spike (7,4) with SAFE.out every other round (r616-r961); server v130/v133
+        # vs top 5: 318 of 425 builders lost died beside an enemy spike, 209 of them moving with a safe step open in
+        # most of their rounds in its reach (scratchpad agB/bdeath2.py).
+        # (a sentinel's fire line is one tile wide and is still crossed)
+        if avoid_danger and res[0] >= 0 and here not in self.danger:
+            dx, dy = CD[res[0]]
+            if m.spike_danger(here + dy * m.W + dx):
+                return False
         d = CARD[res[0]]
         if ct.can_move(d):
             ct.move(d)
@@ -101,12 +112,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
                         return True
         return False
 
-    def cuts(self, s, limit=80, line=True):
+    def cuts(self, s, limit=80, line=True, blocked=None):
         """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
         base in: game b226 r100, docs/build-v16-2026-12-02.md 5), or s is a tile our own line ran over and lost (it
         waits for repair: an own spike there kept the line dead; server v113 vs Clankers lofoten: north line cut at
         r87, own spike on (6,2) at r273, 500 Ti collected by r100 and none after; own spikes or barriers on a former
-        own line tile in 18 of 35 v113 games, experiments/2026-12-03-v16/own_block.py)."""
+        own line tile in 18 of 35 v113 games, experiments/2026-12-03-v16/own_block.py).
+        blocked: tiles nobody walks now (an enemy spike's reach); a split that they already make is not counted."""
         m = self.mem
         if line and (s in m.broken or (s in m.net and not (m.bk[s] == K_CONV and m.bt[s] == T_OWN))):
             return True
@@ -117,7 +129,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             ct_ = m.core_tiles(m.core)
             if any(v in ct_ for v, d in m.nb4(s)):
                 return True
-        nbs = [v for v, d in m.nb4(s) if m.walkable(v)]
+        nbs = [v for v, d in m.nb4(s) if m.walkable(v) and (blocked is None or v not in blocked)]
         if len(nbs) <= 1:
             return False
         from collections import deque
@@ -129,7 +141,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             u = dq.popleft()
             n += 1
             for v, d in m.nb4(u):
-                if v == s or v in seen or not m.walkable(v):
+                if v == s or v in seen or not m.walkable(v) or (blocked is not None and v in blocked):
                     continue
                 seen.add(v)
                 want.discard(v)
@@ -202,6 +214,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
                     dz.add(m.idx(x + dx * n, y + dy * n))
         self.danger = dz
         self.report(ct, r)
+        self.unblock(ct)
         claim = (here, 0)
         done = False
         for step in (self.s_safety, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
@@ -326,7 +339,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
                 continue
             if assets is None:
                 assets = self.asset_set()
-            if self.near_assets(i, assets, 2):
+            # a spike beside pieces of ours it killed is told too (defense.threat_list, spike_holds)
+            if self.near_assets(i, assets, 2) or (k == K_SPIKE and self.spike_holds(i)):
                 x, y = m.xy(i)
                 b.put_threat(ct, r, TH_SPIKE if k == K_SPIKE else TH_TURRET, x, y)
         for i, (kind, d, rr) in list(m.broken.items())[:2]:
