@@ -790,6 +790,7 @@ class EconMixin:
             return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "re": True}
         nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
         nti = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
+        self.ammo_stock = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         vneed = self.volt_need()
         best, bsc, bL = None, None, 0
         for o in cands:
@@ -887,12 +888,25 @@ class EconMixin:
         games, 2 in 30; we ran 3+ in 38 of 69 and ended with 1,000-1,800 ammo unspent
         (experiments/2026-12-04-voltium, user 2026-12-04 17:2x)."""
         m = self.mem
+        sent = GameConstants.SENTINEL_AMMO_COST // 2
         burn = 0
         for i in range(len(m.bk)):
             if m.bt[i] == T_OWN and m.bk[i] in (K_SENT, K_GUN):
-                burn += (GameConstants.SENTINEL_AMMO_COST // 2) if m.bk[i] == K_SENT else GameConstants.GUNNER_AMMO_COST
+                burn += sent if m.bk[i] == K_SENT else GameConstants.GUNNER_AMMO_COST
+        # each enemy ammo turret we know of is answered by one of our sentinels (defense.counter_sentinel): count its
+        # burn ahead, since a harvester takes rounds to deliver (local senja A vs v75: capped at 1 Voltium harvester
+        # before our first sentinel, the sentinel fight ran dry and the core fell at r296; old rule won at r1000)
+        eamm = sum(1 for i, (k, _) in m.eturret.items() if k in (K_SENT, K_GUN) and m.bt[i] == T_ENEMY)
+        burn += sent * eamm
         per = 2 * GameConstants.STACK_SIZE // 4   # ammo a round from one Voltium harvester (a stack every 4 rounds)
-        return max(1, -(-burn // per))
+        need = max(1, -(-burn // per))
+        # until the stock holds one counter-sentinel kill per known enemy ammo turret (at least one), a second
+        # harvester fills it twice as fast and survives the loss of the first (top teams lose 27-35% of their
+        # harvesters). Local senja B vs v75: the second, free (L=0) Voltium refused at r54 went to an 18-conveyor Ti
+        # chain and the core fell at r197; the old two-harvester rule won by 21,070 to 980.
+        if self.ammo_stock < COUNTER_AMMO * max(1, eamm):
+            need = max(need, 2)
+        return need
 
     def track_orphans(self, r):
         """Every 5 rounds (builder.turn): own harvesters in memory with no path to the core, from the round first
