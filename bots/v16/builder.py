@@ -451,66 +451,35 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         """Hit a found enemy mine beside us (5 HP, 2 per hit: 3 rounds, 6 Ti) when it sits where we build or walk:
         ore, our line or harvester tiles, the core's ring, or a tile whose mine makes a walk of ours longer (mine_slows:
         the walk from our core to one of our pieces, or this builder's own walk to its goal). Elsewhere walking around
-        it is enough. Once the mine is gone, a walk-only tile gets our own mine (cover_ok): we walk over it, the enemy
-        cannot mine the tile again and an enemy builder stepping there takes 40 (user 2026-12-04 18:1x; server Fable
-        fano B r57-r63: Fable hit our mine (7,4) three times, laid its own there the same round and walked over it)."""
+        it is enough. The cleared tile is left empty: an own mine there would add 6 Ti and 1% to every cost (user
+        2026-12-04: attack only; server Fable fano B r57-r59: Fable cleared our mine (7,4) in three hits)."""
         m = self.mem
         if not hasattr(self, "mhit"):
             self.mhit = {}                # found enemy mine beside us -> our hits on it so far
-        if not (m.emine or self.mhit) or not ct.can_act():
+        if not m.emine or not ct.can_act():
             return False
         here = self.me(ct)
-        for v in [v for v in self.mhit if m.man(here, v) != 1]:
+        for v in [v for v in self.mhit if v not in m.emine or m.man(here, v) != 1]:
             del self.mhit[v]
         for v, d in m.nb4(here):
-            if v not in m.emine and v not in self.mhit:
-                continue
-            p = m.pos(v)
-            # (probe_mines may already have read the tile buildable this turn and dropped it from emine)
-            if v in self.mhit and ct.can_build_mine(p):
-                # our hits took it down (the tile reads buildable again): cover it or leave it clear
-                del self.mhit[v]
-                m.emine.pop(v, None)
-                m.bk[v] = K_NONE
-                m.bt[v] = T_NONE
-                if self.cover_ok(v) and ct.get_global_resources() >= ct.get_mine_cost() + self.reserve(ct, r):
-                    ct.build_mine(p)
-                    m.bk[v] = K_MINE
-                    m.bt[v] = T_OWN
-                    self.mark(ct, "MINE.cover", *m.xy(v))
-                    return (v, J_FIX)
-                continue
             if v not in m.emine:
-                del self.mhit[v]
                 continue
             useful = (m.env[v] in (E_TI, E_VOLT) or v in m.net or v in m.harv or v in m.broken
                       or (m.core is not None and m.core_cheb(v, m.core) <= 3))
             if not useful:
-                # a route mine: paid only from Ti the reserve leaves, for the hits still needed and the cover mine
+                # a route mine: paid only from Ti the reserve leaves, for the hits still needed
                 left = -(-MINE_HP // HIT_DMG) - self.mhit.get(v, 0)
-                if ct.get_global_resources() < max(left, 0) * HIT_COST + ct.get_mine_cost() + self.reserve(ct, r):
+                if ct.get_global_resources() < max(left, 0) * HIT_COST + self.reserve(ct, r):
                     continue
                 if not self.mine_slows(v, here, r):
                     continue
+            p = m.pos(v)
             if ct.can_fire(p):
                 ct.fire(p)
                 self.mhit[v] = self.mhit.get(v, 0) + 1
                 self.mark(ct, "MINE.hit", *m.xy(v))
                 return (v, J_FIX)
         return False
-
-    def cover_ok(self, v):
-        """v may hold our own mine: an empty walk-only tile (not ore, not our line, harvester, lost piece or this
-        builder's planned chain, not the core ring, and no cut of our walks or lines). Where we will build it stays clear."""
-        m = self.mem
-        if m.env[v] != E_EMPTY or v in m.net or v in m.harv or v in m.broken:
-            return False
-        if m.core is not None and m.core_cheb(v, m.core) <= 1:
-            return False
-        j = self.job
-        if j is not None and j.get("path") and any(t == v for t, _d in j["path"]):
-            return False
-        return not self.cuts(v)
 
     def mine_slows(self, v, here, r):
         """The found enemy mine on v makes one of our walks longer: from our core to one of our pieces (harvesters,
