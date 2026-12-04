@@ -712,6 +712,9 @@ class DefenseMixin:
         # is open again (puppet mt137_hallands_A, base 063c3aa: Ti 0-99 r90-r750, under the harvester price + 30, no hit)
         seal = t in self.unstarve
         keep = 0 if seal else self.reserve(ct, r, spike=True)
+        if not seal and self.wall_round(ct, r, t, nspk):
+            self.far = True                   # the pick sets it aside 30 rounds; the orphan reroute lays the way round
+            return False
         hit_pick = False
         if nspk == 0 and ct.get_global_resources() >= ct.get_spike_cost() + keep:
             # spike or hits, by price: builder hits cost 1 Ti per HP (BUILDER_BOT_ATTACK_DAMAGE 2 for
@@ -840,6 +843,56 @@ class DefenseMixin:
             if (hp, n) > best:
                 best = (hp, n)
         return best
+
+    def wall_round(self, ct, r, t, nspk):
+        """Enemy wall t in front of our line (a conveyor of ours points into it): going round it is cheaper than
+        breaking it. Break: our spike beside it (its price, the wall dead after ceil(HP / 12) strikes 4 rounds apart)
+        or builder hits (1 Ti per HP, 2 HP a round), the cheaper, plus the line's income lost meanwhile. Round: a new
+        belt from beside the feeder to the core ring / a connected belt with t blocked (detour_len: buildable tiles out
+        of enemy spike reach), one conveyor price and one round a tile, plus the income lost over those rounds. Engine
+        numbers: docs/florent-docs.md 1121, 1708 (spike 12 every 4), 1430 (hit 2 for 2 Ti), conveyor price live. The
+        way round is laid by econ's orphan reroute (ECON.reroute) once the harvester has had no path; this only keeps
+        builders and titanium off a wall that costs more to break (user 2026-12-04 19:5x: "부수는 것보다 돌아가는 게
+        싸면 돌아간다"). With our spike beside it already standing, the break is paid and nothing is skipped."""
+        m = self.mem
+        if nspk or self.near_core(t, 1):
+            return False
+        feeders = [v for v, d in m.nb4(t) if m.bk[v] == K_CONV and m.bt[v] == T_OWN and m.bdir[v] == (d + 2) % 4 + 1]
+        if not feeders:
+            return False
+        hp = self.WALL_HP.get(m.bk[t], GC.BARRIER_MAX_HP)
+        bid = m.bid.get(t)
+        if bid is not None and t in m.vis:
+            try:
+                hp = ct.get_hp(bid)
+            except Exception:
+                pass
+        up = set()
+        for v in feeders:
+            up |= ledger._upstream(m, v, T_OWN, lambda h: h not in m.broken)
+        inc = ledger.RATE * len(up)
+        if not inc:
+            return False                      # nothing flows into it: neither is worth a Ti
+        sdmg, srel = GC.SPIKE_DAMAGE, GC.SPIKE_FIRE_COOLDOWN
+        spike = ct.get_spike_cost() + srel * -(-hp // sdmg) * inc
+        hits = hp + (hp / GC.BUILDER_BOT_ATTACK_DAMAGE) * inc
+        brk = min(spike, hits)
+        best = None
+        for v in feeders:
+            alt, _ = self.detour_len(v, t)
+            if alt is not None and (best is None or alt < best):
+                best = alt
+        if best is None:
+            return False
+        n = best + 1
+        rnd = n * ct.get_conveyor_cost() + n * inc
+        if rnd >= brk:
+            return False
+        if self.ban.get(("wallround", t), -1) <= r:
+            self.ban[("wallround", t)] = r + 30
+            self.mark(ct, "ECON.wallround", m.xy(t), "conv=%d" % n, "round=%d" % rnd, "break=%d" % brk,
+                      "harv=%d" % len(up))
+        return True
 
     def spike_beside(self, ct, t, tag, own=False, healers=(), inlet_ok=False):
         """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a

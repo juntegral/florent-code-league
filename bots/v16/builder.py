@@ -192,6 +192,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         refused only when it really ends that line. Walk: buildable tiles out of every known enemy spike's reach (a
         conveyor laid there dies to it, nav spike_danger); goals: our core's ring tiles and our conveyors that reach
         the core. Breadth-first from the goals, once per (round, s)."""
+        alt, through = self.detour_len(v, s, cap)
+        return alt is not None and (through is None or alt <= through + 2)
+
+    def detour_len(self, v, s, cap=600):
+        """(alt, through): conveyors from a tile beside v (not s) to the core ring / a connected belt without s, and the
+        same with s allowed (None when no such walk). feed_detour's walk, once per (round, v, s); split out for W2
+        (wall_round, defence loop 4d41428)."""
         m = self.mem
         c = getattr(self, "_fd", None)
         if c is None or c[0] != m.round:
@@ -199,7 +206,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         if (v, s) in c[1]:
             return c[1][(v, s)]
         if m.core is None:
-            return False
+            return None, None
         # Once per round: the goals, the tiles out of enemy spike reach and the walk with nothing blocked. Server v153
         # (cf629ad, the first build with this check): our builders' TLE turns 648 in the 35 top-5 games against 90 for
         # v152, one home builder 37-85 TLE rounds with 0 actions in 5 games (Merch aland r759-905 at (6,12)); the walk
@@ -253,9 +260,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             self._fd = (c[0], c[1], (foot, goals, bad, starts, full))
         through = full.get(s)
         alt = walk(s, {w for w, _ in m.nb4(v) if w != s})
-        ok = alt is not None and (through is None or alt <= through + 2)
-        c[1][(v, s)] = ok
-        return ok
+        c[1][(v, s)] = (alt, through)
+        return alt, through
 
     def cuts(self, s, limit=80, line=True, blocked=None):
         """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
