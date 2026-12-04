@@ -1,0 +1,24 @@
+$ python3 -I raiderti.py 45 400 d149/TF_*_A.r26
+TF_aland_A       raider died r515 | attack>=45:3 build_action>=45:12 heal<45:6 heal>=45:46
+TF_dovre_A       raider died rNone | attack>=45:1 build_action>=45:14 heal<45:1 heal>=45:17
+TF_fano_A        raider died rNone | build_action>=45:6 heal<45:10 heal>=45:14
+TF_hallands_A    raider died rNone | build_action>=45:10 heal<45:11 heal>=45:32
+TF_lofoten_A     raider died r139 | build_action>=45:6 heal<45:1 heal>=45:19
+TF_samso_A       raider died rNone | build_action>=45:5
+TF_tjorn_A       raider died r290 | build_action<45:2 build_action>=45:10 heal<45:19 heal>=45:35
+$ python3 -I raiderti.py 45 400 d150/TF_*_A.r26
+TF_aland_A       raider died r422 | build_action>=45:12 heal>=45:89
+TF_dovre_A       raider died rNone | build_action>=45:14 heal>=45:12
+TF_fano_A        raider died rNone | build_action<45:1 build_action>=45:8 heal<45:8 heal>=45:33
+TF_hallands_A    raider died r511 | build_action<45:1 build_action>=45:9 heal>=45:43
+TF_lofoten_A     raider died r196 | build_action>=45:5
+TF_samso_A       raider died r125 | build_action>=45:2 heal>=45:3
+TF_tjorn_A       raider died r253 | build_action>=45:4 heal>=45:39
+$ python3 -I raiderti.py 45 400 d152/TF_*_A.r26
+TF_aland_A       raider died r227 | build_action>=45:4 heal>=45:17
+TF_dovre_A       raider died rNone | build_action>=45:12 heal>=45:12
+TF_fano_A        raider died rNone | build_action<45:2 build_action>=45:10 heal<45:11 heal>=45:14
+TF_hallands_A    raider died rNone | build_action<45:3 build_action>=45:7 heal>=45:13
+TF_lofoten_A     raider died r149 | build_action>=45:5
+TF_samso_A       raider died r255 | build_action>=45:2 heal<45:3 heal>=45:34
+TF_tjorn_A       raider died r345 | build_action>=45:12 heal>=45:19

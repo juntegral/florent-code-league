@@ -302,6 +302,14 @@ class DefenseMixin:
         the game at once, an empty economy only loses the tiebreak at r1000."""
         if self.earning() or self.core_fire() or (self.alarm >= 100 and self.gun_now(r)):
             return 0
+        if r - getattr(self, "ti_in", r) <= self.STARVE_IN:
+            # the stock showed a delivery within STARVE_IN rounds (note_stock): income comes in, whatever this
+            # builder's memory says. earning() reads the builder's own map, and the raider (and a builder just spawned)
+            # does not see our home lines: server v150 / v152 vs TF A held a harvester's price on the raider all game
+            # (local puppet tf150_* r1-r276, ECON.zeroinc every 25 rounds by builder 1 in the enemy half while the
+            # core collected), raider heals below 45 Ti 48 (v149) -> 8 / 14, our raid in the enemy half r100-r400 died
+            # out and the two core kills (lofoten, hallands) became losses (experiments/2026-12-04-tfA)
+            return 0
         if self.cut_only():
             # a cut, not a dead economy: a standing harvester of ours waits behind a lost conveyor (3 Ti from feeding
             # the core again), so the hold would keep back the spike answer that frees the line (user 2026-12-04 19:0x
@@ -316,6 +324,21 @@ class DefenseMixin:
             self._zi_r = r
             self.mark(ct, "ECON.zeroinc", "hold=%d" % h, "ti=%d" % ct.get_global_resources())
         return h
+
+    STARVE_IN = 40     # rounds with no delivery seen in the stock before the hold (the core's spawn hold, core.STARVE)
+
+    def note_stock(self, ct, r):
+        """Once a turn: a rise of the global stock above the passive income (PASSIVE_TITANIUM_AMOUNT every
+        PASSIVE_TITANIUM_INTERVAL rounds) over that interval is a delivery to the core (the core's own test, core.py
+        last_in; spending only hides one). ti_in starts at the first turn, so a new builder holds nothing for
+        STARVE_IN rounds."""
+        h = getattr(self, "ti_hist", [])
+        h = (h + [ct.get_global_resources()])[-(GC.PASSIVE_TITANIUM_INTERVAL + 1):]
+        self.ti_hist = h
+        if not hasattr(self, "ti_in"):
+            self.ti_in = r
+        if len(h) > GC.PASSIVE_TITANIUM_INTERVAL and h[-1] - h[0] > GC.PASSIVE_TITANIUM_AMOUNT:
+            self.ti_in = r
 
     def spare(self, ct, r):
         """Titanium a spend outside reserve() may use: the stock less the zero-income hold."""

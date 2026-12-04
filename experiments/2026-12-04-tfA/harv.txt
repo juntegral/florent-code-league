@@ -1,0 +1,169 @@
+$ python3 -I harv.py d149/TF_lofoten_A.r26 400
+== TF_lofoten_A.r26 W core_destroyed 390
+  r14   place  harv (5,5) 
+  r14   place  harv (5,6) 
+  r20   place  harv (6,5) 
+  r41   place  harv (23,3) 
+  r43   place  harv (3,23) 
+  r49   place  harv (23,4) 
+  r62   remove harv (5,6) spike
+  r76   place  harv (5,6) 
+  r140  place  harv (4,23) 
+  r142  place  harv (3,24) 
+  r161  place  harv (12,14) 
+  r189  place  harv (13,13) 
+  r321  place  harv (14,13) 
+  r341  place  harv (11,15) 
+  r  0- 50 col+ 220 ti  72..470 | hv6 cv15 | barr1 conv15 harv6 heal3 laun5 spik1 xlaun5
+  r 50-100 col+ 410 ti   2..130 | hv6 cv54 | barr4 conv39 harv1 heal17 spik1 xbarr1 xconv1 xharv1 xspik2
+  r100-150 col+ 890 ti  85..360 | hv8 cv61 | conv8 harv2 heal41 laun1 mine8 spik5 xbarr1 xbuil2 xlaun1 xspik1
+  r150-200 col+ 930 ti 109..456 | hv10 cv75 | barr3 conv14 harv2 heal15 mine1 spik8 xspik5
+  r200-250 col+ 980 ti 113..485 | hv10 cv81 | barr1 conv12 heal25 mine3 sent2 spik6 xbarr1 xbuil1 xconv6 xmine2 xspik5
+  r250-300 col+ 870 ti 124..475 | hv10 cv86 | barr2 conv5 sent2 spik2 xmine1 xsent3
+  r300-350 col+ 760 ti 109..542 | hv12 cv89 | conv3 harv2 heal14 sent2 spik1 xbuil1 xmine1 xsent2 xspik1
+  r350-389 col+ 590 ti 117..487 | hv12 cv92 | conv5 mine1 sent2 xconv2 xmine2 xspik2
+$ python3 -I harv.py d150/TF_lofoten_A.r26 400
+== TF_lofoten_A.r26 L titanium_collected 1000
+  r13   place  harv (5,5) 
+  r18   place  harv (5,6) 
+  r18   place  harv (6,5) 
+  r36   place  harv (3,23) 
+  r40   place  harv (23,4) 
+  r57   place  harv (4,23) 
+  r64   place  harv (3,24) 
+  r74   remove harv (3,23) spike
+  r74   remove harv (3,24) spike
+  r89   place  harv (3,24) 
+  r115  place  harv (3,23) 
+  r172  remove harv (3,23) spike
+  r172  remove harv (4,23) spike
+  r172  remove harv (3,24) spike
+  r329  remove harv (5,5) bot
+  r358  remove harv (5,6) bot
+  r378  remove harv (6,5) bot
+  r384  place  harv (5,5) 
+  r  0- 50 col+ 230 ti  45..470 | hv5 cv13 | barr2 conv13 harv5 heal9 laun5 mine1 spik2 xlaun5 xmine1
+  r 50-100 col+ 380 ti  19..155 | hv6 cv30 | barr7 conv16 harv3 heal7 mine1 spik2 xbarr1 xharv2 xmine1 xspik1
+  r100-150 col+ 530 ti  42..157 | hv7 cv59 | barr1 conv33 harv1 heal36 spik3 xconv3 xspik1
+  r150-200 col+ 620 ti  85..346 | hv4 cv66 | barr3 conv13 heal1 laun2 mine1 spik6 xbarr4 xbuil2 xconv6 xharv3 xlaun2 xmine1 xspik4
+  r200-250 col+ 280 ti  27..192 | hv4 cv59 | conv5 heal43 mine2 spik4 xconv12 xspik2
+  r250-300 col+ 210 ti  20..150 | hv4 cv63 | conv6 heal18 spik3 xconv2 xspik3
+  r300-350 col+ 170 ti  18..132 | hv3 cv63 | conv8 heal34 spik3 xconv8 xharv1 xspik2
+  r350-400 col+ 160 ti   9.. 93 | hv2 cv68 | conv6 harv1 heal14 spik2 xconv1 xharv2 xspik2
+$ python3 -I harv.py d152/TF_lofoten_A.r26 400
+== TF_lofoten_A.r26 L titanium_collected 1000
+  r13   place  harv (5,5) 
+  r18   place  harv (5,6) 
+  r18   place  harv (6,5) 
+  r36   place  harv (3,23) 
+  r40   place  harv (23,4) 
+  r57   place  harv (4,23) 
+  r64   place  harv (3,24) 
+  r74   remove harv (3,23) spike
+  r74   remove harv (3,24) spike
+  r89   place  harv (3,24) 
+  r116  place  harv (3,23) 
+  r122  remove harv (3,24) spike
+  r142  place  harv (3,24) 
+  r153  remove harv (3,24) spike
+  r178  remove harv (4,23) ?
+  r188  place  harv (23,3) 
+  r217  remove harv (3,23) spike
+  r263  place  harv (11,15) 
+  r277  remove harv (6,5) spike
+  r297  place  harv (6,5) 
+  r350  remove harv (5,6) spike
+  r355  remove harv (6,5) bot
+  r  0- 50 col+ 230 ti  45..470 | hv5 cv13 | barr2 conv13 harv5 heal9 laun5 mine1 spik2 xlaun5 xmine1
+  r 50-100 col+ 380 ti  19..155 | hv6 cv30 | barr7 conv16 harv3 heal7 mine1 spik2 xbarr1 xharv2 xmine1 xspik1
+  r100-150 col+ 530 ti  42..202 | hv7 cv46 | barr1 conv16 harv2 heal32 spik5 xbuil1 xconv1 xharv1 xspik2
+  r150-200 col+ 570 ti 108..378 | hv6 cv71 | barr3 conv30 harv1 heal11 mine2 xbarr2 xconv3 xharv2 xmine2 xspik1
+  r200-250 col+ 560 ti 376..706 | hv5 cv71 | barr2 heal7 xbarr2 xbuil1 xharv1 xspik1
+  r250-300 col+ 460 ti 520..691 | hv6 cv72 | barr6 conv3 harv2 heal16 spik3 xbarr5 xconv2 xharv1 xspik3
+  r300-350 col+ 380 ti  12..623 | hv5 cv68 | barr5 conv8 heal55 spik9 xbarr4 xconv12 xspik5
+  r350-400 col+ 130 ti   3.. 96 | hv4 cv71 | conv6 heal43 spik2 xconv3 xharv2 xspik2
+$ python3 -I harv.py d149/TF_hallands_A.r26 400
+== TF_hallands_A.r26 W core_destroyed 402
+  r23   place  harv (9,5) 
+  r23   place  harv (13,5) 
+  r25   place  harv (5,9) 
+  r49   place  harv (5,13) 
+  r53   place  harv (9,9) 
+  r59   place  harv (14,14) 
+  r66   remove harv (13,5) spike
+  r96   place  harv (13,5) 
+  r157  remove harv (5,9) spike
+  r169  place  harv (17,9) 
+  r186  place  harv (5,9) 
+  r294  place  harv (16,16) 
+  r311  place  harv (15,14) 
+  r382  place  harv (15,13) 
+  r  0- 50 col+ 110 ti   0..470 | hv4 cv28 | conv28 harv4 heal1 laun5 mine1 spik1 xlaun5
+  r 50-100 col+ 480 ti  15..239 | hv6 cv33 | barr4 conv6 harv3 heal49 spik2 xconv1 xharv1 xmine1 xspik2
+  r100-150 col+ 500 ti  14..269 | hv6 cv42 | attack2 barr7 conv8 heal35 laun1 mine2 spik6 xlaun1
+  r150-200 col+ 500 ti  14..151 | hv7 cv54 | barr11 conv15 harv2 heal9 spik1 xconv2 xharv1 xmine2 xspik2
+  r200-250 col+ 760 ti  20..355 | hv7 cv65 | attack1 barr7 conv11 heal23 sent1 spik5 xbarr2 xconv1 xspik3
+  r250-300 col+ 730 ti  24..166 | hv8 cv78 | barr10 conv15 harv1 sent1 spik1 xbarr1 xconv1 xspik1
+  r300-350 col+ 780 ti   6..174 | hv9 cv85 | barr5 conv8 harv1 heal2 mine1 sent1 spik2 xbarr1 xbuil2 xconv1 xsent2 xspik1
+  r350-400 col+ 730 ti  18..250 | hv10 cv86 | barr4 conv1 harv1 heal5 mine1 sent2 spik4 xbarr2 xspik2
+$ python3 -I harv.py d150/TF_hallands_A.r26 400
+== TF_hallands_A.r26 L core_destroyed 701
+  r23   place  harv (9,5) 
+  r23   place  harv (13,5) 
+  r25   place  harv (5,9) 
+  r44   place  harv (5,13) 
+  r53   place  harv (9,9) 
+  r58   remove harv (13,5) spike
+  r64   place  harv (9,25) 
+  r72   place  harv (14,14) 
+  r77   place  harv (15,13) 
+  r80   remove harv (9,5) spike
+  r138  place  harv (13,5) 
+  r169  place  harv (9,5) 
+  r178  remove harv (9,9) spike
+  r197  place  harv (9,9) 
+  r257  place  harv (17,9) 
+  r381  remove harv (9,5) spike
+  r  0- 50 col+ 100 ti   0..470 | hv4 cv35 | conv35 harv4 laun5 xlaun5
+  r 50-100 col+ 480 ti  18..139 | hv6 cv54 | conv23 harv4 heal19 mine1 spik4 xconv5 xharv2 xmine1
+  r100-150 col+ 400 ti  12..235 | hv7 cv54 | conv1 harv1 heal34 spik4 xspik2
+  r150-200 col+ 530 ti  12..243 | hv8 cv59 | barr9 conv7 harv2 heal33 spik2 xbarr3 xconv2 xharv1 xspik2
+  r200-250 col+ 690 ti 125..294 | hv8 cv73 | barr6 conv20 mine2 spik4 xconv6
+  r250-300 col+ 650 ti  17..319 | hv9 cv76 | attack11 barr6 conv6 gunn1 harv1 heal28 spik5 xbarr1 xconv3 xspik2
+  r300-350 col+ 550 ti  11..177 | hv9 cv74 | attack14 conv2 heal83 mine1 spik4 xbarr2 xconv4 xspik1
+  r350-400 col+ 600 ti  27..221 | hv8 cv75 | attack1 barr1 conv3 heal112 spik5 xbarr2 xconv3 xharv1 xspik5
+$ python3 -I harv.py d152/TF_hallands_A.r26 400
+== TF_hallands_A.r26 L core_destroyed 453
+  r23   place  harv (9,5) 
+  r23   place  harv (13,5) 
+  r25   place  harv (5,9) 
+  r44   place  harv (5,13) 
+  r53   place  harv (9,9) 
+  r58   remove harv (13,5) spike
+  r64   place  harv (9,25) 
+  r72   place  harv (14,14) 
+  r80   remove harv (9,5) spike
+  r89   remove harv (9,9) spike
+  r97   remove harv (5,9) spike
+  r103  place  harv (13,5) 
+  r110  place  harv (9,5) 
+  r148  place  harv (9,9) 
+  r158  remove harv (5,13) spike
+  r168  place  harv (5,9) 
+  r183  place  harv (5,13) 
+  r243  remove harv (9,5) spike
+  r269  place  harv (9,5) 
+  r282  remove harv (9,5) spike
+  r336  place  harv (9,5) 
+  r347  remove harv (13,5) ?
+  r382  place  harv (13,5) 
+  r384  remove harv (9,9) ?
+  r398  remove harv (5,13) spike
+  r  0- 50 col+ 100 ti   0..470 | hv4 cv35 | conv35 harv4 laun5 xlaun5
+  r 50-100 col+ 480 ti  18..126 | hv3 cv48 | conv16 harv3 heal29 mine1 spik4 xconv3 xharv4 xmine1
+  r100-150 col+ 230 ti   0..134 | hv6 cv47 | conv2 harv3 heal15 spik4 xconv4 xspik1
+  r150-200 col+ 350 ti  12..112 | hv7 cv50 | barr2 conv7 harv2 heal17 spik2 xbarr1 xconv3 xharv1 xspik2
+  r200-250 col+ 550 ti  42..239 | hv6 cv61 | barr11 conv13 heal9 mine1 spik3 xbarr5 xconv2 xharv1 xmine1
+  r250-300 col+ 470 ti  19..277 | hv6 cv55 | barr6 conv3 harv1 heal19 spik7 xbarr1 xconv9 xharv1 xspik5
+  r300-350 col+ 500 ti   8..168 | hv6 cv86 | barr1 conv32 harv1 heal13 xconv2 xharv1 xspik2
+  r350-400 col+ 510 ti  11..294 | hv5 cv77 | attack8 barr1 conv8 harv1 heal5 mine4 spik3 xbarr1 xconv16 xharv2 xspik4

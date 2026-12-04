@@ -1,0 +1,14 @@
+$ python3 -I mk.py ECON.zeroinc,ECON.cutonly,DEF.noheal out_b150/rep/*.replay26
+b150_tf149_aland_A_1.replay26 ECON.zeroinc=17(r1)
+b150_tf149_hallands_A_1.replay26 ECON.zeroinc=11(r1)
+b150_tf149_lofoten_A_1.replay26 ECON.zeroinc=7(r1)
+b150_tf150_aland_A_1.replay26 ECON.zeroinc=14(r1)
+b150_tf150_hallands_A_1.replay26 ECON.zeroinc=14(r1)
+b150_tf150_lofoten_A_1.replay26 DEF.noheal=2(r109) ECON.zeroinc=9(r1)
+$ python3 -I mk.py ECON.zeroinc,ECON.cutonly,DEF.noheal out_bfix/rep/*.replay26
+bfix_tf149_aland_A_1.replay26 DEF.noheal=1(r82)
+bfix_tf149_hallands_A_1.replay26 
+bfix_tf149_lofoten_A_1.replay26 DEF.noheal=3(r168)
+bfix_tf150_aland_A_1.replay26 
+bfix_tf150_hallands_A_1.replay26 DEF.noheal=2(r112)
+bfix_tf150_lofoten_A_1.replay26 DEF.noheal=1(r314)
