@@ -375,11 +375,36 @@ def open_inlets(mem, block=(), skip=None):
 
 def seals(mem, path, o):
     """True when building `path` (chain_path tiles) for ore o closes an inlet that is open now (open_inlets), the
-    inlet the path itself ends on aside."""
+    inlet the path itself ends on aside, and the inlets left (lines in use, open ones, this path's) are then fewer
+    than our side's Ti ore (seen, and the unseen at the seen share) needs, LINE_CAP harvesters to an inlet. Without the second test local senja v75 A and B
+    turned a first-30-rounds chain (24,10) from 8 conveyors to 12 and lost the core at r97 / r197 (won on Ti before)."""
     if not path:
         return False
     blk = {t for t, d in path}
-    return bool(open_inlets(mem, (), o) - blk - open_inlets(mem, blk, o))
+    before = open_inlets(mem, (), o)
+    after = open_inlets(mem, blk, o)
+    if not (before - blk - after):
+        return False
+    load, inlet = mem.loads()
+    have = len({i for i in inlet.values() if i is not None}) + len(after) + len(before & blk)
+    # our side's Ti ore: the known tiles, and the unseen tiles on our side at the Ti share of the tiles seen
+    ec = mem.enemy_core_guess()
+    env, bk, bt, core = mem.env, mem.bk, mem.bt, mem.core
+    nore = nti = seen = unk = 0
+    for v in range(len(env)):
+        e = env[v]
+        ours = ec is None or mem.core_d2(v, core) <= mem.core_d2(v, ec)
+        if e == E_UNK:
+            unk += ours
+            continue
+        seen += 1
+        if e == E_TI:
+            nti += 1
+            if ours and (bk[v] == K_NONE or (bk[v] == K_HARV and bt[v] == T_OWN)):
+                nore += 1
+    if ec is None:
+        unk //= 2
+    return have * LINE_CAP < nore + unk * nti / max(1, seen)
 
 
 def ore_cost(mem, field, o):
