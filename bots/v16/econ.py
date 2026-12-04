@@ -747,6 +747,25 @@ class EconMixin:
                 return
             else:
                 self.mark(ct, "ECON.seal", m.xy(o))
+        if not job.get("own") and path:
+            # E1 (user 2026-12-04 19:5x "입구 나눠 잇기"): a chain that joins a line of ours already in an enemy spike's
+            # reach shares that line's cut - one spike then freezes both. Such a chain goes to the core on its own
+            # inlet instead (the lines=False field), when that route exists. Server v152: our titanium_collected flat
+            # r200-r500 in ~10 of 35 games, all losses (enemy spikes on lines / inlets near our core).
+            t1, d1 = path[-1]
+            rcv = m.idx(t1 % m.W + CD[d1][0], t1 // m.W + CD[d1][1])
+            if m.bk[rcv] == K_CONV and m.bt[rcv] == T_OWN:
+                load, inl = m.loads()
+                lid = inl.get(rcv)
+                hit = lid is not None and any(m.spike_danger(t) for t, i in inl.items() if i == lid)
+                if hit:
+                    ofield = nav.chain_field(m, 40, self.danger, lines=False, expo=expo)
+                    L2, s2 = nav.ore_cost(m, ofield, o)
+                    if s2 is not None and L2 < nav.INF:
+                        p2 = nav.chain_path(m, ofield, s2)
+                        if p2 and not nav.seals(m, p2, o):
+                            path = p2
+                            self.mark(ct, "ECON.split", m.xy(o), "L=%d" % L2, "from=%d,%d" % m.xy(rcv))
         if expo is not None and path:
             t1, d1 = path[-1]                  # the receiver the chain joins: its line shares nothing with itself
             rcv = m.idx(t1 % m.W + CD[d1][0], t1 // m.W + CD[d1][1])
