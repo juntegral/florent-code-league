@@ -803,7 +803,11 @@ class DefenseMixin:
         return self.idx is not None and self.idx % 4 == 3
 
     def s_holes(self, ct, r):
-        if self.phase == OPEN or r < 150:
+        # not while stock is being pulsed nor from r600: our home mines laid from r150 in the 70 server v130/v133 games
+        # vs the top 5 were 531 mines, 10,877 Ti and 3 enemy builders killed (192 / 4,259 Ti / 1 from r600); in the
+        # losses s_holes was 7,649 Ti, the largest mine share, and its gate (Ti >= cost + 300) took the pulse stock
+        # (experiments/2026-12-04-v16-prune/minecat.out, scratchpad agC/losses.md 4)
+        if self.phase == OPEN or r < 150 or r >= 600 or self.pulse_need:
             return False
         return self.holes(ct, r)
 

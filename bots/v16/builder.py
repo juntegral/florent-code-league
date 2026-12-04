@@ -25,6 +25,7 @@ from mem import Mem
 from defense import DefenseMixin
 from econ import EconMixin
 from raid import RaidMixin
+from prune import PruneMixin
 from fcode import Direction
 
 DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
@@ -37,7 +38,7 @@ HOME_POCKET = 6      # the fallback walk holds a builder this close to our core 
 STILL_MAX = 40       # rounds without a move or an action over 16 tiles from the core before a recall (turn)
 
 
-class Builder(DefenseMixin, EconMixin, RaidMixin):
+class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
     def __init__(self, ct):
         self.mem = Mem(ct)
         self.board = Board()
@@ -245,13 +246,14 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.danger = dz
         self.report(ct, r)
         self.unblock(ct)
+        self.prune(ct, r)            # own spikes whose job is done: destroyed (free), prune.py
         if r % 5 == 0:
             self.track_orphans(r)
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
         for step in (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
-                     self.s_econ, self.s_scout, self.s_pulse, self.s_holes, self.s_explore):
+                     self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes, self.s_explore):
             res = step(ct, r)
             if res:
                 if isinstance(res, tuple):
