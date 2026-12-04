@@ -2779,5 +2779,5 @@
 ## 2026-12-04 09:44 UTC v131 받지 않음(규칙 그대로)
 
 - 상위 5팀 × 7, 같은 시각: v131 9/35, v130 대조 6/35. 코어 파괴 패 7 대 8. 차이 +3은 "3승 넘게"가 아니라서 받지 않는다. v130이 활성으로 남는다.
-- 노린 판은 맞게 뒤집혔다: Clankers aland Lt → Wc(벌이 예비금이 노린 판). 그 밖에 TF aland Lc→Wt, Cookie tjorn Lt→Wc, Cookie lofoten Wt→Lc(반대).
+- 노린 판은 맞게 뒤집혔다: Clankers aland Lt → Wc(벌이 예비금이 노린 판). 그 밖에 W 쪽: TF aland Lc→Wt, Cookie tjorn Lt→Wc, Cookie fano Lc→Wc. L 쪽: Fable fano Wc→Lc. 패 종류만 바뀜: TF dovre Lc→Lt, Cookie lofoten Lt→Lc.
 - 코드는 남긴다(로컬 186 133-53으로 받은 고침). 다음 후보는 이 위에 얹고 v130 대조와 다시 나란히 잰다.
