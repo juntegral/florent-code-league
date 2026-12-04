@@ -367,7 +367,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         m = self.mem
         prev = self.eprev
         self.eprev = {u: i for i, u in m.ebot.items()}
-        if not m.ebot or not ct.can_act() or ct.get_global_resources() < ct.get_mine_cost():
+        if not m.ebot or not ct.can_act():
+            return False
+        # with no income an enemy spike on our pieces left unanswered (spike_need) keeps its price from the mine too
+        # (econ chain, same rule): server v139 vs Clankers, 96-281 Ti of mines (all kinds) r300-r1000 with 0-2
+        # harvesters linked
+        keep = ct.get_spike_cost() if self.spike_need and not self.earning() else 0
+        if ct.get_global_resources() < ct.get_mine_cost() + keep:
             return False
         here = self.me(ct)
         W = m.W

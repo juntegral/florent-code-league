@@ -520,7 +520,19 @@ class EconMixin:
             # ... unless our core is sealed (defense.threat_list, self.unseal): no line reaches it until the wall goes, so
             # the stock is kept for the spike beside the wall (reserve with spike_need; server v137 Merch hallands A
             # r130-r1000 and local puppet mt137_hallands_A: 114 conveyors built while sealed, 190 Ti collected)
-            keep = self.reserve(ct, r) if self.earning() or self.unseal else 0
+            # ... and while no harvester feeds the core and an enemy spike on our pieces has no spike of ours beside it
+            # (spike_need) and no cheap relink round it exists (relink_first), the spike's price is kept too: the line
+            # being laid is held by that spike (a conveyor has 20 HP, a spike deals 12 to each of its 8 neighbours every
+            # 4 rounds: docs/florent-docs.md 1119, 1169) and the passive 10 Ti every 4 rounds (943) is all the income,
+            # so a conveyor of 3-4 Ti laid each time it comes in keeps the stock under the spike's 20 x scale (1388)
+            # for ever. Server v139 vs Clankers (6 games lost on titanium_collected, scratchpad agC/m spend2.py):
+            # 0-2 harvesters linked r150-r1000, our stock 15-56 Ti all game, conveyors 275-784 Ti and mines 96-281 Ti
+            # spent r300-r1000 while 20-33 of their spikes stood on our half; on Merch / Clankers puppets act_spike had
+            # its site and waited on titanium in 1,522 builder rounds, median 24-35 Ti short (agent agD debug, 678dcd5)
+            if self.earning() or self.unseal:
+                keep = self.reserve(ct, r)
+            else:
+                keep = ct.get_spike_cost() if self.spike_need and not self.relink_first(ct, r) else 0
             if ct.get_global_resources() < ct.get_conveyor_cost() + keep:
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
