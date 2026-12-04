@@ -551,9 +551,14 @@ def seals(mem, path, o):
     ec = mem.enemy_core_guess()
     env, bk, bt, core = mem.env, mem.bk, mem.bt, mem.core
     nore = nti = seen = unk = 0
+    om = getattr(mem, "_seals_ours", None)        # tile -> on our side, per (core, enemy core guess): geometry only
+    if om is None or om[0] != (core, ec):
+        om = mem._seals_ours = ((core, ec), [ec is None or mem.core_d2(v, core) <= mem.core_d2(v, ec)
+                                              for v in range(len(env))])
+    om = om[1]
     for v in range(len(env)):
         e = env[v]
-        ours = ec is None or mem.core_d2(v, core) <= mem.core_d2(v, ec)
+        ours = om[v]
         if e == E_UNK:
             unk += ours
             continue
