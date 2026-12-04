@@ -181,6 +181,15 @@ class Core:
         # harvester again beside a receiver (its first stack goes out the round it is built, R-HAR-02; destroy is free
         # and takes its scale share off, R-DES-01). Pulsers = how many builders may do it now.
         keep = 0 if self.island else (260 if r < 900 else 40)
+        if not self.island and r < 900:
+            # before r900 on a map the enemy reaches, the stock left is the answer to a sentinel on our core at today's
+            # prices: a counter-sentinel and a spike beside it (defense.act_turret) and one healer spawned on the ring
+            # (spawn_want: builder + 150). A pulse turns a harvester price into one stack (10) and buys the same per Ti
+            # from r900 on, so the stock above that is all it may take earlier. Server v138 TF lofoten B: 9,250 to
+            # 1,680 collected at r462 and 2,164 Ti in hand; 17 pulses r463-472 (~110 each) left 247 (keep 260), TF's
+            # sentinel (21,21) shot our core from r497 with 150-170 Ti in hand, our spike beside it came at r522 with
+            # 41 Ti, the core died at r543.
+            keep = max(keep, ct.get_sentinel_cost() + ct.get_spike_cost() + ct.get_builder_bot_cost() + 150)
         hc = ct.get_harvester_cost()
         pulse = 0
         if r >= 120 and ti >= keep + hc + 60:

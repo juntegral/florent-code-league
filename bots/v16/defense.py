@@ -855,7 +855,12 @@ class DefenseMixin:
         if m.core is None:
             return False
         cost = ct.get_mine_cost()
-        if ct.get_global_resources() < cost + max(0 if early else 300, self.reserve(ct, r)):
+        keep = 0 if early else 300
+        if not early and not self.race():
+            # the stock the core keeps from pulsing (core.py "pulse": a counter-sentinel, a spike and one healer at
+            # today's prices) is not laid as mines either, or the stock pulsing no longer takes goes here instead
+            keep = max(keep, ct.get_sentinel_cost() + ct.get_spike_cost() + ct.get_builder_bot_cost() + 150)
+        if ct.get_global_resources() < cost + max(keep, self.reserve(ct, r)):
             return False
         if early:
             cap = 3 if r < 60 else 6
