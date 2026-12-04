@@ -40,11 +40,17 @@ class DefenseMixin:
         # Nor while the core loses 12+ a round (the core's need >= 5: dead within ~40 rounds): then heals buy the time
         # (local fano B v75 r105-141: Ti 160-260, the one builder near went for the sentinel, reached a hit at r136,
         # no healer joined, the core died in 36 rounds).
-        hurt_now = ct.get_global_resources() >= ct.get_spike_cost() + 10 and need < 5
+        # With the titanium for two spikes and heals besides, two builders still go even while the core drops 12+ a
+        # round, the others heal: server v121 vs The Flotte Experience tjorn B r120-195, 320-350 Ti in hand, four
+        # builders by the core healed 155 times, one spike, 3-5 sentinels killed the core in 70 rounds.
+        ti = ct.get_global_resources()
+        rich = ti >= 2 * ct.get_spike_cost() + 40
+        hurt_now = ti >= ct.get_spike_cost() + 10 and (need < 5 or rich)
+        kcap = 3 if need < 5 else 2
         dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
         for i, (k, rr) in (m.eturret.items() if hurt_now else ()):
             if k in (K_SENT, K_GUN) and r - rr <= 5 and m.man(here, i) <= 8 and self.hits_core(i, k) \
-                    and sum(1 for c in dcl if m.cheb(c, i) <= 1) < 3 and self.ban.get(("kill", i), -1) <= r:
+                    and sum(1 for c in dcl if m.cheb(c, i) <= 1) < kcap and self.ban.get(("kill", i), -1) <= r:
                 if am_healer:
                     self.djob = None
                 return False
