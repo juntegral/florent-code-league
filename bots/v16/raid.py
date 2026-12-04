@@ -35,6 +35,7 @@ RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF
 # our successive siege sentinels were <= 60 rounds (next 86); the first one came a median 36, p90 90 rounds after entry
 SIEGE_KEEP = 60       # rounds a builder keeps the role after its last siege sentinel
 SIEGE_LOOK = 100      # rounds of siege work a builder gets per SIEGE period without a sentinel of its own
+FIRE_NEED = 3         # the core's heal need from which siege work pauses (core_fire)
 
 
 class RaidMixin:
@@ -413,7 +414,7 @@ class RaidMixin:
         defence, core heals). Server v130/v133 top-5: with the role for every even builder for the rest of the game, 7
         losses had SIEGE on and 0 siege sentinels; even builders acted in 2.2% of their rounds against 7.9% for odd
         ones (Fable aland A, 9 of them died, lost on tiebreak by 140 Ti; scratchpad agC/siege3.py)."""
-        if self.phase != SIEGE or self.idx is None or self.idx % 2 != 0 or self.raider():
+        if self.phase != SIEGE or self.idx is None or self.idx % 2 != 0 or self.raider() or self.core_fire():
             return False
         ct = self._ct
         r = ct.get_current_round()
@@ -509,8 +510,24 @@ class RaidMixin:
 
     def siege_member(self):
         """Builders on enemy-side duty (the defence reads this: they answer only threats on our core): the siege
-        builders and the raider."""
+        builders and the raider. The siege builders drop out while our core is under fire (siege_role, core_fire)."""
         return self.siege_role() or self.raider()
+
+    def core_fire(self):
+        """Our core is under fire (the core's heal need, core.py, at FIRE_NEED or more: hit at 4+ a round, or a sentinel
+        on a core line that has hit it). Siege work stops (no Ti on siege sentinels or their heals) and the siege
+        builders count as home builders for the core heals and the defence (s_healcore, s_defend). Server v136 TF
+        tjorn A: TF sentinels shot our core from r150; our siege builder at (19,8) built and healed two siege
+        sentinels by the enemy core (r155 Ti 83 -> 24, r176 73 -> 13), 0 core heals, the core died at r190. TF puppet
+        samso A (seeds 1, 2): two siege builders paused at r195, 39 core heals r190-245 against 17, the core's low 168
+        against 36. The raider keeps its raid: pulled home too, it lost the r47 raid there and one of two games."""
+        f = self.heal_need >= FIRE_NEED
+        if f != getattr(self, "_fire", False):
+            self._fire = f
+            if self.raider() or (self.phase == SIEGE and self.idx is not None and self.idx % 2 == 0):
+                self.mark(self._ct, "SIEGE.fire" if f else "SIEGE.fire_end", "need=%d" % self.heal_need,
+                          "ti=%d" % self._ct.get_global_resources())
+        return f
 
     def siege_tiles(self, ec):
         """Tiles on a line into the enemy core within a sentinel's reach (5 straight, 4 diagonal: R-TUR-02), with the
