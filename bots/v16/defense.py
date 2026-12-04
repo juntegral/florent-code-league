@@ -116,6 +116,11 @@ class DefenseMixin:
             base += ct.get_spike_cost()
         return base
 
+    def inlet(self, i):
+        """i is one of the 8 tiles orthogonally beside our 2x2 core (a line ending there feeds the core)."""
+        m = self.mem
+        return m.core is not None and any(m.man(i, c) == 1 for c in m.core_tiles(m.core))
+
     def near_core(self, i, rad):
         m = self.mem
         return m.core is not None and m.core_cheb(i, m.core) <= rad
@@ -171,7 +176,12 @@ class DefenseMixin:
         for i, (k, rr) in m.ebuild.items():
             if r - rr > 30:
                 continue
-            if i in m.net or (i in m.ore and self.near_core(i, 8)) or self.near_core(i, 1):
+            if self.inlet(i):
+                # an enemy building on one of our 8 core inlets takes that inlet's 10 Ti a round: server v124 vs
+                # AlphaDuck aland A, barriers on 7 of 8 inlets by r150 ((2,3),(2,4),(3,2),(4,2),(3,5),(4,5),(5,4)), 880
+                # collected at r160 and 880 at r1000 (84 conveyors built in the dead rounds, scratchpad r124mid)
+                add(i, "wall", 60)
+            elif i in m.net or (i in m.ore and self.near_core(i, 8)) or self.near_core(i, 1):
                 add(i, "wall", 25)
         for i in m.ebot:
             if self.near_core(i, 2):
@@ -199,8 +209,8 @@ class DefenseMixin:
         here = self.me(ct)
         tl = self.threat_list(r)
         self.alarm = max([u for u, t, kind in tl] or [0])
-        self.spike_need = any(kind == "spike" and u >= 45 and not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN
-                                                                     for j in m.nb8(t)) for u, t, kind in tl)
+        self.spike_need = any((kind == "spike" and u >= 45 or kind == "wall" and u >= 60) and
+                              not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(t)) for u, t, kind in tl)
         if not tl:
             if self.djob is not None and self.djob["k"] == "def":
                 self.djob = None
@@ -316,13 +326,19 @@ class DefenseMixin:
         for s in m.nb8(t):
             if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s) or m.env[s] in (E_TI, E_VOLT):
                 continue
+            if self.inlet(s):
+                continue                      # our own spike would close the inlet it is there to open
             stands = self.stand_tiles(s)
             if not stands:
                 continue
             dist = min(m.man(here, v) for v in stands)
-            if bsc is None or dist < bsc:
-                best, bsc, bstand = s, dist, stands
-        if best is None or bsc > 12:
+            # one spike hits all 8 tiles round it (R-SPK-03): the tile touching most enemy buildings first (AlphaDuck's
+            # inlet barriers stand in pairs on a core side: a core corner tile reaches two sides' inlets)
+            hits = sum(1 for j in m.nb8(s) if m.bt[j] == T_ENEMY and m.bk[j] not in (K_NONE, K_CORE))
+            sc = (-hits, dist)
+            if bsc is None or sc < bsc:
+                best, bsc, bstand = s, sc, stands
+        if best is None or bsc[1] > 12:
             return False
         if here in bstand:
             q = m.pos(best)
