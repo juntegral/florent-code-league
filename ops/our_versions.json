@@ -42,7 +42,7 @@
  "17": "bots/v15 SHIP3D+chain.ring (main_ship3d_ring.py)",
  "18": "bots/v15 SHIP3D+chain.path=risk (main_ship3d_risk.py)",
  "19": "bots/v15 SHIP3D+MARK base, HEAD e24130f (arg9 base window)",
- "20": "bots/v15 SHIP3D+line.hold=chain C1n (main_ship3d_holdn.py) — ACTIVE from 2026-11-25 11:57 UTC (verdict-arg9)",
+ "20": "bots/v15 SHIP3D+line.hold=chain C1n (main_ship3d_holdn.py) \u2014 ACTIVE from 2026-11-25 11:57 UTC (verdict-arg9)",
  "21": "bots/v15 SHIP3D+chain.ring fixed (main_ship3d_ring.py, 14772d1+)",
  "22": "bots/v15 SHIP3D+strike.depart=fold installed-vs-installed (main_ship3d_fold.py)",
  "23": "bots/v15 BASE20+chain.ring fixed (main_ship3d_ring20.py, HEAD 3d8719f code)",
@@ -63,7 +63,7 @@
  "38": "bots/v15 V38 + volt.retry + volt.keep + line.live_volt V39 (main_v39.py, hash 4935a67908496c25, code 201ddef); champion from 2026-11-29T14:37:14Z",
  "39": "bots/v15 V39 + ring.cover_band 4 + defense.bank 100 + defense.heal_free + defense.rush_free V43 (main_v43.py, hash d16f68a1f033a761, code b39ca53); champion from 2026-11-29T15:19:19Z",
  "40": "bots/v15 V43 + ring.cover_near V44 (main_v44.py, hash 27e8ef641708e232, code e77da15); champion from 2026-11-29T15:36:27Z",
- "41": "bots/v15 V44 + econ.lambda (λ gate, relink first, threat reserve, Voltium just in time) V48 (main_v48.py, hash a88328ba57b262b6, code cad9820); champion from 2026-11-29T16:59:08Z",
+ "41": "bots/v15 V44 + econ.lambda (\u03bb gate, relink first, threat reserve, Voltium just in time) V48 (main_v48.py, hash a88328ba57b262b6, code cad9820); champion from 2026-11-29T16:59:08Z",
  "42": "bots/v15 V48 + strike.finish + siege + turret.face_multi + turret.rotate_cover V50 (main_v50.py, hash=fe61b6da365e515f); champion from 2026-11-29T17:26:41Z",
  "43": "bots/v15 V50 + volt.first on, lam.volt off V54 (main_v54.py, hash 93cf43de8902db78, code 6f65457); champion from 2026-11-29T18:10:11Z",
  "44": "bots/v15 V54 + rewatch + lau.snatch + push.busy + race.pit_explore V59 (main_v59.py); champion from 2026-11-29T18:49:31Z",
@@ -248,7 +248,7 @@
   "entry": "V75+MAPCFG (senja A TF trigger mines T2; sognefjord A v99F seat set)",
   "hash": "a7af46d6c8af198e",
   "uploaded": "2026-12-01T16:07:19Z",
-  "note": "docs/build-v100-senja-a-tf-2026-12-01.md v100b; docs/build-v103-siege-rollout-2026-12-01.md §5"
+  "note": "docs/build-v100-senja-a-tf-2026-12-01.md v100b; docs/build-v103-siege-rollout-2026-12-01.md \u00a75"
  },
  "81": {
   "version": 81,
@@ -712,5 +712,11 @@
   "uploaded": "2026-12-04T17:40Z",
   "note": "v146 + H7 siege reserve (55f8af0), H10 ammo keep, H11 starved unseal, ring walls (e97c419-5dfac3b), inlet sealing fix P1/P2/P1b/P3 (04a96e0), H9 Voltium need (2ce9612, 0d76e60), reinforcement raiders (9bf9868); local v75 62: 33-29 vs X4 31-31, 0 TB 0 TLE; ACTIVE from upload",
   "server_top5b": "12/35 (TF B 5, Fable B 1, Merch A 1, Coreflood B 1, jazz A 4)"
+ },
+ "148": {
+  "commit": "09b48d5",
+  "name": "v16-bundle148",
+  "uploaded": "2026-12-04T18:08Z",
+  "note": "v147 + raider walk-distance spots/leave role (4ad440a), late raider idx 5, no siege/trap on own ring, claim slot heartbeat, spawn cap 8 (fb04c7f), H12 wallsite (622973a), H10xH9 net-of-reserve + keep lapse on killing shot/no turret (2245fea), no trap mine on ore + linked Voltium count (5637695), one reinforcement in flight + no spawn in enemy turret reach (09b48d5); local v75 62: 32-30, 0 TB 0 TLE; ACTIVE from upload"
  }
 }
