@@ -343,6 +343,12 @@ class DefenseMixin:
             if first and (u < 100 or kind == "turret" and not self.heal_need) and \
                     not (kind == "spike" and self.spike_holds(t)):
                 continue
+            # ... and a cut line with a cheap chain round the danger is relinked before an enemy spike or wall that
+            # holds a line (econ.relink_first: the chain costs at most the two spikes a healed enemy spike needs).
+            # Not before enemy builders or turrets: local v75 gen_mx_20x20 A (first version, every threat under 100
+            # skipped): a sentinel and a gunner went up by our core from r75, core 500 -> 0 at r384 (won r577 before)
+            if kind in ("spike", "wall") and u < 100 and self.relink_first(ct, r):
+                continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game

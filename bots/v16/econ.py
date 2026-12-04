@@ -121,6 +121,12 @@ class EconMixin:
             # (the spike answer's price: without it 121-65 against 134-52 on the local 186).
             if kind == "c" and m.spike_danger(i) and not self.fix_pays(i, d):
                 continue                      # a rebuild there carries nothing before the spike takes it (fix_pays)
+            if kind == "h" and not self.linked(i) and not self.earning():
+                # a lost harvester whose line no longer reaches the core: with no income its price (20 x scale) buys
+                # nothing until a chain stands; pick_ore takes the ore tile again with a chain round the danger.
+                # mt137_hallands_A (relink_first's note): (5,9) rebuilt at r75 under a line cut by spike (4,5), Ti 40
+                # -> 10, and the relink of (13,5) round the spikes then waited for titanium until (4,1) closed it
+                continue
             if kind == "h" and m.fire_line(i):
                 # a harvester (30 HP) on an enemy sentinel's line dies to two shots (18 each): server v122 vs TF tjorn
                 # A, harvester (9,16) built 78 times under the sentinel at (14,16) (157 shots), lost 2,140 to 2,490
@@ -366,6 +372,16 @@ class EconMixin:
                 return self.chase_hint(ct, r)
             self.job = job
         o = job["o"]
+        if not job["h"] and not job.get("re") and not job.get("rp") and self.relink_first(ct, r):
+            # a new ore picked while a line still fed the core: once that line is cut, pick again (pick_ore weighs the
+            # standing harvester's relink against new ore). mt137_hallands_A (relink_first's note): ore (9,9) picked at
+            # r58, our line cut r66, the builder waited beside (9,9) for a harvester's price (Ti 10-15, no income) to
+            # the 60-round drop at r92 while (9,5)'s relink round the spikes was open
+            job["rp"] = True
+            alt = self.pick_ore(ct, r)
+            if alt is not None and alt.get("re"):
+                self.job = job = alt
+                o = job["o"]
         p = m.pos(o)
         if job.get("re") and self.linked(o):
             # a relink whose harvester reaches the core again (a gap put back, or our memory of the line was stale):
@@ -478,6 +494,13 @@ class EconMixin:
                 job["path"] = None
                 self.mark(ct, "ECON.relink", m.xy(o))
                 return (o, J_ORE)
+            if not self.linked(o):
+                # no chain found (plan_chain gives [] when no path round the danger exists): not linked, so the ore
+                # waits like an orphan with no chain in reach (pick_ore, 30 rounds); it was marked linked before
+                self.ban[("ore", o)] = r + 30
+                self.mark(ct, "ECON.nopath", m.xy(o))
+                self.job = None
+                return (o, J_ORE)
             self.mark(ct, "ECON.linked", m.xy(o))
             self.job = None
             return (o, J_ORE)
@@ -584,6 +607,53 @@ class EconMixin:
                 return True
         return False
 
+    def relink_first(self, ct, r):
+        """No Ti harvester of ours feeds the core, and a standing one that nobody relinks has a chain round every known
+        danger (nav.chain_field skips enemy spike reach) whose conveyors cost at most two spikes: then a cut line is
+        brought back by that chain before an enemy spike that does not shoot our core is answered (s_defend).
+        Price: the two side spikes a healed enemy spike needs (one spike deals 3 a round, one healer gives 4: act_spike,
+        docs/florent-docs.md 1708, 1430) against L conveyors (3 Ti base, same scale: docs/florent-docs.md 1169, 1388);
+        the chain pays 2.5 Ti a round per harvester from its last conveyor on (10 every 4 rounds, 1219), the duel
+        nothing until the spike is dead. Server v137 vs Merch hallands A (puppet mt137_hallands_A reproduces it): spikes
+        (4,3)/(4,5) cut our only line at r58-65 and the row-1 way round, (6,1)-(3,1) into inlet (3,1), stood free of
+        their reach until a barrier took (3,1) at r90; all four builders went to the spikes (side spikes (5,6), (5,4),
+        (5,3) lost or pruned, debug marks r57-r110), no relink was tried, 190 Ti collected in 1000 rounds."""
+        m = self.mem
+        ck = getattr(self, "_rf", None)
+        if ck is not None and ck[0] == r:
+            return ck[1]
+        res = False
+        if m.core is not None and not self.earning():
+            claimed = set()
+            for (x, y, j) in self.board.claims(r, 3, self.slot):
+                if j == J_ORE and m.inb(x, y):
+                    claimed.add(m.idx(x, y))
+            mine = self.job["o"] if (self.job is not None and self.job["k"] == "ore") else None
+            orph = [h for h in m.harv if m.env[h] == E_TI and m.bk[h] == K_HARV and m.bt[h] == T_OWN and
+                    (h == mine or h not in claimed) and self.ban.get(("ore", h), -1) <= r and
+                    not m.spike_danger(h) and not self.linked(h)]
+            if orph:
+                field = nav.chain_field(m, 40, self.danger)
+                cap = 2 * ct.get_spike_cost()
+                cc = max(1, ct.get_conveyor_cost())
+                wf = None
+                for h in orph:
+                    L, start = nav.ore_cost(m, field, h)
+                    if start is None or L >= nav.INF or L * cc > cap:
+                        continue
+                    # this builder must reach every tile of the chain without entering a spike's reach (go() avoids
+                    # it): a chain beyond the spikes is no reason to leave them. Local cl136_dovre_A (first version of
+                    # this rule): relinks of (1,5)/(5,1) at L=2 behind the spikes (5,3)/(3,5) from the east side, both
+                    # builders stood at (5,5)/(7,5) for 40+ rounds with 39-89 Ti, the side spike (5,4) of the old order
+                    # (built r100) never came, 0 harvesters linked r100-r880
+                    if wf is None:
+                        wf = nav.walk_dist_field(m, self.me(ct), 3000, self.danger)
+                    if all(t in wf or any(v in wf for v, _ in m.nb4(t)) for t, _ in nav.chain_path(m, field, start)):
+                        res = True
+                        break
+        self._rf = (r, res)
+        return res
+
     def drop(self, ct, r, why):
         j = self.job
         if j is not None and j["k"] == "ore":
@@ -621,8 +691,14 @@ class EconMixin:
         # opponents; vs TF median 92 rounds to relink, far (6+ tiles) harvesters linked 23-63% of the time, TF's
         # 99-100% (scratchpad tfan/why.py, latency.py).
         orphans = []
-        for o, r0 in getattr(self, "unl", {}).items():
-            if r - r0 >= 10 and m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
+        # with no harvester feeding the core every unlinked one is an orphan at once, not after 10 rounds in
+        # track_orphans (that wait leaves a chain in progress to its own builder; that ore is claimed and skipped
+        # anyway): see relink_first. mt137_hallands_A r79: (9,5) cut at r66, not yet in the 5-round list, the relink
+        # went to (13,5) at L=14 instead of (9,5) at about 9, and the spike (4,1) closed it at r107
+        earn = self.earning()
+        wait = 10 if earn else 0
+        for o, r0 in (getattr(self, "unl", {}) if earn else {h: r for h in m.harv}).items():
+            if r - r0 >= wait and m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
                     self.ban.get(("ore", o), -1) <= r and not m.spike_danger(o) and not self.linked(o):
                 orphans.append(o)
         for o in m.ore:
