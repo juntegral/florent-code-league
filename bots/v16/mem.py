@@ -8,7 +8,7 @@ from fcode import EntityType, Position
 import symm
 import tmpl
 from const import (CD, D8, E_UNK, E_WALL, E_VOID, ENV_CODE, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
-                   KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS)
+                   KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS, DIR8, K_SENT, K_GUN)
 
 
 assert (symm.E_UNK, symm.E_WALL, symm.E_TI, symm.E_VOLT) == (E_UNK, E_WALL, 3, 4)
@@ -33,6 +33,7 @@ class Mem:
         self.harv = set()                 # own harvester tiles ever seen / built
         self.broken = {}                  # tile -> ('c', dir) | ('h', 0): own piece seen missing, round
         self.eturret = {}                 # enemy turret tile -> (kind, round last seen)
+        self.efacing = {}                 # enemy sentinel / gunner tile -> facing (D8 index)
         self.ebuild = {}                  # enemy non-turret building tile -> (kind, round)  (barriers, conveyors, harv)
         self.core = None                  # own core top-left (x, y)
         self.ecore = None                 # enemy core top-left when seen
@@ -189,6 +190,14 @@ class Mem:
                             bdir[i] = c + 1
                 except Exception:
                     pass
+            elif t == T_ENEMY and (k == K_SENT or k == K_GUN):
+                try:
+                    d = ct.get_direction(b)
+                    for c in range(8):
+                        if DIR8[c] == d:
+                            self.efacing[i] = c
+                except Exception:
+                    pass
         self.bid = bid
         # hidden enemy mines stay marked until a seen building stands there or a probe finds the tile free
         for i in list(self.emine):
@@ -259,6 +268,24 @@ class Mem:
             return False
         k = self.bk[i]
         return k == K_NONE or (k == K_MINE and self.bt[i] == T_OWN)
+
+    def fire_line(self, i):
+        """Tile on the line of a known enemy sentinel (5 straight / 4 diagonal along its facing, not blocked by walls
+        or buildings, cannot turn: docs/florent-docs.md 1092, R-TUR-02, R-SEN-03) or gunner (3 / 2, first target)."""
+        for j, (k, _) in self.eturret.items():
+            if k != K_SENT and k != K_GUN:
+                continue
+            c = self.efacing.get(j)
+            if c is None:
+                continue
+            dx, dy = D8[c]
+            reach = (4 if dx and dy else 5) if k == K_SENT else (2 if dx and dy else 3)
+            jx, jy = j % self.W, j // self.W
+            ix, iy = i % self.W, i // self.W
+            for n in range(1, reach + 1):
+                if jx + dx * n == ix and jy + dy * n == iy:
+                    return True
+        return False
 
     def spike_danger(self, i):
         """Tile within Chebyshev 1 of a known enemy spike."""

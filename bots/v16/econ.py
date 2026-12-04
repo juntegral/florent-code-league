@@ -101,6 +101,10 @@ class EconMixin:
         for i, (kind, d) in cands.items():
             if m.spike_danger(i):
                 continue                      # kill the enemy spike first, then rebuild (user F1 #3)
+            if kind == "h" and m.fire_line(i):
+                # a harvester (30 HP) on an enemy sentinel's line dies to two shots (18 each): server v122 vs TF tjorn
+                # A, harvester (9,16) built 78 times under the sentinel at (14,16) (157 shots), lost 2,140 to 2,490
+                continue
             if i in m.vis and m.bk[i] != K_NONE and not (m.bk[i] in (K_MINE, K_SPIKE, K_BAR) and m.bt[i] == T_OWN):
                 if m.bt[i] == T_OWN and ((kind == "c" and m.bk[i] == K_CONV) or (kind == "h" and m.bk[i] == K_HARV)):
                     m.broken.pop(i, None)
@@ -284,7 +288,7 @@ class EconMixin:
         if not job["h"]:
             if m.bk[o] == K_HARV and m.bt[o] == T_OWN:
                 job["h"] = True
-            elif m.bk[o] != K_NONE or m.spike_danger(o) or (o in m.ebot):
+            elif m.bk[o] != K_NONE or m.spike_danger(o) or m.fire_line(o) or (o in m.ebot):
                 self.drop(ct, r, "taken")
                 return False
             elif r - job["t0"] > 60:
@@ -436,7 +440,7 @@ class EconMixin:
         for o in m.ore:
             if m.bk[o] != K_NONE or o in claimed or self.ban.get(("ore", o), -1) > r:
                 continue
-            if m.spike_danger(o):
+            if m.spike_danger(o) or m.fire_line(o):
                 continue
             if m.env[o] == E_VOLT and self.race():
                 continue                      # race map: Voltium only buys ammo, the harvester only raises the scale
