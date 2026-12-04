@@ -26,6 +26,7 @@ class Mem:
         self.bt = bytearray(N)
         self.bdir = bytearray(N)          # conveyor/splitter facing as card index + 1 (0 = none / not cardinal)
         self.bid = {}                     # tile -> entity id of buildings seen this turn
+        self.full = {}                    # inlet tile -> round its line was last seen full (see_full)
         self.ebot = {}                    # tile -> id of enemy builder seen this turn
         self.obot = set()                 # tiles of own builders seen this turn (others)
         self.vis = []                     # tiles in vision this turn
@@ -199,6 +200,8 @@ class Mem:
                 except Exception:
                     pass
         self.bid = bid
+        if r % 3 == 0:
+            self.see_full(ct, r)
         # hidden enemy mines stay marked until a seen building stands there or a probe finds the tile free
         for i in list(self.emine):
             if bk[i] == K_NONE:
@@ -376,8 +379,42 @@ class Mem:
                 if i is not None and i not in seen:
                     seen.add(i)
                     load[i] = load.get(i, 0) + 1
+        for i, rr in self.full.items():
+            if self.round - rr <= 150:
+                load[i] = max(load.get(i, 0), 4)
         self._load, self._inlet, self._load_r = load, inlet, self.round
         return load, inlet
+
+    def see_full(self, ct, r):
+        """Lines seen carrying a stack on (nearly) every tile are full: one line takes one stack a round, four
+        harvesters fill it (R-HAR-02), more add nothing. Each builder's memory holds only the harvesters and conveyors
+        it has seen, so loads() undercounts lines others built: local inari v75 (b1d767c) r162, ~30 harvesters, 16
+        counted, chains planned onto an inlet whose load read 'none' ended at loads 13/6/5/5/4/4/2 at r500 (26
+        harvesters' worth of 40; v75 75,310 to our 62,140). Server v124 vs Clankers inari: loads 9/8/6/4/4/4/2/1, 38
+        harvesters, 67.5 a round to their 70 with 26 (scratchpad entload.py). Four or more of a line's tiles in sight,
+        85%+ of them holding a stack: full (loads() reads 4+ for 150 rounds); under 60%: not."""
+        if self.core is None:
+            return
+        load, inlet = self.loads()
+        seen = {}
+        for t, b in self.bid.items():
+            i = inlet.get(t)
+            if i is None or self.bk[t] != K_CONV or self.bt[t] != T_OWN:
+                continue
+            try:
+                full = ct.get_stored_resource(b) is not None
+            except Exception:
+                continue
+            a = seen.setdefault(i, [0, 0])
+            a[0] += 1
+            a[1] += 1 if full else 0
+        for i, (n, f) in seen.items():
+            if n < 4:
+                continue
+            if f >= 0.85 * n:
+                self.full[i] = r
+            elif f < 0.6 * n:
+                self.full.pop(i, None)
 
     def own_assets(self):
         """Tiles of own harvesters and conveyors that are believed standing, plus the core."""
