@@ -712,10 +712,34 @@ class DefenseMixin:
         # is open again (puppet mt137_hallands_A, base 063c3aa: Ti 0-99 r90-r750, under the harvester price + 30, no hit)
         seal = t in self.unstarve
         keep = 0 if seal else self.reserve(ct, r, spike=True)
+        hit_pick = False
         if nspk == 0 and ct.get_global_resources() >= ct.get_spike_cost() + keep:
-            res = self.spike_beside(ct, t, "DEF.spike_by_wall")
-            if res:
-                return res
+            # spike or hits, by price: builder hits cost 1 Ti per HP (BUILDER_BOT_ATTACK_DAMAGE 2 for
+            # BUILDER_BOT_ATTACK_COST 2) on one wall, and lose to any healer (4 a round); one spike of ours hits every
+            # enemy building and builder in its 8 tiles for 12 every 4 rounds (docs/florent-docs.md 1121, 1708). The
+            # spike goes up when the HP of the enemy walls one site touches is at least its price, or when no hit can
+            # land (no stand, or tended); else the hits below take the wall for less. Server v152 vs the top five:
+            # 105 enemy barriers by our core (Chebyshev 5) stood 17,091 barrier-rounds, 74 killed with 609 hits;
+            # Merch hallands B 9 barriers by our core 7,829 rounds, 0 hits, 130 Ti collected all game (scratchpad
+            # ebar.py). On a sealed core (no inlet route open: mem.inlet_routes 0) an inlet tile is a site too: no line
+            # can use it while the walls stand, and the corner pocket a seal leaves is often the only free side.
+            whp, nw = self.wall_site_hp(ct, t)
+            stands = self.stand_tiles(t)
+            ring = self.near_core(t, 1)
+            tended = self.turret_healed(ct, r, t) if ring else any(m.man(i, t) == 1 for i in m.ebot)
+            if whp >= ct.get_spike_cost() or not stands or tended:
+                self._wnote = ("walls=%d" % nw, "hp=%d" % whp, "price=%d" % ct.get_spike_cost(),
+                               "stands=%d" % len(stands), "tended=%d" % int(tended))
+                res = self.spike_beside(ct, t, "DEF.wallspike",
+                                        inlet_ok=seal and m.inlet_routes() == 0)
+                self._wnote = ()
+                if res:
+                    return res
+            else:
+                hit_pick = True
+            if hit_pick and self.ban.get(("wallhit", t), -1) <= r:
+                self.ban[("wallhit", t)] = r + 20
+                self.mark(ct, "DEF.wallhit", m.xy(t), "walls=%d" % nw, "hp=%d" % whp, "price=%d" % ct.get_spike_cost())
         # a sealing wall whose every stand is in an enemy spike's reach is answered by our spike beside it only
         # (mem.safe_stand 1); its price is kept from the economy meanwhile (econ: reserve while sealed)
         # ... and with no spike site either, the wall is let go for a while (self.far: the pick bans it 30 rounds) so the
@@ -735,7 +759,8 @@ class DefenseMixin:
         if tended and ring:
             self.far = True                   # healed: hits lose to heals (2 against 4 a round); the spike above is the answer
             return False
-        if tended or ct.get_global_resources() < (2 if seal else ct.get_harvester_cost() + 30):
+        # hits picked over the spike as cheaper (above) need only their own price: the stock already held the spike's
+        if tended or ct.get_global_resources() < (2 if seal or hit_pick else ct.get_harvester_cost() + 30):
             return False
         if self.adjacent(here, t):
             if ring:
@@ -787,7 +812,36 @@ class DefenseMixin:
             return pk[0]
         return None
 
-    def spike_beside(self, ct, t, tag, own=False, healers=()):
+    WALL_HP = {K_BAR: GC.BARRIER_MAX_HP, K_HARV: GC.HARVESTER_MAX_HP, K_CONV: GC.CONVEYOR_MAX_HP,
+               K_SPLIT: GC.SPLITTER_MAX_HP, K_SPIKE: GC.SPIKE_MAX_HP, K_SENT: GC.SENTINEL_MAX_HP,
+               K_GUN: GC.GUNNER_MAX_HP, K_LAU: GC.LAUNCHER_MAX_HP}
+
+    def wall_site_hp(self, ct, t):
+        """(HP, count) of the enemy buildings one spike tile beside t touches, the best such tile: what builder hits
+        would pay (1 Ti per HP) for the walls that one spike takes. HP read when in sight, else the kind's max HP."""
+        m = self.mem
+        best = (0, 0)
+        for s in m.nb8(t):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT):
+                continue
+            hp = n = 0
+            for j in m.nb8(s):
+                if m.bt[j] != T_ENEMY or m.bk[j] not in self.WALL_HP:
+                    continue
+                h = self.WALL_HP[m.bk[j]]
+                bid = m.bid.get(j)
+                if bid is not None and j in m.vis:
+                    try:
+                        h = ct.get_hp(bid)
+                    except Exception:
+                        pass
+                hp += h
+                n += 1
+            if (hp, n) > best:
+                best = (hp, n)
+        return best
+
+    def spike_beside(self, ct, t, tag, own=False, healers=(), inlet_ok=False):
         """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a
         line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there.
         own: also on a tile holding our own conveyor / launcher / barrier / splitter, destroyed first (destroy is free,
@@ -817,7 +871,7 @@ class DefenseMixin:
             # last choice, not none: a sentinel beside the core often has inlets as its only free neighbours. Server
             # v141 TF hallands A r265-293: sentinel (2,0) on core (1,1), its free neighbours (1,0)/(3,1) both inlets,
             # Ti over the spike price in 28 of 28 rounds, no spike, core 382 -> 0 (one inlet closed, destroy is free)
-            inl = self.inlet(s)
+            inl = self.inlet(s) and not inlet_ok
             if inl and not own:
                 continue
             stands = self.stand_tiles(s)
@@ -857,7 +911,7 @@ class DefenseMixin:
             if ct.can_build_spike(q):
                 ct.build_spike(q)
                 self.mark(ct, tag, m.xy(best), "vs", m.xy(t), "healers=%d/%d" % (
-                    sum(1 for j in healers if m.cheb(j, best) <= 1), len(healers)))
+                    sum(1 for j in healers if m.cheb(j, best) <= 1), len(healers)), *getattr(self, "_wnote", ()))
                 log.dot(ct, q, (255, 0, 0))
                 return (t, J_DEF)
             return False
