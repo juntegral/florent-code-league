@@ -84,7 +84,9 @@ class EconMixin:
 
     def busy_chain(self):
         j = self.job
-        return j is not None and j["k"] == "ore" and j.get("h")
+        # a chain laid out from the core before its harvester (s_econ, job "out") is as busy as one laid home after it:
+        # left half done it is conveyors that feed nothing
+        return j is not None and j["k"] == "ore" and (j.get("h") or bool(j.get("out") and j.get("path")))
 
     # ================================================================ 5 repair
     def s_repair(self, ct, r):
@@ -403,6 +405,38 @@ class EconMixin:
                 self.drop(ct, r, "slow")
                 return False
             else:
+                # chain first, harvester last: the conveyors are laid from the receiver end (core or a line with room)
+                # out to the ore, and the harvester goes up beside the last one, linked from its first stack. A harvester
+                # gives its 10 Ti only to an adjacent building that takes it (docs/florent-docs.md 1215-1219), so one
+                # standing before its chain earns nothing while its 20 Ti x scale and its +5% on every later price are
+                # already paid (1219, 1388); and the builder walks the chain once (out, ending at the ore, next to the
+                # next ore) instead of out empty and back laying it. Server top-5 v139/v140 vs Clankers / Merch / TF /
+                # Fable, 56 games r0-r200 (scratchpad agE/econ/hl.py): our harvesters waited a median 12 rounds (mean
+                # 21) from placement to their first link, theirs 0 (mean 6.5, 79% within 4 rounds); we placed more by
+                # r100 (4.2 to 3.9) and had fewer linked at r150 (2.4 to 3.1); linked share of life 0.67 to 0.83.
+                # A conveyor takes a move and a build (2 rounds each, both orders), so the line feeds the core at
+                # walk(here -> first end) + 2L either way: the builder starts at the nearer end, chosen once per job.
+                # Out from a far-out builder walked it back to the core first (local aland A vs v75: (6,14) picked
+                # from (4,10) at r25, first conveyor at the core r29).
+                if job.get("out") is None:
+                    if job.get("path") is None:
+                        self.plan_chain(job)
+                    pth = job["path"]
+                    job["out"] = not pth or m.man(here, pth[-1][0]) <= m.man(here, o)
+                    # ... but an ore an enemy builder can reach (one tile a round from its core) before our chain is
+                    # done is taken first: a harvester holds the tile (docs/florent-docs.md 1227), a chain does not.
+                    # Local Clankers puppet cl139_tjorn_B: (13,16), L=5, enemy core 10 away, chain out from r4, their
+                    # harvester on it at r14; 0 Ti collected by r200 (harvester first: 1,020).
+                    ec = m.enemy_core_guess()
+                    if job["out"] and pth and ec is not None and \
+                            m.core_cheb(o, ec) <= m.man(here, pth[-1][0]) + 2 * len(pth):
+                        job["out"] = False
+                    if not job["out"]:
+                        job["path"] = None        # planned again once the harvester stands, as before
+                if job["out"]:
+                    res = self.lay_chain(ct, r, job, o, here, out=True)
+                    if res is not None:
+                        return res
                 # stand off ore: a builder waiting on a free ore tile blocks the harvester another builder wants there.
                 # Local inari B CUTT r60-120: two builders stood on (37,2) and (37,3), each on the other's ore, neither
                 # could build, until both dropped at the 60-round limit (3,700 Ti in stock by r150).
@@ -429,13 +463,21 @@ class EconMixin:
                     self.drop(ct, r, "unreachable")
                 return (o, J_ORE)
         # ---- chain
+        return self.lay_chain(ct, r, job, o, here)
+
+    def lay_chain(self, ct, r, job, o, here, out=False):
+        """One step of the chain of ore job `job` (ore tile o). out=False: from the harvester toward the core
+        (relinks, and a first chain whose harvester stands). out=True: from the receiver end out to the ore, before
+        the harvester (s_econ); returns None once every conveyor stands, so the caller builds the harvester."""
+        m = self.mem
         if job.get("path") is None:
             self.plan_chain(job)
         path = job["path"]
+        end = -1 if out else 0                # the end of the plan built next
         while path:
-            t, d = path[0]
+            t, d = path[end]
             if m.bk[t] == K_CONV and m.bt[t] == T_OWN and m.bdir[t] == d + 1:
-                path.pop(0)
+                path.pop(end)
                 continue
             break
         # the plan crossed tiles not yet seen (nav.chain_ok takes them as open); once one shows as wall or ore, plan
@@ -493,6 +535,13 @@ class EconMixin:
                         self.mark(ct, "ECON.full", m.xy(rcv), load.get(i, 0))
                         return (o, J_ORE)
         if not path:
+            if out:
+                if job.get("nochain"):
+                    self.ban[("ore", o)] = r + 30   # no chain round the danger: no harvester to stand unlinked
+                    self.mark(ct, "ECON.nopath", m.xy(o))
+                    self.job = None
+                    return (o, J_ORE)
+                return None
             if not self.linked(o) and job.get("verify", 0) < 3:
                 job["verify"] = job.get("verify", 0) + 1
                 job["path"] = None
@@ -508,7 +557,7 @@ class EconMixin:
             self.mark(ct, "ECON.linked", m.xy(o))
             self.job = None
             return (o, J_ORE)
-        t, d = path[0]
+        t, d = path[end]
         if m.spike_danger(t):
             job["path"] = None
             return (o, J_ORE)
@@ -543,7 +592,9 @@ class EconMixin:
             if ct.can_build_conveyor(q, CARD[d]):
                 ct.build_conveyor(q, CARD[d])
                 m.net[t] = d
-                path.pop(0)
+                path.pop(end)
+                if out:
+                    job["t0"] = r                 # progress: the 60-round limit counts from the last conveyor
                 return (o, J_ORE)
             return (o, J_ORE)
         # stand on the next tile of the chain when we can (we walk home while building)
@@ -700,6 +751,7 @@ class EconMixin:
         L, start = nav.ore_cost(m, field, job["o"])
         if start is None or L >= nav.INF:
             job["path"] = []
+            job["nochain"] = L >= nav.INF
             return
         job["path"] = nav.chain_path(m, field, start)
 
