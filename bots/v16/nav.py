@@ -109,18 +109,14 @@ def _walk(mem, start, goals, avoid, limit, danger):
     sx0, sy0 = start % W, start // W
     occ = mem.obot | set(mem.ebot)
     n = 0
+    nb4 = mem.nb4
     while dq:
         u = dq.popleft()
         n += 1
         if n > limit:
             return None
-        ux, uy = u % W, u // W
         du = dist[u]
-        for d, dx, dy in mem.cd4:
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                continue
-            v = vy * W + vx
+        for v, d in nb4(u):
             if v in dist:
                 continue
             isgoal = v in goals
@@ -134,7 +130,7 @@ def _walk(mem, start, goals, avoid, limit, danger):
                 continue
             if danger is not None and v in danger and not isgoal:
                 continue
-            if v in occ and abs(vx - sx0) + abs(vy - sy0) <= 2:
+            if v in occ and abs(v % W - sx0) + abs(v // W - sy0) <= 2:
                 continue
             dist[v] = du + 1
             first[v] = d if u == start else first[u]
