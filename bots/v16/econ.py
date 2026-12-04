@@ -99,8 +99,18 @@ class EconMixin:
             return False
         best, bd = None, 99
         for i, (kind, d) in cands.items():
-            if m.spike_danger(i):
-                continue                      # kill the enemy spike first, then rebuild (user F1 #3)
+            if m.spike_danger(i) and (kind == "h" or self.siege_member() or not self.stand_tiles(i) or
+                                      (m.bk[i] == K_SPIKE and m.bt[i] == T_OWN) or
+                                      ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r)):
+                continue                      # kill the enemy spike first, then rebuild the harvester (user F1 #3)
+            # a line tile under an enemy spike: put the conveyor back (3 Ti) from a stand out of the spike's reach. The
+            # spike takes it in 2 shots (20 HP, 12 per 4 rounds) while the line it closes carries 2.5 Ti a round per
+            # harvester. Server v133 top-5: the top teams set spikes beside our core's inlets and lines (Merch hallands
+            # A (4,2)(4,0) on core (1,1): 0 Ti collected r200-r1000; Clankers aland B (28,23) by core (27,27) from r73:
+            # 4-5 harvesters cut, 0 Ti r200-r800); s_repair skipped every such tile (scratchpad chainend.py, gapwhy.py).
+            # Not the raider or the siege builders (local b208 A TOPR: the raider came home to put (6,4) back 6 times
+            # r41-r95 instead of spiking their harvesters, core won r268 -> core lost r136), and not below the reserve
+            # (the spike answer's price: without it 121-65 against 134-52 on the local 186).
             if kind == "h" and m.fire_line(i):
                 # a harvester (30 HP) on an enemy sentinel's line dies to two shots (18 each): server v122 vs TF tjorn
                 # A, harvester (9,16) built 78 times under the sentinel at (14,16) (157 shots), lost 2,140 to 2,490
@@ -123,7 +133,7 @@ class EconMixin:
         p = m.pos(i)
         if self.adjacent(here, i):
             # our own mine, spike or barrier on the lost line tile: free to destroy (R-DES-01), the line comes first
-            # (repair only runs here once no enemy spike reaches the tile, spike_danger above)
+            # (not our spike on a tile an enemy spike reaches: that one answers it, the filter above)
             if m.bk[i] in (K_MINE, K_SPIKE, K_BAR) and m.bt[i] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
                 if m.bk[i] != K_MINE:
