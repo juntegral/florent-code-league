@@ -968,10 +968,26 @@ class EconMixin:
         # ore left by plan_chain because every route to it closes a free inlet (ban "seal") comes only after the rest
         sealed = {o for o in cands if self.ban.get(("seal", o), -1) > r}
         b0, bxo = None, 0.0
+        # ECON.nopay (H11', experiments/2026-12-04-ideas/batch9.md): a new Ti line is started only if what it collects
+        # by r1000 pays its price better than the same Ti spent on pulses. G = 2.5 a round (10 per 4) from the first
+        # stack (walk + L + 4 rounds) x 0.9 (9% of the sites never delivered, batch9 3-1). C = harvester + L conveyors
+        # at today's prices + the scale they add (5% + 1% L) on what is built after: on pulse maps (race, or the core
+        # asks for pulses) one harvester price a round to r1000 (Bf = 20 x rounds left, a model). A pulse turns one
+        # harvester price into one stack (10): skip when G < C x 10 / hc. Only removes candidates, never reorders.
+        hc = ct.get_harvester_cost()
+        cc = ct.get_conveyor_cost()
+        bf = 20.0 * (1000 - r) if (self.race() or self.pulse_need) else 0.0
         for o in cands:
             L = ccost[o]
             if L >= nav.INF:
                 continue
+            if m.env[o] == E_TI:
+                g = 2.5 * (1000 - r - (m.man(here, o) + L + 4)) * 0.9
+                c = hc + cc * L + (0.05 + 0.01 * L) * bf
+                if g * hc < c * 10:
+                    self.ban[("ore", o)] = r + 50
+                    self.mark(ct, "ECON.nopay", m.xy(o), "L=%d" % L, "G=%d" % g, "C=%d" % c, "hc=%d" % hc)
+                    continue
             # Titanium first: until 3 Ti harvesters stand, Voltium (ammo only, usually mid-map) gets no bonus. Server
             # 2026-12-03 (scratchpad knife/first_hv.txt, voltguard.txt): v16's first harvester was Voltium in 6/6
             # fano and 5/6 tjorn games (r5-r7), spiked within 15 rounds in 83% / 60%, first Ti harvester r44 on fano;
