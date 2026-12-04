@@ -434,6 +434,24 @@ class DefenseMixin:
                     add(i, "turret", 100)
                 elif self.near_assets(i, assets, 3):
                     add(i, "turret", 60)
+        # an enemy spike whose 8 tiles touch one of our core's inlets (or the core) shuts every line that would come in
+        # there, so it ranks with a sealed inlet's wall (90) and passes the "own job first" filters of s_defend
+        # (self.inspk: tile -> urgency it had before). Server v150-v153 vs top 5 (experiments/2026-12-04-ideas
+        # batch4.md): 210 such spikes in losses, our side spike on 53% (median 31 rounds after), 154 unanswered for 30
+        # rounds with Ti, a builder within 3 tiles and a safe side tile mostly there; in wins 32 of 35 (median 11).
+        # Not while a line of ours comes in on an inlet out of every enemy spike's 8 tiles: titanium still flows.
+        self.inspk = {}
+        if m.core is not None:
+            core = set(m.core_tiles(m.core))
+            spk = [j for j, (k, _) in m.eturret.items() if k == K_SPIKE]
+            fed = any(self.inlet(j) and m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_SPLIT) and
+                      not any(m.cheb(j, s) <= 1 for s in spk) for c in core for j, _ in m.nb4(c))
+            if not fed:
+                for i in spk:
+                    if i in out and out[i][1] == "spike" and out[i][0] < 90 and \
+                            any(j in core or self.inlet(j) for j in m.nb8(i)):
+                        self.inspk[i] = out[i][0]
+                        add(i, "spike", 90)
         # our core sealed: every inlet behind enemy buildings (mem.inlet_routes 0, mem.unseal_tiles). No line
         # can feed the core until one goes, so these rank above the opening ore walk (s_defend: first) and a relink.
         # Server v137 Fable lofoten A: barriers on 6 of 8 inlets r46-r81 (the other two in the map corner behind
@@ -469,7 +487,14 @@ class DefenseMixin:
                 add(i, "wall", 60)
             elif i in m.net or (i in m.ore and self.near_core(i, 8)) or self.near_core(i, 1):
                 add(i, "wall", 25)
-        for i in m.ebot:
+        # an enemy builder seen placing spikes (mem.see_spikers) within 4 of our pieces, lines or lost line tiles: 55,
+        # 60 from its second spike. Server v153 Coreflood hallands: three such builders placed 87 spikes that killed
+        # 336 of our pieces, 12 damage taken in all; one stood still 74 of 230 rounds beside our lines while our 5 home
+        # builders never went to it (35 only one tile from a standing piece; experiments/2026-12-04-ideas batch1 H1).
+        # Below a sentinel site on our core (60, listed first for the same builder) and a turret on the core (100).
+        self.spk_t = {}
+        lost = list(m.broken) if m.spiker else ()
+        for i, uid in m.ebot.items():
             if self.near_core(i, 2):
                 add(i, "bot", 55)
             elif self.near_assets(i, assets, 1):
@@ -481,6 +506,16 @@ class DefenseMixin:
             # at its birth in 2. It stood on its build stand a median 1 round: the answer has to come on the walk in.
             if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.sent_sites(i):
                 add(i, "site", 60)
+                continue
+            # only while it stands (2+ rounds on one tile, where it builds from): a walking one was chased tile by tile
+            # and the chaser left its line (local fano A vs v75 seed 1, H1 first cut 7ad48d1: builder 889640730 took
+            # spiker (9,6) over its fresh spike (8,6) at r29 and followed it r35-r49 instead of going back to its ore
+            # at r38 as the base did; won r135 in the base, core lost r483; dovre B W -> L alike)
+            e = m.spiker.get(uid)
+            if e is not None and r - e[3] >= 2 and \
+                    (self.near_assets(i, assets, 4) or any(m.cheb(i, b) <= 4 for b in lost)):
+                add(i, "bot", 60 if e[0] >= 2 else 55)
+                self.spk_t[i] = e
         for kind, t, d in self.threats(r):
             if t in out:
                 continue
@@ -499,7 +534,7 @@ class DefenseMixin:
         # equal scores in s_defend go to the first listed: turrets / spikes, then walls, then bots (the order the
         # sources are read above), and within one kind the seat-frame order (mem.set_frame), not the order the engine
         # listed the pieces in (absolute)
-        rank = {"spike": 0, "turret": 0, "wall": 1, "site": 2, "bot": 2}
+        rank = {"spike": 0, "turret": 0, "wall": 1, "site": 2, "bot": 3}      # a site before a spiker (both 60)
         return sorted(((u, t, kind) for t, (u, kind) in out.items()), key=lambda x: (rank[x[2]], m.ck(x[1])))
 
     CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1, "site": 1}
@@ -567,9 +602,16 @@ class DefenseMixin:
             if getattr(self, "_nd", (None, 0))[0] is not j:
                 self._nd = (j, r)
             near_done = r - self._nd[1] <= 2
+        self.inwhy = {}
         for u, t, kind in tl:
-            if near_done and u < 100:
+            # an inlet spike (threat_list: self.inspk) passes the "own job first" filters below like a threat at 100;
+            # inwhy: the filter that held it off before (its old urgency), for the DEF.inletspike mark
+            u0 = self.inspk.get(t)
+            hot = u >= 100 or u0 is not None
+            if near_done and not hot:
                 continue
+            if u0 is not None and near_done:
+                self.inwhy[t] = "near_done"
             dd = m.man(here, t)
             if dd > (30 if u >= 100 else 22 if u >= 50 else 12):
                 continue
@@ -580,7 +622,7 @@ class DefenseMixin:
             # target the round after picking it and took it again the round after that (local lofoten A CUTT r101-139:
             # (4,1) <-> (5,7) every round, no side spike; the spike lived 290 rounds 2 tiles from our core; server
             # v119 Clankers aland/dovre/fano: spikes 2 tiles from our core lived 600-900 rounds)
-            free = kind in ("spike", "turret") and dd <= 22 and (t == cur or (
+            free = (kind in ("spike", "turret") or t in self.spk_t) and dd <= 22 and (t == cur or (
                 not any(m.cheb(c, t) <= 2 for c in dclaims) and self.nearest_free(r, t, dd)))
             if self.busy_chain() and u < 50 and dd > 6 and not free:
                 continue
@@ -597,9 +639,13 @@ class DefenseMixin:
             # the unarmed sentinel (7,6) at r11 and stood at (5,5)/(5,6) to r22 while the guard hit it; the spike (2,9)
             # took the unlinked harvester, 0 Ti collected to r80. Server v137 TF fano A: the same sentinel r9, first
             # shot r23, 10 Ti collected all game, core killed r136.
-            if first and (u < 100 or kind == "turret" and not self.heal_need) and \
-                    not (kind == "spike" and self.spike_holds(t)) and t not in self.unstarve:
+            # ... nor past a spiker within 5 steps (threat_list): it is the one that kills the line being built
+            if first and (not hot or kind == "turret" and not self.heal_need) and \
+                    not (kind == "spike" and self.spike_holds(t)) and t not in self.unstarve and \
+                    not (dd <= 5 and t in self.spk_t):
                 continue
+            if u0 is not None and first and not self.spike_holds(t) and t not in self.inwhy:
+                self.inwhy[t] = "first"
             # ... except an enemy spike on a harvester of ours on our half (spike_holds 2) within 5 steps: the builder is
             # at home then, not on enemy-side duty, and goes back to it once the side spike stands (act_spike gives it up
             # while ours is whole). Local v16 (af13246) vs TF puppet tf140 lofoten A: the raider stood at (5,25) with
@@ -608,7 +654,7 @@ class DefenseMixin:
             # ... and an enemy builder walking up to a sentinel site of our core within 5 steps (sent_sites): local aland
             # A vs v75 r420-424, the one builder by our core (a raid reinforcement 2-4 tiles from the enemy builder)
             # walked off to the raid, the four sentinels went up at r424-435 and killed the core at r449
-            if self.siege_member() and (u < 100 or dd > 8) and \
+            if self.siege_member() and (not hot or dd > 8) and \
                     not (kind == "spike" and dd <= 5 and self.spike_holds(t) >= 2) and not (kind == "site" and dd <= 5):
                 continue
             # roles: the guard answers every threat; the others only threats on the core or within 5 tiles (dev game
@@ -616,7 +662,10 @@ class DefenseMixin:
             # nobody answers and they are the nearest free builder to
             if not self.guard() and u < 55 and dd > 5 and not free:
                 continue
-            cap = 5 if u >= 100 else 3 if t in self.unstarve else self.CAP.get(kind, 2)
+            if u0 is not None and t not in self.inwhy:
+                self.inwhy[t] = "siege" if self.siege_member() else "role" if (
+                    not self.guard() and u0 < 55 and dd > 5 and not free) else "rank"
+            cap = 5 if u >= 100 else 3 if t in self.unstarve else 2 if t in self.spk_t else self.CAP.get(kind, 2)
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
                 continue
             sc = u - dd + (15 if t == cur else 0)
@@ -662,6 +711,9 @@ class DefenseMixin:
                 self.dfail.pop(t, None)
                 if n > 0:
                     self.mark(ct, "DEF.pick", bk, m.xy(t), "score=%d" % sc)
+                if t in self.inspk and (t != cur or n > 0):
+                    self.mark(ct, "DEF.inletspike", m.xy(t), "pick=1", "was=%d" % self.inspk[t],
+                              "held=%s" % self.inwhy.get(t, "-"))
                 return res
             if self.far:
                 self.ban[("far", t)] = r + 30
@@ -712,10 +764,37 @@ class DefenseMixin:
         # is open again (puppet mt137_hallands_A, base 063c3aa: Ti 0-99 r90-r750, under the harvester price + 30, no hit)
         seal = t in self.unstarve
         keep = 0 if seal else self.reserve(ct, r, spike=True)
+        if not seal and self.wall_round(ct, r, t, nspk):
+            self.far = True                   # the pick sets it aside 30 rounds; the orphan reroute lays the way round
+            return False
+        hit_pick = False
         if nspk == 0 and ct.get_global_resources() >= ct.get_spike_cost() + keep:
-            res = self.spike_beside(ct, t, "DEF.spike_by_wall")
-            if res:
-                return res
+            # spike or hits, by price: builder hits cost 1 Ti per HP (BUILDER_BOT_ATTACK_DAMAGE 2 for
+            # BUILDER_BOT_ATTACK_COST 2) on one wall, and lose to any healer (4 a round); one spike of ours hits every
+            # enemy building and builder in its 8 tiles for 12 every 4 rounds (docs/florent-docs.md 1121, 1708). The
+            # spike goes up when the HP of the enemy walls one site touches is at least its price, or when no hit can
+            # land (no stand, or tended); else the hits below take the wall for less. Server v152 vs the top five:
+            # 105 enemy barriers by our core (Chebyshev 5) stood 17,091 barrier-rounds, 74 killed with 609 hits;
+            # Merch hallands B 9 barriers by our core 7,829 rounds, 0 hits, 130 Ti collected all game (scratchpad
+            # ebar.py). On a sealed core (no inlet route open: mem.inlet_routes 0) an inlet tile is a site too: no line
+            # can use it while the walls stand, and the corner pocket a seal leaves is often the only free side.
+            whp, nw = self.wall_site_hp(ct, t)
+            stands = self.stand_tiles(t)
+            ring = self.near_core(t, 1)
+            tended = self.turret_healed(ct, r, t) if ring else any(m.man(i, t) == 1 for i in m.ebot)
+            if whp >= ct.get_spike_cost() or not stands or tended:
+                self._wnote = ("walls=%d" % nw, "hp=%d" % whp, "price=%d" % ct.get_spike_cost(),
+                               "stands=%d" % len(stands), "tended=%d" % int(tended))
+                res = self.spike_beside(ct, t, "DEF.wallspike",
+                                        inlet_ok=seal and m.inlet_routes() == 0, hop=("wall", self.wall_rate(t, seal)))
+                self._wnote = ()
+                if res:
+                    return res
+            else:
+                hit_pick = True
+            if hit_pick and self.ban.get(("wallhit", t), -1) <= r:
+                self.ban[("wallhit", t)] = r + 20
+                self.mark(ct, "DEF.wallhit", m.xy(t), "walls=%d" % nw, "hp=%d" % whp, "price=%d" % ct.get_spike_cost())
         # a sealing wall whose every stand is in an enemy spike's reach is answered by our spike beside it only
         # (mem.safe_stand 1); its price is kept from the economy meanwhile (econ: reserve while sealed)
         # ... and with no spike site either, the wall is let go for a while (self.far: the pick bans it 30 rounds) so the
@@ -735,7 +814,8 @@ class DefenseMixin:
         if tended and ring:
             self.far = True                   # healed: hits lose to heals (2 against 4 a round); the spike above is the answer
             return False
-        if tended or ct.get_global_resources() < (2 if seal else ct.get_harvester_cost() + 30):
+        # hits picked over the spike as cheaper (above) need only their own price: the stock already held the spike's
+        if tended or ct.get_global_resources() < (2 if seal or hit_pick else ct.get_harvester_cost() + 30):
             return False
         if self.adjacent(here, t):
             if ring:
@@ -751,7 +831,7 @@ class DefenseMixin:
             # beside it (act_bot). Local v16 vs the ring-barrier probe (lofoten A): (1,3)'s one stand (1,4) and (0,3)'s
             # outer stand (0,4) held by parked probe builders, two of our builders walked (0,6)-(1,7) r75-r144.
             free = {v for v in stands if v not in m.ebot}
-            if free and self.go(ct, free):
+            if free and self.def_go(ct, free, "wall", self.wall_rate(t, seal), 2):
                 return (t, J_DEF)
             blk = [v for v in stands if v in m.ebot]
             if blk:
@@ -760,7 +840,8 @@ class DefenseMixin:
                     return res
             self.far = True
             return False
-        if self.go(ct, stands):
+        hp = self.WALL_HP.get(m.bk[t], GC.BARRIER_MAX_HP)
+        if self.def_go(ct, stands, "wall", self.wall_rate(t, seal), hp):
             return (t, J_DEF)
         return False
 
@@ -787,7 +868,127 @@ class DefenseMixin:
             return pk[0]
         return None
 
-    def spike_beside(self, ct, t, tag, own=False, healers=()):
+    WALL_HP = {K_BAR: GC.BARRIER_MAX_HP, K_HARV: GC.HARVESTER_MAX_HP, K_CONV: GC.CONVEYOR_MAX_HP,
+               K_SPLIT: GC.SPLITTER_MAX_HP, K_SPIKE: GC.SPIKE_MAX_HP, K_SENT: GC.SENTINEL_MAX_HP,
+               K_GUN: GC.GUNNER_MAX_HP, K_LAU: GC.LAUNCHER_MAX_HP}
+
+    def def_go(self, ct, goals, kind, lam, keep, **kw):
+        """A defence walk that may ride launchers (hop.route) when the rounds it saves are worth the launcher's price:
+        hop_lam = lam, the Ti a round the threat costs us while unanswered; hop_ti = the stock after the zero-income
+        hold (spare) less keep, the price of the action at the end (act_turret's rule). User 2026-12-04 20:3x: "그정도로
+        급한일 있으면 타도돼 근데 ... 비용 비교해서". Only act_turret hopped in defence before. Mark DEF.hop when a hop
+        starts (job kind, ride / build, eta, the walk's rounds when route gave them, lam)."""
+        m = self.mem
+        hop_ti = max(0, self.spare(ct, m.round) - keep) if lam and lam > 0 else 0
+        h0 = getattr(m, "_hop", None)
+        ok = self.go(ct, goals, hop_ti=hop_ti, hop_lam=lam if hop_ti else None, **kw)
+        h1 = getattr(m, "_hop", None)
+        if ok and h1 is not None and h1 is not h0:
+            res = getattr(m, "_hop_res", None) or {}
+            self.mark(ct, "DEF.hop", kind, res.get("act"), "eta=%d" % res.get("eta", -1), "walk=%d" % res.get("walk", -1),
+                      "lam=%.1f" % lam, "ti=%d" % hop_ti)
+        return ok
+
+    def cut_rate(self, e):
+        """Ti a round enemy spike e keeps from us: the standing Ti harvesters beside it plus those upstream of our belt
+        tiles (standing or lost) beside it, at ledger.RATE each (10 every 4 rounds)."""
+        m = self.mem
+        up = set()
+        for j in m.nb8(e):
+            if m.bt[j] == T_OWN and m.bk[j] == K_HARV and j not in m.broken:
+                up.add(j)
+            elif (m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_SPLIT)) or j in m.broken:
+                up |= ledger._upstream(m, j, T_OWN, lambda h: h not in m.broken)
+        return ledger.RATE * sum(1 for h in up if m.env[h] == E_TI)
+
+    def wall_rate(self, t, seal):
+        """Ti a round enemy wall t keeps from us: on a sealed core every standing Ti harvester of ours (no line reaches the
+        core), else the harvesters upstream of our conveyors pointing into t."""
+        m = self.mem
+        if seal:
+            return ledger.RATE * sum(1 for h in m.harv if m.env[h] == E_TI and m.bk[h] == K_HARV and m.bt[h] == T_OWN)
+        up = set()
+        for v, d in m.nb4(t):
+            if m.bk[v] == K_CONV and m.bt[v] == T_OWN and m.bdir[v] == (d + 2) % 4 + 1:
+                up |= ledger._upstream(m, v, T_OWN, lambda h: h not in m.broken)
+        return ledger.RATE * len(up)
+
+    def wall_site_hp(self, ct, t):
+        """(HP, count) of the enemy buildings one spike tile beside t touches, the best such tile: what builder hits
+        would pay (1 Ti per HP) for the walls that one spike takes. HP read when in sight, else the kind's max HP."""
+        m = self.mem
+        best = (0, 0)
+        for s in m.nb8(t):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT):
+                continue
+            hp = n = 0
+            for j in m.nb8(s):
+                if m.bt[j] != T_ENEMY or m.bk[j] not in self.WALL_HP:
+                    continue
+                h = self.WALL_HP[m.bk[j]]
+                bid = m.bid.get(j)
+                if bid is not None and j in m.vis:
+                    try:
+                        h = ct.get_hp(bid)
+                    except Exception:
+                        pass
+                hp += h
+                n += 1
+            if (hp, n) > best:
+                best = (hp, n)
+        return best
+
+    def wall_round(self, ct, r, t, nspk):
+        """Enemy wall t in front of our line (a conveyor of ours points into it): going round it is cheaper than
+        breaking it. Break: our spike beside it (its price, the wall dead after ceil(HP / 12) strikes 4 rounds apart)
+        or builder hits (1 Ti per HP, 2 HP a round), the cheaper, plus the line's income lost meanwhile. Round: a new
+        belt from beside the feeder to the core ring / a connected belt with t blocked (detour_len: buildable tiles out
+        of enemy spike reach), one conveyor price and one round a tile, plus the income lost over those rounds. Engine
+        numbers: docs/florent-docs.md 1121, 1708 (spike 12 every 4), 1430 (hit 2 for 2 Ti), conveyor price live. The
+        way round is laid by econ's orphan reroute (ECON.reroute) once the harvester has had no path; this only keeps
+        builders and titanium off a wall that costs more to break (user 2026-12-04 19:5x: "부수는 것보다 돌아가는 게
+        싸면 돌아간다"). With our spike beside it already standing, the break is paid and nothing is skipped."""
+        m = self.mem
+        if nspk or self.near_core(t, 1):
+            return False
+        feeders = [v for v, d in m.nb4(t) if m.bk[v] == K_CONV and m.bt[v] == T_OWN and m.bdir[v] == (d + 2) % 4 + 1]
+        if not feeders:
+            return False
+        hp = self.WALL_HP.get(m.bk[t], GC.BARRIER_MAX_HP)
+        bid = m.bid.get(t)
+        if bid is not None and t in m.vis:
+            try:
+                hp = ct.get_hp(bid)
+            except Exception:
+                pass
+        up = set()
+        for v in feeders:
+            up |= ledger._upstream(m, v, T_OWN, lambda h: h not in m.broken)
+        inc = ledger.RATE * len(up)
+        if not inc:
+            return False                      # nothing flows into it: neither is worth a Ti
+        sdmg, srel = GC.SPIKE_DAMAGE, GC.SPIKE_FIRE_COOLDOWN
+        spike = ct.get_spike_cost() + srel * -(-hp // sdmg) * inc
+        hits = hp + (hp / GC.BUILDER_BOT_ATTACK_DAMAGE) * inc
+        brk = min(spike, hits)
+        best = None
+        for v in feeders:
+            alt, _ = self.detour_len(v, t)
+            if alt is not None and (best is None or alt < best):
+                best = alt
+        if best is None:
+            return False
+        n = best + 1
+        rnd = n * ct.get_conveyor_cost() + n * inc
+        if rnd >= brk:
+            return False
+        if self.ban.get(("wallround", t), -1) <= r:
+            self.ban[("wallround", t)] = r + 30
+            self.mark(ct, "ECON.wallround", m.xy(t), "conv=%d" % n, "round=%d" % rnd, "break=%d" % brk,
+                      "harv=%d" % len(up))
+        return True
+
+    def spike_beside(self, ct, t, tag, own=False, healers=(), inlet_ok=False, hop=None):
         """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a
         line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there.
         own: also on a tile holding our own conveyor / launcher / barrier / splitter, destroyed first (destroy is free,
@@ -802,6 +1003,9 @@ class DefenseMixin:
         # r811-818, a tile 5 away by Manhattan stood behind both sentinels' fire lines, our builder walked off to it
         field = self.walk_field(here) if own else None
         cands = {}
+        covs = {}
+        oncore = [i for i, (k, rr) in m.eturret.items() if k in (K_SENT, K_GUN) and m.round - rr <= 5
+                  and self.hits_core(i, k)] if own else []
         for s in m.nb8(t):
             mine = own and m.bt[s] == T_OWN and m.bk[s] in (K_CONV, K_LAU, K_BAR, K_SPLIT)
             # not the tile we stand on (no build there, act_bot alike): stepping off to a stand of it made another
@@ -817,7 +1021,7 @@ class DefenseMixin:
             # last choice, not none: a sentinel beside the core often has inlets as its only free neighbours. Server
             # v141 TF hallands A r265-293: sentinel (2,0) on core (1,1), its free neighbours (1,0)/(3,1) both inlets,
             # Ti over the spike price in 28 of 28 rounds, no spike, core 382 -> 0 (one inlet closed, destroy is free)
-            inl = self.inlet(s)
+            inl = self.inlet(s) and not inlet_ok
             if inl and not own:
                 continue
             stands = self.stand_tiles(s)
@@ -840,8 +1044,16 @@ class DefenseMixin:
             # that also reaches the healer's tile comes before a shorter walk (server d147-d152: 41 of 140 sentinels
             # on our core healed, 336 heals, every healer Chebyshev 1 from its sentinel; experiments/2026-12-04-sentdef)
             hh = sum(1 for j in healers if m.cheb(j, s) <= 1)
-            sc = (0, int(inl), -hh, steps, -hits) if field is not None else (int(mine), int(inl), -hits, steps)
+            # H10 (user 2026-12-04 21:2x): v75 stands its sentinels on our core in waves of 3-8 within 10-20 rounds; in
+            # all 13 core-kill losses of local E48 (HEAD 92827ee) a free tile touched 2-3 of them at the wave's peak,
+            # our spike touched 1 in 12 (experiments/2026-12-04-ideas/batch7.md). One spike strikes all 8 tiles
+            # (docs/florent-docs.md 1092), so a site touching one more turret on our core is worth 4 steps: a live
+            # sentinel puts 9 a round on the core, 36 over 4 rounds, against one more spike's price and scale step.
+            # Only turrets shooting our core count (walls / conveyors do not: the senja B r173 lesson above holds).
+            cov = max(1, sum(1 for j in oncore if m.cheb(j, s) <= 1))
+            sc = (0, int(inl), -hh, steps - 4 * (cov - 1), -hits) if field is not None else (int(mine), int(inl), -hits, steps)
             cands[s] = (sc, stands, steps)
+            covs[s] = cov
             if bsc is None or sc < bsc:
                 best, bsc, bstand = s, sc, stands
         keep = self.keep_pick(("spk", t), m.round, {s: v[0] for s, v in cands.items() if v[2] <= 12})
@@ -857,11 +1069,14 @@ class DefenseMixin:
             if ct.can_build_spike(q):
                 ct.build_spike(q)
                 self.mark(ct, tag, m.xy(best), "vs", m.xy(t), "healers=%d/%d" % (
-                    sum(1 for j in healers if m.cheb(j, best) <= 1), len(healers)))
+                    sum(1 for j in healers if m.cheb(j, best) <= 1), len(healers)), "cov=%d" % covs.get(best, 1),
+                    *getattr(self, "_wnote", ()))
                 log.dot(ct, q, (255, 0, 0))
                 return (t, J_DEF)
             return False
-        if self.go(ct, bstand):
+        if hop is not None and self.def_go(ct, bstand, hop[0], hop[1], ct.get_spike_cost()):
+            return (t, J_DEF)
+        if hop is None and self.go(ct, bstand):
             return (t, J_DEF)
         return False
 
@@ -1032,7 +1247,14 @@ class DefenseMixin:
         # median 25-49 rounds; two or more kill 93-100%, median 9-16 rounds; v16 put a second one 1 time in 38.
         if ours and (len(ours) >= 2 or not healers):
             return self.tend_spike(ct, e, ours[0]) or self.heal_piece(ct, e)
-        afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True)
+        # an enemy spike whose 8 tiles hold one of our core inlets (inlet: every line into that inlet dies, a conveyor
+        # is 2 strikes; docs/florent-docs.md 1125, 1370) with no spike of ours beside it is paid past the zero-income
+        # hold (reserve econ=True), unless a turret hits our core (alarm 100 goes first). v150-v153 server games vs the
+        # top 5 (experiments/2026-12-04-ideas batch3 3): such a spike standing 300+ rounds in 22 of 46 losses, 0 of 38
+        # wins; the hold kept a harvester's price over the spike's while nothing fed the core (batch2 H6)
+        ring = not ours and self.alarm < 100 and any(self.inlet(j) for j in m.nb8(e))
+        hs = self.hold(ct, r) if ring else 0
+        afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True, econ=ring)
         # a stand inside an enemy spike's reach is taken only when no safe one exists, the titanium is there now (the
         # builder builds on arrival and leaves) and it can take two hits (12 each, 40 HP: docs/florent-docs.md 1703).
         # Server v116: 45% of 716 enemy spikes by our pieces got a spike of ours beside them (top teams 81% of 249),
@@ -1101,12 +1323,15 @@ class DefenseMixin:
             if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
             if ct.can_build_spike(p):
+                ti0 = ct.get_global_resources()
                 ct.build_spike(p)
                 self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[1]),
                           "risky=%d" % risky)
+                if ring:
+                    self.mark(ct, "DEF.ringspike", m.xy(best), "vs", m.xy(e), "ti=%d" % ti0, "hold_skipped=%d" % hs)
                 log.dot(ct, p, (255, 0, 255))
             return (e, J_DEF)        # wait for titanium where we stand
-        if self.go(ct, bstand, avoid_danger=not risky):
+        if self.def_go(ct, bstand, "spike", self.cut_rate(e), ct.get_spike_cost(), avoid_danger=not risky):
             return (e, J_DEF)
         return False
 
@@ -1148,6 +1373,30 @@ class DefenseMixin:
             hurt = False
         if not hurt:
             return False       # our spike is whole: work meanwhile, come back when it is hit (a heal is 4 HP, 1 Ti)
+        # the strike race is ours without the heal: our spikes beside e kill it in ceil(he / (12 n)) strikes, the enemy
+        # spikes beside s kill s in ceil(hs / (12 k)); both strike every SPIKE_FIRE_COOLDOWN rounds (12 each,
+        # docs/florent-docs.md 1708). Two strikes ahead (one of slack for the reload timing) the builder leaves to
+        # answer the next spike. Server v152 vs the top five (35 games, experiments/2026-12-04-defloop/tendneed.py):
+        # 5,559 heals on our spikes beside an enemy spike, 1,089 with the race already two strikes ours, while 306 of
+        # 604 enemy spikes that killed our pieces waited 10+ rounds unanswered with a spike's price in hand
+        # (answerwait.py); local v75 aland A r105-r128: two of our four builders healed side spikes 20 rounds while
+        # (8,3) (3 tiles from our core) waited 61 rounds for its answer
+        try:
+            hs = ct.get_hp(bid)
+            he = self.SPK_HP
+            ebid = m.bid.get(e)
+            if ebid is not None and e in m.vis:
+                he = ct.get_hp(ebid)
+            n = sum(1 for q in m.nb8(e) if m.bk[q] == K_SPIKE and m.bt[q] == T_OWN)
+            k = sum(1 for i, (kk, _) in m.eturret.items() if kk == K_SPIKE and m.cheb(i, s) <= 1)
+            if n and k and -(-he // (self.SPK_DMG * n)) + 2 <= -(-hs // (self.SPK_DMG * k)):
+                if self.ban.get(("tendskip", s), -1) <= m.round:
+                    self.ban[("tendskip", s)] = m.round + 10
+                    self.mark(ct, "DEF.tendskip", m.xy(s), "vs", m.xy(e), "hp=%d" % hs, "ehp=%d" % he,
+                              "n=%d" % n, "k=%d" % k)
+                return False
+        except Exception:
+            pass
         if self.spare(ct, m.round) < 1:
             return False       # the zero-income hold (hold): the harvester's price first
         dist = min([m.man(here, v) for v in stand] or [0])
@@ -1329,6 +1578,10 @@ class DefenseMixin:
                 return False
         if ct.get_global_resources() < ct.get_spike_cost():
             return False
+        # a spiker (threat_list) gets the spike once it has held one tile 2 rounds (it builds from there; server v153
+        # Coreflood hallands: one stood 4-13 rounds per spot, 74 of 230 rounds): before that our builder follows it to
+        # a stand and waits, so the spike's 20 Ti and +10% price (docs/florent-docs.md 1334) are not left behind it
+        sp = getattr(self, "spk_t", {}).get(e)
         best_s, bsc, bst = None, None, None
         for s in m.nb8(e):
             if not m.buildable(s) or s in m.ebot or s in m.obot or s == here or self.cuts(s):
@@ -1341,19 +1594,35 @@ class DefenseMixin:
             guard = sum(1 for j in m.nb8(s) if m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_HARV, K_CORE))
             dist = min(m.man(here, v) for v in stands)
             sc = dist - 2 * min(guard, 3)
+            if sp is not None:
+                # for a spiker the tile that also reaches enemy spikes first: one spike hits all 8 tiles round it
+                # (R-SPK-03, spike_beside), so it strikes the builder and the spike it stands by
+                sc = (-sum(1 for j in m.nb8(s) if m.bk[j] == K_SPIKE and m.bt[j] == T_ENEMY), sc)
             if bsc is None or sc < bsc:
                 best_s, bsc, bst = s, sc, stands
         if best_s is None:
             return False
         if here in bst:
+            if sp is not None and r - sp[3] < 2:
+                return (e, J_DEF)
             p = m.pos(best_s)
             if m.bk[best_s] == K_MINE and m.bt[best_s] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
-            if ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True) and ct.can_build_spike(p):
+            # a spiker standing 2+ rounds within 4 of our lines (threat_list) is paid past the zero-income hold
+            # (reserve econ=True): it is what keeps the income at zero. Server v153 Coreflood hallands, the frozen
+            # stretch r200-r900: Ti 10-33 against a spike plus a harvester's price (experiments/2026-12-04-ideas
+            # batch2 H1/H6); the hold kept the answer back while the passive income went to lines the spikes killed
+            hs = self.hold(ct, r) if sp is not None else 0
+            need = ct.get_spike_cost() + self.reserve(ct, r, spike=True, econ=sp is not None)
+            if ct.get_global_resources() >= need and ct.can_build_spike(p):
                 ct.build_spike(p)
-                self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e))
+                self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e), "spiker=%d" % (sp is not None),
+                          "hold_skipped=%d" % hs)
                 log.dot(ct, p, (255, 128, 0))
                 return (e, J_DEF)
+            if sp is not None and self.ban.get(("spkw", e), -1) <= r:
+                self.ban[("spkw", e)] = r + 25
+                self.mark(ct, "DEF.spiker_wait", m.xy(e), "ti=%d" % ct.get_global_resources(), "need=%d" % need)
             return False
         if self.go(ct, bst):
             return (e, J_DEF)

@@ -64,6 +64,20 @@ R_NAME = {R_LEAD: "lead", R_CUT: "cut", R_STUCK: "stuck"}
 REINF_GAP = 6         # rounds between two reinforcement spawns: the request word lives 3 rounds (core reads threats(r, 3))
 #                       and the new raider's claim shows 2 rounds after its birth (R-STORE-03), so it is counted by then
 REINF_TREND = 40      # rounds back the lead is compared with (the slope of the ledger's tiebreak lead)
+# H2 (experiments/2026-12-04-ideas batch1/batch2 H2, user ok 2026-12-04 20:4x): the enemy's Voltium harvesters are
+# its sentinels' only ammo (docs Resources: 10 ammo a shot). All 8 core-kill losses of the v153 burst were sentinel
+# kills after the enemy built Voltium harvesters we never broke, though our builders passed within 3 tiles (Merch
+# hallands: (15,17) r192, (16,16) r205; four sentinels r384-392 fired exactly the 280 ammo those 140 Voltium gave).
+VOLT_DETOUR = 6       # walk the raider adds to its current target to spike a Voltium harvester (batch1 H2 4)
+VOLT_NEAR = 6         # reason c: the raider passes within this many tiles (Chebyshev) of it (batch1 H2 4 c)
+VOLT_LATE = 150       # reason b: the 8 losses' Voltium harvesters stood r11-r206, the sentinels came 50-200 later
+VOLT_LOW_HP = 2 * 12  # the raider stays off it at or below two spike strikes of HP (SPIKE_DAMAGE 12, builder 40)
+VOLT_HOLD = 16        # the raider holds a spike beside a Voltium harvester up to this long while it stands: harvester 30 HP,
+#                       a spike strike 12 every 4 rounds (docs Spike) = 3 strikes, 12 rounds after the first one
+VOLT_BAR_WALK = 8     # rounds the raider tries to put the barrier on / before a broken Voltium harvester (RAID_HOLD)
+# after it (user 2026-12-04 21:0x): each enemy Voltium harvester is spiked once; when it is gone and its tile empty a
+# barrier (3 Ti base, 30 HP, docs Barrier) goes on the Voltium tile, or on the tile in front of it toward their core when
+# the ore tile takes none, to get in the way of a rebuild. A rebuilt one is never gone back to.
 
 
 class RaidMixin:
@@ -211,6 +225,133 @@ class RaidMixin:
                 return True
         return False
 
+    def volt_watch(self, r):
+        """Watch the enemy's Voltium harvesters (my map) for H2: tile -> round last seen standing (vwatch); tiles we
+        spiked one on (vdone: never again, user 2026-12-04 21:0x: going back to re-break a rebuilt one is a loss); a
+        spiked one seen gone with its tile empty starts the barrier (vbar, volt_bar). Also notes once an enemy sentinel
+        or gunner has been seen (vsg, reason a)."""
+        m = self.mem
+        vw = getattr(self, "vwatch", None)
+        if vw is None:
+            vw = self.vwatch = {}
+            self.vdone = set()
+            self.vbar = None
+            self.vsg = None
+        for i, (k, rr) in m.ebuild.items():
+            if k == K_HARV and m.env[i] == E_VOLT and m.bt[i] == T_ENEMY:
+                vw[i] = r
+        for i in list(vw):
+            if i in m.vis and not (m.bt[i] == T_ENEMY and m.bk[i] == K_HARV):
+                del vw[i]
+                self.mark(self._ct, "RAID.volt_gone", m.xy(i), "ours=%d" % (i in self.vdone))
+                if i in self.vdone and m.bk[i] == K_NONE and self.vbar is None:
+                    self.vbar = (i, r)
+        if self.vsg is None:
+            for _j, (k, _rr) in m.eturret.items():
+                if k == K_SENT or k == K_GUN:
+                    self.vsg = r
+                    break
+
+    def volt_bar(self, ct, r, here, ec):
+        """H2 after the spike: a barrier on the broken Voltium harvester's tile, or (when the ore tile takes none:
+        can_build_barrier) on the empty tile beside it nearest the enemy core (their builder comes from there to
+        rebuild). Tried VOLT_BAR_WALK rounds; a tile taken again (rebuilt) is left alone."""
+        m = self.mem
+        h, r0 = self.vbar
+        if r - r0 > VOLT_BAR_WALK or m.bk[h] != K_NONE:
+            self.vbar = None
+            return None
+        front = [v for v, _d in m.nb4(h) if m.bk[v] == K_NONE and m.env[v] in (E_EMPTY, E_TI, E_VOLT)
+                 and v not in m.ebot and v not in m.obot]
+        front.sort(key=lambda v: m.core_d2(v, ec))
+        tiles = [h] + front[:1]
+        price = ct.get_barrier_cost()
+        for t in tiles:
+            if not self.adjacent(here, t):
+                continue
+            if ct.get_global_resources() < price + self.reserve(ct, r):
+                return (t, J_SIEGE)                   # wait a round for the 3 Ti
+            p = m.pos(t)
+            try:
+                if ct.can_build_barrier(p):
+                    ct.build_barrier(p)
+                    self.mark(ct, "RAID.voltbar", m.xy(t), "harv=%d,%d" % m.xy(h), "on=%s" % ("ore" if t == h else "front"),
+                              "cost=%d" % price)
+                    self.vbar = None
+                    return (t, J_SIEGE)
+            except Exception:
+                pass
+        st = set()
+        for t in tiles:
+            st.update(self.stand_tiles(t))
+        if st and self.go(ct, st):
+            return (h, J_SIEGE)
+        self.vbar = None
+        return None
+
+    def volt_pick(self, ct, r, here, best, bd, scored):
+        """H2: the spike spot beside a standing enemy Voltium harvester the raider takes instead of its best spot when
+        the walk to it adds at most VOLT_DETOUR to the walk to the best (walk to it + Manhattan from it to the best -
+        walk to the best; walking is 4-way, nav.walk_dist_field). Only while one of (a) an enemy sentinel or gunner
+        has been seen, (b) the round is past VOLT_LATE, (c) the raider is within VOLT_NEAR of that harvester holds, and
+        none of: we spiked one on that tile before (vdone: once each), the raider is low on HP or boxed in (its walk
+        reaches no tile 2 steps away), our core is under fire (core_fire). Returns (spot, stands, harvester, reason, d)
+        or None."""
+        m = self.mem
+        vw = self.vwatch
+        if not vw or self.core_fire():
+            return None
+        try:
+            if ct.get_hp() <= VOLT_LOW_HP:
+                return None
+        except Exception:
+            pass
+        late = r > VOLT_LATE
+        out = None
+        lone = None
+        for (sc, t, st, via, d) in scored:
+            if via is not None:
+                continue                          # a hop spot: the raider walks to Voltium, it does not jump there
+            # cover (user 2026-12-04 21:0x; server v150 TF hallands: one spike at (16,16) r210 killed all three TF
+            # Voltium harvesters at r219): the standing enemy Voltium harvesters and the Voltium tiles in the spike's
+            # reach (its 8 tiles, R-SPK-03) - it breaks what stands and denies the empty tiles a rebuild would use
+            hs = [j for j in m.nb8(t) if j in vw and j not in self.vdone and m.bt[j] == T_ENEMY and m.bk[j] == K_HARV
+                  and m.env[j] == E_VOLT]
+            if not hs:
+                continue
+            h = hs[0]
+            why = "a" if self.vsg is not None else ("b" if late else ("c" if m.cheb(here, h) <= VOLT_NEAR else None))
+            if why is None:
+                continue
+            if any(m.cheb(j, t) <= 2 for j in m.eturret):
+                continue                          # their spike / turret by it: a fight, left to the raid as it was
+            if best is not None and best != t and d + m.man(t, best) - bd > VOLT_DETOUR:
+                continue
+            nv = sum(1 for j in m.nb8(t) if m.env[j] == E_VOLT)
+            cover = len(hs) + nv
+            if nv <= 1:
+                if lone is None:
+                    lone = h                      # the spike would hit one harvester and deny no other tile
+                continue
+            if out is None or (-cover, d) < (-out[5], out[4]):
+                out = (t, st, h, why, d, cover)
+        if out is None and lone is not None and self.vbar is None:
+            # no spot covers more than that one tile: barriers instead, on the empty Voltium tiles by it (volt_bar)
+            e = None
+            ec = m.enemy_core_guess()
+            for j in m.order(m.ore):
+                if ec is None or m.core_d2(j, ec) >= m.core_d2(j, m.core):
+                    continue                      # their side only: our own Voltium tiles stay free for us
+                if m.env[j] == E_VOLT and m.bk[j] == K_NONE and j not in self.vdone and m.cheb(j, lone) <= VOLT_NEAR \
+                        and m.cheb(here, j) <= VOLT_NEAR and not any(m.cheb(q, j) <= 2 for q in m.eturret):
+                    if e is None or m.man(here, j) < m.man(here, e):
+                        e = j
+            if e is not None:
+                self.vdone.add(e)
+                self.vbar = (e, r)
+                self.mark(ct, "RAID.volt", m.xy(lone), "bar=%d,%d" % m.xy(e), "cover=1")
+        return out
+
     def raid_spot_ok(self, t, ec):
         m = self.mem
         if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
@@ -261,6 +402,13 @@ class RaidMixin:
         if guard is None:
             guard = self.rguard = {}
         gcap = RAID_GUARD_TI * ct.get_spike_cost()
+        # H2: the barrier on / before a Voltium harvester our spike broke comes first (one move, 3 Ti)
+        self.volt_watch(r)
+        if self.vbar is not None:
+            res = self.volt_bar(ct, r, here, ec)
+            if res is not None:
+                self.ract = r
+                return res
         # 0 back to a contested raid spike near us (an enemy spike next to it): its life is the length of the cut
         if rj is None or rj["s"] != "hold":
             for v in rsp:
@@ -300,11 +448,13 @@ class RaidMixin:
                 if guard.get(t, 0) >= gcap:
                     self.mark(ct, "RAID.guard_end", m.xy(t), "healed=%d" % guard[t])
                     rj = self.rj = None
-                elif r - rj["t0"] >= RAID_HOLD and not hurt and not contested:
+                elif r - rj["t0"] >= RAID_HOLD and not hurt and not contested and not (
+                        rj.get("vh") in self.vwatch and r - rj["t0"] < VOLT_HOLD):
                     self.mark(ct, "RAID.leave", m.xy(t), "prey=%d" % self.raid_prey(t))
                     rj = self.rj = None
                 elif self.adjacent(here, t):
-                    if not self.raid_mine(ct, here, keep, {t}):
+                    if not self.raid_deadbar(ct, r, here, ec, keep, {t}, False) and \
+                            not self.raid_mine(ct, here, keep, {t}):
                         self.raid_bar(ct, here, ec, keep, {t})
                     return (t, J_SIEGE)
                 else:
@@ -315,6 +465,10 @@ class RaidMixin:
                     rj = self.rj = None
         # 1b a reinforcement raider walks (hops when the Ti is there) to the side it was sent to first
         if getattr(self, "rtgt", None) is not None and self.reinf_walk(ct, r, here):
+            self.ract = r
+            return (here, J_SIEGE)
+        # 1c a line our raid spike killed at the enemy core's ring: its barrier now (user 2026-12-04 21:0x, "1,3 콜라보")
+        if self.raid_deadbar(ct, r, here, ec, keep, set(), True):
             self.ract = r
             return (here, J_SIEGE)
         # 2 the best spot by enemy harvesters / lines (my own map); none while RAID_LIVE raid spikes stand
@@ -358,6 +512,7 @@ class RaidMixin:
         # RAID.pick, 438 RAID.far, 0 RAID.spike in 1000 rounds; nav.walk to the stands None with and without danger)
         wd, hopf = None, None
         bvia = None
+        sd = {}                                   # walk (or hop) distance to each scored spot (volt_pick)
         for t in m.order(cands):
             if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
                 continue
@@ -387,6 +542,7 @@ class RaidMixin:
             sc = RAID_PT * n - d + min(m.core_cheb(t, ec), 12) - RAID_PT * eb + \
                 (3 if (rj is not None and rj["t"] == t) else 0)
             scored.append((sc, t, st, via))
+            sd[t] = d
             if bsc is None or sc > bsc:
                 second, ssc = best, bsc
                 best, bsc, bst, bvia = t, sc, st, via
@@ -414,11 +570,31 @@ class RaidMixin:
             if best != d0:
                 second = d0
                 rr_note = (d0, k0, kb)
+        # H2: a spot beside an enemy Voltium harvester within VOLT_DETOUR of the way (volt_pick); not while boxed in
+        vnote = None
+        if scored and wd is not None and max(wd.values()) >= 2:
+            vp = self.volt_pick(ct, r, here, best, sd.get(best, 0),
+                                [(x[0], x[1], x[2], x[3], sd[x[1]]) for x in scored])
+            if vp is not None:
+                d_best = best
+                if vp[0] != best:
+                    second = best
+                    best, bst, bvia = vp[0], vp[1], None
+                    bsc = next(x[0] for x in scored if x[1] == best)
+                    rr_note = None
+                vnote = vp + (int(vp[0] != d_best),)
+                if rj is not None and rj["t"] == best:
+                    rj["vh"] = vp[2]
         resv = {t for t in (best, second) if t is not None}   # spike tiles kept free of mines / barriers (R11: -9)
         if best is not None:
             if rj is None or rj["t"] != best:
                 rj = self.rj = {"s": "go", "t": best, "t0": r}
+                if vnote is not None:
+                    rj["vh"] = vnote[2]
                 self.mark(ct, "RAID.pick", m.xy(best), "prey=%d" % self.raid_prey(best), "score=%d" % bsc)
+                if vnote is not None:
+                    self.mark(ct, "RAID.volt", m.xy(vnote[2]), "spot=%d,%d" % m.xy(best), "why=%s" % vnote[3],
+                              "d=%d" % vnote[4], "cover=%d" % vnote[5], "moved=%d" % vnote[6])
                 if rr_note is not None:
                     d0, k0, kb = rr_note
                     self.mark(ct, "RAID.reroute", m.xy(best), "stall=%d" % kb[0], "cut=%d" % kb[1], "over",
@@ -433,6 +609,10 @@ class RaidMixin:
                         rj["s"] = "hold"
                         rj["t0"] = r
                         rsp[best] = [r, r]
+                        if rj.get("vh") is not None:
+                            for j in m.nb8(best):         # H2: spiked once; never gone back to
+                                if m.env[j] == E_VOLT and m.bt[j] == T_ENEMY and m.bk[j] == K_HARV:
+                                    self.vdone.add(j)
                     else:
                         ban[best] = r + 30        # refused (a hidden mine or a bot on it)
                         self.rj = None
@@ -481,7 +661,7 @@ class RaidMixin:
             return False
         # 3 no spot known. R6 (user 2026-12-02 21:0x): with the symmetry confirmed (one candidate), the images of the ore
         # by our core are the enemy's first harvester sites - look there first. Else the ring around the enemy core.
-        if self.raid_mine(ct, here, keep, resv):
+        if self.raid_deadbar(ct, r, here, ec, keep, resv, False) or self.raid_mine(ct, here, keep, resv):
             return (here, J_SIEGE)
         goals = set()
         if len(m.syms) == 1:
@@ -1032,6 +1212,79 @@ class RaidMixin:
                     return True
         return False
 
+    def raid_bar_open(self, here, v):
+        """raid_unbox's test after a barrier on v: one side of here still walkable and free of builders."""
+        m = self.mem
+        occ = m.obot | set(m.ebot)
+        return any(u != v and m.walkable(u) and u not in occ for u, d in m.nb4(here))
+
+    def raid_bar_price(self, ct, r):
+        """A barrier's price: its cost plus its +1% scale tax on what we still spend (wallsite._wl_price)."""
+        return self._wl_price(ct, self.mem, r)
+
+    def raid_deadbar(self, ct, r, here, ec, keep, resv, walk):
+        """Dead-line barrier (user 2026-12-04 21:0x, docs/RULINGS.md "분탕 벽 1·2·3"): an enemy conveyor / splitter our
+        raid spike killed (ledger ecut, a "c" cut still seen empty within ledger.REBUILD rounds, on a tile beside one of
+        our raid spikes) gets a barrier on its empty tile, so the enemy clears BARRIER_MAX_HP (30) with 2-damage hits
+        (15 hits, 30 Ti, one a round) before it can relay there. Merch did this to us (server v153 lofoten: 6 barriers
+        on our core inlets r752-789, our income 0 from r760). Our spike beside it hits every enemy builder that comes
+        to hit it (12 every 4 rounds, docs Spike).
+        Value: the enemy harvesters upstream of the dead piece (ledger._upstream, as ledger.line_values) x RATE x the
+        15 rounds of clearing; price: raid_bar_price. Placed only when value > price, with the spike price and the
+        reserve kept (keep), never on a reserved spike tile and never where the raider would be boxed (raid_bar_open).
+        The dead piece on or next to the enemy core's ring (core_cheb <= 2, every line of theirs ends there) first and
+        walked to at once (walk); others only from where the raider stands."""
+        m = self.mem
+        rsp = getattr(self, "rsp", None)
+        cut = m.lg.ecut
+        if not rsp or not cut:
+            return False
+        bc = ct.get_barrier_cost()
+        if ct.get_global_resources() < bc + keep:
+            return False
+        clear = -(-GameConstants.BARRIER_MAX_HP // HIT_DMG)
+        price = None
+        cands = []
+        for i, c in cut.items():
+            if c[0] != "c" or r - c[2] > ledger.REBUILD or m.bk[i] != K_NONE or not m.buildable(i):
+                continue
+            ring = m.core_cheb(i, ec) <= 2
+            # only a tile we can build on now, or a ring tile we would walk to: the upstream walk (up to 60 tiles,
+            # ledger._upstream) is run for those alone (10 ms a turn)
+            if not (self.adjacent(here, i) or (walk and ring and m.man(here, i) <= RAID_BACK)):
+                continue
+            if i in resv or i in m.ebot or i in m.obot or not any(j in rsp for j in m.nb8(i)):
+                continue
+            up = len(ledger._upstream(m, i, T_ENEMY, lambda j: True))
+            val = ledger.RATE * max(1, up) * clear
+            if price is None:
+                price = self.raid_bar_price(ct, r)
+            if val <= price:
+                continue
+            cands.append((0 if ring else 1, -val, m.core_cheb(i, ec), i, val, up))
+        if not cands:
+            return False
+        cands.sort()
+        for (rk, _nv, _cd, i, val, up) in cands:
+            if not self.adjacent(here, i):
+                continue
+            if not self.raid_bar_open(here, i):
+                continue
+            p = m.pos(i)
+            if ct.can_build_barrier(p):
+                ct.build_barrier(p)
+                self.mark(ct, "RAID.deadbar", m.xy(i), "value=%d" % val, "price=%d" % price, "up=%d" % up,
+                          "ring=%d" % (1 - rk))
+                return True
+        if walk:
+            for (rk, _nv, _cd, i, val, up) in cands:
+                if rk != 0 or m.man(here, i) > RAID_BACK:
+                    continue
+                st = self.stand_tiles(i)
+                if st and self.go(ct, st):
+                    return True
+        return False
+
     def raid_bar(self, ct, here, ec, keep, resv):
         """R18 (C order last, user 2026-12-02 21:0x): only beside the enemy core, a barrier on an empty tile touching it."""
         m = self.mem
@@ -1042,14 +1295,31 @@ class RaidMixin:
                 return False
         except Exception:
             return False
+        cut = m.lg.ecut
+        opts = []
         for v, d in m.nb4(here):
             if m.core_cheb(v, ec) == 1 and v not in resv and m.env[v] == E_EMPTY and m.bk[v] == K_NONE \
-                    and v not in m.ebot and v not in m.obot:
-                p = m.pos(v)
-                if ct.can_build_barrier(p):
-                    ct.build_barrier(p)
+                    and v not in m.ebot and v not in m.obot and self.raid_bar_open(here, v):
+                # inlet (user 2026-12-04 21:0x "분탕 벽 3"): a ring tile their line enters through - an enemy belt
+                # beside it outside the ring, or a dead piece of theirs on it (ledger ecut) - before a plain ring tile
+                up = 0
+                inlet = v in cut
+                for u, dd in m.nb4(v):
+                    if m.core_cheb(u, ec) == 2 and m.bt[u] == T_ENEMY and m.bk[u] in (K_CONV, K_SPLIT):
+                        inlet = True
+                        up = max(up, len(ledger._upstream(m, u, T_ENEMY, lambda j: True)))
+                opts.append((0 if inlet else 1, -up, v, up))
+        opts.sort()
+        for (rk, _nu, v, up) in opts:
+            p = m.pos(v)
+            if ct.can_build_barrier(p):
+                ct.build_barrier(p)
+                if rk == 0:
+                    self.mark(ct, "RAID.inletbar", m.xy(v), "up=%d" % up,
+                              "price=%d" % self.raid_bar_price(ct, ct.get_current_round()))
+                else:
                     self.mark(ct, "RAID.bar", m.xy(v))
-                    return True
+                return True
         return False
 
     def siege_role(self):

@@ -1,0 +1,107 @@
+kind turns mean_us p50 p99 p999 max over10ms over7ms
+builder 3845 4642 2791 18516 31886 85352 377 799
+core 2000 759 718 1168 1477 1751 0 0
+inari_A builder:max=85352,p99=20075,>10ms=204 core:max=1477,p99=1209,>10ms=0
+inari_B builder:max=26671,p99=17984,>10ms=173 core:max=1751,p99=1067,>10ms=0
+Fri Dec  4 20:56:39 2026    prof_inari/inari_A/p_29552.prof
+Fri Dec  4 20:56:57 2026    prof_inari/inari_B/p_29653.prof
+
+         3494605 function calls in 2.496 seconds
+
+   Ordered by: cumulative time
+   List reduced from 256 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      133    0.000    0.000    2.495    0.019 main.py:17(run)
+      133    0.010    0.000    2.494    0.019 builder.py:329(turn)
+      133    0.018    0.000    1.515    0.011 standmine.py:95(s_standmine)
+      131    0.079    0.001    1.268    0.010 standmine.py:63(threat_map)
+    13250    0.121    0.000    0.687    0.000 wallsite.py:75(_wl_value)
+      132    0.001    0.000    0.666    0.005 econ.py:398(s_econ)
+    12472    0.328    0.000    0.413    0.000 ledger.py:117(_upstream)
+      189    0.082    0.000    0.408    0.002 nav.py:278(expose_ctx)
+       94    0.209    0.002    0.404    0.004 nav.py:409(chain_field)
+       29    0.001    0.000    0.391    0.013 econ.py:719(plan_chain)
+       93    0.002    0.000    0.314    0.003 econ.py:491(lay_chain)
+      192    0.253    0.001    0.305    0.002 nav.py:147(walk_dist_field)
+       51    0.003    0.000    0.233    0.005 econ.py:783(pick_ore)
+    47570    0.172    0.000    0.225    0.000 mem.py:85(nb8)
+      131    0.010    0.000    0.216    0.002 defense.py:767(walk_field)
+       34    0.002    0.000    0.155    0.005 nav.py:543(seals)
+       68    0.082    0.001    0.132    0.002 nav.py:492(open_inlets)
+       36    0.034    0.001    0.130    0.004 builder.py:734(s_explore)
+       36    0.000    0.000    0.120    0.003 builder.py:721(s_scout)
+   781928    0.110    0.000    0.110    0.000 {method 'append' of 'list' objects}
+    39450    0.044    0.000    0.105    0.000 nav.py:381(expose_ti)
+      133    0.031    0.000    0.103    0.001 mem.py:314(sense)
+    35649    0.079    0.000    0.098    0.000 mem.py:76(nb4)
+   364446    0.079    0.000    0.080    0.000 {method 'get' of 'dict' objects}
+    37730    0.050    0.000    0.072    0.000 mem.py:236(core_d2)
+   108999    0.042    0.000    0.062    0.000 nav.py:243(chain_ok)
+       12    0.015    0.001    0.057    0.005 econ.py:961(reaim)
+   118049    0.042    0.000    0.053    0.000 {built-in method builtins.min}
+      355    0.031    0.000    0.053    0.000 mem.py:539(loads)
+    10105    0.031    0.000    0.043    0.000 mem.py:501(connected)
+     9942    0.024    0.000    0.043    0.000 mem.py:116(core_cheb)
+   193426    0.041    0.000    0.041    0.000 {method 'pop' of 'list' objects}
+       93    0.001    0.000    0.038    0.000 builder.py:81(go)
+    13608    0.009    0.000    0.037    0.000 {built-in method builtins.sum}
+    24175    0.022    0.000    0.037    0.000 {built-in method builtins.any}
+       93    0.000    0.000    0.035    0.000 nav.py:86(walk)
+       93    0.029    0.000    0.035    0.000 nav.py:103(_walk)
+   194031    0.034    0.000    0.034    0.000 {method 'add' of 'set' objects}
+       48    0.001    0.000    0.033    0.001 mem.py:706(see_full)
+   187721    0.031    0.000    0.031    0.000 {method 'popleft' of 'collections.deque' objects}
+
+
+Fri Dec  4 20:56:39 2026    prof_inari/inari_A/p_29552.prof
+Fri Dec  4 20:56:57 2026    prof_inari/inari_B/p_29653.prof
+
+         3494605 function calls in 2.496 seconds
+
+   Ordered by: internal time
+   List reduced from 256 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    12472    0.328    0.000    0.413    0.000 ledger.py:117(_upstream)
+      192    0.253    0.001    0.305    0.002 nav.py:147(walk_dist_field)
+       94    0.209    0.002    0.404    0.004 nav.py:409(chain_field)
+    47570    0.172    0.000    0.225    0.000 mem.py:85(nb8)
+    13250    0.121    0.000    0.687    0.000 wallsite.py:75(_wl_value)
+   781928    0.110    0.000    0.110    0.000 {method 'append' of 'list' objects}
+       68    0.082    0.001    0.132    0.002 nav.py:492(open_inlets)
+      189    0.082    0.000    0.408    0.002 nav.py:278(expose_ctx)
+   364446    0.079    0.000    0.080    0.000 {method 'get' of 'dict' objects}
+    35649    0.079    0.000    0.098    0.000 mem.py:76(nb4)
+      131    0.079    0.001    1.268    0.010 standmine.py:63(threat_map)
+    37730    0.050    0.000    0.072    0.000 mem.py:236(core_d2)
+    39450    0.044    0.000    0.105    0.000 nav.py:381(expose_ti)
+   108999    0.042    0.000    0.062    0.000 nav.py:243(chain_ok)
+   118049    0.042    0.000    0.053    0.000 {built-in method builtins.min}
+   193426    0.041    0.000    0.041    0.000 {method 'pop' of 'list' objects}
+       36    0.034    0.001    0.130    0.004 builder.py:734(s_explore)
+   194031    0.034    0.000    0.034    0.000 {method 'add' of 'set' objects}
+    10105    0.031    0.000    0.043    0.000 mem.py:501(connected)
+   187721    0.031    0.000    0.031    0.000 {method 'popleft' of 'collections.deque' objects}
+      355    0.031    0.000    0.053    0.000 mem.py:539(loads)
+      133    0.031    0.000    0.103    0.001 mem.py:314(sense)
+       93    0.029    0.000    0.035    0.000 nav.py:103(_walk)
+   101913    0.029    0.000    0.029    0.000 wallsite.py:72(_wl_piece)
+   188804    0.026    0.000    0.026    0.000 {method 'append' of 'collections.deque' objects}
+   174951    0.025    0.000    0.025    0.000 {built-in method builtins.len}
+     9942    0.024    0.000    0.043    0.000 mem.py:116(core_cheb)
+   179070    0.023    0.000    0.023    0.000 {built-in method builtins.abs}
+    24175    0.022    0.000    0.037    0.000 {built-in method builtins.any}
+    28654    0.020    0.000    0.027    0.000 nav.py:377(_shared)
+      133    0.018    0.000    1.515    0.011 standmine.py:95(s_standmine)
+       12    0.015    0.001    0.057    0.005 econ.py:961(reaim)
+    36290    0.012    0.000    0.023    0.000 wallsite.py:96(<genexpr>)
+      116    0.012    0.000    0.014    0.000 {method 'sort' of 'list' objects}
+    38888    0.011    0.000    0.011    0.000 {method 'get_conveyor_cost' of 'builtins.Controller' objects}
+    63189    0.011    0.000    0.011    0.000 standmine.py:89(<genexpr>)
+    63189    0.011    0.000    0.011    0.000 standmine.py:87(<genexpr>)
+    14257    0.010    0.000    0.010    0.000 {built-in method builtins.getattr}
+    81860    0.010    0.000    0.010    0.000 {built-in method builtins.max}
+      133    0.010    0.000    2.494    0.019 builder.py:329(turn)
+
+

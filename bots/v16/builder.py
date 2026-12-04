@@ -42,6 +42,11 @@ MINE_HP = GameConstants.MINE_MAX_HP              # 5: hits to clear a found enem
 HIT_DMG = GameConstants.BUILDER_BOT_ATTACK_DAMAGE  # 2 a hit
 HIT_COST = GameConstants.BUILDER_BOT_ATTACK_COST   # 2 Ti a hit
 STILL_MAX = 40       # rounds without a move or an action over 16 tiles from the core before a recall (turn)
+CPU_LIMIT_US = 9500  # a step starts only when its measured cost fits under this (10 ms a unit-round, docs 874; the rest
+#                      is left for the end of the turn: s_idle, the claim word)
+CPU_WIN = 4          # a step's cost estimate: the max of its last CPU_WIN measured runs (a cut-off run counts 10 ms)
+CPU_SKIP_MAX = 2     # a step skipped this many rounds in a row runs the next round whatever its estimate
+CUT_MAX = 64         # longest stretch of cut-short turns (CPU.cut) after a cut-off full turn (2, 4, 8, ... rounds)
 
 
 class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallSiteMixin, StandMineMixin):
@@ -192,6 +197,13 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         refused only when it really ends that line. Walk: buildable tiles out of every known enemy spike's reach (a
         conveyor laid there dies to it, nav spike_danger); goals: our core's ring tiles and our conveyors that reach
         the core. Breadth-first from the goals, once per (round, s)."""
+        alt, through = self.detour_len(v, s, cap)
+        return alt is not None and (through is None or alt <= through + 2)
+
+    def detour_len(self, v, s, cap=600):
+        """(alt, through): conveyors from a tile beside v (not s) to the core ring / a connected belt without s, and the
+        same with s allowed (None when no such walk). feed_detour's walk, once per (round, v, s); split out for W2
+        (wall_round, defence loop 4d41428)."""
         m = self.mem
         c = getattr(self, "_fd", None)
         if c is None or c[0] != m.round:
@@ -199,7 +211,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         if (v, s) in c[1]:
             return c[1][(v, s)]
         if m.core is None:
-            return False
+            return None, None
         # Once per round: the goals, the tiles out of enemy spike reach and the walk with nothing blocked. Server v153
         # (cf629ad, the first build with this check): our builders' TLE turns 648 in the 35 top-5 games against 90 for
         # v152, one home builder 37-85 TLE rounds with 0 actions in 5 games (Merch aland r759-905 at (6,12)); the walk
@@ -253,9 +265,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             self._fd = (c[0], c[1], (foot, goals, bad, starts, full))
         through = full.get(s)
         alt = walk(s, {w for w, _ in m.nb4(v) if w != s})
-        ok = alt is not None and (through is None or alt <= through + 2)
-        c[1][(v, s)] = ok
-        return ok
+        c[1][(v, s)] = (alt, through)
+        return alt, through
 
     def cuts(self, s, limit=80, line=True, blocked=None):
         """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
@@ -328,6 +339,18 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
     # ================================================================ turn
     def turn(self, ct):
         r = ct.get_current_round()
+        # CPU valve (H3): _cpu_turn is set here and cleared at the end of the turn, so a set flag at the start means the
+        # last turn was cut off (server v153: Erebus inari, a builder 5 tiles from our core over the limit every round
+        # r108-r1000 with no action; 8 of 35 games with a 50+ round stall). A cut-off full turn starts a stretch of
+        # cut-short turns (only s_safety, last walk, s_idle); the stretch doubles while full turns are still cut off and
+        # ends as soon as one fits.
+        if getattr(self, "_cpu_turn", None) is not None:
+            if getattr(self, "_cpu_full", True):
+                n = self._cut_n = min(getattr(self, "_cut_n", 0) + 1, 6)
+                self._cut_until = r + min(CUT_MAX, 1 << n) - 1
+            else:
+                self._cut_until = max(getattr(self, "_cut_until", r), r)   # the short turn itself was cut: stay short
+        self._cpu_turn = r
         self.ct = ct                      # for marks from helpers that take no ct (econ.earning)
         m = self.mem
         b = self.board
@@ -346,6 +369,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                         self.slot = k
                         break
         m.sense(ct, r)
+        for uid, j, i in m.spk_new:
+            self.mark(ct, "DEF.spiker", uid, "n=%d" % m.spiker[uid][0], m.xy(j), "spike", m.xy(i))
         self.note_stock(ct, r)        # defense.py: a delivery seen in the stock lifts the zero-income hold
         self.sentry_check(ct, r)
         self.reinf_check(ct, r)       # raid.py: spawned as a reinforcement raider
@@ -395,6 +420,19 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                 del self.tban[t]
             dz.update(self.tban)
         self.danger = dz
+        self._cpu_full = r > getattr(self, "_cut_until", -1)
+        if not self._cpu_full:
+            self.mark(ct, "CPU.cut", "n=%d" % self._cut_n, "until=%d" % self._cut_until)
+            last = getattr(self, "_cpu_last", None)
+            claim = last[2] if last is not None else (here, 0)
+            if not self.s_safety(ct, r):
+                g = getattr(self, "gwant", None)
+                if g is None or not self.go(ct, g[1]):
+                    self.s_idle(ct, r)
+            x, y = m.xy(claim[0])
+            b.put_claim(ct, self.slot, r, x, y, claim[1], 0, False)
+            self._cpu_turn = None
+            return
         self.report(ct, r)
         self.want_sentry(ct, r)
         self.want_reinf(ct, r)        # raid.py: ask for a reinforcement raider (crisis + calculator)
@@ -406,17 +444,56 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
-        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_standmine, self.s_wallsite,
+        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_standmine, self.s_wallsite, self.s_unmine,
                  self.s_repair,
                  self.s_ring, self.s_siege, self.s_raid, self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes,
                  self.s_explore)
         if self.sentry is not None:
             steps = (self.s_sentry,)     # a sentry builder: its whole turn is sentry.py
+        # CPU guard (H3): server v153, a home builder's turn was cut off 37-85 rounds in a row with no action (648 TLE
+        # turns in 35 games). A step whose measured cost does not fit in what is left of the round is skipped; when it
+        # was last round's acting step, its last walk (gwant) and claim are carried on instead, so the round still moves
+        cpu = ct.get_cpu_time_elapsed
+        cst = self.__dict__.setdefault("_cpu", {})    # step name -> [costs of its last runs, rounds skipped, skip cap]
+        cut = getattr(self, "_cpu_in", None)
+        if cut is not None:                                 # last round's turn was cut off inside this step: it does not
+            e = cst.setdefault(cut, [[], 0, CPU_SKIP_MAX])  # run again until it fits, and a forced run waits twice as
+            if e[0] == [10000]:                             # long after each cut in a row
+                e[2] = min(CUT_MAX, e[2] * 2)
+            e[0] = [10000]
+            self._cpu_in = None
+        last = getattr(self, "_cpu_last", None)
+        el = cpu()
         for step in steps:
+            nm = step.__name__
+            e = cst.get(nm)
+            if e is not None and e[0]:
+                need = max(e[0])
+                if el + need > CPU_LIMIT_US and e[1] < e[2]:
+                    e[1] += 1
+                    self.mark(ct, "CPU.skip", nm, "us=%d" % el, "need=%d" % need)
+                    if last is not None and last[0] == nm and last[1] == r - 1:
+                        g = getattr(self, "gwant", None)
+                        if g is not None and g[0] == r - 1:
+                            self.go(ct, g[1])
+                        claim = last[2]
+                        self._cpu_last = (nm, r, claim)
+                        done = True
+                        break
+                    continue
+                e[1] = 0
+            t0 = el
+            self._cpu_in = nm
             res = step(ct, r)
+            self._cpu_in = None
+            el = cpu()
+            e = cst.setdefault(nm, [[], 0, CPU_SKIP_MAX])
+            e[0] = ([c for c in e[0] if c != 10000] + [el - t0])[-CPU_WIN:]
+            e[2] = CPU_SKIP_MAX
             if res:
                 if isinstance(res, tuple):
                     claim = res
+                self._cpu_last = (nm, r, claim)
                 done = True
                 break
         if not done or claim[1] == 0:
@@ -425,6 +502,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             self.idle_n = 0
         if not done:
             if self.s_retire(ct, r):
+                self._cpu_turn = None
+                self._cut_n = 0
                 return
             self.s_idle(ct, r)
         # neither moved nor acted (as the replays count idle) for STILL_MAX rounds far from the core: recalled home
@@ -449,6 +528,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         if sw or claim[1] == J_SIEGE:
             hint = self.heal_word()       # a siege word carries the enemy core's healers (comms.siege_heal), not a hint
         b.put_claim(ct, self.slot, r, x, y, claim[1], hint, sw)
+        self._cpu_turn = None
+        self._cut_n = 0
 
     def note_throw(self, ct, r, src):
         """We jumped more than one step without a hop of our own: an enemy launcher beside src threw us. The tiles

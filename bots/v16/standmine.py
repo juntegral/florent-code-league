@@ -67,12 +67,26 @@ class StandMineMixin:
         if tm is not None and tm[0] == key:
             return tm[1]
         out = []
-        ctx = nav.expose_ctx(m, ct.get_harvester_cost(), ct.get_conveyor_cost())
+        # resumable: the sites done so far are kept (_threat_part) while the key holds, so a turn cut off inside this
+        # loop (server v153 inari: a builder over the limit every round r108-r1000) goes on from there next round
+        # instead of starting over; a run that is not cut off is the same single pass as before
+        part = getattr(self, "_threat_part", None)
+        if part is not None and part[0] == key:
+            ctx, lv, memo, out, done = part[1], part[2], part[3], part[4], part[5]
+        else:
+            ctx = nav.expose_ctx(m, ct.get_harvester_cost(), ct.get_conveyor_cost())
+            lv = ledger.line_values(m) if ctx is not None else None
+            memo = {}
+            done = [0]
+            self._threat_part = (key, ctx, lv, memo, out, done)
         if ctx is not None:
             ours, theirs = ctx["ours"], ctx["theirs"]
-            lv = ledger.line_values(m)
-            memo = {}
-            for s, e in ctx["sites"].items():
+            items = list(ctx["sites"].items())
+            if out and done[0] < len(items) and out[-1][1] == items[done[0]][0]:
+                out.pop()                     # cut off between this site's append and the next site
+            for k in range(done[0], len(items)):
+                done[0] = k
+                s, e = items[k]
                 p = e[0]
                 de = theirs.get(s)
                 if de is None or ours.get(s, de) > de:
@@ -88,8 +102,9 @@ class StandMineMixin:
                 pref = [v for v in stands if theirs[v] == dmin]
                 guarded = any(m.bk[v] == K_MINE and m.bt[v] == T_OWN for v in stands)
                 out.append((val * p, s, pref, guarded))
-            out.sort(key=lambda q: (-q[0], q[1]))
+            out = sorted(out, key=lambda q: (-q[0], q[1]))
         self._threat = (key, out)
+        self._threat_part = None
         return out
 
     def s_standmine(self, ct, r):

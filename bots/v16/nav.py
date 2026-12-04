@@ -109,18 +109,14 @@ def _walk(mem, start, goals, avoid, limit, danger):
     sx0, sy0 = start % W, start // W
     occ = mem.obot | set(mem.ebot)
     n = 0
+    nb4 = mem.nb4
     while dq:
         u = dq.popleft()
         n += 1
         if n > limit:
             return None
-        ux, uy = u % W, u // W
         du = dist[u]
-        for d, dx, dy in mem.cd4:
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                continue
-            v = vy * W + vx
+        for v, d in nb4(u):
             if v in dist:
                 continue
             isgoal = v in goals
@@ -134,7 +130,7 @@ def _walk(mem, start, goals, avoid, limit, danger):
                 continue
             if danger is not None and v in danger and not isgoal:
                 continue
-            if v in occ and abs(vx - sx0) + abs(vy - sy0) <= 2:
+            if v in occ and abs(v % W - sx0) + abs(v // W - sy0) <= 2:
                 continue
             dist[v] = du + 1
             first[v] = d if u == start else first[u]
@@ -151,15 +147,12 @@ def walk_dist_field(mem, start, limit=3000, danger=None):
     dist = {start: 0}
     dq = deque([start])
     n = 0
+    nb4 = mem.nb4
     while dq and n < limit:
         u = dq.popleft()
         n += 1
-        ux, uy = u % W, u // W
-        for _d, dx, dy in mem.cd4:
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                continue
-            v = vy * W + vx
+        du = dist[u] + 1
+        for v, _d in nb4(u):
             if v in dist:
                 continue
             e = env[v]
@@ -170,7 +163,7 @@ def walk_dist_field(mem, start, limit=3000, danger=None):
                 continue
             if danger is not None and v in danger:
                 continue
-            dist[v] = dist[u] + 1
+            dist[v] = du
             dq.append(v)
     return dist
 
@@ -194,13 +187,8 @@ def goal_field(mem, goals, start=None, limit=3000, danger=None):
     while dq and n < limit:
         u = dq.popleft()
         n += 1
-        ux, uy = u % W, u // W
         du = dist[u] + 1
-        for _d, dx, dy in mem.cd4:
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                continue
-            v = vy * W + vx
+        for v, _d in mem.nb4(u):
             if v in dist:
                 continue
             e = env[v] or nf[v]
@@ -295,7 +283,13 @@ def expose_ctx(mem, hc, cc):
     if getattr(mem, "_expo_fkey", None) == fkey:
         ours, theirs = mem._expo_f
     else:
-        ours = walk_dist_field(mem, mem.idx(*mem.core), W * H)
+        # ours is kept as soon as it is done (_expo_fpart), so a turn cut off in theirs does not walk ours again
+        fp = getattr(mem, "_expo_fpart", None)
+        if fp is not None and fp[0] == fkey:
+            ours = fp[1]
+        else:
+            ours = walk_dist_field(mem, mem.idx(*mem.core), W * H)
+            mem._expo_fpart = (fkey, ours)
         theirs = walk_dist_field(mem, mem.idx(*ec), W * H) if ec is not None and mem.inb(*ec) else {}
         mem._expo_fkey, mem._expo_f = fkey, (ours, theirs)
     RT = ledger.RATE * (ledger.RESPONSE + ledger.SPIKE_LIFE)
@@ -459,13 +453,8 @@ def chain_field(mem, cap=30, danger=None, lines=True, expo=None):
             du = dist[u]
             if du >= cap:
                 continue
-            ux, uy = u % W, u // W
             ou = out.get(u, -1)
-            for d, dx, dy in mem.cd4:
-                vx, vy = ux + dx, uy + dy
-                if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                    continue
-                v = vy * W + vx
+            for v, d in mem.nb4(u):
                 if v == ou or (v in cost and cost[v] <= k + 1):
                     continue
                 if v in dist and dist[v] == 0:
@@ -519,12 +508,7 @@ def open_inlets(mem, block=(), skip=None):
             u = q.pop()
             if env[u] == E_UNK:
                 live = True
-            ux, uy = u % W, u // W
-            for d, dx, dy in mem.cd4:
-                vx, vy = ux + dx, uy + dy
-                if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                    continue
-                v = vy * W + vx
+            for v, d in mem.nb4(u):
                 if v in comp or v in block or v in coreset:
                     continue
                 e = env[v]
@@ -558,9 +542,14 @@ def seals(mem, path, o):
     ec = mem.enemy_core_guess()
     env, bk, bt, core = mem.env, mem.bk, mem.bt, mem.core
     nore = nti = seen = unk = 0
+    om = getattr(mem, "_seals_ours", None)        # tile -> on our side, per (core, enemy core guess): geometry only
+    if om is None or om[0] != (core, ec):
+        om = mem._seals_ours = ((core, ec), [ec is None or mem.core_d2(v, core) <= mem.core_d2(v, ec)
+                                              for v in range(len(env))])
+    om = om[1]
     for v in range(len(env)):
         e = env[v]
-        ours = ec is None or mem.core_d2(v, core) <= mem.core_d2(v, ec)
+        ours = om[v]
         if e == E_UNK:
             unk += ours
             continue

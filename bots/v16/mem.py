@@ -16,6 +16,8 @@ from const import (CD, D8, LINE_CAP, E_EMPTY, E_TI, E_UNK, E_VOLT, E_WALL, E_VOI
 assert (symm.E_UNK, symm.E_WALL, symm.E_TI, symm.E_VOLT) == (E_UNK, E_WALL, 3, 4)
 assert (tmpl.K_CORE, tmpl.K_HARV, tmpl.K_MINE, tmpl.E_VOID) == (K_CORE, K_HARV, K_MINE, E_VOID)
 
+_NB = {}                              # (4|8, W, H, offsets) -> per-tile neighbour tuples (nb4 / nb8)
+
 
 class Mem:
     def __init__(self, ct):
@@ -47,6 +49,8 @@ class Mem:
         self.emine = {}                   # tile -> round: hidden enemy mine found by a failed build check (builder.probe)
         self.stall = {}                   # own conveyor tile in sight -> (stack id it holds, round first seen there)
         self.doubt = {}                   # remembered line tile out of sight behind a stalled stack -> round (see_stalls)
+        self.spiker = {}                  # enemy builder id -> [spikes seen placed, tile, round last seen, tile held since]
+        self.spk_new = []                 # this round: (builder id, its tile, new spike tile) (see_spikers)
         try:
             self.is_bot = ct.get_entity_type() == EntityType.BUILDER_BOT
         except Exception:
@@ -74,22 +78,46 @@ class Mem:
         return 0 <= x < self.W and 0 <= y < self.H
 
     def nb4(self, i):
-        x, y = i % self.W, i // self.W
-        out = []
-        for d, dx, dy in self.cd4:
-            nx, ny = x + dx, y + dy
-            if 0 <= nx < self.W and 0 <= ny < self.H:
-                out.append((ny * self.W + nx, d))
-        return out
+        c = self.__dict__.get("_nb4c")
+        if c is None or c[0] is not self.cd4:
+            W, H = self.W, self.H
+            tab = _NB.get((4, W, H, self.cd4))
+            if tab is not None:
+                c = self._nb4c = (self.cd4, tab)
+                return tab[i]
+            tab = []
+            for j in range(self.N):
+                x, y = j % W, j // W
+                out = []
+                for d, dx, dy in self.cd4:
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < W and 0 <= ny < H:
+                        out.append((ny * W + nx, d))
+                tab.append(tuple(out))
+            _NB[(4, W, H, self.cd4)] = tab
+            c = self._nb4c = (self.cd4, tab)
+        return c[1][i]
 
     def nb8(self, i):
-        x, y = i % self.W, i // self.W
-        out = []
-        for dx, dy in self.d8:
-            nx, ny = x + dx, y + dy
-            if 0 <= nx < self.W and 0 <= ny < self.H:
-                out.append(ny * self.W + nx)
-        return out
+        c = self.__dict__.get("_nb8c")
+        if c is None or c[0] is not self.d8:
+            W, H = self.W, self.H
+            tab = _NB.get((8, W, H, self.d8))
+            if tab is not None:
+                c = self._nb8c = (self.d8, tab)
+                return tab[i]
+            tab = []
+            for j in range(self.N):
+                x, y = j % W, j // W
+                out = []
+                for dx, dy in self.d8:
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < W and 0 <= ny < H:
+                        out.append(ny * W + nx)
+                tab.append(tuple(out))
+            _NB[(8, W, H, self.d8)] = tab
+            c = self._nb8c = (self.d8, tab)
+        return c[1][i]
 
     def cheb(self, a, b):
         W = self.W
@@ -312,6 +340,8 @@ class Mem:
 
     # ---------------------------------------------------------------- sensing
     def sense(self, ct, r):
+        # tiles in sight last round (a spike there that was not one then was placed since: see_spikers)
+        pvis = set(self.vis) if self.round == r - 1 else None
         self.round = r
         W = self.W
         env, bk, bt, bdir = self.env, self.bk, self.bt, self.bdir
@@ -335,7 +365,10 @@ class Mem:
         # remember what stood here before, to see own pieces go missing
         prev_own = {}
         prev_en = {}
+        pspk = set()
         for i in vis:
+            if bt[i] == T_ENEMY and bk[i] == K_SPIKE:
+                pspk.add(i)
             if bt[i] == T_OWN and (bk[i] == K_CONV or bk[i] == K_HARV):
                 prev_own[i] = bk[i]
             elif bt[i] == T_ENEMY and (bk[i] == K_CONV or bk[i] == K_HARV or bk[i] == K_SPLIT):
@@ -449,9 +482,42 @@ class Mem:
                 ebot[i] = u
         self.ebot = ebot
         self.obot = obot
+        self.see_spikers(r, vis, pvis, pspk)
         if len(self.syms) > 1:
             self.syms = symm.check_core(self.syms, env, W, self.H, self.core, self.ecore)
         self.set_frame()
+
+    def see_spikers(self, r, vis, pvis, pspk):
+        """Enemy builders that place spikes by our pieces (defense.threat_list "spiker"). A spike on a tile we saw last
+        round without one was built since, by a builder orthogonally next to it (builds are orthogonal only, docs/
+        florent-docs.md 1774); every enemy builder on its 4 sides is noted with one more spike. Server v153 Coreflood
+        hallands: three enemy builders placed 87 spikes that killed 336 of our pieces and took 12 damage in all; the
+        spikes were destroyed by their own side (74 of 89, median life 22 rounds) before our side spike came, so the
+        builder, not the spike, is what stays to be answered (experiments/2026-12-04-ideas/batch1.md H1).
+        Also keeps, per noted builder, the tile it holds and the round it came there (act_bot waits for 2 rounds)."""
+        self.spk_new = []
+        sp = self.spiker
+        if pvis is not None:
+            bk, bt, ebot = self.bk, self.bt, self.ebot
+            for i in vis:
+                if bk[i] != K_SPIKE or bt[i] != T_ENEMY or i in pspk or i not in pvis:
+                    continue
+                for j, _ in self.nb4(i):
+                    u = ebot.get(j)
+                    if u is None:
+                        continue
+                    e = sp.get(u)
+                    if e is None:
+                        e = sp[u] = [0, j, r, r]
+                    e[0] += 1
+                    self.spk_new.append((u, j, i))
+        if sp:
+            for j, u in self.ebot.items():
+                e = sp.get(u)
+                if e is not None:
+                    if e[1] != j:
+                        e[1], e[3] = j, r
+                    e[2] = r
 
     # ---------------------------------------------------------------- tile questions
     def walkable(self, i):

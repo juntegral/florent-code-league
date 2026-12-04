@@ -1,0 +1,12 @@
+dead belt N of raider, beside our spike      -> ret=True calls=[('barrier', 5, 4)] went=None marks=[('RAID.deadbar', (5, 4), 'value=37', 'price=10', 'up=0', 'ring=1')]
+same, only open side is that tile -> none    -> ret=False calls=[] went=None marks=[]
+same, Ti below barrier + keep -> none        -> ret=False calls=[] went=None marks=[]
+dead harvester (kind h) -> none              -> ret=False calls=[] went=None marks=[]
+dead belt not beside a raid spike -> none    -> ret=False calls=[] went=None marks=[]
+dead belt on ring (4,2), not adjacent, walk  -> ret=True calls=[] went=[(3, 2), (4, 1), (4, 3), (5, 2)] marks=[]
+dead belt on ring (4,2), not adjacent, no walk -> ret=False calls=[] went=None marks=[]
+raid_bar at (4,4): plain ring tile           -> ret=True calls=[('barrier', 4, 3)] went=None marks=[('RAID.bar', (4, 3))]
+raid_bar at (4,4): inlet (4,3) fed by belt (3,3) -> ret=True calls=[('barrier', 4, 3)] went=None marks=[('RAID.inletbar', (4, 3), 'up=0', 'price=10')]
+raid_bar at (4,3), two sides open -> bar (4,2) -> ret=True calls=[('barrier', 4, 2)] went=None marks=[('RAID.bar', (4, 2))]
+raid_bar at (4,3), only (4,2) open -> none   -> ret=False calls=[] went=None marks=[]
+EXIT 0

@@ -403,6 +403,7 @@ def step(ct, mem, board, here, goals, budget, danger=None, log=None, lam=None):
             price = None
     cpu = getattr(ct, "get_cpu_time_elapsed", None)
     res = route(mem, here, goals, budget, price, danger, cpu, lam)
+    mem._hop_res = res          # defense.def_go marks the rounds a hop saves
     if res is None:
         return False
     a = res["act"]

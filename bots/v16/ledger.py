@@ -113,22 +113,27 @@ def _sides(m, L):
     L.mir = (own, en)
     return L.mir
 
+_NBCD = {}          # (W, H) -> per-tile (neighbour, CD index) in CD order (_upstream)
+
 
 def _upstream(m, start, team, harv_ok):
     """Harvesters (tiles) whose output reaches tile start through the conveyors / splitters of team we remember:
     walk back from start over belts pointing at the current tile, then take the harvesters beside any of them."""
     W, H, bk, bt, bdir = m.W, m.H, m.bk, m.bt, m.bdir
+    nbt = _NBCD.get((W, H))
+    if nbt is None:
+        nbt = []
+        for i in range(W * H):
+            x, y = i % W, i // W
+            nbt.append(tuple(((y + dy) * W + x + dx, d) for d, (dx, dy) in enumerate(CD)
+                             if 0 <= x + dx < W and 0 <= y + dy < H))
+        _NBCD[(W, H)] = nbt
     todo = [start]
     seen = {start}
     out = set()
     while todo:
         i = todo.pop()
-        x, y = i % W, i // W
-        for d, (dx, dy) in enumerate(CD):
-            nx, ny = x + dx, y + dy
-            if not (0 <= nx < W and 0 <= ny < H):
-                continue
-            j = ny * W + nx
+        for j, d in nbt[i]:
             if j in seen:
                 continue
             k = bk[j]
