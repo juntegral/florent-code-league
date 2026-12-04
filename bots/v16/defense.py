@@ -1021,10 +1021,6 @@ class DefenseMixin:
         m = self.mem
         if nspk or self.near_core(t, 1):
             return False
-        # going round needs inlets left to go round to: with 2 or fewer routes in, each wall left stands closes the
-        # next (batch14 I3, server gg 7c8d4c9a andoya A: inlets 4 at r30, 3 at r40, 1 at r60, 0 at r140, 30 Ti all game)
-        if m.inlet_routes() <= 2:
-            return False
         feeders = [v for v, d in m.nb4(t) if m.bk[v] == K_CONV and m.bt[v] == T_OWN and m.bdir[v] == (d + 2) % 4 + 1]
         if not feeders:
             return False
