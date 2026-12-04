@@ -136,5 +136,44 @@ class Board:
                 n += 1
         return n
 
-    def put_claim(self, ct, slot, r, x, y, job):
-        self.put(ct, S_CLAIM0 + slot, 1 | ((x & 63) << 1) | ((y & 63) << 7) | ((r & 1023) << 13) | ((job & 7) << 23))
+    def put_claim(self, ct, slot, r, x, y, job, hint=0):
+        self.put(ct, S_CLAIM0 + slot, 1 | ((x & 63) << 1) | ((y & 63) << 7) | ((r & 1023) << 13) | ((job & 7) << 23)
+                 | ((hint & 63) << 26))
+
+    def hints(self, r, max_age, skip=-1):
+        """Ore-hint cell codes (hint_grid) carried by the fresh claim words of the other builders."""
+        out = []
+        for k in range(N_CLAIM):
+            if k == skip:
+                continue
+            v = self.words[S_CLAIM0 + k]
+            if (v & 1) and (v >> 26) & 63 and age(r, (v >> 13) & 1023) <= max_age:
+                out.append((v >> 26) & 63)
+        return out
+
+
+# ---------------------------------------------------------------- ore hints (claim word bits 26-31)
+# A builder learns ore only from its own sight (get_tile_env raises outside vision), so a new builder starts with none.
+# Each builder puts one cell holding an ore it knows and does not take into the 6 free bits of its claim word; the
+# others walk to such a cell when they know no ore to take (econ.chase_hint). 6 bits = 63 cells: square cells of side
+# 5 cover 30x30 (docs/florent-docs.md 1384) in 6x6 and aland's 32x32 in 7x7, the side grows on a larger map; a builder
+# at the cell's centre sees all of it (vision r^2 20, the corner is at r^2 8). get_tile_env raises outside vision
+# (probe 2026-12-04), so the store is the only way to share the map.
+def hint_grid(W, H):
+    cs = 5
+    while ((W + cs - 1) // cs) * ((H + cs - 1) // cs) > 63:
+        cs += 1
+    return cs, (W + cs - 1) // cs
+
+
+def hint_code(W, H, i):
+    cs, nx = hint_grid(W, H)
+    return 1 + ((i // W) // cs) * nx + (i % W) // cs
+
+
+def hint_tiles(W, H, code):
+    """Tiles of the cell with this code."""
+    cs, nx = hint_grid(W, H)
+    c = code - 1
+    x0, y0 = (c % nx) * cs, (c // nx) * cs
+    return [y * W + x for y in range(y0, min(H, y0 + cs)) for x in range(x0, min(W, x0 + cs))]

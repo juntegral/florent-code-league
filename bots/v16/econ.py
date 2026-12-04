@@ -4,6 +4,7 @@ builder, shared by all domains). Titanium: spends only above reserve() (defence 
 spawn_want() here. Order in the chain: s_repair, s_econ, s_pulse, s_retire. docs/build-v16-2026-12-02.md 7."""
 from fcode import EntityType  # noqa: F401
 
+import comms
 import log  # noqa: F401
 import nav  # noqa: F401
 from const import *  # noqa: F401,F403
@@ -321,7 +322,7 @@ class EconMixin:
         if job is None:
             job = self.pick_ore(ct, r)
             if job is None:
-                return False
+                return self.chase_hint(ct, r)
             self.job = job
         o = job["o"]
         p = m.pos(o)
@@ -657,3 +658,99 @@ class EconMixin:
         self.mark(ct, "RETIRE", "idle=%d" % self.idle_n)
         ct.self_destruct()
         return True
+
+    # ================================================================ ore hints (comms.hint_grid)
+    def ore_hint(self, ct, r):
+        """Every turn: note the hint cells the others put in their claim words, and return the one this builder puts in
+        its own: a cell with an ore it knows and does not take (what pick_ore would take: free, unclaimed, out of spike
+        and fire reach, not on the enemy side), Ti first, a different cell each round. A builder sees ore only in its
+        own sight: local tjorn A vs v75, a builder born r81 knew 0 ore until r97 and first picked at r107; dovre A,
+        108 of 260 builder-turns with nothing to pick came while another builder knew 4+ more ores; server, 35
+        own-half ores in the clear never harvested by r300 (expan analysis 2026-12-04)."""
+        m = self.mem
+        W, H = m.W, m.H
+        seen = getattr(self, "hseen", None)
+        if seen is None:
+            seen = self.hseen = {}
+        for c in self.board.hints(r, 2, self.slot):
+            seen[c] = r
+        if m.core is None:
+            return 0
+        if r % 4 == 0 or getattr(self, "hcells", None) is None:
+            mine = self.job["o"] if (self.job is not None and self.job.get("k") == "ore") else -1
+            claimed = set()
+            for (x, y, j) in self.board.claims(r, 3, self.slot):
+                if j == J_ORE and m.inb(x, y):
+                    claimed.add(m.idx(x, y))
+            ec = m.enemy_core_guess()
+            ti, vo = set(), set()
+            for o in m.ore:
+                if o == mine or m.bk[o] != K_NONE or o in claimed or self.ban.get(("ore", o), -1) > r:
+                    continue
+                if m.spike_danger(o) or m.fire_line(o):
+                    continue
+                if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
+                    continue
+                (ti if m.env[o] == E_TI else vo).add(comms.hint_code(W, H, o))
+            self.hcells = sorted(ti or vo)
+        cells = self.hcells
+        return cells[r % len(cells)] if cells else 0
+
+    def chase_hint(self, ct, r):
+        """pick_ore found nothing: walk to the nearest hint cell (ore_hint) that still has tiles this builder has not
+        seen, before scouting or pulsing (a seen ore beats an unseen half: s_scout). Once the cell is in sight its ore is
+        in mem.ore and pick_ore decides. The cell is kept until it is cleared (re-choosing the nearest each round swapped
+        three cells for 50 rounds, local dovre A v75 r67-116, builder stuck near (9,6)); one not cleared in 30 rounds is
+        given up for 60. Not in the opening (r < 60): chasing from r3 sent the opening builders after each other's ore
+        instead of sight of new ground, Ti harvesters at r100 54 -> 44 over 12 local games (scratchpad agG)."""
+        m = self.mem
+        if r < 60 or r >= 800 or m.core is None or not getattr(self, "hseen", None):
+            return False
+        W, H = m.W, m.H
+        here = self.me(ct)
+        dead = getattr(self, "hdead", None)
+        if dead is None:
+            dead = self.hdead = {}
+        ec = m.enemy_core_guess()
+
+        def open_tiles(c):
+            """Unseen tiles of cell c worth walking to, or None."""
+            if dead.get(c, -1) > r:
+                return None
+            tiles = comms.hint_tiles(W, H, c)
+            if any(t in m.ore for t in tiles):
+                return None                   # the hinted ore is likely one we know and cannot take
+            mid = tiles[len(tiles) // 2]
+            if ec is not None and m.core_d2(mid, ec) < m.core_d2(mid, m.core):
+                return None
+            unk = [t for t in tiles if m.env[t] == E_UNK and t not in self.danger]
+            return unk or None
+
+        for c, rr in list(self.hseen.items()):
+            if r - rr > 60:
+                del self.hseen[c]
+        ch = getattr(self, "hchase", None)
+        unk = open_tiles(ch[0]) if ch is not None and ch[0] in self.hseen else None
+        if unk is not None and r - ch[1] > 30:
+            dead[ch[0]] = r + 60
+            unk = None
+        if unk is None:
+            ch = self.hchase = None
+            bd = None
+            for c in self.hseen:
+                u = open_tiles(c)
+                if u is None:
+                    continue
+                d = min(m.man(here, t) for t in u)
+                if bd is None or d < bd:
+                    ch, bd, unk = (c, r), d, u
+            if ch is None:
+                return False
+            self.hchase = ch
+            self.mark(ct, "ECON.hint", m.xy(unk[0]), "cell=%d" % ch[0], "unk=%d" % len(unk))
+        if self.go(ct, set(unk)):
+            return (min(unk, key=lambda t: m.man(here, t)), 0)
+        dead[ch[0]] = r + 40                  # no walk there (walls, pit, bots): local dovre A v75, retried every 10
+        # rounds this cost 229 chases from r330 on, none reached
+        self.hchase = None
+        return False

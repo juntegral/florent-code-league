@@ -249,6 +249,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         self.prune(ct, r)            # own spikes whose job is done: destroyed (free), prune.py
         if r % 5 == 0:
             self.track_orphans(r)
+        hint = self.ore_hint(ct, r)
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
@@ -286,7 +287,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             self.djob = None
             self.mark(ct, "RECALL", "d=%d" % m.core_cheb(here, m.core))
         x, y = m.xy(claim[0])
-        b.put_claim(ct, self.slot, r, x, y, claim[1])
+        b.put_claim(ct, self.slot, r, x, y, claim[1], hint)
 
     def note_throw(self, ct, r, src):
         """We jumped more than one step without a hop of our own: an enemy launcher beside src threw us. The tiles

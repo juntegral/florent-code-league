@@ -34,7 +34,7 @@ S_SPAWN = 1       # count(8) | round(10) <<8
 S_ECORE = 2       # valid(1) | x(6) <<1 | y(6) <<7
 S_THREAT0 = 3     # 3..7: threat words kind(3) | x(6)<<3 | y(6)<<9 | round(10)<<15 | dir(2)<<25
 N_THREAT = 5
-S_CLAIM0 = 8      # 8..15: claim words valid(1) | x(6)<<1 | y(6)<<7 | round(10)<<13 | job(3)<<23 (heartbeat too)
+S_CLAIM0 = 8      # 8..15: claim words valid(1) | x(6)<<1 | y(6)<<7 | round(10)<<13 | job(3)<<23 | ore hint(6)<<26 (heartbeat too)
 N_CLAIM = 8
 
 # threat kinds
