@@ -435,7 +435,16 @@ class RaidMixin:
             if self.raid_mine(ct, here, keep, resv):
                 return (best, J_SIEGE)
             if bvia is None:
-                if self.go(ct, bst):
+                # a walk reaches the stands: still hop when a launcher gets there sooner at a price the round pays for
+                # (hop.route: rounds saved x hop_lam > the launcher's price). Before this the raider walked whenever a
+                # walk existed: local v16 vs v75 E40, symmetry settled at r1 on fano A (RAID.sym hops=0), the raider
+                # walked (5,5) -> (8,14) and spiked at r24; 0 hops in fano A/B, 0-2 RAID.hopto in the 16x16-24x18 maps
+                # (user 2026-12-04 19:4x "작은맵에서 점프를 잘 안함"). A round sooner at the spot is worth the enemy
+                # income it starts cutting, so the round is priced at the larger of ours and the enemy estimate (as
+                # reinf_pays); the spike's price and the reserve stay in the stock.
+                spare = ct.get_global_resources() - cost - self.reserve(ct, r)
+                lam = max(1.0, ledger.our_income(m), ledger.enemy_income_est(m))
+                if self.go(ct, bst, hop_ti=max(0, spare), hop_lam=lam):
                     self.ract = r
                     return (best, J_SIEGE)
             elif here == bvia:
