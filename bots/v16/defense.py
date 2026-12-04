@@ -1058,15 +1058,19 @@ class DefenseMixin:
                 if not m.inb(sx, sy):
                     break
                 s = m.idx(sx, sy)
+                q = None
                 if gun and n > 1:
                     q = m.idx(tx - dx * (n - 1), ty - dy * (n - 1))     # the tile the shot crosses last
-                    if m.env[q] in (E_WALL, E_UNK) or m.bk[q] != K_NONE or q in m.ebot or q in m.obot:
+                    # our own body on q moves off (it is the builder that walks here): counting it as a block made the
+                    # gunner tile flip each step and the builder circle (local senja B vs v75 r173-r193, (11..14,18..19)
+                    # around a healed sentinel (14,17), 0 gunners, core 464 -> 0 with 1,240 ammo and 140-285 Ti)
+                    if m.env[q] in (E_WALL, E_UNK) or m.bk[q] != K_NONE or q in m.ebot or (q in m.obot and q != here):
                         break
                 if not m.buildable(s) or s in m.ebot or s in m.obot or s in self.danger or self.cuts(s):
                     continue
                 if m.env[s] in (E_TI, E_VOLT):
                     continue
-                stands = self.stand_tiles(s)
+                stands = {v for v in self.stand_tiles(s) if v != q}      # not standing in its own line of fire
                 if not stands:
                     continue
                 dist = min(m.man(here, v) for v in stands)
