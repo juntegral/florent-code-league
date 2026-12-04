@@ -26,6 +26,14 @@ RETIRE_R = 800       # from this round idle builders leave off race maps too (s_
 RETIRE_KEEP = 2      # builders that always stay off race maps
 PULSE_TRAPPED = 20  # rounds in a row with no path to the pulse harvester before a walled-in keeper leaves (s_pulse)
 PULSE_BURST = 200    # cap of the burst start (burst_start: the stock that lasts one pulse a round to r1000)
+# H4 (experiments/2026-12-04-ideas batch1 H4, weak; user ok 2026-12-04 20:4x): on a map with few Voltium tiles a
+# harvester of ours on one by the enemy holds the tile (one harvester a tile, docs 1227) and the enemy's sentinels
+# have fewer places to draw ammo from. Server v153: Merch used 1-2 of tjorn's 4 Voltium tiles ((12,15) r175, sentinel
+# r298, core r356); we built ours later and on our side ((9,15) r188).
+VD_TILES = 4          # Voltium tiles on the map at most (batch1 H4: with 6-8 holding one does not deny the rest)
+VD_LATE = 150         # before this round (batch1 H4; the 8 losses' late Voltium harvesters stood r165-r206)
+VD_NEAR = 6           # a builder within this walk (Manhattan) of the tile takes it (batch1 H4)
+VD_SLOW = 60          # rounds one builder tries one tile (s_econ drops an ore job after 60: "slow")
 
 
 def spawn_want(core, r, ti, threat, cost, alive):
@@ -395,9 +403,66 @@ class EconMixin:
         return False
 
     # ================================================================ 7 economy
+    def voltdeny(self, ct, r, here):
+        """H4: a lone harvester (no chain: it only holds the tile) on a Voltium tile on the enemy's side (nearer the
+        enemy core than ours) within VD_NEAR of this builder, before VD_LATE, on a map with at most VD_TILES Voltium
+        tiles, once our first home line feeds the core (earning) and not in an enemy spike's reach. The map's Voltium
+        count is the tiles seen plus their images under the settled symmetry (one candidate left); tiles neither seen
+        nor imaged are not counted (unverified on maps whose middle is out of sight until late)."""
+        m = self.mem
+        if r >= VD_LATE or m.core is None or len(m.syms) != 1 or not self.earning():
+            return None
+        ec = m.enemy_core_guess()
+        if ec is None:
+            return None
+        volt = set()
+        for o in m.ore:
+            if m.env[o] == E_VOLT:
+                volt.add(o)
+                volt.add(m.image(o, m.syms[0]))
+        if not volt or len(volt) > VD_TILES:
+            return None
+        tried = getattr(self, "vd_tried", None)
+        if tried is None:
+            tried = self.vd_tried = {}
+        best = None
+        for o in volt:
+            if m.core_d2(o, ec) >= m.core_d2(o, m.core) or m.man(here, o) > VD_NEAR:
+                continue
+            if r - tried.get(o, r) > VD_SLOW:
+                continue
+            if m.env[o] not in (E_VOLT, E_UNK) or m.bk[o] != K_NONE or o in m.ebot or m.spike_danger(o) \
+                    or m.fire_line(o):
+                continue
+            if best is None or m.man(here, o) < m.man(here, best):
+                best = o
+        if best is None:
+            return None
+        o = best
+        tried.setdefault(o, r)
+        if self.adjacent(here, o):
+            if m.env[o] != E_VOLT:
+                return None
+            if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r, econ=True):
+                return None                       # the titanium goes to our own lines first
+            p = m.pos(o)
+            if ct.can_build_harvester(p):
+                ct.build_harvester(p)
+                m.harv.add(o)
+                self.mark(ct, "ECON.voltdeny", m.xy(o), "ec=%d,%d" % ec, "volt=%d" % len(volt),
+                          "d_e=%d" % m.core_d2(o, ec), "d_us=%d" % m.core_d2(o, m.core))
+                return (o, J_ORE)
+            return None
+        if self.go(ct, self.stand_tiles(o)):
+            return (o, J_ORE)
+        return None
+
     def s_econ(self, ct, r):
         m = self.mem
         here = self.me(ct)
+        vd = self.voltdeny(ct, r, here)
+        if vd is not None:
+            return vd
         job = self.job
         if job is not None and job["k"] != "ore":
             self.job = job = None
