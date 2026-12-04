@@ -124,14 +124,11 @@ class EconMixin:
             # (the spike answer's price: without it 121-65 against 134-52 on the local 186).
             if kind == "c" and m.spike_danger(i) and not self.fix_pays(i, d):
                 continue                      # a rebuild there carries nothing before the spike takes it (fix_pays)
-            if kind == "h" and not self.linked(i) and self.relink_first(ct, r):
-                # a lost harvester whose line no longer reaches the core, while a standing cut one has a chain round
-                # the danger (relink_first): its price (20 x scale) goes to that chain, which feeds the core first;
-                # pick_ore takes the ore tile again with a chain round the danger. mt137_hallands_A (relink_first's
-                # note): (5,9) rebuilt at r75 under a line cut by spike (4,5), Ti 40 -> 10, and the relink of (13,5)
-                # round the spikes then waited for titanium until (4,1) closed it. Not on every unlinked rebuild while
-                # not earning (c2f1e5a): local v75 b201_mx_23x23_B r46, (14,11) waited for the gap (14,10) to be put
-                # back first, the line came back later and the core fell at r327 (won r296 before)
+            if kind == "h" and not self.linked(i) and not self.earning():
+                # a lost harvester whose line no longer reaches the core: with no income its price (20 x scale) buys
+                # nothing until a chain stands; pick_ore takes the ore tile again with a chain round the danger.
+                # mt137_hallands_A (relink_first's note): (5,9) rebuilt at r75 under a line cut by spike (4,5), Ti 40
+                # -> 10, and the relink of (13,5) round the spikes then waited for titanium until (4,1) closed it
                 continue
             if kind == "h" and m.fire_line(i):
                 # a harvester (30 HP) on an enemy sentinel's line dies to two shots (18 each): server v122 vs TF tjorn
@@ -647,23 +644,14 @@ class EconMixin:
         conn = m.connected()
         foot = set(m.core_tiles(m.core)) if m.core is not None else set()
         ok = False
-        fed = self.fed_set()
         for h in m.harv:
             if h in m.broken or m.env[h] != E_TI or not (m.bk[h] == K_HARV and m.bt[h] == T_OWN):
                 continue
             if any(v in conn or v in foot for v, d in m.nb4(h)):
                 ok = True
-                fed.add(h)                    # every one, not only the first: relink_first, pick_ore read fed
+                break
         self._earn, self._earn_r = ok, m.round
         return ok
-
-    def fed_set(self):
-        """Ti harvester tiles this builder has seen feeding the core (earning() adds them). A standing unlinked one in
-        this set is a cut line; one not in it is a first chain still being built (its builder's job) or never begun."""
-        fed = getattr(self, "fed", None)
-        if fed is None:
-            fed = self.fed = set()
-        return fed
 
     def linked(self, o):
         """Harvester tile o touches the core or a conveyor whose arrows reach the core (as remembered)."""
@@ -697,13 +685,8 @@ class EconMixin:
                 if j == J_ORE and m.inb(x, y):
                     claimed.add(m.idx(x, y))
             mine = self.job["o"] if (self.job is not None and self.job["k"] == "ore") else None
-            # only a line that fed the core and was cut (fed_set): a first chain not yet done is no relink, and the
-            # spike duel it would leave is the first line's own (s_defend `first`, spike_holds). Local v75
-            # b26_my_22x22_A (first version of this rule): (6,9) by the core spiked at r14, the side-spike healer
-            # left its duel at r24 for (11,9)'s first chain (never linked), core 500 -> 0 at r152 (won r850 before)
-            fed = self.fed_set()
             orph = [h for h in m.harv if m.env[h] == E_TI and m.bk[h] == K_HARV and m.bt[h] == T_OWN and
-                    h in fed and (h == mine or h not in claimed) and self.ban.get(("ore", h), -1) <= r and
+                    (h == mine or h not in claimed) and self.ban.get(("ore", h), -1) <= r and
                     not m.spike_danger(h) and not self.linked(h)]
             if orph:
                 field = nav.chain_field(m, 40, self.danger)
@@ -765,14 +748,7 @@ class EconMixin:
         # opponents; vs TF median 92 rounds to relink, far (6+ tiles) harvesters linked 23-63% of the time, TF's
         # 99-100% (scratchpad tfan/why.py, latency.py).
         orphans = []
-        # with no harvester feeding the core every cut one (it fed the core before: fed_set) is an orphan at once,
-        # not after 10 rounds in track_orphans: see relink_first. mt137_hallands_A r79: (9,5) cut at r66, not yet in
-        # the 5-round list, the relink went to (13,5) at L=14 instead of (9,5) at about 9, and the spike (4,1) closed
-        # it at r107. One that never fed the core keeps the wait (its first chain may be under way): local 186 with
-        # every unlinked one at once (c2f1e5a), 143 -> 139 wins against c47a546, the 10 new losses all core kills
-        unl = dict(getattr(self, "unl", {}))
-        if not self.earning():
-            unl.update({h: r - 10 for h in m.harv if h in self.fed_set()})
+        unl = getattr(self, "unl", {})
         for o in m.order(unl):
             r0 = unl[o]
             if r - r0 >= 10 and m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
