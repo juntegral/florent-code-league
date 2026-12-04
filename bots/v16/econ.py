@@ -410,6 +410,9 @@ class EconMixin:
                 if job.get("out") is None:
                     if job.get("path") is None:
                         self.plan_chain(ct, job)
+                        if job.get("sealskip"):
+                            self.job = None
+                            return False
                     pth = job["path"]
                     job["out"] = not pth or m.man(here, pth[-1][0]) <= m.man(here, o)
                     # ... but an ore an enemy builder can reach (one tile a round from its core) before our chain is
@@ -461,6 +464,9 @@ class EconMixin:
         m = self.mem
         if job.get("path") is None:
             self.plan_chain(ct, job)
+            if job.get("sealskip"):
+                self.job = None
+                return (o, J_ORE)
         path = job["path"]
         end = -1 if out else 0                # the end of the plan built next
         while path:
@@ -670,13 +676,23 @@ class EconMixin:
             return
         path = nav.chain_path(m, field, start)
         # A chain that would close a free core inlet off from all ore (nav.seals) goes to the core instead when that
-        # chain closes none; else it stays (the harvester is worth its stacks now).
+        # chain closes none. When that one seals too, an ore whose harvester is not built yet is left (ban "seal") and
+        # pick_ore takes the next; the sealing chain is built only once no ore with a non-sealing route is left
+        # (job "seal_ok"), or for a standing harvester (its stacks are paid for). A closed inlet is closed to r1000:
+        # health check 2026-12-04 (experiments/2026-12-04-health/results.txt 1): b076 A ECON.seal r16-r194 with the
+        # chain built anyway, 5 of 8 inlets sealed, 14.8 Ti a round at r200; gotland A 6 sealed, 20 a round all game.
         if not job.get("own") and nav.seals(m, path, o):
             ofield = nav.chain_field(m, 40, self.danger, lines=False)
             L2, s2 = nav.ore_cost(m, ofield, o)
             if L2 < nav.INF and (s2 is None or not nav.seals(m, nav.chain_path(m, ofield, s2), o)):
                 path = nav.chain_path(m, ofield, s2) if s2 is not None else []
                 self.mark(ct, "ECON.unseal", m.xy(o), "L=%d" % L2)
+            elif not job.get("h") and not job.get("seal_ok"):
+                self.ban[("seal", o)] = m.round + 80   # looked at again as lines change (drop's 80)
+                self.mark(ct, "ECON.sealskip", m.xy(o))
+                job["path"] = []
+                job["sealskip"] = True
+                return
             else:
                 self.mark(ct, "ECON.seal", m.xy(o))
         job["path"] = path
@@ -793,6 +809,8 @@ class EconMixin:
         self.ammo_stock = ct.get_global_ammo() + 2 * ct.get_global_voltium()
         vneed = self.volt_need()
         best, bsc, bL = None, None, 0
+        # ore left by plan_chain because every route to it closes a free inlet (ban "seal") comes only after the rest
+        sealed = {o for o in cands if self.ban.get(("seal", o), -1) > r}
         for o in cands:
             L = ccost[o]
             if L >= nav.INF:
@@ -815,12 +833,14 @@ class EconMixin:
             sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
             if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
                 sc += 8
+            sc = (o in sealed, sc)
             if bsc is None or sc < bsc:
                 best, bsc, bL = o, sc, L
         if best is None:
             return None
-        self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
-        return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+        seal_ok = best in sealed
+        self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc[1], "seal" if seal_ok else "")
+        return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL, "seal_ok": seal_ok}
 
     def reaim(self, ct, r, ofield, claimed):
         """No crowded harvester can start a line of its own (its sides are our own lines): a conveyor of a line over

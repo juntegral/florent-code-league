@@ -281,13 +281,17 @@ def chain_field(mem, cap=30, danger=None, lines=True):
         ld = load.get(inlet.get(c), 0)
         if c in conn and c not in mem.broken and ld < LINE_CAP and c not in dist:
             dist[c] = 0
-            cost[c] = 2 * ld
+            # a join that fills the line (LINE_CAP harvesters on it) is the last resort, after every route to a free
+            # core tile within cap conveyors: a full line has no slot left for a pulse (econ.s_pulse) and its next
+            # harvester only queues, while a free inlet is a line of its own. Local gotland / varanger / b076 v75
+            # (experiments/2026-12-04-health/results.txt 1): our joins and lines closed 3-6 of 8 inlets.
+            cost[c] = 2 * ld if ld + 1 < LINE_CAP else cap
             dx, dy = CD[d]
             cx, cy = c % W + dx, c // W + dy
             out[c] = cy * W + cx if (0 <= cx < W and 0 <= cy < H) else -1
-            buckets.setdefault(2 * ld, []).append(c)
+            buckets.setdefault(cost[c], []).append(c)
     k = 0
-    top = cap + 8 + 3 * CLEAR_COST
+    top = 2 * cap + 3 * CLEAR_COST
     while k <= top:
         lst = buckets.pop(k, None)
         if not lst:
@@ -325,15 +329,16 @@ def chain_field(mem, cap=30, danger=None, lines=True):
 
 def open_inlets(mem, block=(), skip=None):
     """The free core inlets (tiles beside the own core a new chain could still end on) whose region of chain tiles, not
-    crossing `block`, touches ore a chain could serve (unbuilt, or an own harvester, other than `skip`) or unseen
-    ground. A chain that leaves fewer of them shuts core sides off for good: our lines are walls to our own chains
+    crossing `block`, touches unbuilt ore (other than `skip`) or unseen ground. An own harvester does not keep an
+    inlet open: it already has a line, and an inlet that reaches only built ore takes no new harvester (health check
+    2026-12-04: gotland A 6 of 8 inlets sealed, 20 Ti a round). A chain that leaves fewer of them shuts core sides off for good: our lines are walls to our own chains
     (chain_ok). Server varanger / local gotland v75 A r300: 2 inlets carrying 6 harvesters each, the other 6 inlets
     closed in by our own lines with 19-31 ore unreachable to r1000, 20 Ti a round against v75's 40 on 5 inlets
     (scratchpad h89/dbg_got_A.r26)."""
     if mem.core is None:
         return set()
     W, H = mem.W, mem.H
-    env, bk, bt = mem.env, mem.bk, mem.bt
+    env, bk = mem.env, mem.bk
     coreset = set(mem.core_tiles(mem.core))
     inl = []
     for c in coreset:
@@ -362,7 +367,7 @@ def open_inlets(mem, block=(), skip=None):
                     continue
                 e = env[v]
                 if e == E_TI or e == E_VOLT:
-                    if v != skip and (bk[v] == K_NONE or (bk[v] == K_HARV and bt[v] == T_OWN)):
+                    if v != skip and bk[v] == K_NONE:
                         live = True
                     continue
                 if chain_ok(mem, v, None):
