@@ -200,8 +200,13 @@ class SentryMixin:
         for e in spikes:
             for j in self._hit_pieces(m, e):
                 hp = self._hurt(ct, m, j)
-                if hp is not None:
-                    hurt.append((m.bk[j] != K_HARV, hp, j, e))
+                if hp is None:
+                    continue
+                st = self.stand_tiles(j)
+                if not self.heal_pays(ct, j, hp, min([m.man(here, v) for v in st] or [0])):
+                    self.noheal(ct, j, hp)
+                    continue      # dies before our answer kills the spike: no heal, no stand in its reach
+                hurt.append((m.bk[j] != K_HARV, hp, j, e))
         if hurt:
             hurt.sort()
             _, hp, j, e = hurt[0]
@@ -223,6 +228,9 @@ class SentryMixin:
             if not self._line_piece(m, v):
                 continue
             hp = self._hurt(ct, m, v)
+            if hp is not None and not self.heal_pays(ct, v, hp):
+                self.noheal(ct, v, hp)
+                continue
             if hp is not None and ct.can_heal(m.pos(v)):
                 ct.heal(m.pos(v))
                 self.mark(ct, "SENTRY.heal", m.xy(v), "hp=%d" % hp)

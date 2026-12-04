@@ -2,8 +2,9 @@
 Owned store use: threat slots 3-7 (written by report() in builder.py and by the core), claim jobs J_DEF / J_HEAL /
 J_MINE. Titanium: reserve() is the defence share every other domain leaves in the stock. Order in the chain:
 s_safety, s_healcore, s_defend (and later s_holes). docs/build-v16-2026-12-02.md 7."""
-from fcode import EntityType  # noqa: F401
+from fcode import EntityType, GameConstants  # noqa: F401
 
+import ledger
 import log  # noqa: F401
 import nav  # noqa: F401
 from const import *  # noqa: F401,F403
@@ -960,6 +961,10 @@ class DefenseMixin:
             return False       # our spike is whole: work meanwhile, come back when it is hit (a heal is 4 HP, 1 Ti)
         if self.spare(ct, m.round) < 1:
             return False       # the zero-income hold (hold): the harvester's price first
+        dist = min([m.man(here, v) for v in stand] or [0])
+        if not self.heal_pays(ct, s, ct.get_hp(bid), dist):
+            self.noheal(ct, s, ct.get_hp(bid))
+            return False       # it dies before our spikes kill theirs, heals or not (heal_pays)
         if here in stand:
             if ct.can_heal(m.pos(s)):
                 ct.heal(m.pos(s))
@@ -988,6 +993,56 @@ class DefenseMixin:
         if sr is None or r - sr >= 2 * self.SPK_RELOAD:
             return None
         return self.SPK_RELOAD - (r - sr) % self.SPK_RELOAD
+
+    SPK_HP = GameConstants.SPIKE_MAX_HP
+
+    def heal_pays(self, ct, j, hp, dist=0, answer=False):
+        """Heals on our piece j (HP hp, a stand dist steps away) beside enemy spikes outlast them: the HP plus the heals
+        we can afford by the time our answer has killed every enemy spike beside j is above the damage those spikes do
+        to j meanwhile. Engine: a spike strikes all 8 neighbours for SPIKE_DAMAGE 12 every SPIKE_FIRE_COOLDOWN 4 rounds,
+        a heal gives HEAL_AMOUNT 4 for 1 Ti, one a round per builder (docs/florent-docs.md 1119, 1708, 1028). Our
+        answer to enemy spike e: our spikes beside it, 12 every 4 each, on its HP (in sight, else SPIKE_MAX_HP 40); with
+        none, the spike this builder lays (answer: act_spike, dist + 1 rounds away) or one paid from income once the
+        stock reaches its price plus the reserve (ledger.our_income). Heals are paid from the stock plus income over
+        that time less that spike's price and the zero-income hold. No heal when the piece dies anyway: server v148
+        tiebreak losses healed conveyors / spikes beside enemy spikes 330-512 times a game while the passive income was
+        all we had (experiments/2026-12-04-v148econ/heals.txt)."""
+        m = self.mem
+        spk = [i for i, (k, _) in m.eturret.items() if k == K_SPIKE and m.cheb(i, j) <= 1]
+        if not spk:
+            return True
+        r = m.round
+        ti = ct.get_global_resources()
+        inc = max(0.1, ledger.our_income(m))
+        T, price = 0, 0
+        for e in spk:
+            ours = sum(1 for q in m.nb8(e) if m.bk[q] == K_SPIKE and m.bt[q] == T_OWN)
+            arr = 0
+            if ours == 0:
+                need = ct.get_spike_cost() + self.reserve(ct, r, spike=True)
+                arr = dist + 1 if answer and ti >= need else int(-(-max(0, need - ti) // inc)) + dist + 1
+                price += ct.get_spike_cost()
+                ours = 1
+            ehp = self.SPK_HP
+            bid = m.bid.get(e)
+            if bid is not None and e in m.vis:
+                try:
+                    ehp = ct.get_hp(bid)
+                except Exception:
+                    pass
+            # strikes our spikes need, each SPK_RELOAD rounds apart (the first may be a full reload away)
+            T = max(T, arr + self.SPK_RELOAD * -(-ehp // (self.SPK_DMG * ours)))
+        dmg = self.SPK_DMG * len(spk) * -(-T // self.SPK_RELOAD)
+        budget = ti + inc * T - price - self.hold(ct, r)
+        n = max(0, min(T - dist, int(budget)))
+        return hp + self.HEAL_HP * n > dmg
+
+    def noheal(self, ct, j, hp):
+        """DEF.noheal once per 20 rounds per piece: a heal refused by heal_pays."""
+        m = self.mem
+        if self.ban.get(("noheal", j), -1) <= m.round:
+            self.ban[("noheal", j)] = m.round + 20
+            self.mark(ct, "DEF.noheal", m.xy(j), "k=%d" % m.bk[j], "hp=%d" % hp)
 
     def heal_now(self, m, j, hp, left, dist):
         """Heal piece j now, before the side spike (heal_piece near). The fixed 9-16 HP window it replaces was never
@@ -1049,6 +1104,9 @@ class DefenseMixin:
                 continue
             if dist > (reach if m.bk[j] == K_HARV else 1):
                 continue      # a walk to it took the builder off its work for heals that came too late (below)
+            if not self.heal_pays(ct, j, hp, dist, answer=near):
+                self.noheal(ct, j, hp)
+                continue      # dies before our answer kills the spike, heals or not (heal_pays)
             key = (m.bk[j] != K_HARV, hp, dist)
             if bkey is None or key < bkey:
                 best, bkey, bstand = j, key, stand
