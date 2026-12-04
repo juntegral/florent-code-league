@@ -329,6 +329,17 @@ class EconMixin:
                 path.pop(0)
                 continue
             break
+        # the plan crossed tiles not yet seen (nav.chain_ok takes them as open); once one shows as wall or ore, plan
+        # again. Without this the line was built into the wall and stood there: server v133 top-5 35 games, 31 of our
+        # conveyors faced a wall (theirs 1; scratchpad wallconv.py), Clankers lofoten B r124-r1000 0 Ti collected
+        # with 3 harvesters on a line ending at wall (7,19); local dovre A TOPR (13,20) west into wall (12,20) r108.
+        if path and any(m.env[t] in (E_WALL, E_VOID, E_TI, E_VOLT) for t, _ in path):
+            job["path"] = None
+            job["wall"] = job.get("wall", 0) + 1
+            self.mark(ct, "ECON.wall", m.xy(o), job["wall"])
+            if job["wall"] > 8:
+                self.drop(ct, r, "wall")
+            return (o, J_ORE)
         if path and job.get("refull", 0) < 6:
             # the line this chain joins filled up while we built (other builders' chains, merged lines): local inari
             # v75, links joined lines already carrying 5-10 harvesters (inlets 15/14/3/3/2.5/1.5/1 at r600 against
