@@ -467,7 +467,12 @@ class DefenseMixin:
                 return res
         # a sealing wall whose every stand is in an enemy spike's reach is answered by our spike beside it only
         # (mem.safe_stand 1); its price is kept from the economy meanwhile (econ: reserve while sealed)
+        # ... and with no spike site either, the wall is let go for a while (self.far: the pick bans it 30 rounds) so the
+        # builder goes back to the lines it can fix. Local H11 (c4ce3e9) vs the Pantheon puppet lofoten B: (25,24) named
+        # from r91 while starved, its stands under enemy spikes and no spike site, one builder held it ~800 rounds,
+        # 140 Ti collected in 1,000 rounds (base 4f12a50: 7,190, core kill r892)
         if seal and not self.stand_tiles(t):
+            self.far = True
             return False
         # On our core ring a wall is tended only when a heal is seen (turret_healed: its HP rose, or held after our
         # hit), not for an enemy builder parked beside it: local v16 vs a ring-barrier probe (lofoten A, scratch
@@ -476,6 +481,9 @@ class DefenseMixin:
         # 800-2,300 Ti in hand.
         ring = self.near_core(t, 1)
         tended = self.turret_healed(ct, r, t) if ring else any(m.man(i, t) == 1 for i in m.ebot)
+        if tended and ring:
+            self.far = True                   # healed: hits lose to heals (2 against 4 a round); the spike above is the answer
+            return False
         if tended or ct.get_global_resources() < (2 if seal else ct.get_harvester_cost() + 30):
             return False
         if self.adjacent(here, t):
@@ -496,7 +504,10 @@ class DefenseMixin:
                 return (t, J_DEF)
             blk = [v for v in stands if v in m.ebot]
             if blk:
-                return self.act_bot(ct, r, min(blk, key=lambda v: m.man(here, v)))
+                res = self.act_bot(ct, r, min(blk, key=lambda v: m.man(here, v)))
+                if res:
+                    return res
+            self.far = True
             return False
         if self.go(ct, stands):
             return (t, J_DEF)
