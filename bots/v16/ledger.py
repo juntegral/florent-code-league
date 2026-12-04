@@ -162,6 +162,13 @@ def values(m, r):
         behind = set()
         walks = 0
         for i, v in sorted(broken.items(), key=lambda kv: -kv[1][2]):   # latest breaks first
+            if v[0] == "c" and m.core is not None and r - v[2] <= 2 * m.man(i, m.core) + 2:
+                # the repair window (user 2026-12-04 19:0x): a cut d tiles from the core stops nothing at the core for
+                # d rounds (the stacks already past it still arrive), and a builder from the core puts the 3 Ti
+                # conveyor back after about d rounds' walk + 1 build, its first stack d rounds later. Inside that
+                # window the line is still counted, so heal / raid / sentry prices do not jump at every cut; a break
+                # older than that (an enemy spike holding it, no repair) is a real cut.
+                continue
             if v[0] == "c" and walks < 2 * MAX_WALKS:
                 walks += 1
                 behind |= _upstream(m, i, T_OWN, lambda j: j not in broken)

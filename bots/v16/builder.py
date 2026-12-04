@@ -226,6 +226,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
     # ================================================================ turn
     def turn(self, ct):
         r = ct.get_current_round()
+        self.ct = ct                      # for marks from helpers that take no ct (econ.earning)
         m = self.mem
         b = self.board
         b.read(ct)
