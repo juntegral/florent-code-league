@@ -482,6 +482,18 @@ class DefenseMixin:
                     # expan/afterspike.py). Beside a harvester tile of ours (standing or lost) on our half it ranks with
                     # a turret by our pieces (55: any builder within reach goes, not only the nearest free one).
                     add(i, "spike", 55 if lost >= 2 else 50)
+                    # ... and one that holds our trunk -- the line tiles beside it (or under it) carry at least half of
+                    # our standing Ti harvesters -- shuts most of our income, as a spike on an inlet shuts all of it
+                    # (90 below). Server v155 lofoten B vs Merch (1f53e278 g2): spike (22,19) on our trunk r330-r373
+                    # cut 4 of 7 harvesters (collected 2,730 -> 2,940 r340-r400) while the stock (278 at r340) went to
+                    # side spikes on two spikes by single harvesters first; spikes (25,23)/(26,23) on the trunk into
+                    # the core from r619/r643 cut 6 of 7, nothing collected r650 to the core's death at r756.
+                    if lost:
+                        own = sum(1 for h in m.harv if m.env[h] == E_TI and m.bk[h] == K_HARV and m.bt[h] == T_OWN
+                                  and h not in m.broken)
+                        cut = self.cut_rate(i, under=True) // ledger.RATE
+                        if cut >= 2 and 2 * cut >= own:
+                            add(i, "spike", 90)
                 if self.near_assets(i, assets, 1) or self.near_core(i, 3):
                     add(i, "spike", 50)
                 elif self.near_assets(i, assets, 2):
@@ -959,12 +971,13 @@ class DefenseMixin:
                       "lam=%.1f" % lam, "ti=%d" % hop_ti)
         return ok
 
-    def cut_rate(self, e):
+    def cut_rate(self, e, under=False):
         """Ti a round enemy spike e keeps from us: the standing Ti harvesters beside it plus those upstream of our belt
-        tiles (standing or lost) beside it, at ledger.RATE each (10 every 4 rounds)."""
+        tiles (standing or lost) beside it, at ledger.RATE each (10 every 4 rounds). under: e's own tile too (a spike
+        built on a belt tile of ours it killed)."""
         m = self.mem
         up = set()
-        for j in m.nb8(e):
+        for j in (list(m.nb8(e)) + [e] if under else m.nb8(e)):
             if m.bt[j] == T_OWN and m.bk[j] == K_HARV and j not in m.broken:
                 up.add(j)
             elif (m.bt[j] == T_OWN and m.bk[j] in (K_CONV, K_SPLIT)) or j in m.broken:
