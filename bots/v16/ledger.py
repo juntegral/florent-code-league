@@ -30,7 +30,7 @@ STALE = 60          # rounds a look at an empty enemy ore tile stays trusted (to
 REBUILD = 10        # rounds a cut enemy piece is taken as still cut after we last saw the gap (tools/ledger_eval.py)
 YIELD_E = 0.95      # share of 2.5 Ti a round a counted enemy harvester delivers (stalls, ramp; tools/ledger_eval.py)
 YIELD_O = 0.85      # the same for ours
-MAX_WALKS = 8       # cut belts walked back per round (CPU bound; a 60-tile walk each)
+MAX_WALKS = 16      # cut belts walked back per round, latest first (CPU bound; a 60-tile walk each)
 PRIOR_K = 1.3       # unseen enemy ore tile = PRIOR_K x our own-side harvested share (tools/ledger_eval.py)
 
 
@@ -96,10 +96,9 @@ def _sides(m, L):
     if ec is None and core is not None:
         ec = symm.core_image(W, H, core, m.syms[0])
     tiles = set(L.ti)
-    if len(m.syms) == 1:
-        s = m.syms[0]
-        for i in L.ti:
-            tiles.add(symm.image(W, H, i, s))
+    s = m.syms[0]                           # settled, or the same first-candidate guess as the enemy core above
+    for i in L.ti:
+        tiles.add(symm.image(W, H, i, s))
     own, en = [], []
     if core is not None and ec is not None:
         cx, cy = core[0] + 0.5, core[1] + 0.5
@@ -162,8 +161,8 @@ def values(m, r):
     if broken:
         behind = set()
         walks = 0
-        for i, v in broken.items():
-            if v[0] == "c" and walks < MAX_WALKS:
+        for i, v in sorted(broken.items(), key=lambda kv: -kv[1][2]):   # latest breaks first
+            if v[0] == "c" and walks < 2 * MAX_WALKS:
                 walks += 1
                 behind |= _upstream(m, i, T_OWN, lambda j: j not in broken)
         o_cut = len(behind)
@@ -194,7 +193,7 @@ def values(m, r):
         walks = 0
         for i in [i for i, c in L.ecut.items() if r - c[2] > REBUILD]:
             del L.ecut[i]                   # taken as rebuilt (bounded memory and CPU)
-        for i, c in L.ecut.items():
+        for i, c in sorted(L.ecut.items(), key=lambda kv: -kv[1][2]):   # latest seen gaps first
             if c[0] == "h":
                 e_h += 1
             elif walks < MAX_WALKS:
@@ -268,20 +267,62 @@ def line_values(m):
     return out
 
 
-def sentry_pays(m, r, at_risk, builder_cost, scale):
-    """A sentry builder pays when the income it guards over the rounds left beats its price plus the tax it lays on
-    every later build (+20% scale, docs/florent-docs.md 1334): with our whole income spent from now on, one more
-    builder makes that spend buy 0.2 / (scale + 0.2) less. Behind in the cut ledger, the income we already lost is
-    added (protect income first); ahead, we can afford the trade and the guarded value stands alone.
-    at_risk: Ti a round of our harvesters by the threat. scale: the cost scale as a factor (1.0 = nothing built)."""
+SPIKE_LIFE = 16     # rounds our side-spike needs on an enemy spike: 40 HP / 12 a strike = 4 strikes, reload 4
+RESPONSE = 8        # rounds to walk to the spike and lay that side-spike (a builder beside our line)
+                    # (spike: HP 40, damage 12 to all 8 neighbours, reload 4; docs/florent-docs.md 1119)
+
+
+def free_ore(m):
+    """Our-half Ti ore tiles this unit has seen empty (no building, no enemy spike beside): (count, Chebyshev steps
+    from our core to the nearest)."""
+    own_side, _ = _sides(m, m.lg)
+    env, bk = m.env, m.bk
+    n, best = 0, 99
+    for i in own_side:
+        if env[i] != E_TI or bk[i] != 0:
+            continue
+        if m.eturret and m.spike_danger(i):
+            continue
+        n += 1
+        if m.core is not None:
+            best = min(best, m.core_cheb(i, m.core))
+    return n, (best if n else 0)
+
+
+def sentry_pays(m, r, at_risk, builder_cost, scale, harv_cost=None, life=None, walk=None):
+    """A sentry builder pays when what it saves beats what it costs plus what the same Ti would earn elsewhere
+    (coordinator 2026-12-04, sentry agent finding: early sentries cost 3-8 harvesters at r150 while free ore was open).
+    All three over the rounds left, with each benefit bounded by how long it lasts:
+      saved   = at_risk x T + the harvesters we would buy again (at_risk / 2.5 x harvester cost)
+                (+ the income already cut on us, x T, when the cut ledger is behind), where T = min(rounds left, life):
+                the threat lasts life = RESPONSE + SPIKE_LIFE rounds, the time our side-spike answer needs to clear an
+                enemy spike; after that the line is ours again with or without a sentry;
+      price   = builder cost + its +20% scale tax on everything we build while it stands (docs/florent-docs.md 1334),
+                our income x T x 0.2 / (scale + 0.2): released after the threat, the sentry stops taxing;
+      forgone = with free Ti ore known on our half, the harvesters the same Ti buys (builder cost / harvester cost, at
+                least one, at most the free tiles) earn 2.5 a round from the walk to the nearest one until the game
+                ends, less their own price: a harvester keeps paying after any threat is gone.
+    Pays when saved > price + forgone. Returns (pays, saved, price + forgone); the signature of a844374 still works
+    (harv_cost, life, walk default to 20 x scale, RESPONSE + SPIKE_LIFE and the core's distance to the free ore)."""
     left = max(0, 1000 - r)
     if left <= 0 or at_risk <= 0:
         return False, 0, 0
+    if life is None:
+        life = RESPONSE + SPIKE_LIFE
+    if harv_cost is None:
+        harv_cost = int(20 * (scale if scale > 0 else 1.0))
+    T = min(left, life)
     inc = our_income(m)
-    tax = inc * left * 0.2 / (scale + 0.2)
-    worth = (at_risk + max(0.0, -cut_lead(m))) * left
-    price = builder_cost + tax
-    return worth > price, int(worth), int(price)
+    saved = (at_risk + max(0.0, -cut_lead(m))) * T + (at_risk / RATE) * harv_cost
+    price = builder_cost + inc * T * 0.2 / (scale + 0.2)
+    n_free, d_free = free_ore(m)
+    forgone = 0.0
+    if n_free:
+        k = min(n_free, max(1, builder_cost // max(1, harv_cost)))
+        w = d_free if walk is None else walk
+        forgone = max(0.0, k * (RATE * max(0, left - w) - harv_cost))
+    cost = price + forgone
+    return saved > cost, int(saved), int(cost)
 
 
 def mark_args(m):

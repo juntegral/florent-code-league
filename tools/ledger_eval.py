@@ -49,7 +49,14 @@ class FakeMem:
         self.core = self.ecore = None
         self.syms = list(symm.SYMS)
         self.round = 0
+        self.eturret = {}
         ledger.attach(self)
+
+    def core_cheb(self, i, c):
+        x, y = i % self.W, i // self.W
+        dx = 0 if c[0] <= x <= c[0] + 1 else min(abs(x - c[0]), abs(x - c[0] - 1))
+        dy = 0 if c[1] <= y <= c[1] + 1 else min(abs(y - c[1]), abs(y - c[1] - 1))
+        return max(dx, dy)
 
 
 def offsets(r2):
