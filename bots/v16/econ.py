@@ -520,7 +520,12 @@ class EconMixin:
             # fano and 5/6 tjorn games (r5-r7), spiked within 15 rounds in 83% / 60%, first Ti harvester r44 on fano;
             # top teams build Ti first (median r7-r17), and the one that goes Voltium first on fano (TF) has 2 own
             # spikes beside it (18% spiked).
-            vpen = 12 if nti < 3 else -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
+            # With no Ti harvester yet the first one is Ti whenever one is within ~13 more conveyors, and before r40
+            # Voltium waits: local heimaey A v75 built its first two on Voltium (9,2)/(10,2) beside Ti (9,1)/(10,1),
+            # out of sight when it picked, and collected 0 Ti in 503 rounds (core lost).
+            if nti == 0 and r < 40 and m.env[o] == E_VOLT:
+                continue                      # the Ti may be just out of sight (heimaey: picked at r4 from (5,4))
+            vpen = 40 if nti == 0 else 12 if nti < 3 else -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
             sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
             if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
                 sc += 8
