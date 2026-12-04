@@ -1,6 +1,6 @@
 """Clankers puppets: mkpup_tf.py with Clankers_<map>_<seat>.r26.  python3 mkpup_cl.py OUTDIR DIR..."""
 import gzip, json, os, re, sys
-ROOT = "/home/user/florent-code-league/.claude/worktrees/agent-af1f2c73393cdf4cd"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT + "/experiments/2026-12-04-tfpup")
 import mkpup_tf as M
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
