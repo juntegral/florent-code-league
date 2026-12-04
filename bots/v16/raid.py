@@ -604,8 +604,17 @@ class RaidMixin:
         here = self.me(ct)
         ec = m.enemy_core_guess()
         ectiles = set(m.core_tiles(ec))
-        # 1 heal a hurt own sentinel / spike next to us (by the enemy core only)
+        # 1 heal a hurt own sentinel / spike next to us (by the enemy core only). The heals (1 Ti each) and the siege
+        # sentinel (2) leave the defence share in the stock like every other spend here (reserve: with an enemy spike on
+        # our line and no spike of ours beside it, that spike's price). Local v16 (54cc153) vs Clankers puppet
+        # cl135_dovre_B (instrumented act_spike): enemy spikes on our line waited 50-70 rounds at a time with no
+        # titanium for the side spike (the stock rising 12 -> 68 in 70 rounds, under 1 a round against the passive
+        # 2.5) while siege builders healed by the enemy core 589 times; in the 21 cl135-cl139 games, 604 siege heals
+        # and 10 siege sentinels fell in the rounds a home enemy spike stood unanswered
+        keep = self.reserve(ct, r)
         for v, d in m.nb4(here):
+            if ct.get_global_resources() < 1 + keep:
+                break
             if m.bt[v] == T_OWN and m.bk[v] in (K_SENT, K_SPIKE) and m.core_cheb(v, ec) <= 7:
                 bid = m.bid.get(v)
                 try:
@@ -628,7 +637,7 @@ class RaidMixin:
                 p = m.pos(best)
                 if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
                     ct.destroy(p)
-                if ct.can_build_sentinel(p, fd):
+                if ct.get_global_resources() >= ct.get_sentinel_cost() + keep and ct.can_build_sentinel(p, fd):
                     ct.build_sentinel(p, fd)
                     self.siege_last = r
                     self.mark(ct, "SIEGE.sentinel", m.xy(best), fd.value)
