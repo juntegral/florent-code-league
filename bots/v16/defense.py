@@ -225,6 +225,7 @@ class DefenseMixin:
             return False
         dclaims = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
         cur = self.djob["t"] if (self.djob is not None and self.djob["k"] == "def") else None
+        first = self.job is not None and self.job["k"] == "ore" and not self.earning()
         best, bsc, bk = None, None, None
         # a chain one or two conveyors from done is finished first (two rounds, a few Ti): local b208 A topr, the
         # builder of (6,5) left for a launcher at r4 with one conveyor to go, the next one healed a side spike from r17
@@ -248,6 +249,11 @@ class DefenseMixin:
             free = kind in ("spike", "turret") and dd <= 22 and (t == cur or (
                 not any(m.cheb(c, t) <= 2 for c in dclaims) and self.nearest_free(r, t, dd)))
             if self.busy_chain() and u < 50 and dd > 6 and not free:
+                continue
+            # no harvester of ours feeds the core yet: the builder on its way to an ore keeps going unless a turret
+            # hits the core (local fano A vs TOPR: ore picked r2, spike answers from r5, first harvester r53; server
+            # v131 TF fano A: 20 Ti collected in 131 rounds, two of our three Ti ores never built, core killed r131)
+            if first and u < 100:
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue
@@ -292,8 +298,9 @@ class DefenseMixin:
         """No other free builder (idle, or on an ore / pulse / repair job; its claimed tile as where it is, one round
         old: the store is read a round late, docs/turn-order-probe-2026-12-02.md) is nearer to t by 2 or more."""
         m = self.mem
+        busy = (0, J_PULSE, J_FIX) if not self.earning() else (0, J_ORE, J_PULSE, J_FIX)   # see s_defend: first ore
         for (x, y, j) in self.board.claims(r, 2, self.slot):
-            if j in (0, J_ORE, J_PULSE, J_FIX) and m.inb(x, y) and m.man(m.idx(x, y), t) < dd - 1:
+            if j in busy and m.inb(x, y) and m.man(m.idx(x, y), t) < dd - 1:
                 return False
         return True
 
