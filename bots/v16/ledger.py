@@ -162,7 +162,7 @@ def values(m, r):
         behind = set()
         walks = 0
         for i, v in sorted(broken.items(), key=lambda kv: -kv[1][2]):   # latest breaks first
-            if v[0] == "c" and m.core is not None and r - v[2] <= 2 * m.man(i, m.core) + 2:
+            if v[0] == "c" and m.core is not None and r - v[2] <= 2 * min(m.man(i, c) for c in m.core_tiles(m.core)) + 2:
                 # the repair window (user 2026-12-04 19:0x): a cut d tiles from the core stops nothing at the core for
                 # d rounds (the stacks already past it still arrive), and a builder from the core puts the 3 Ti
                 # conveyor back after about d rounds' walk + 1 build, its first stack d rounds later. Inside that
