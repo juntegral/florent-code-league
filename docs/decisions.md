@@ -3094,3 +3094,6 @@
   econ.py VD_TILES 4·VD_LATE 150·VD_NEAR 6(진 판 8개), prune.py WALK_R 600·WALK_MAX 20·GONE_IDLE 50(Fable aland), RACE_KEEP 1(v75),
   raid.py VOLT_* · REINF_TREND · RR_TIES, econ.py PULSE_*. threat_list 급함 숫자 21곳(25–100)은 순서 척도.
   판정: 새 지도 본선에서 가장 위험한 것은 관측 21개(시점·개수가 옛 상대의 습관). 18분 안에 근거 있는 규칙으로 바꾸고 62판 확인까지 "제대로" 끝낼 수 없어 빌드하지 않음. 최종 v161.
+- (22:4x, 사용자 "검토하고 고칠수있는거만 한번 시도는 해봐") 관측 상수 중 상태로 바꿀 수 있던 둘을 바꿔 시험: RAID_LATE 400(TF) → 펄스 상태(pulse_need)에서 둘째 레이더, WALK_R 600(Fable aland) → 펄스 중에만 가시 치우기(45af737).
+  62판: 둘 다 37-25(W→L 2, L→W 0), 레이더만 38-24(senja A W→L), 치우기만 38-24(andoya B W→L), TLE 0. 얻은 판 0, 잃은 판만 있음 → 올리지 않고 되돌림(integ2 revert). 새 지도에서의 이득은 여기서 잴 수 없음(미확인).
+  나머지 19개(VD_*, RAID_KEEP/FORGET 등)는 대신할 상태가 코드에 없어 손대지 않음. 최종 활성 v161, 동결 뒤 올리기 없음.
