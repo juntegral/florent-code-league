@@ -3,10 +3,25 @@
 Spike: strike whenever ready. A strike costs nothing, hits every enemy around (R-SPK-03) and clears hidden enemy mines on
 the 8 tiles (R-MIN-03), so an idle strike is never wasted. Gunner / Sentinel: fire only at an enemy target.
 Launcher: throw an adjacent enemy builder as far from our core as it can reach (a pit too wide to clear when there is one)."""
-from fcode import EntityType, Position
+from fcode import EntityType, GameConstants, Position
 
 import hop
-from const import D8
+import log
+from const import COUNTER_AMMO, D8, S_STANCE
+
+
+def _keep(ct, cost):
+    """A shot at anything but an enemy turret would take the ammo under one counter-sentinel's kill (COUNTER_AMMO)
+    once an enemy has been at our home (stance contact bit 20). Server v130/v139 losses to sentinel core kills
+    (experiments/2026-12-04-weak/sentfront.txt): counter_sentinel waits on that ammo."""
+    try:
+        contact = (ct.read_store(S_STANCE) >> 20) & 1
+    except Exception:
+        return False
+    if contact and ct.get_global_ammo() - cost < COUNTER_AMMO:
+        log.dl(ct, "AMMO.keep", ct.get_global_ammo())
+        return True
+    return False
 
 
 def turn(ct):
@@ -70,7 +85,9 @@ def _gunner(ct):
             e = None
         if e is not None:
             if ct.get_team(e) != me and ct.can_fire(t):
-                ct.fire(t)
+                if get == ct.get_tile_building_id and ct.get_entity_type(e) in (EntityType.SENTINEL, EntityType.GUNNER) \
+                        or not _keep(ct, GameConstants.GUNNER_AMMO_COST):
+                    ct.fire(t)
             return
 
 
@@ -94,7 +111,7 @@ def _sentinel(ct):
             v = max(v, 8)
         if v > bestv and ct.can_fire(q):
             best, bestv = q, v
-    if best is not None:
+    if best is not None and (bestv >= 12 or not _keep(ct, GameConstants.SENTINEL_AMMO_COST)):
         ct.fire(best)
 
 

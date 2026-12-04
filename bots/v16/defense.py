@@ -973,7 +973,7 @@ class DefenseMixin:
         Ti under the sentinel price (100-115) in all of those rounds and under the spike's (63-97) in 70-95%; the
         healed sentinels lived beside our spikes (dovre (4,5) 2 spikes, 21 TF heals; hallands (6,1) 21 heals)."""
         m = self.mem
-        if m.bk[t] not in (K_SENT, K_GUN) or ct.get_global_ammo() < 30:
+        if m.bk[t] not in (K_SENT, K_GUN) or ct.get_global_ammo() < COUNTER_AMMO:
             return False
         # one of ours already aims at it?
         if self.ban.get(("cs", t), -1) > r:

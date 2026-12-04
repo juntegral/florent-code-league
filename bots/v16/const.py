@@ -1,5 +1,5 @@
 """v16 constants: tile and building codes, directions, store slots. No map data (docs/build-v16-2026-12-02.md 2)."""
-from fcode import Direction, EntityType, Environment
+from fcode import Direction, EntityType, Environment, GameConstants as _GC
 
 # environment codes (mem.env)
 E_UNK, E_EMPTY, E_WALL, E_TI, E_VOLT, E_VOID = 0, 1, 2, 3, 4, 5
@@ -47,3 +47,8 @@ J_ORE, J_FIX, J_DEF, J_SIEGE, J_MINE, J_HEAL, J_PULSE = 1, 2, 3, 4, 5, 6, 7
 # the 8 directions in D8 order (turret facings)
 DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
         Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST)
+
+# ammo for one counter-sentinel's kill of an unhealed enemy sentinel: ceil(40 HP / 18) = 3 shots of 10 (fcode
+# GameConstants; docs/florent-docs.md 1078). defense.counter_sentinel needs it in hand; turret.py keeps it once an enemy
+# has been at our home (stance contact bit).
+COUNTER_AMMO = -(-_GC.SENTINEL_MAX_HP // _GC.SENTINEL_DAMAGE) * _GC.SENTINEL_AMMO_COST
