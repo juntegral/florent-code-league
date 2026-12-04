@@ -100,7 +100,19 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
         # lost its raid spike and the game (core killed r667; won r367 when it crossed)
         fight = self.djob is not None and self.djob.get("k") == "def" and self.djob.get("kind") == "spike"
         stay = not fight and not cross and m.core is not None and m.core_cheb(here, m.core) <= HOME_POCKET
-        res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None, stay=stay)
+        # nav walks round units within 2 steps of the start only, so a unit that stands still sends the walk one way
+        # from one tile and back from the next (2 steps off it the way past it is open again). A unit that stood
+        # within 2 of last round's start is still walked round while it stands there: local senja B vs v75 seed 1
+        # r782-r815, our builder for counter-sentinel tile (17,18) stepped (17,22) <-> (16,22) 34 rounds round our
+        # own builder standing at (18,23), the core 500 -> 0 at r909 with 7,000+ ammo.
+        occ = m.obot | set(m.ebot)
+        gr, gb = getattr(self, "gblock", (-9, ()))
+        held = {v for v in gb if v in occ and v != here and v not in goals} if m.round - gr <= 1 else set()
+        res = nav.walk(m, here, goals, held or None, 3000, self.danger if avoid_danger else None, stay=stay)
+        if res is None and held:
+            held = set()
+            res = nav.walk(m, here, goals, None, 3000, self.danger if avoid_danger else None, stay=stay)
+        self.gblock = (m.round, held | {v for v in occ if v != here and m.man(here, v) <= 2})
         if res is None or res[0] < 0:
             return False
         # a goal a few tiles off whose only safe walk goes round the map (detour_cap, set by s_defend / s_repair): not
