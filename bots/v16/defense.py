@@ -633,12 +633,18 @@ class DefenseMixin:
             return False
         ours = [j for j in m.nb8(e) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN]
         healers = [i for i in m.ebot if m.man(i, e) == 1]
+        # a hit piece of ours a heal keeps through the next hit (9-16 HP: one heal takes it past 12, to 20 at most)
+        # beside this builder or one step off is healed before the side spike: the harvester dies on the third hit (9
+        # rounds), the side spike takes 13+ to kill. Above 16 the side spike goes first (heal_piece)
+        held = self.heal_piece(ct, e, near=True)
+        if held:
+            return held
         # one spike of ours deals 12 every 4 rounds (3 a round) and one enemy healer gives 4 a round (1 Ti a heal,
         # docs/florent-docs.md 1708, 1430): a healed enemy spike outlives one side spike, so a second goes beside it.
         # Top teams' server games on fano (scratchpad knife/duel.txt): one side spike kills 55-80% of enemy spikes,
         # median 25-49 rounds; two or more kill 93-100%, median 9-16 rounds; v16 put a second one 1 time in 38.
         if ours and (len(ours) >= 2 or not healers):
-            return self.tend_spike(ct, e, ours[0])
+            return self.tend_spike(ct, e, ours[0]) or self.heal_piece(ct, e)
         afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True)
         # a stand inside an enemy spike's reach is taken only when no safe one exists, the titanium is there now (the
         # builder builds on arrival and leaves) and it can take two hits (12 each, 40 HP: docs/florent-docs.md 1703).
@@ -683,8 +689,9 @@ class DefenseMixin:
                 best, bscore, bstand, risky = s, sc, stands, rk
         if best is None or not afford:
             if ours:
-                return self.tend_spike(ct, e, ours[0])
-            return False           # no titanium for the side spike yet: work meanwhile instead of waiting by the tile
+                return self.tend_spike(ct, e, ours[0]) or self.heal_piece(ct, e)
+            # no titanium for the side spike yet (or no site): a heal (1 Ti) still holds the harvester it is killing
+            return self.heal_piece(ct, e)   # nothing hurt: work meanwhile instead of waiting by the tile
         if here in bstand:
             p = m.pos(best)
             if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
@@ -743,6 +750,61 @@ class DefenseMixin:
                 self.mark(ct, "DEF.heal", m.xy(s))
             return (e, J_DEF)
         if stand and self.go(ct, stand):
+            return (e, J_DEF)
+        return False
+
+    def heal_piece(self, ct, e, near=False):
+        """A hurt harvester (or line conveyor / splitter) of ours in enemy spike e's reach, healed from an orthogonal
+        tile outside every known enemy spike's reach. The spike hits 12 every 4 rounds (3 a round) and a heal gives 4
+        for 1 Ti (docs/florent-docs.md 1119, 1430), so one builder healing holds a 30-HP harvester (it dies on the third
+        hit, 9 rounds, unhealed) while it still gives 10 Ti every 4 rounds (2.5 a round for 1 a round; doc 1219).
+        Nothing healed our harvesters before: server v137 vs Fable Maximus (6 of 7 lost), 56 of our 120 harvesters
+        died beside an enemy spike, a median 9 rounds after it was built (three hits), with 0 heals on them (hallands A
+        17 of 20; aland A 9 died r196-279 after our 2,140 collected by r200 had led their 1,540). Fable healed its own
+        harvesters 170 times (lofoten, aland) and lost 13 of 50 beside our spikes in lofoten / aland / hallands
+        (experiments/2026-12-04-fablepup/hcount.py). near: before the side spike, only a piece at 9-16 HP from a stand
+        at most one step away. At 8 or less a heal does not outlast the next hit (local fb137 samso A, first try: a
+        heal at 6 HP at r18 instead of the side spike, the harvester died at r20, rebuilt r63 against r36 without it);
+        above 16 it outlasts the next hit unhealed, and heals there kept the builder from the side spike for good (4 a
+        round against 3 keeps the piece just under full: second try, 23 heals on (7,9) r13-38, 100 Ti collected at
+        r100 against 690). Otherwise act_spike calls it when it has nothing else to do for e, again only from a stand
+        at most one step away: walks to farther stands made 0-heal games differ (fb137 samso A, 0 heals, 1,930 Ti at
+        r200 against 2,120; tjorn A 290 against 480)."""
+        m = self.mem
+        if ct.get_global_resources() < 1:
+            return False
+        here = self.me(ct)
+        best, bkey, bstand = None, None, None
+        for j in m.nb8(e):
+            if m.bt[j] != T_OWN or m.bk[j] not in (K_HARV, K_CONV, K_SPLIT):
+                continue
+            if m.bk[j] != K_HARV and j not in m.net:
+                continue
+            bid = m.bid.get(j)
+            try:
+                hp, mx = ct.get_hp(bid), ct.get_max_hp(bid)
+            except Exception:
+                continue
+            if hp >= mx or (near and not 9 <= hp <= 16):
+                continue
+            stand = self.stand_tiles(j)
+            if not stand:
+                continue
+            dist = min(m.man(here, v) for v in stand)
+            if dist > 1:
+                continue      # a walk to it took the builder off its work for heals that came too late (below)
+            key = (m.bk[j] != K_HARV, hp, dist)
+            if bkey is None or key < bkey:
+                best, bkey, bstand = j, key, stand
+        if best is None:
+            return False
+        if here in bstand:
+            p = m.pos(best)
+            if ct.can_heal(p):
+                ct.heal(p)
+                self.mark(ct, "DEF.heal_piece", m.xy(best), "k=%d" % m.bk[best], "hp=%d" % bkey[1], "vs", m.xy(e))
+            return (e, J_DEF)
+        if self.go(ct, bstand):
             return (e, J_DEF)
         return False
 
