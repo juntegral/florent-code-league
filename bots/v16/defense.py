@@ -162,11 +162,18 @@ class DefenseMixin:
                     add(i, "turret", 100)
                 elif self.near_assets(i, assets, 3):
                     add(i, "turret", 60)
+        # a wall on our inlets: an enemy barrier there or 3+ enemy pieces (server v119/v120: 3-9 when income stopped);
+        # one enemy conveyor or harvester by the core on a small map is not one (666-game sweep: the spike answer to
+        # single pieces lost 8 games and won 3 against v75, which never walls)
+        ring = [i for i, (k, rr) in m.ebuild.items() if r - rr <= 30 and self.near_core(i, 1)]
+        walled = len(ring) >= 3 or any(m.ebuild[i][0] == K_BAR for i in ring)
         for i, (k, rr) in m.ebuild.items():
             if r - rr > 30:
                 continue
-            if self.near_core(i, 1):
+            if self.near_core(i, 1) and walled:
                 add(i, "ring", 50)
+            elif self.near_core(i, 1):
+                add(i, "wall", 25)
             elif i in m.net or (i in m.ore and self.near_core(i, 8)):
                 add(i, "wall", 25)
         for i in m.ebot:
@@ -183,7 +190,7 @@ class DefenseMixin:
                 k = m.bk[t] if m.bt[t] == T_ENEMY else K_SENT
                 add(t, "turret", 100 if self.hits_core(t, k) else 55)
             elif kind == TH_WALL:
-                add(t, "ring" if self.near_core(t, 1) else "wall", 50 if self.near_core(t, 1) else 25)
+                add(t, "ring" if self.near_core(t, 1) and walled else "wall", 50 if self.near_core(t, 1) and walled else 25)
             elif kind == TH_BOT and self.near_core(t, 2):
                 add(t, "bot", 50)
         return [(u, t, kind) for t, (u, kind) in out.items()]
