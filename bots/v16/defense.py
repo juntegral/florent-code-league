@@ -112,17 +112,7 @@ class DefenseMixin:
             # from r80 the price of one counter-sentinel always stays in the stock (dev b072 B vs v15: 17 harvesters
             # to 9 and ahead on titanium, lost at r246 to two healed sentinels with 122 Ti in hand against a 138 one)
             base = min(220, ct.get_sentinel_cost() + 10)
-        # once two of our harvesters stand, the price of one spike stays too, so the side spike goes in while the
-        # raided harvester lives (30 HP, 12 every 4 rounds: dead about 12 rounds after the enemy spike). Server v122
-        # vs top 5 (25 games, r0-400): an enemy spike went in beside our harvester 70 times, we held a median 52 Ti
-        # and could pay a spike in 34; our side spike came a median 25.5 rounds later, 1.17 harvesters lost each.
-        # The top teams under our spikes: median 141 Ti, could pay in 46 of 53, side spike after 10.5 rounds, 1.02
-        # lost (scratchpad spkresp.py, tiat.py).
-        # Only harvesters linked to the core count: with two built and their chains unfinished the fund stopped the
-        # conveyors and income never started (local b062 A, all three opponents and b151 A v75: 0 Ti collected,
-        # core lost; the same games without the fund 80-1,560).
-        keep = not self.race() and sum(1 for h in self.mem.harv if h not in self.mem.broken and self.linked(h)) >= 2
-        if not spike and (self.spike_need or keep):
+        if not spike and self.spike_need:
             base += ct.get_spike_cost()
         return base
 
