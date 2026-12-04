@@ -685,9 +685,10 @@ class DefenseMixin:
             return False
         ours = [j for j in m.nb8(e) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN]
         healers = [i for i in m.ebot if m.man(i, e) == 1]
-        # a hit piece of ours a heal keeps through the next hit (9-16 HP: one heal takes it past 12, to 20 at most)
-        # beside this builder or one step off is healed before the side spike: the harvester dies on the third hit (9
-        # rounds), the side spike takes 13+ to kill. Above 16 the side spike goes first (heal_piece)
+        # a hit piece of ours that dies on the next strike unless healed, and that the heals still fitting before that
+        # strike keep alive, beside this builder or one step off, is healed before the side spike when the heal cannot
+        # wait a turn (heal_piece near: the window is computed from the strike timing, not fixed HP): the harvester
+        # dies on the third hit (9 rounds), the side spike takes 13+ to kill. Above 12 HP the side spike goes first
         held = self.heal_piece(ct, e, near=True)
         if held:
             return held
@@ -822,6 +823,39 @@ class DefenseMixin:
             return (e, J_DEF)
         return False
 
+    # engine: a spike strikes all 8 neighbours for 12 every 4 rounds, a heal gives 4 (docs/florent-docs.md 1119, 1708,
+    # 1028)
+    SPK_DMG, SPK_RELOAD, HEAL_HP = 12, 4, 4
+
+    def strike_turns(self, r, j, hp):
+        """Our turns left before the next enemy spike strike on piece j, or None while unknown. A drop in its HP between
+        two consecutive turns of ours puts a strike between them; the next one comes SPK_RELOAD rounds later, so
+        SPK_RELOAD of our turns from that round, counted down with the reload period (kept for two periods)."""
+        if not hasattr(self, "_pobs"):
+            self._pobs = {}
+        ob = self._pobs.get(j)
+        sr = ob[2] if ob is not None else None
+        if ob is None or ob[1] != r:
+            if ob is not None and ob[1] == r - 1 and hp < ob[0]:
+                sr = r
+            self._pobs[j] = (hp, r, sr)
+        if sr is None or r - sr >= 2 * self.SPK_RELOAD:
+            return None
+        return self.SPK_RELOAD - (r - sr) % self.SPK_RELOAD
+
+    def heal_now(self, m, j, hp, left, dist):
+        """Heal piece j now, before the side spike (heal_piece near). The fixed 9-16 HP window it replaces was never
+        reached by an unhealed piece: 12 a strike takes a harvester 30 -> 18 -> 6 and a conveyor 20 -> 8 (server v140
+        top five, no piece heals: after 12-damage hits beside an enemy spike our harvesters stood at 18 200 times, 6
+        198, 16 4, conveyors at 8 1,106; v141 22 of 658 harvester hits in 9-16, after heals; experiments/2026-12-04-
+        thresholds/pieceheal.py), and 13-16 outlasts the next strike unhealed. Engine condition: the
+        piece dies on the next strike (hp <= its damage, every known enemy spike beside it), the heals that fit before
+        it save it (hp + 4 n > damage, n = turns left minus steps to a stand), and a turn given to the side spike first
+        would leave too few (hp + 4 (n - 1) <= damage). Strike timing unknown: this turn's heal only (n = 1 - steps)."""
+        dmg = self.SPK_DMG * max(1, sum(1 for i, (k, _) in m.eturret.items() if k == K_SPIKE and m.cheb(i, j) <= 1))
+        n = (1 if left is None else left) - dist
+        return hp <= dmg and hp + self.HEAL_HP * n > dmg and hp + self.HEAL_HP * (n - 1) <= dmg
+
     def heal_piece(self, ct, e, near=False, reach=1):
         """A hurt harvester (or line conveyor / splitter) of ours in enemy spike e's reach, healed from an orthogonal
         tile outside every known enemy spike's reach. The spike hits 12 every 4 rounds (3 a round) and a heal gives 4
@@ -831,10 +865,10 @@ class DefenseMixin:
         died beside an enemy spike, a median 9 rounds after it was built (three hits), with 0 heals on them (hallands A
         17 of 20; aland A 9 died r196-279 after our 2,140 collected by r200 had led their 1,540). Fable healed its own
         harvesters 170 times (lofoten, aland) and lost 13 of 50 beside our spikes in lofoten / aland / hallands
-        (experiments/2026-12-04-fablepup/hcount.py). near: before the side spike, only a piece at 9-16 HP from a stand
-        at most one step away. At 8 or less a heal does not outlast the next hit (local fb137 samso A, first try: a
-        heal at 6 HP at r18 instead of the side spike, the harvester died at r20, rebuilt r63 against r36 without it);
-        above 16 it outlasts the next hit unhealed, and heals there kept the builder from the side spike for good (4 a
+        (experiments/2026-12-04-fablepup/hcount.py). near: before the side spike, only a piece heal_now passes, from a
+        stand at most one step away. Too few heals before the next strike do not save it (local fb137 samso A, first
+        try: a heal at 6 HP at r18 instead of the side spike, the harvester died at r20, rebuilt r63 against r36
+        without it); above 12 it outlasts the next hit unhealed, and heals there kept the builder from the side spike for good (4 a
         round against 3 keeps the piece just under full: second try, 23 heals on (7,9) r13-38, 100 Ti collected at
         r100 against 690). Otherwise act_spike calls it when it has nothing else to do for e, again only from a stand
         at most one step away: walks to farther stands made 0-heal games differ (fb137 samso A, 0 heals, 1,930 Ti at
@@ -855,12 +889,15 @@ class DefenseMixin:
                 hp, mx = ct.get_hp(bid), ct.get_max_hp(bid)
             except Exception:
                 continue
-            if hp >= mx or (near and not 9 <= hp <= 16):
+            left = self.strike_turns(m.round, j, hp) if near else None
+            if hp >= mx:
                 continue
             stand = self.stand_tiles(j)
             if not stand:
                 continue
             dist = min(m.man(here, v) for v in stand)
+            if near and not self.heal_now(m, j, hp, left, dist):
+                continue
             if dist > (reach if m.bk[j] == K_HARV else 1):
                 continue      # a walk to it took the builder off its work for heals that came too late (below)
             key = (m.bk[j] != K_HARV, hp, dist)
@@ -872,7 +909,8 @@ class DefenseMixin:
             p = m.pos(best)
             if ct.can_heal(p):
                 ct.heal(p)
-                self.mark(ct, "DEF.heal_piece", m.xy(best), "k=%d" % m.bk[best], "hp=%d" % bkey[1], "vs", m.xy(e))
+                self.mark(ct, "DEF.heal_piece", m.xy(best), "k=%d" % m.bk[best], "hp=%d" % bkey[1], "vs", m.xy(e),
+                          "near=%d" % near)
             return (e, J_DEF)
         if self.go(ct, bstand):
             return (e, J_DEF)
