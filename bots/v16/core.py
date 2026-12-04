@@ -162,6 +162,15 @@ class Core:
             self.last_hit = r
         elif hp < 500 and r - self.last_hit < 12:
             heal = 2
+        elif hp < 500:
+            # heal-back (need 1, a value no hit gives): the HP a past attack took is a shorter fuse for the next one
+            # (500 HP; a sentinel takes 18 every 2 rounds, a heal gives 4 for 1 Ti: docs/florent-docs.md 1028/1092/
+            # 1366), so one builder near home tops the core up while nothing shoots it, at most 125 Ti for 500 HP.
+            # Without it the need fell to 0 twelve rounds after the last hit: server v139/v140 TF lofoten A, the core
+            # kept 74 HP from r200 to r428 (0 heals; 6 builders, 1+ within 8 tiles in 203 of 228 rounds; 5-85 Ti), then two new
+            # sentinels (7,2)/(6,5) took it in 5 shots (r429-r434); v138 TF tjorn B kept 286 from r150 to r206 and
+            # died at r238 to sentinels it had 28 more rounds against at full HP.
+            heal = 1
         # enemy sentinels / gunners on a line into the core (R-TUR-02): two healers each before the hits pile up
         nsent = 0
         for i, (k, rr) in m.eturret.items():

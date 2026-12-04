@@ -27,6 +27,8 @@ class DefenseMixin:
         if m.core_cheb(here, m.core) > 20 or self.siege_member():
             return False
         am_healer = self.djob is not None and self.djob.get("k") == "heal"
+        if need == 1 and not am_healer and m.core_cheb(here, m.core) > 8:
+            return False                      # heal-back of a core nothing shoots (core.py): a builder near home only
         if self.guard():
             return False                      # the guard kills what shoots; healers only buy time
         # a sentinel or gunner on a line into the core and near this builder: up to three builders go and kill it
