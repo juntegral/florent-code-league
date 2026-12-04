@@ -363,7 +363,11 @@ class RaidMixin:
         # 2 a sentinel on a core line
         tiles = self.siege_tiles(ec)
         mine = [t for t in tiles if m.bk[t] == K_SENT and m.bt[t] == T_OWN]
-        if len(mine) < 6:
+        # only with ammo for 3 shots in hand (as the counter-sentinel, defense.py): the stance stays SIEGE once ammo
+        # reached SIEGE_AMMO, and a sentinel without ammo never fires while it adds 20% to every price. Server v130/v133
+        # top-5 70 games: 37 of our 191 sentinels were built with ammo < 10, in 9 games (TF dovre A: 17 sentinels, ammo
+        # 0 from r600, 0 shots from 5 of them by the enemy core).
+        if len(mine) < 6 and ct.get_global_ammo() >= 30:
             best, bsc, bst = None, None, None
             for t, (fd, n) in tiles.items():
                 if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
