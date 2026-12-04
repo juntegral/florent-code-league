@@ -471,7 +471,10 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                 left = -(-MINE_HP // HIT_DMG) - self.mhit.get(v, 0)
                 if ct.get_global_resources() < max(left, 0) * HIT_COST + self.reserve(ct, r):
                     continue
-                if not self.mine_slows(v, here, r):
+                # once started, finish it (a builder that walked off after one hit left the mine standing: local fano
+                # B vs v75 r92 (10,3)); else only when walking round costs more rounds than the hits still needed
+                # (user 2026-12-04 18:4x: break it when the mine breaks our shortest walk)
+                if v not in self.mhit and not self.mine_slows(v, here, r, max(left, 0)):
                     continue
             p = m.pos(v)
             if ct.can_fire(p):
@@ -481,7 +484,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                 return (v, J_FIX)
         return False
 
-    def mine_slows(self, v, here, r):
+    def mine_slows(self, v, here, r, hits=0):
         """The found enemy mine on v makes one of our walks longer: from our core to one of our pieces (harvesters,
         line tiles), or this builder's last walk (go) to its goal. Compared with the same walk with v open; a mine
         that only ties with the walk round it is left."""
@@ -524,7 +527,9 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             a1, b1 = None, None
         m.bk[v] = k                    # (the sandbox refuses finally blocks)
         m.bt[v] = tm
-        slow = a1 is not None and (a0 is None or a1 < a0)
+        # this builder's own walk: the detour (a0 - a1 steps, or no walk at all) must cost more rounds than the hits
+        # left; the core-to-piece walks are walked again and again, so any detour there counts
+        slow = a1 is not None and (a0 is None or a0 - a1 > hits)
         if not slow and b1:
             for t, d in b1.items():
                 d0 = b0.get(t) if b0 else None
