@@ -576,7 +576,13 @@ class DefenseMixin:
             if self.near_core(i, 2):
                 add(i, "bot", 55)
             elif self.near_assets(i, assets, 1):
-                add(i, "bot", 35)
+                # one that has stood 2+ rounds on or beside our pieces builds from there (the spiker rule below): 55,
+                # so a builder leaves its line for it and act_bot puts a spike beside it before its first spike.
+                # Server v155 lofoten B vs Merch (1f53e278 g2): an enemy builder stood on our conveyor (22,20) by our
+                # harvester (22,21) from r278 (hp 16) while our builder laid a line beside it (r283-r289); its first
+                # spike (21,20) at r293 and (22,19) at r299 cut 4 of 7 harvesters' trunk until r401
+                pk = m.epark.get(uid)
+                add(i, "bot", 55 if pk is not None and pk[0] == i and r - pk[1] >= 2 else 35)
             # an enemy builder one step from a stand of an open sentinel site on our core (sent_sites): before, nothing
             # answered it until the sentinel stood and shot. Server d147-d152 (experiments/2026-12-04-sentdef): 140
             # enemy sentinels shot our core; their builder was in our sight a median 36 rounds before building (126 of
