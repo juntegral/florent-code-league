@@ -752,5 +752,11 @@
     "name": "v16-153",
     "uploaded": "2026-12-04T20:01Z",
     "note": "v152 + RAID.reroute + feeds_into (flexible feed_detour) + raider hops when faster (early: any round saved) + TF A fix (hold lifts on stock deliveries, 74e13b4); local v75 62: 35-27, 0 TLE 0 ERR; server burst m153 vs top5b: 18/35 (TF 5, Fable 5, Merch 1, Coreflood 2, jazz 5; v152 17/35); ACTIVE 20:2x as the fallback for the freeze"
+  },
+  "154": {
+    "commit": "67cc977 (integ, merged)",
+    "name": "v16-154",
+    "uploaded": "2026-12-04T21:49Z",
+    "note": "integ: defence loop (tendskip, W1, W2, D-hop), optimizer (nb tables, H3 CPU guard + cut valve, threat_map resumable), H2/H4 voltium, H1/H1+/H6, H9, H10 cov, raider barriers 1+3, s_unmine back; local v75 62: 35-27, 0 TLE 0 ERR (E48 HEAD 35-27); inari --tle 5 TLE 1060 -> 39 (defence+optimizer); ACTIVE 21:49 replacing v153 (unoptimized, server inari stall 892 TLE turns)"
   }
 }
