@@ -42,9 +42,9 @@ MINE_HP = GameConstants.MINE_MAX_HP              # 5: hits to clear a found enem
 HIT_DMG = GameConstants.BUILDER_BOT_ATTACK_DAMAGE  # 2 a hit
 HIT_COST = GameConstants.BUILDER_BOT_ATTACK_COST   # 2 Ti a hit
 STILL_MAX = 40       # rounds without a move or an action over 16 tiles from the core before a recall (turn)
-CPU_LIMIT_US = 9000  # a step starts only when its measured cost fits under this (10 ms a unit-round, docs 874; the rest
+CPU_LIMIT_US = 9500  # a step starts only when its measured cost fits under this (10 ms a unit-round, docs 874; the rest
 #                      is left for the end of the turn: s_idle, the claim word)
-CPU_WIN = 8          # a step's cost estimate: the max of its last CPU_WIN measured runs (a cut-off run counts 10 ms)
+CPU_WIN = 4          # a step's cost estimate: the max of its last CPU_WIN measured runs (a cut-off run counts 10 ms)
 CPU_SKIP_MAX = 2     # a step skipped this many rounds in a row runs the next round whatever its estimate
 CUT_MAX = 64         # longest stretch of cut-short turns (CPU.cut) after a cut-off full turn (2, 4, 8, ... rounds)
 
