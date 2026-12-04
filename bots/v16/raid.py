@@ -1291,14 +1291,31 @@ class RaidMixin:
                 return False
         except Exception:
             return False
+        cut = m.lg.ecut
+        opts = []
         for v, d in m.nb4(here):
             if m.core_cheb(v, ec) == 1 and v not in resv and m.env[v] == E_EMPTY and m.bk[v] == K_NONE \
-                    and v not in m.ebot and v not in m.obot:
-                p = m.pos(v)
-                if ct.can_build_barrier(p):
-                    ct.build_barrier(p)
+                    and v not in m.ebot and v not in m.obot and self.raid_bar_open(here, v):
+                # inlet (user 2026-12-04 21:0x "분탕 벽 3"): a ring tile their line enters through - an enemy belt
+                # beside it outside the ring, or a dead piece of theirs on it (ledger ecut) - before a plain ring tile
+                up = 0
+                inlet = v in cut
+                for u, dd in m.nb4(v):
+                    if m.core_cheb(u, ec) == 2 and m.bt[u] == T_ENEMY and m.bk[u] in (K_CONV, K_SPLIT):
+                        inlet = True
+                        up = max(up, len(ledger._upstream(m, u, T_ENEMY, lambda j: True)))
+                opts.append((0 if inlet else 1, -up, v, up))
+        opts.sort()
+        for (rk, _nu, v, up) in opts:
+            p = m.pos(v)
+            if ct.can_build_barrier(p):
+                ct.build_barrier(p)
+                if rk == 0:
+                    self.mark(ct, "RAID.inletbar", m.xy(v), "up=%d" % up,
+                              "price=%d" % self.raid_bar_price(ct, ct.get_current_round()))
+                else:
                     self.mark(ct, "RAID.bar", m.xy(v))
-                    return True
+                return True
         return False
 
     def siege_role(self):
