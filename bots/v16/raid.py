@@ -9,6 +9,8 @@ Rules used (docs/florent-docs.md): a spike hits every enemy on its 8 neighbours 
 built on a tile touching an enemy core (Spike; R-SPK-02/03); builder build / heal are on orthogonal neighbours only,
 heal 4 HP for 1 Ti (Builder Bot); harvester 30 HP, conveyor 20 HP (unit table); Voltium is the only ammo source
 (Resources); a sentinel fires a 1-wide line along its facing, 5 straight / 4 diagonal (Sentinel)."""
+from collections import deque
+
 from fcode import EntityType  # noqa: F401
 
 import hop
@@ -44,6 +46,8 @@ RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF
 # and every enemy healer by it. Against TF 166 of 265 killed pieces were never rebuilt (no change needed there).
 RAID_GUARD_TI = 2     # heals on one contested spike, in spike prices (beyond, a fresh cut elsewhere is cheaper)
 RAID_BACK = 8         # walk (Manhattan) the raider goes back to guard a contested raid spike
+RR_TIES = 4           # tied best spike spots scored by raid_reroute a round (CPU bound: one 0-1 BFS of my map each,
+#                       cached RAID_HOLD rounds per tile)
 # siege role (server v130/v133 top-5, 40 games with SIEGE, scratchpad agI/sent.py, first.py): 132 of 149 gaps between
 # our successive siege sentinels were <= 60 rounds (next 86); the first one came a median 36, p90 90 rounds after entry
 SIEGE_KEEP = 60       # rounds a builder keeps the role after its last siege sentinel
@@ -88,6 +92,77 @@ class RaidMixin:
                 elif k in (K_CONV, K_SPLIT):
                     n += 1
         return n
+
+    def raid_reroute(self, t, ec, r):
+        """What a spike on t costs the enemy's lines beyond its prey (user 2026-12-04 19:1x, docs/RULINGS.md: put the
+        spike where the enemy's line has to go the long, inefficient way round). Returns (stall, cut):
+          cut   enemy harvesters whose line runs through a belt in the spike's 8 tiles (ledger._upstream from each such
+                conveyor / splitter; harvesters inside the reach are prey, raid_prey, not counted here);
+          stall sum over those harvesters of the new conveyors the enemy must lay to link it to its core again around the
+                spike's reach: a 0-1 BFS on my map from the enemy core, its belts outside the reach cost 0, an empty or
+                unknown tile 1, walls / void / other pieces and the reach itself blocked. A conveyor is at least one
+                build (one round) during which that harvester's RATE (2.5 Ti a round) is lost, so stall x RATE is a
+                lower bound on the Ti the cut takes; a harvester with no way round stays cut while the spike stands,
+                RAID_KEEP rounds (the life we give a raid spike).
+        Cached RAID_HOLD rounds per tile."""
+        cache = getattr(self, "rr_cache", None)
+        if cache is None:
+            cache = self.rr_cache = {}
+        c = cache.get(t)
+        if c is not None and r - c[0] < RAID_HOLD:
+            return c[1]
+        m = self.mem
+        bk, bt, env = m.bk, m.bt, m.env
+        reach = set(m.nb8(t))
+        reach.add(t)
+        cut = set()
+        for j in reach:
+            if bt[j] == T_ENEMY and bk[j] in (K_CONV, K_SPLIT):
+                cut |= ledger._upstream(m, j, T_ENEMY, lambda h: h not in reach)
+        stall = 0
+        if cut:
+            foot = set(m.core_tiles(ec))
+            dist = {}
+            dq = deque()
+
+            def cost(v):
+                if v in reach or v in foot or env[v] == E_WALL or env[v] == E_VOID:
+                    return None
+                k = bk[v]
+                if k in (K_CONV, K_SPLIT) and bt[v] == T_ENEMY:
+                    return 0
+                if k == K_NONE or k == K_MINE:
+                    return 1
+                return None
+            for f in foot:
+                for v, _d in m.nb4(f):
+                    cv = cost(v)
+                    if cv is not None and cv < dist.get(v, 1 << 30):
+                        dist[v] = cv
+                        if cv == 0:
+                            dq.appendleft(v)
+                        else:
+                            dq.append(v)
+            while dq:
+                u = dq.popleft()
+                du = dist[u]
+                for v, _d in m.nb4(u):
+                    cv = cost(v)
+                    if cv is None:
+                        continue
+                    nd = du + cv
+                    if nd < dist.get(v, 1 << 30):
+                        dist[v] = nd
+                        if cv == 0:
+                            dq.appendleft(v)
+                        else:
+                            dq.append(v)
+            for h in cut:
+                need = [dist[v] for v, _d in m.nb4(h) if v in dist]
+                stall += min(min(need), RAID_KEEP) if need else RAID_KEEP
+        res = (stall, len(cut))
+        cache[t] = (r, res)
+        return res
 
     def raid_contested(self, t):
         """An enemy spike on one of t's 8 tiles: it hits our spike on t (R-SPK-03) - Clankers' answer to our raid
@@ -224,6 +299,7 @@ class RaidMixin:
                     pass
         best, bsc, bst = None, None, None
         second, ssc = None, None
+        tied = []
         cands = set()
         for i, (k, rr) in m.ebuild.items():
             if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY:
@@ -270,13 +346,36 @@ class RaidMixin:
             if bsc is None or sc > bsc:
                 second, ssc = best, bsc
                 best, bsc, bst, bvia = t, sc, st, via
-            elif ssc is None or sc > ssc:
-                second, ssc = t, sc
+                tied = [(t, st, via)]
+            else:
+                if sc == bsc:
+                    tied.append((t, st, via))
+                if ssc is None or sc > ssc:
+                    second, ssc = t, sc
+        # two (or more) spots the score cannot tell apart: the one that costs the enemy's lines more (raid_reroute: more
+        # harvester-rounds of re-laying around the spike, then more harvesters cut). The first in map order otherwise.
+        rr_note = None
+        if best is not None and len(tied) > 1:
+            d0 = tied[0][0]
+            k0 = self.raid_reroute(d0, ec, r)
+            kb = k0
+            for (t, st, via) in tied[1:RR_TIES]:
+                k = self.raid_reroute(t, ec, r)
+                if k > kb:
+                    kb = k
+                    best, bst, bvia = t, st, via
+            if best != d0:
+                second = d0
+                rr_note = (d0, k0, kb)
         resv = {t for t in (best, second) if t is not None}   # spike tiles kept free of mines / barriers (R11: -9)
         if best is not None:
             if rj is None or rj["t"] != best:
                 rj = self.rj = {"s": "go", "t": best, "t0": r}
                 self.mark(ct, "RAID.pick", m.xy(best), "prey=%d" % self.raid_prey(best), "score=%d" % bsc)
+                if rr_note is not None:
+                    d0, k0, kb = rr_note
+                    self.mark(ct, "RAID.reroute", m.xy(best), "stall=%d" % kb[0], "cut=%d" % kb[1], "over",
+                              m.xy(d0), "stall=%d" % k0[0], "cut=%d" % k0[1], "ties=%d" % len(tied))
             if here in bst:
                 p = m.pos(best)
                 if ct.get_global_resources() >= cost + self.reserve(ct, r):
