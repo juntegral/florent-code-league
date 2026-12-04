@@ -7,20 +7,51 @@ from fcode import EntityType, GameConstants, Position
 
 import hop
 import log
-from const import COUNTER_AMMO, D8, S_STANCE
+from const import COUNTER_AMMO, D8, N_THREAT, S_STANCE, S_THREAT0, TH_TURRET
 
 
-def _keep(ct, cost):
+def _keep(ct, cost, core=None):
     """A shot at anything but an enemy turret would take the ammo under one counter-sentinel's kill (COUNTER_AMMO)
     once an enemy has been at our home (stance contact bit 20). Server v130/v139 losses to sentinel core kills
-    (experiments/2026-12-04-weak/sentfront.txt): counter_sentinel waits on that ammo."""
+    (experiments/2026-12-04-weak/sentfront.txt): counter_sentinel waits on that ammo.
+    The keep lapses (1) on a shot at the enemy core when the shots our ammo buys, kept ammo included, would kill it
+    (HP <= ammo // SENTINEL_AMMO_COST * SENTINEL_DAMAGE), and (2) while no enemy turret is reported by our pieces (no
+    fresh TH_TURRET threat word, the reports defense.counter_sentinel answers; age 3 as the core reads them): the
+    reserve then has nothing to answer. Server v147 Fable B fano: ammo pinned at the kept 30 from r127 to r183 while
+    the enemy core healed 66 -> 500 and Fable had no ammo turret before r312; v146 spent to 0 and killed the core
+    (experiments/2026-12-04-v147diag/results.txt 1)."""
     try:
         contact = (ct.read_store(S_STANCE) >> 20) & 1
     except Exception:
         return False
-    if contact and ct.get_global_ammo() - cost < COUNTER_AMMO:
-        log.dl(ct, "AMMO.keep", ct.get_global_ammo())
-        return True
+    ammo = ct.get_global_ammo()
+    if not contact or ammo - cost >= COUNTER_AMMO:
+        return False
+    if core is not None:
+        try:
+            hp = ct.get_hp(core)
+        except Exception:
+            hp = None
+        if hp is not None and hp <= ammo // GameConstants.SENTINEL_AMMO_COST * GameConstants.SENTINEL_DAMAGE:
+            log.dl(ct, "AMMO.keep_kill", ammo, hp)
+            return False
+    if not _turret_threat(ct):
+        log.dl(ct, "AMMO.keep_idle", ammo)
+        return False
+    log.dl(ct, "AMMO.keep", ammo)
+    return True
+
+
+def _turret_threat(ct):
+    """A fresh (age <= 3) enemy turret report in the team store's threat words (comms.Board.threats)."""
+    try:
+        r = ct.get_current_round()
+        for k in range(N_THREAT):
+            v = ct.read_store(S_THREAT0 + k)
+            if (v & 7) == TH_TURRET and ((r - ((v >> 15) & 1023)) & 1023) <= 3:
+                return True
+    except Exception:
+        return True                           # unreadable: keep the reserve
     return False
 
 
@@ -111,7 +142,8 @@ def _sentinel(ct):
             v = max(v, 8)
         if v > bestv and ct.can_fire(q):
             best, bestv = q, v
-    if best is not None and (bestv >= 12 or not _keep(ct, GameConstants.SENTINEL_AMMO_COST)):
+    if best is not None and (bestv >= 12 or not _keep(ct, GameConstants.SENTINEL_AMMO_COST,
+                                                       ct.get_tile_building_id(best) if bestv == 10 else None)):
         ct.fire(best)
 
 

@@ -939,13 +939,34 @@ class EconMixin:
         # before our first sentinel, the sentinel fight ran dry and the core fell at r296; old rule won at r1000)
         eamm = sum(1 for i, (k, _) in m.eturret.items() if k in (K_SENT, K_GUN) and m.bt[i] == T_ENEMY)
         burn += sent * eamm
+        # siege sentinels committed in this SIEGE period count while the siege goes on, standing or not: a dead one is
+        # rebuilt (siege_pick) and needs the same ammo. Server v147 Fable B fano: 4 siege sentinels died r139-r180,
+        # need fell to 1 harvester for the standing ones, the siege ran dry with the enemy core at 56 HP; v146 kept 2-3
+        # Voltium harvesters and killed the core at r346 (experiments/2026-12-04-v147diag/results.txt 1). Committed =
+        # the most of ours this builder has seen on the siege lines in this period, at least one per builder flagged
+        # on siege work (claim bit 26: its work is a sentinel)
+        ec = m.enemy_core_guess() if self.phase == SIEGE else None
+        if ec is not None:
+            stand = sum(1 for t in self.siege_tiles(ec) if m.bk[t] == K_SENT and m.bt[t] == T_OWN)
+            hw = getattr(self, "siege_hw", None)
+            if hw is None or hw[0] != self.since:
+                hw = (self.since, 0)
+            hw = self.siege_hw = (self.since, max(hw[1], stand))
+            flags = self.board.siege_flags(m.round)
+            if flags:
+                burn += sent * max(0, max(hw[1], flags) - stand)
         per = 2 * GameConstants.STACK_SIZE // 4   # ammo a round from one Voltium harvester (a stack every 4 rounds)
         need = max(1, -(-burn // per))
         # until the stock holds one counter-sentinel kill per known enemy ammo turret (at least one), a second
         # harvester fills it twice as fast and survives the loss of the first (top teams lose 27-35% of their
         # harvesters). Local senja B vs v75: the second, free (L=0) Voltium refused at r54 went to an 18-conveyor Ti
         # chain and the core fell at r197; the old two-harvester rule won by 21,070 to 980.
-        if self.ammo_stock < COUNTER_AMMO * max(1, eamm):
+        # The stock is counted net of the COUNTER_AMMO that turret._keep holds back once an enemy has been at our home
+        # (stance contact): that ammo is the reserve, not stock for the siege. Server v147 Fable B fano: ammo pinned
+        # at 30 (the kept reserve) + Voltium made the stock 50 >= 30, the second harvester was dropped and the siege
+        # ran dry (results.txt 1)
+        reserve = COUNTER_AMMO if self.contact else 0
+        if self.ammo_stock - reserve < COUNTER_AMMO * max(1, eamm):
             need = max(need, 2)
         return need
 
