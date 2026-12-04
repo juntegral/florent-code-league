@@ -241,7 +241,10 @@ class DefenseMixin:
         here = self.me(ct)
         if here not in self.danger:
             return False
-        if self.djob is not None and self.djob.get("k") == "def" and self.djob.get("kind") == "spike":
+        # a spike job stays in reach (act_spike's risky_ok wants HP >= 28) until two strikes are taken: at HP <= 16
+        # the next two strikes of one spike (12 each, docs 1119) kill, and it leaves like any other builder (H12)
+        if self.djob is not None and self.djob.get("k") == "def" and self.djob.get("kind") == "spike" \
+                and ct.get_hp() > 16:
             return False
         # a healer crossing a spike's reach to a safe ring tile of the shot core (s_healcore) walks on
         if self.djob is not None and self.djob.get("k") == "heal" and self.djob.get("cross", -9) >= r - 1 \
@@ -254,6 +257,62 @@ class DefenseMixin:
                 ct.move(CARD[k])
                 self.mark(ct, "SAFE.out")
                 return (v, J_DEF)
+        # no safe side (H12, experiments/2026-12-04-ideas/batch10.md): server losses, 14 builders stood on one tile in
+        # an enemy spike's reach from the first strike to death, 13 of them with no build; v153 7 of 7 had no safe side
+        # and 5 had a way out in 2-3 steps (Merch dovre A (19,25): south (19,26) in reach, (19,27) out). A step inside
+        # the reach is struck no more than standing (a spike strikes its 8 tiles every 4 rounds), so the first step of
+        # the shortest walk out is taken even when it is in reach. Breadth-first over 4 sides (a builder walks only
+        # N/E/S/W, docs 990), up to 4 steps, known walkable tiles with no builder; then the same with our own barriers
+        # passable, the one on the first step destroyed (free, no action cooldown, docs 1040). Run each round in
+        # reach, so the walk goes on from where it stands. Never a spike / harvester / launcher of ours.
+        occ = m.obot | set(m.ebot)
+        dz = self.danger
+        env, bk, bt = m.env, m.bk, m.bt
+        for dig in (False, True):
+            prev = {here: None}
+            front = [here]
+            goal = None
+            for _ in range(4):
+                nxt = []
+                for u in front:
+                    for v, k in m.nb4(u):
+                        if v in prev or v in occ or env[v] == E_UNK:
+                            continue
+                        if not (m.walkable(v) or (dig and bk[v] == K_BAR and bt[v] == T_OWN)):
+                            continue
+                        prev[v] = u
+                        if v not in dz:
+                            goal = v
+                            break
+                        nxt.append(v)
+                    if goal is not None:
+                        break
+                if goal is not None or not nxt:
+                    break
+                front = nxt
+            if goal is None:
+                continue
+            path = [goal]
+            while prev[path[-1]] != here:
+                path.append(prev[path[-1]])
+            v = path[-1]
+            d = next(k for w, k in m.nb4(here) if w == v)
+            p = m.pos(v)
+            cut = bk[v] == K_BAR and bt[v] == T_OWN
+            if cut:
+                if not ct.can_destroy(p):
+                    continue
+                ct.destroy(p)
+                bk[v] = K_NONE
+            self.mark(ct, "SAFE.dig" if dig else "SAFE.out2", m.xy(here), "->", m.xy(goal), "steps=%d" % len(path),
+                      "cut=%d" % cut, "hp=%d" % ct.get_hp())
+            if ct.can_move(CARD[d]):
+                ct.move(CARD[d])
+                return (v, J_DEF)
+            return (here, J_DEF)
+        if getattr(self, "_sboxed", None) != (here, r // 20):
+            self._sboxed = (here, r // 20)
+            self.mark(ct, "SAFE.boxed", m.xy(here), "hp=%d" % ct.get_hp())
         return False
 
     # ================================================================ 2 defence: one ranked list of threats
