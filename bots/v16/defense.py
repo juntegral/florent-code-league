@@ -722,8 +722,19 @@ class DefenseMixin:
         if best is None or not afford:
             if ours:
                 return self.tend_spike(ct, e, ours[0]) or self.heal_piece(ct, e)
-            # no titanium for the side spike yet (or no site): a heal (1 Ti) still holds the harvester it is killing
-            return self.heal_piece(ct, e)   # nothing hurt: work meanwhile instead of waiting by the tile
+            # no titanium for the side spike yet (or no site): a heal (1 Ti) still holds the harvester it is killing.
+            # A builder that would only wait walks up to 3 steps to a harvester's stand: below the spike's price it
+            # cannot build a harvester either (both 20 x scale, docs/florent-docs.md 1388), and a chain keeps the
+            # spike's price from its conveyors while this spike is unanswered and a line feeds the core (econ chain
+            # keep, reserve with spike_need), so it waits by its ore or its next conveyor. Server v140 Merch hallands
+            # B: spike (26,20) on our harvester (25,21) from r42, our builders stood beside ores (21,21) and (25,17)
+            # r40-r47 with 10-33 Ti (both prices 48), the one at (22,21) two steps from the safe stand (24,21); the
+            # harvester died on the third hit at r51, our side spike went up at r51. Server
+            # v133-v140 vs the top teams (245 games): 1,188 of 1,224 harvesters beside a new enemy spike died, a median
+            # 9 rounds after it (our side spike a median 18), none healed; a builder of ours stood 2-3 steps from a safe
+            # stand in 149 of them, 1 or less in 124 (experiments/2026-12-04-idle/count.py)
+            waits = not self.busy_chain() or (self.spike_need and (self.earning() or self.unseal))
+            return self.heal_piece(ct, e, reach=3 if waits else 1)
         if here in bstand:
             p = m.pos(best)
             if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
@@ -785,7 +796,7 @@ class DefenseMixin:
             return (e, J_DEF)
         return False
 
-    def heal_piece(self, ct, e, near=False):
+    def heal_piece(self, ct, e, near=False, reach=1):
         """A hurt harvester (or line conveyor / splitter) of ours in enemy spike e's reach, healed from an orthogonal
         tile outside every known enemy spike's reach. The spike hits 12 every 4 rounds (3 a round) and a heal gives 4
         for 1 Ti (docs/florent-docs.md 1119, 1430), so one builder healing holds a 30-HP harvester (it dies on the third
@@ -801,7 +812,8 @@ class DefenseMixin:
         round against 3 keeps the piece just under full: second try, 23 heals on (7,9) r13-38, 100 Ti collected at
         r100 against 690). Otherwise act_spike calls it when it has nothing else to do for e, again only from a stand
         at most one step away: walks to farther stands made 0-heal games differ (fb137 samso A, 0 heals, 1,930 Ti at
-        r200 against 2,120; tjorn A 290 against 480)."""
+        r200 against 2,120; tjorn A 290 against 480). reach: up to that many steps to a harvester's stand (act_spike,
+        for a builder with no titanium for the side spike that would otherwise wait); line pieces stay at one."""
         m = self.mem
         if ct.get_global_resources() < 1:
             return False
@@ -823,7 +835,7 @@ class DefenseMixin:
             if not stand:
                 continue
             dist = min(m.man(here, v) for v in stand)
-            if dist > 1:
+            if dist > (reach if m.bk[j] == K_HARV else 1):
                 continue      # a walk to it took the builder off its work for heals that came too late (below)
             key = (m.bk[j] != K_HARV, hp, dist)
             if bkey is None or key < bkey:

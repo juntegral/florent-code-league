@@ -1,0 +1,70 @@
+# python3 -I experiments/2026-12-04-idle/count.py OUT.jsonl scratchpad/r13*top/*.r26 scratchpad/r14*top/*.r26 (245 server games, our seat = file suffix); python3 -I experiments/2026-12-04-idle/summ.py OUT.jsonl
+games 245
+idle runs >=5 rounds r0-150: 1567 per game 6.4 builder-rounds 18886
+  with Ti >= harvester price at some round of the run: 1199  Ti >= price at the start: 394
+  beside a free Ti ore: 347  of them Ti >= price sometime: 239
+  that ore within run+15:  {'none': 219, 'theirs': 7, 'ours': 121}
+    theirs {'b': 616528857, 'r0': 79, 'r1': 83, 'x': 3, 'y': 18, 'timin': 26, 'timax': 69, 'hcost': 53, 'ore': [[2, 18]], 'fate': ['theirs', 97], 'hl': [], 'dcore': None}
+    theirs {'b': 847532537, 'r0': 27, 'r1': 36, 'x': 25, 'y': 18, 'timin': 114, 'timax': 145, 'hcost': 42, 'ore': [[25, 17]], 'fate': ['theirs', 51], 'hl': [], 'dcore': None}
+    theirs {'b': 106270287, 'r0': 85, 'r1': 101, 'x': 21, 'y': 23, 'timin': 0, 'timax': 14, 'hcost': 41, 'ore': [[21, 22]], 'fate': ['theirs', 106], 'hl': [], 'dcore': None}
+    theirs {'b': 880798237, 'r0': 96, 'r1': 141, 'x': 5, 'y': 14, 'timin': 3, 'timax': 84, 'hcost': 59, 'ore': [[6, 14]], 'fate': ['theirs', 156], 'hl': [], 'dcore': None}
+    theirs {'b': 880798237, 'r0': 145, 'r1': 150, 'x': 6, 'y': 13, 'timin': 42, 'timax': 49, 'hcost': 51, 'ore': [[6, 14]], 'fate': ['theirs', 156], 'hl': [], 'dcore': None}
+    theirs {'b': 41782453, 'r0': 81, 'r1': 99, 'x': 6, 'y': 5, 'timin': 0, 'timax': 62, 'hcost': 47, 'ore': [[5, 5]], 'fate': ['theirs', 113], 'hl': [], 'dcore': None}
+    theirs {'b': 560032378, 'r0': 27, 'r1': 34, 'x': 13, 'y': 6, 'timin': 72, 'timax': 90, 'hcost': 44, 'ore': [[14, 6]], 'fate': ['theirs', 39], 'hl': [], 'dcore': None}
+  runs with our harvester within 4 (Chebyshev) killed during the run or 10 after: 90
+  runs with our harvester within 4 hit: 108
+    r133top/Clankers_aland_B.r26 [(127, 142, 18, 13, 114, 57, [[146, 'remove', 16, 17]]), (144, 150, 18, 13, 42, 60, [[146, 'remove', 16, 17]])]
+    r133top/Clankers_hallands_B.r26 [(45, 51, 22, 24, 56, 45, [[54, 'remove', 25, 21]])]
+    r133top/Cookie_fano_A.r26 [(65, 74, 9, 4, 42, 48, [[78, 'remove', 6, 7]]), (96, 119, 8, 13, 83, 44, [[108, 'remove', 4, 10]]), (63, 72, 2, 8, 48, 46, [[78, 'remove', 6, 7]]), (107, 112, 0, 7, 63, 44, [[108, 'remove', 4, 10]])]
+    r133top/Cookie_tjorn_A.r26 [(17, 21, 5, 13, 306, 35, [[21, 'remove', 9, 15], [21, 'remove', 8, 16]]), (12, 16, 7, 15, 321, 34, [[21, 'remove', 9, 15], [21, 'remove', 8, 16]])]
+    r133top/Fable_samso_A.r26 [(35, 53, 8, 5, 60, 45, [[61, 'remove', 10, 2], [61, 'remove', 10, 3]])]
+    r133top/Fable_tjorn_A.r26 [(9, 14, 7, 14, 319, 35, [[18, 'remove', 8, 16]])]
+    r135top/Cookie_aland_A.r26 [(69, 74, 8, 4, 59, 56, [[77, 'remove', 7, 2]])]
+    r135top/Cookie_hallands_A.r26 [(43, 48, 9, 8, 38, 47, [[48, 'remove', 5, 9]]), (117, 143, 8, 9, 15, 45, [[151, 'remove', 9, 5]])]
+    r135top/Fable_lofoten_A.r26 [(57, 62, 4, 5, 12, 45, [[72, 'remove', 6, 5]]), (47, 62, 5, 4, 46, 46, [[72, 'remove', 6, 5]])]
+    r135top/Fable_samso_A.r26 [(35, 53, 8, 5, 60, 45, [[61, 'remove', 10, 2], [61, 'remove', 10, 3]])]
+    r135top/Fable_tjorn_A.r26 [(9, 14, 7, 14, 319, 35, [[18, 'remove', 8, 16]])]
+    r135top/Merch_hallands_A.r26 [(145, 150, 2, 7, 11, 48, [[155, 'remove', 5, 9]]), (117, 150, 9, 9, 16, 47, [[155, 'remove', 5, 9]])]
+    r135top/Merch_tjorn_A.r26 [(12, 16, 7, 15, 321, 34, [[21, 'remove', 9, 15], [21, 'remove', 8, 16]])]
+    r135top/TF_fano_A.r26 [(12, 23, 2, 4, 105, 47, [[31, 'remove', 1, 8]]), (13, 22, 4, 5, 105, 47, [[31, 'remove', 1, 8]])]
+    r135top/TF_hallands_A.r26 [(146, 150, 11, 4, 66, 58, [[150, 'remove', 9, 5]])]
+    r136top/Clankers_hallands_A.r26 [(78, 143, 13, 6, 48, 44, [[112, 'remove', 9, 5]]), (43, 66, 9, 8, 45, 47, [[63, 'remove', 13, 5]]), (97, 103, 8, 6, 14, 43, [[112, 'remove', 9, 5]])]
+    r136top/Clankers_tjorn_A.r26 [(12, 16, 7, 15, 321, 34, [[21, 'remove', 9, 15], [21, 'remove', 8, 16]])]
+    r136top/Cookie_lofoten_B.r26 [(137, 144, 5, 23, 20, 51, [[149, 'remove', 4, 24]])]
+    r136top/Fable_hallands_A.r26 [(143, 147, 6, 10, 15, 48, [[146, 'remove', 5, 9]]), (132, 150, 9, 8, 53, 47, [[146, 'remove', 5, 9], [156, 'remove', 9, 5]])]
+    r136top/Fable_lofoten_A.r26 [(57, 62, 4, 5, 12, 45, [[72, 'remove', 6, 5]]), (47, 62, 5, 4, 46, 46, [[72, 'remove', 6, 5]])]
+    r136top/Fable_samso_A.r26 [(35, 53, 8, 5, 60, 45, [[61, 'remove', 10, 2], [61, 'remove', 10, 3]])]
+    r136top/Fable_tjorn_A.r26 [(9, 14, 7, 14, 319, 35, [[18, 'remove', 8, 16]])]
+    r136top/Merch_fano_B.r26 [(82, 87, 12, 7, 82, 53, [[91, 'remove', 9, 8], [92, 'remove', 8, 7]])]
+    r136top/Merch_hallands_B.r26 [(41, 51, 26, 17, 52, 46, [[53, 'remove', 25, 21]]), (45, 53, 22, 24, 52, 47, [[53, 'remove', 25, 21]])]
+    r136top/TF_fano_A.r26 [(73, 150, 8, 10, 10, 46, [[94, 'remove', 4, 10]]), (12, 23, 2, 4, 171, 43, [[31, 'remove', 1, 8]])]
+    r136top/TF_hallands_A.r26 [(146, 150, 11, 4, 66, 58, [[150, 'remove', 9, 5]])]
+    r136top/TF_tjorn_A.r26 [(118, 123, 5, 2, 62, 51, [[133, 'remove', 5, 1]]), (107, 115, 1, 0, 111, 53, [[118, 'remove', 0, 1]]), (118, 127, 1, 0, 62, 51, [[118, 'remove', 0, 1], [133, 'remove', 5, 1]])]
+    r137top/Clankers_fano_A.r26 [(103, 126, 7, 6, 23, 46, [[121, 'remove', 6, 7]])]
+    r137top/Clankers_tjorn_A.r26 [(12, 16, 7, 15, 321, 34, [[21, 'remove', 9, 15], [21, 'remove', 8, 16]])]
+    r137top/Fable_dovre_A.r26 [(102, 112, 4, 1, 55, 49, [[116, 'remove', 1, 5]]), (103, 108, 4, 3, 45, 49, [[116, 'remove', 1, 5]])]
+    r137top/Fable_hallands_A.r26 [(67, 71, 8, 13, 13, 43, [[71, 'remove', 5, 9]])]
+    r137top/Fable_samso_A.r26 [(35, 43, 8, 10, 40, 46, [[49, 'remove', 7, 9]]), (35, 44, 8, 8, 40, 46, [[49, 'remove', 7, 9]])]
+    r137top/Fable_tjorn_A.r26 [(9, 14, 7, 14, 319, 35, [[18, 'remove', 8, 16]])]
+    r137top/Merch_aland_A.r26 [(136, 140, 5, 8, 52, 48, [[142, 'remove', 2, 7]])]
+    r137top/Merch_fano_A.r26 [(94, 100, 7, 6, 46, 44, [[105, 'remove', 6, 7]]), (93, 98, 3, 8, 39, 44, [[105, 'remove', 6, 7]])]
+    r137top/Merch_tjorn_A.r26 [(12, 16, 7, 15, 321, 34, [[21, 'remove', 9, 15], [21, 'remove', 8, 16]])]
+    r137top/TF_fano_A.r26 [(12, 23, 2, 4, 170, 43, [[31, 'remove', 1, 8]]), (13, 22, 4, 5, 170, 43, [[31, 'remove', 1, 8]])]
+    r137top/TF_hallands_A.r26 [(99, 104, 17, 7, 64, 55, [[107, 'remove', 13, 5]]), (49, 59, 6, 8, 52, 47, [[57, 'remove', 9, 9]])]
+    r138top/Fable_fano_B.r26 [(52, 56, 11, 6, 54, 49, [[64, 'remove', 14, 7]])]
+    r138top/Merch_aland_B.r26 [(77, 82, 27, 26, 40, 54, [[82, 'remove', 29, 24]])]
+
+enemy spikes placed beside our harvester (all): 1224
+  our side spike while it stood: 816 median delay 18.0
+  any heal of that harvester while it stood: 0 first heal delay None
+  harvester died while the spike stood: 1188 median rounds to death 9.0
+    of them no side spike before the death: 925
+    nearest builder of ours to a safe heal stand at placement: <=1 124, 2-3 149, 4+ 915
+    Ti >= spike price at placement: 811 of 1188
+enemy spikes placed beside our harvester (r<=400): 796
+  our side spike while it stood: 587 median delay 16
+  any heal of that harvester while it stood: 0 first heal delay None
+  harvester died while the spike stood: 785 median rounds to death 9
+    of them no side spike before the death: 575
+    nearest builder of ours to a safe heal stand at placement: <=1 88, 2-3 103, 4+ 594
+    Ti >= spike price at placement: 548 of 785
