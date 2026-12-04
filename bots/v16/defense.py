@@ -269,9 +269,14 @@ class DefenseMixin:
         # sight gives (stale memory far off, so only while the core says sealed).
         seal = self.board.seal()
         self.unseal = set()
+        self.unstarve = set()
         if seal is not None and m.inb(seal[0], seal[1]):
-            self.unseal = set(m.unseal_tiles()) | {m.idx(seal[0], seal[1])}
-        for t in self.unseal:
+            self.unstarve = set(m.unseal_tiles()) | {m.idx(seal[0], seal[1])}
+            # self.unseal (read by econ: the lines keep their reserve while sealed) only when no inlet is open; a core
+            # only starved (mem.unseal_tiles starved, an inlet still open) leaves the economy as it was
+            if m.inlet_routes() == 0:
+                self.unseal = self.unstarve
+        for t in self.unstarve:
             add(t, "wall", 90)
         for i, (k, rr) in m.ebuild.items():
             if r - rr > 30:
@@ -372,7 +377,7 @@ class DefenseMixin:
             # took the unlinked harvester, 0 Ti collected to r80. Server v137 TF fano A: the same sentinel r9, first
             # shot r23, 10 Ti collected all game, core killed r136.
             if first and (u < 100 or kind == "turret" and not self.heal_need) and \
-                    not (kind == "spike" and self.spike_holds(t)) and t not in self.unseal:
+                    not (kind == "spike" and self.spike_holds(t)) and t not in self.unstarve:
                 continue
             # ... except an enemy spike on a harvester of ours on our half (spike_holds 2) within 5 steps: the builder is
             # at home then, not on enemy-side duty, and goes back to it once the side spike stands (act_spike gives it up
@@ -387,7 +392,7 @@ class DefenseMixin:
             # nobody answers and they are the nearest free builder to
             if not self.guard() and u < 55 and dd > 5 and not free:
                 continue
-            cap = 5 if u >= 100 else 3 if t in self.unseal else self.CAP.get(kind, 2)
+            cap = 5 if u >= 100 else 3 if t in self.unstarve else self.CAP.get(kind, 2)
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
                 continue
             sc = u - dd + (15 if t == cur else 0)
@@ -448,7 +453,7 @@ class DefenseMixin:
         # no reserve is kept from its spike, and the hits need only their own 2 Ti. The passive 10 per 4 rounds
         # (docs/florent-docs.md 943) pays one hitter's 2 a round: a barrier (30 HP) is down in 15 rounds and one inlet
         # is open again (puppet mt137_hallands_A, base 063c3aa: Ti 0-99 r90-r750, under the harvester price + 30, no hit)
-        seal = t in self.unseal
+        seal = t in self.unstarve
         keep = 0 if seal else self.reserve(ct, r, spike=True)
         if nspk == 0 and ct.get_global_resources() >= ct.get_spike_cost() + keep:
             res = self.spike_beside(ct, t, "DEF.spike_by_wall")

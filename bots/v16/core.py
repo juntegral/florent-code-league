@@ -2,7 +2,7 @@
 
 The stance is the one predicate every builder reads (alex 'cooked' form, docs/reference-alex-structure.md 0.3): a phase
 (OPEN / EXPAND / SIEGE / RACE) plus a home-threat flag (DEFEND). Entry and exit thresholds differ."""
-from fcode import Position
+from fcode import GameConstants, Position
 
 import econ
 import log
@@ -27,6 +27,11 @@ HOLD = 80              # rounds no replacement is spawned after two young deaths
 # came 111-568 rounds after entry, and TF puppet dovre A's core kill (r467, sentinels from r429) became a tiebreak when
 # the siege never came back. A look costs the even builders at most SIEGE_LOOK rounds each (raid.py siege_live).
 SIEGE_IDLE = 100
+PASSIVE_TITANIUM_AMOUNT = GameConstants.PASSIVE_TITANIUM_AMOUNT
+PASSIVE_TITANIUM_INTERVAL = GameConstants.PASSIVE_TITANIUM_INTERVAL
+# no delivery for 10 harvester outputs (one stack every 4 rounds, docs/florent-docs.md 1219): no harvester of ours
+# feeds the core (a linked one would show in one of the 10 four-round windows unless spending hid every one)
+STARVE = 40
 
 
 class Core:
@@ -46,7 +51,8 @@ class Core:
         #                       99 while unhurt)
         self.fate = []        # per resolved spawn, oldest first: death round if it died within QUICK rounds, else 0
         self.area = self.mem.W * self.mem.H
-        self.ti_hist = []
+        self.ti_hist = []        # titanium in hand, the last 5 rounds (a delivery test, turn)
+        self.last_in = 0         # last round a titanium delivery showed
         self.first_threat = None
         self.hp_hist = []
         self.last_hit = -100
@@ -213,7 +219,12 @@ class Core:
         # a sealed core (no inlet a line can reach, mem.unseal_tiles): the enemy building whose removal gives most inlets
         # back rides on the stance word (the 5 threat slots churn with line / harvester reports: local puppet
         # mt137_hallands_A r135-r175, no wall report in them at any read)
-        un = m.unseal_tiles()
+        # Starved: no titanium delivered in the last STARVE rounds. Passive income is 10 every 4 rounds
+        # (GameConstants), so a 4-round rise above it is a delivery (spending only hides one).
+        self.ti_hist = (self.ti_hist + [ti])[-(PASSIVE_TITANIUM_INTERVAL + 1):]
+        if len(self.ti_hist) > PASSIVE_TITANIUM_INTERVAL and self.ti_hist[-1] - self.ti_hist[0] > PASSIVE_TITANIUM_AMOUNT:
+            self.last_in = r
+        un = m.unseal_tiles(starved=r - self.last_in > STARVE)
         seal = m.xy(max(un, key=lambda i: (un[i], -m.ck(i)))) if un else None
         if seal != getattr(self, "seal", None):
             log.dl(ct, "CORE.seal", seal, "inlets_open=%d" % m.inlet_routes())

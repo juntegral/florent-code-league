@@ -159,22 +159,25 @@ class Mem:
                             n += 1 if out else 0
         return n
 
-    def unseal_tiles(self):
-        """Our core sealed (no inlet a line can reach, inlet_routes() 0): the enemy buildings within 2 of the core whose
-        removal alone gives an inlet back. Server v137 Fable lofoten A: barriers on 6 of 8 inlets r46-r81 (the other
+    def unseal_tiles(self, starved=False):
+        """Our core sealed (no inlet a line can reach, inlet_routes() 0), or starved (no titanium delivered for a
+        while, core.turn) with some inlet shut: the enemy buildings within 2 of the core whose removal alone gives an
+        inlet back (more inlets than now). Server v130 Pantheon lofoten B: 9 of 12 ring tiles under barriers from
+        r200, two inlets still open, 170 Ti collected r40-r410 and no unseal (experiments/2026-12-04-weak/seal.txt). Server v137 Fable lofoten A: barriers on 6 of 8 inlets r46-r81 (the other
         two in the map corner behind them), 170 Ti collected r50-r400; Merch hallands A r88-r130 the same, 190 to r1000.
         Only those a builder can answer from out of enemy spike reach (safe_stand; a guarded one waits for the answer
         to its spike).
         Empty while one inlet is open. {tile: (inlets it gives back, safe_stand)}, once a round."""
-        key = self.round
+        key = (self.round, starved)
         if getattr(self, "_unseal", (None, None))[0] == key:
             return self._unseal[1]
         out = {}
-        if self.core is not None and self.inlet_routes() == 0:
+        base = self.inlet_routes() if self.core is not None else 8
+        if base == 0 or (starved and base < 8):
             for i in self._near_core(2):
                 if self.bt[i] == T_ENEMY and self.bk[i] not in (K_NONE, K_MINE, K_CORE):
                     n = self.inlet_routes(i)
-                    st = self.safe_stand(i) if n > 0 else 0
+                    st = self.safe_stand(i) if n > base else 0
                     if st:
                         out[i] = (n, st)
         self._unseal = (key, out)
