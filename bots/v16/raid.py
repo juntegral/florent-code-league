@@ -31,6 +31,15 @@ RAID_LOOK = 100       # rounds before the raider looks again at an enemy harvest
 RAID_LIVE = 4         # raid spikes alive at most (+10% to every price each; TF late: 5-7 alive aland/lofoten A, 1 dovre)
 RAID_KEEP = 80        # a raid spike stands at least this long (TF line spikes: median life 86)
 RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF line spikes: median life 86)
+# guarding a contested raid spike (server v139/v140 vs Clankers, 14 games, scratchpad agK/raid/ana3.py, ana4.py): 84 of our
+# 97 enemy-half spikes drew a counter-spike on a tile next to them (a median ~20 rounds after ours), healed ~9 times
+# while it killed ours in 4 strikes (14 rounds); we healed our spikes 113 times in all (0 for most). Of the 204 pieces
+# they rebuilt by our spikes, 128 came back at most 10 rounds after our spike died: the cut lasts as long as our spike.
+# A spike hits 12 every 4 rounds (3 HP a round); a heal gives 4 HP for 1 Ti (docs Builder Bot), so the raider standing
+# by its spike out of the counter's reach keeps it alive for <= 1 Ti a round, while our spike keeps hitting the counter
+# and every enemy healer by it. Against TF 166 of 265 killed pieces were never rebuilt (no change needed there).
+RAID_GUARD_TI = 2     # heals on one contested spike, in spike prices (beyond, a fresh cut elsewhere is cheaper)
+RAID_BACK = 8         # walk (Manhattan) the raider goes back to guard a contested raid spike
 # siege role (server v130/v133 top-5, 40 games with SIEGE, scratchpad agI/sent.py, first.py): 132 of 149 gaps between
 # our successive siege sentinels were <= 60 rounds (next 86); the first one came a median 36, p90 90 rounds after entry
 SIEGE_KEEP = 60       # rounds a builder keeps the role after its last siege sentinel
@@ -63,6 +72,15 @@ class RaidMixin:
                 elif k in (K_CONV, K_SPLIT):
                     n += 1
         return n
+
+    def raid_contested(self, t):
+        """An enemy spike on one of t's 8 tiles: it hits our spike on t (R-SPK-03) - Clankers' answer to our raid
+        spikes (84 of 97, server v139/v140)."""
+        m = self.mem
+        for j in m.nb8(t):
+            if m.bt[j] == T_ENEMY and m.bk[j] == K_SPIKE:
+                return True
+        return False
 
     def raid_spot_ok(self, t, ec):
         m = self.mem
@@ -100,14 +118,30 @@ class RaidMixin:
                 trail.add(i)                  # R19: tiles enemy builders walked near their core
         keep = ct.get_spike_cost() + self.reserve(ct, r)
         rj = getattr(self, "rj", None)
-        # 1 hold: stand by our spike and heal it while it still has prey
+        rsp = getattr(self, "rsp", None)            # our raid spikes: tile -> [round built, round last seen standing]
+        if rsp is None:
+            rsp = self.rsp = {}
+        guard = getattr(self, "rguard", None)       # Ti healed into each raid spike
+        if guard is None:
+            guard = self.rguard = {}
+        gcap = RAID_GUARD_TI * ct.get_spike_cost()
+        # 0 back to a contested raid spike near us (an enemy spike next to it): its life is the length of the cut
+        if rj is None or rj["s"] != "hold":
+            for v in rsp:
+                if rsp[v][1] >= r - 2 and m.bt[v] == T_OWN and m.bk[v] == K_SPIKE and m.man(here, v) <= RAID_BACK \
+                        and guard.get(v, 0) < gcap and self.raid_contested(v) and self.stand_tiles(v):
+                    rj = self.rj = {"s": "hold", "t": v, "t0": r - RAID_HOLD}
+                    self.mark(ct, "RAID.guard", m.xy(v), "healed=%d" % guard.get(v, 0))
+                    break
+        # 1 hold: stand by our spike and heal it while it still has prey or an enemy spike contests it
         if rj is not None and rj["s"] == "hold":
             t = rj["t"]
             gone = t in m.vis and not (m.bt[t] == T_OWN and m.bk[t] == K_SPIKE)
+            contested = not gone and self.raid_contested(t)
             if gone:
                 self.mark(ct, "RAID.lost", m.xy(t), "held=%d" % (r - rj["t0"]))
                 rj = self.rj = None
-            elif t in m.vis and self.raid_prey(t) == 0:
+            elif t in m.vis and self.raid_prey(t) == 0 and not contested:
                 self.mark(ct, "RAID.clear", m.xy(t), "held=%d" % (r - rj["t0"]))
                 rj = self.rj = None
             else:
@@ -117,14 +151,19 @@ class RaidMixin:
                     p = m.pos(t)
                     try:
                         hurt = bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid)
-                        if hurt and ct.can_heal(p):
+                        if hurt and guard.get(t, 0) < gcap and ct.can_heal(p):
                             ct.heal(p)
+                            guard[t] = guard.get(t, 0) + 1
                             self.stats["raid_heal"] = self.stats.get("raid_heal", 0) + 1
                             return (t, J_SIEGE)
                     except Exception:
                         pass
-                # leave a whole spike after RAID_HOLD rounds (TF: build and walk on), stay while it is being hurt
-                if r - rj["t0"] >= RAID_HOLD and not hurt:
+                # leave a whole, uncontested spike after RAID_HOLD rounds (TF: build and walk on); stay while it is
+                # being hurt or an enemy spike stands next to it, up to RAID_GUARD_TI spike prices of heals
+                if guard.get(t, 0) >= gcap:
+                    self.mark(ct, "RAID.guard_end", m.xy(t), "healed=%d" % guard[t])
+                    rj = self.rj = None
+                elif r - rj["t0"] >= RAID_HOLD and not hurt and not contested:
                     self.mark(ct, "RAID.leave", m.xy(t), "prey=%d" % self.raid_prey(t))
                     rj = self.rj = None
                 elif self.adjacent(here, t):
@@ -135,12 +174,10 @@ class RaidMixin:
                     st = self.stand_tiles(t)
                     if st and self.go(ct, st):
                         return (t, J_SIEGE)
+                    guard[t] = gcap                   # no walk to it: not guarded again (step 0)
                     rj = self.rj = None
         # 2 the best spot by enemy harvesters / lines (my own map); none while RAID_LIVE raid spikes stand
         cost = ct.get_spike_cost()
-        rsp = getattr(self, "rsp", None)            # our raid spikes: tile -> [round built, round last seen standing]
-        if rsp is None:
-            rsp = self.rsp = {}
         for t in list(rsp):
             if t in m.bid and m.bt[t] == T_OWN and m.bk[t] == K_SPIKE:
                 rsp[t][1] = r
