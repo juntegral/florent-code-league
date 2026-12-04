@@ -41,6 +41,13 @@ def spawn_want(core, r, ti, threat, cost, alive):
         return alive < b0 and (core.spawned < b0 or alive == 0)
     if alive < b0:
         return True                                   # opening / replacement
+    # the core is being shot (healers wanted >= 3: a sentinel / gunner on a core line or a fast drop, core.py) and the
+    # titanium is there: more hands at the core, each heals 4 a round for 1 Ti (docs/florent-docs.md 1430) and spawns on
+    # the core ring. Server v121 vs The Flotte Experience (13-17 burst): four core kills at r141-195 by 2-4 sentinels
+    # placed within 5 rounds by our core; dovre B r114-167 we held 511-557 Ti, all five builders 6-26 tiles out, 43
+    # heals against 18 a round; the home-threat stop above kept the core from spawning healers.
+    if getattr(core, "heal", 0) >= 3 and alive < 8 and ti >= cost + 40:
+        return True
     if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
             and not core.island:
         return True                                   # unspent titanium: more hands
