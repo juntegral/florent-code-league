@@ -57,3 +57,5 @@ DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAS
 # GameConstants; docs/florent-docs.md 1078). defense.counter_sentinel needs it in hand; turret.py keeps it once an enemy
 # has been at our home (stance contact bit).
 COUNTER_AMMO = -(-_GC.SENTINEL_MAX_HP // _GC.SENTINEL_DAMAGE) * _GC.SENTINEL_AMMO_COST
+# rounds between two strikes of a spike: a target a builder could not act on waits this long (defense s_defend)
+SPIKE_STRIKE = _GC.SPIKE_FIRE_COOLDOWN

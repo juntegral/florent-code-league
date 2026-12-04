@@ -338,7 +338,7 @@ class DefenseMixin:
         dclaims = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
         cur = self.djob["t"] if (self.djob is not None and self.djob["k"] == "def") else None
         first = self.job is not None and self.job["k"] == "ore" and not self.earning()
-        best, bsc, bk = None, None, None
+        cands = []
         # a chain one or two conveyors from done is finished first (two rounds, a few Ti): local b208 A topr, the
         # builder of (6,5) left for a launcher at r4 with one conveyor to go, the next one healed a side spike from r17
         # on after taking the same chain, and the harvester stood unlinked to the core kill at r306 (0 Ti collected)
@@ -360,7 +360,7 @@ class DefenseMixin:
             dd = m.man(here, t)
             if dd > (30 if u >= 100 else 22 if u >= 50 else 12):
                 continue
-            if self.ban.get(("far", t), -1) > r:
+            if self.ban.get(("far", t), -1) > r or self.ban.get(("noact", t), -1) > r:
                 continue
             # an enemy spike or turret by our pieces that nobody answers yet goes to the nearest free builder
             # the current target stays ours: with `t != cur` here a non-guard builder more than 5 away dropped its
@@ -404,33 +404,46 @@ class DefenseMixin:
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
                 continue
             sc = u - dd + (15 if t == cur else 0)
-            if bsc is None or sc > bsc:
-                best, bsc, bk = t, sc, kind
-        if best is None:
-            return False
-        if best != cur:
-            self.djob = {"k": "def", "t": best, "kind": bk, "t0": r}
-            self.mark(ct, "DEF.pick", bk, m.xy(best), "score=%d" % bsc)
-        t = best
-        self.far = False
-        # a turret on our core is worth the long walk round: local lofoten B vs v75 (1e783ba) r810-848, two sentinels
-        # beside our core (20,26)/(21,26), three builders 9-12 tiles off all DEF.far (detour over 10), 93-250 Ti, the
-        # core died in 37 rounds
-        self.detour_cap = 10 if bsc - (15 if t == cur else 0) + m.man(here, t) < 100 else 30
-        if bk == "spike":
-            res = self.act_spike(ct, r, t)
-        elif bk == "turret":
-            res = self.act_turret(ct, r, t)
-        elif bk == "bot":
-            res = self.act_bot(ct, r, t)
-        else:
-            res = self.act_hit(ct, r, t)
-        self.detour_cap = None
-        if not res and self.far:
-            self.ban[("far", t)] = r + 30
-            self.djob = None
-            self.mark(ct, "DEF.far", bk, m.xy(t))
-        return res
+            cands.append((sc, t, kind, u))
+        # best score first (ties: the order of the list); a target this builder cannot act on (no site, no safe stand
+        # and under the HP for a risky one, no titanium and nothing to heal...) is set aside for one enemy spike strike
+        # cycle and the next is tried this round. Before, only a DEF.far banned a target: the builder kept the target
+        # it could not act on (+15 for the current one) and never tried the others. Health check: sognefjord A, one
+        # builder at (7,18) on enemy spike (5,14) for 250 rounds with 15-135 Ti (5 buildable sites, every safe stand
+        # inside another enemy spike's reach, HP under 28); andoya A 100 rounds on (1,9); sognefjord 4 builders
+        # still r500-r900 while Ti rose 152 -> 1,067. Two tries a round at most (CPU: each may walk a field).
+        cands.sort(key=lambda c: -c[0])
+        for sc, t, bk, u in cands[:2]:
+            if t != cur:
+                self.djob = {"k": "def", "t": t, "kind": bk, "t0": r}
+                self.mark(ct, "DEF.pick", bk, m.xy(t), "score=%d" % sc)
+                cur = t
+            self.far = False
+            # a turret on our core is worth the long walk round: local lofoten B vs v75 (1e783ba) r810-848, two
+            # sentinels beside our core (20,26)/(21,26), three builders 9-12 tiles off all DEF.far (detour over 10),
+            # 93-250 Ti, the core died in 37 rounds
+            self.detour_cap = 10 if u < 100 else 30
+            if bk == "spike":
+                res = self.act_spike(ct, r, t)
+            elif bk == "turret":
+                res = self.act_turret(ct, r, t)
+            elif bk == "bot":
+                res = self.act_bot(ct, r, t)
+            else:
+                res = self.act_hit(ct, r, t)
+            self.detour_cap = None
+            if res:
+                return res
+            if self.far:
+                self.ban[("far", t)] = r + 30
+                self.mark(ct, "DEF.far", bk, m.xy(t))
+            else:
+                self.ban[("noact", t)] = r + SPIKE_STRIKE
+                self.mark(ct, "DEF.noact", bk, m.xy(t))
+            if self.djob is not None and self.djob.get("t") == t:
+                self.djob = None
+            cur = None
+        return False
 
     def nearest_free(self, r, t, dd):
         """No other free builder (idle, or on an ore / pulse / repair job; its claimed tile as where it is, one round
