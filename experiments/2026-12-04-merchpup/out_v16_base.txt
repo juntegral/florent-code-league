@@ -1,0 +1,17 @@
+# run_merch.py bots/v16 (HEAD 4a6d86b, before the healer-cross change) -P 2, seed 1
+games 14 bot bots/v16 base <scratch>
+aland     B mt136_aland_B     W core_destroyed     r275   us  2380 pup  2030 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1520/1490 2030/5050 2030/11500 | srv them titanium_collected r1000 pup_err 0
+dovre     B mt136_dovre_B     W titanium_collected r1000* us 15110 pup  5350 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1070/1560 2570/3590 5350/3590 | srv them core_destroyed r348 pup_err 0
+fano      B mt136_fano_B      W core_destroyed     r194   us   770 pup   200 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 200/840 200/2000 200/2000 | srv them core_destroyed r393 pup_err 0
+hallands  B mt136_hallands_B  W core_destroyed     r587 * us  3440 pup   550 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 400/1150 550/3900 550/3900 | srv them core_destroyed r399 pup_err 0
+lofoten   B mt136_lofoten_B   W core_destroyed     r230   us  2050 pup   360 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 300/410 360/2900 360/10240 | srv us titanium_collected r1000 pup_err 0
+samso     B mt136_samso_B     W core_destroyed     r105 * us   840 pup   130 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 130/240 130/240 130/240 | srv us core_destroyed r102 pup_err 0
+tjorn     B mt136_tjorn_B     W core_destroyed     r222   us  1340 pup   920 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 770/960 920/1810 920/1810 | srv them core_destroyed r269 pup_err 0
+aland     A mt137_aland_A     W core_destroyed     r259   us  3150 pup  1770 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1300/1020 1770/4480 1770/15890 | srv them titanium_collected r1000 pup_err 0
+dovre     A mt137_dovre_A     L titanium_collected r1000* us  3570 pup  7430 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1370/1700 2990/4280 7430/4280 | srv them core_destroyed r387 pup_err 0
+fano      A mt137_fano_A      W core_destroyed     r144   us   750 pup   360 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 360/660 360/2540 360/2710 | srv them core_destroyed r523 pup_err 0
+hallands  A mt137_hallands_A  L titanium_collected r1000  us   190 pup  8580 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1390 3590/4390 8580/9380 | srv them titanium_collected r1000 pup_err 0
+lofoten   A mt137_lofoten_A   W core_destroyed     r385   us  6270 pup   190 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 190/700 190/1890 190/3860 | srv us titanium_collected r1000 pup_err 0
+samso     A mt137_samso_A     W core_destroyed     r244   us  1720 pup  1290 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1080/1640 1290/3550 1290/3550 | srv them core_destroyed r288 pup_err 0
+tjorn     A mt137_tjorn_A     W core_destroyed     r441   us  2890 pup  1080 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 160/170 1080/1000 1080/1010 | srv us titanium_collected r1000 pup_err 0
+SUMMARY bot v16: wins 12/14, sum(our Ti - puppet Ti) +14230, tracebacks 0, tle 0
