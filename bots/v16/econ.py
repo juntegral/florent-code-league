@@ -295,6 +295,14 @@ class EconMixin:
                 self.drop(ct, r, "slow")
                 return False
             else:
+                # stand off ore: a builder waiting on a free ore tile blocks the harvester another builder wants there.
+                # Local inari B CUTT r60-120: two builders stood on (37,2) and (37,3), each on the other's ore, neither
+                # could build, until both dropped at the 60-round limit (3,700 Ti in stock by r150).
+                stands = self.stand_tiles(o)
+                dry = {v for v in stands if m.env[v] not in (E_TI, E_VOLT) or m.bk[v] != K_NONE}
+                if self.adjacent(here, o) and here not in dry and dry and m.env[here] in (E_TI, E_VOLT):
+                    if self.go(ct, dry):
+                        return (o, J_ORE)
                 if self.adjacent(here, o):
                     if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r):
                         return (o, J_ORE)        # titanium kept for the answer to a turret on our core
@@ -305,8 +313,7 @@ class EconMixin:
                         self.mark(ct, "ECON.harv", m.xy(o), "L=%d" % job["L"])
                         return (o, J_ORE)
                     return (o, J_ORE)            # wait for titanium beside the ore
-                stands = self.stand_tiles(o)
-                if self.go(ct, stands):
+                if self.go(ct, dry or stands):
                     return (o, J_ORE)
                 job["fail"] = job.get("fail", 0) + 1
                 if job["fail"] > 4:
