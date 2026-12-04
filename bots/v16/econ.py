@@ -409,7 +409,8 @@ class EconMixin:
                     if self.go(ct, dry):
                         return (o, J_ORE)
                 if self.adjacent(here, o):
-                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r, spike=not self.earning()):
+                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(
+                            ct, r, spike=not self.earning() and not self.unseal):
                         return (o, J_ORE)        # titanium kept for the answer to a turret on our core
                     if ct.can_build_harvester(p):
                         ct.build_harvester(p)
@@ -513,7 +514,10 @@ class EconMixin:
             # no defence share while no harvester of ours feeds the core: the passive 2.5 a round is all we get, and
             # the counter-sentinel share kept it at 36-55 Ti for 100 rounds while two healers spent it, one
             # conveyor short of the first line (server v133 vs TF tjorn B r16-r134: 0 Ti collected by r154)
-            keep = self.reserve(ct, r) if self.earning() else 0
+            # ... unless our core is sealed (defense.threat_list, self.unseal): no line reaches it until the wall goes, so
+            # the stock is kept for the spike beside the wall (reserve with spike_need; server v137 Merch hallands A
+            # r130-r1000 and local puppet mt137_hallands_A: 114 conveyors built while sealed, 190 Ti collected)
+            keep = self.reserve(ct, r) if self.earning() or self.unseal else 0
             if ct.get_global_resources() < ct.get_conveyor_cost() + keep:
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)

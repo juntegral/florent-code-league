@@ -59,6 +59,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
         self.idle_n = 0
         self.stuck = 0
         self.tban = {}                    # tile -> round until which walks avoid it and go() drops it as a goal (thrown)
+        self.unseal = set()               # enemy buildings sealing our core (defense.threat_list, core d=1 reports)
 
     # ================================================================ helpers
     def me(self, ct):

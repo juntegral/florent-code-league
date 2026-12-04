@@ -199,7 +199,15 @@ class Core:
         if pulse != self.pulse:
             log.dl(ct, "PULSE.need", pulse, "ti=%d" % ti, "cost=%d" % hc)
             self.pulse = pulse
-        b.put_stance(ct, phase, self.since, home, heal, pulse, 1 if self.first_threat is not None else 0)
+        # a sealed core (no inlet a line can reach, mem.unseal_tiles): the enemy building whose removal gives most inlets
+        # back rides on the stance word (the 5 threat slots churn with line / harvester reports: local puppet
+        # mt137_hallands_A r135-r175, no wall report in them at any read)
+        un = m.unseal_tiles()
+        seal = m.xy(max(un, key=lambda i: (un[i], -i))) if un else None
+        if seal != getattr(self, "seal", None):
+            log.dl(ct, "CORE.seal", seal, "inlets_open=%d" % m.inlet_routes())
+            self.seal = seal
+        b.put_stance(ct, phase, self.since, home, heal, pulse, 1 if self.first_threat is not None else 0, seal)
         if m.ecore is not None and b.ecore() is None:
             b.put_ecore(ct, m.ecore)
         # ---- spawn

@@ -8,7 +8,7 @@ from fcode import EntityType, Position
 import log
 import symm
 import tmpl
-from const import (CD, D8, E_EMPTY, E_UNK, E_WALL, E_VOID, ENV_CODE, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
+from const import (CD, D8, E_EMPTY, E_TI, E_UNK, E_VOLT, E_WALL, E_VOID, ENV_CODE, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
                    KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS, DIR8, K_SENT, K_GUN)
 
 
@@ -112,6 +112,116 @@ class Mem:
         dx = 0 if c[0] <= x <= c[0] + 1 else min(abs(x - c[0]), abs(x - c[0] - 1))
         dy = 0 if c[1] <= y <= c[1] + 1 else min(abs(y - c[1]), abs(y - c[1] - 1))
         return max(dx, dy)
+
+    def inlet_routes(self, gone=None):
+        """Inlets (the 8 tiles orthogonally beside our core) a line can still reach: the inlet and a 4-connected walk
+        from it to a tile 3 from the core (Chebyshev) are free of walls, void and enemy buildings (a conveyor cannot go
+        on any of them; docs/florent-docs.md 1376: a barrier blocks, only its 30 HP removes it). Unknown tiles count as
+        free. gone: an enemy building tile taken as removed. Number of such inlets."""
+        c = self.core
+        if c is None:
+            return 8
+        env, bk, bt = self.env, self.bk, self.bt
+        core = set(self.core_tiles(c))
+
+        def free(i):
+            if i in core or env[i] == E_WALL or env[i] == E_VOID:
+                return False
+            return i == gone or bt[i] != T_ENEMY or bk[i] in (K_NONE, K_MINE)
+        seen = set()
+        n = 0
+        for ct_ in core:
+            for i, _ in self.nb4(ct_):
+                if i in core or i in seen or not free(i):
+                    continue
+                # flood from this inlet inside the 3-ring; every inlet the flood touches shares its verdict
+                comp, stack, out = {i}, [i], False
+                while stack:
+                    v = stack.pop()
+                    if self.core_cheb(v, c) >= 3:
+                        out = True
+                        break
+                    for w, _ in self.nb4(v):
+                        if w not in comp and free(w):
+                            comp.add(w)
+                            stack.append(w)
+                for ct2 in core:
+                    for j, _ in self.nb4(ct2):
+                        if j not in core and j in comp and j not in seen:
+                            seen.add(j)
+                            n += 1 if out else 0
+        return n
+
+    def unseal_tiles(self):
+        """Our core sealed (no inlet a line can reach, inlet_routes() 0): the enemy buildings within 2 of the core whose
+        removal alone gives an inlet back. Server v137 Fable lofoten A: barriers on 6 of 8 inlets r46-r81 (the other
+        two in the map corner behind them), 170 Ti collected r50-r400; Merch hallands A r88-r130 the same, 190 to r1000.
+        Only those a builder can answer from out of enemy spike reach (safe_stand; a guarded one waits for the answer
+        to its spike).
+        Empty while one inlet is open. {tile: (inlets it gives back, safe_stand)}, once a round."""
+        key = self.round
+        if getattr(self, "_unseal", (None, None))[0] == key:
+            return self._unseal[1]
+        out = {}
+        if self.core is not None and self.inlet_routes() == 0:
+            for i in self._near_core(2):
+                if self.bt[i] == T_ENEMY and self.bk[i] not in (K_NONE, K_MINE, K_CORE):
+                    n = self.inlet_routes(i)
+                    st = self.safe_stand(i) if n > 0 else 0
+                    if st:
+                        out[i] = (n, st)
+        self._unseal = (key, out)
+        return out
+
+    def safe_stand(self, i):
+        """How a builder can take enemy building i down from out of every known enemy spike's 8 tiles, joined to a tile 3
+        from the core by a walk on such tiles: 2 a stand orthogonally beside i (hits, or a spike from there), 1 only a
+        spike site beside i (Chebyshev 1, buildable, not an inlet) with such a stand beside it, 0 neither. Local puppet
+        mt137_hallands_A: the barrier giving most inlets back, (2,0), had its stands under the spike (4,1) or shut in
+        the map corner; three builders picked it at r132 and found no safe walk (DEF.far). Server v137 Merch hallands A
+        (sealed r130-r1000): every inlet barrier's stands lay in the reach of the spikes (4,1), (4,3), (2,4)."""
+        spk = [j for j, (k, _) in self.eturret.items() if k == K_SPIKE]
+        c = self.core
+        memo = {}
+
+        def ok(v):
+            return self.walkable(v) and not any(self.cheb(v, j) <= 1 for j in spk)
+
+        def out(v0):
+            if v0 in memo:
+                return memo[v0]
+            res = False
+            if ok(v0):
+                comp, stack = {v0}, [v0]
+                while stack:
+                    v = stack.pop()
+                    if self.core_cheb(v, c) >= 3:
+                        res = True
+                        break
+                    for w, _ in self.nb4(v):
+                        if w not in comp and ok(w):
+                            comp.add(w)
+                            stack.append(w)
+            memo[v0] = res
+            return res
+        if any(out(v) for v, _ in self.nb4(i)):
+            return 2
+        core = self.core_tiles(c)
+        for s in self.nb8(i):
+            if not self.buildable(s) or self.env[s] in (E_TI, E_VOLT) or any(self.man(s, x) == 1 for x in core):
+                continue
+            if any(out(v) for v, _ in self.nb4(s)):
+                return 1
+        return 0
+
+    def _near_core(self, rad):
+        x0, y0 = self.core
+        out = []
+        for y in range(y0 - rad, y0 + 2 + rad):
+            for x in range(x0 - rad, x0 + 2 + rad):
+                if self.inb(x, y):
+                    out.append(y * self.W + x)
+        return out
 
     def core_d2(self, i, c):
         x, y = i % self.W, i // self.W

@@ -35,9 +35,17 @@ class Board:
         v = self.words[S_STANCE]
         return v & 7, (v >> 3) & 1023, (v >> 13) & 1, (v >> 14) & 7, (v >> 17) & 7, (v >> 20) & 1
 
-    def put_stance(self, ct, st, since, home, heal=0, pulse=0, contact=0):
+    def put_stance(self, ct, st, since, home, heal=0, pulse=0, contact=0, seal=None):
+        """seal: (x, y) of the enemy building to clear first while our core is sealed (bits 21-31; maps are at most
+        30 wide, docs/florent-docs.md 1384)."""
+        sv = 0 if seal is None else (1 | ((seal[0] & 31) << 1) | ((seal[1] & 31) << 6))
         self.put(ct, S_STANCE, (st & 7) | ((since & 1023) << 3) | ((home & 1) << 13) | ((min(heal, 7) & 7) << 14)
-                 | ((min(pulse, 7) & 7) << 17) | ((contact & 1) << 20))
+                 | ((min(pulse, 7) & 7) << 17) | ((contact & 1) << 20) | (sv << 21))
+
+    def seal(self):
+        """(x, y) the core asks cleared while no inlet of ours can be reached, else None."""
+        v = self.words[S_STANCE] >> 21
+        return ((v >> 1) & 31, (v >> 6) & 31) if v & 1 else None
 
     # spawn counter
     def spawn(self):

@@ -255,6 +255,20 @@ class DefenseMixin:
                     add(i, "turret", 100)
                 elif self.near_assets(i, assets, 3):
                     add(i, "turret", 60)
+        # our core sealed: every inlet behind enemy buildings (mem.inlet_routes 0, mem.unseal_tiles). No line
+        # can feed the core until one goes, so these rank above the opening ore walk (s_defend: first) and a relink.
+        # Server v137 Fable lofoten A: barriers on 6 of 8 inlets r46-r81 (the other two in the map corner behind
+        # them), none hit and no spike beside them r81-r349, 170 Ti collected r50-r400 (theirs 6,280); local puppet
+        # mt137_hallands_A (base 063c3aa): 6 inlet barriers r88-r130, 0 hits in 660 rounds while 114 conveyors went
+        # in, 190 collected to r1000. They reached the builders only as core reports (urgency 25), when at all.
+        # The core sees the whole ring (vision r2 36) and names one tile (board.seal); a builder adds the ones its own
+        # sight gives (stale memory far off, so only while the core says sealed).
+        seal = self.board.seal()
+        self.unseal = set()
+        if seal is not None and m.inb(seal[0], seal[1]):
+            self.unseal = set(m.unseal_tiles()) | {m.idx(seal[0], seal[1])}
+        for t in self.unseal:
+            add(t, "wall", 90)
         for i, (k, rr) in m.ebuild.items():
             if r - rr > 30:
                 continue
@@ -341,13 +355,13 @@ class DefenseMixin:
             # took the unlinked harvester, 0 Ti collected to r80. Server v137 TF fano A: the same sentinel r9, first
             # shot r23, 10 Ti collected all game, core killed r136.
             if first and (u < 100 or kind == "turret" and not self.heal_need) and \
-                    not (kind == "spike" and self.spike_holds(t)):
+                    not (kind == "spike" and self.spike_holds(t)) and t not in self.unseal:
                 continue
             # ... and a cut line with a cheap chain round the danger is relinked before an enemy spike or wall that
             # holds a line (econ.relink_first: the chain costs at most the two spikes a healed enemy spike needs).
             # Not before enemy builders or turrets: local v75 gen_mx_20x20 A (first version, every threat under 100
             # skipped): a sentinel and a gunner went up by our core from r75, core 500 -> 0 at r384 (won r577 before)
-            if kind in ("spike", "wall") and u < 100 and self.relink_first(ct, r):
+            if kind in ("spike", "wall") and u < 100 and t not in self.unseal and self.relink_first(ct, r):
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue
@@ -356,7 +370,7 @@ class DefenseMixin:
             # nobody answers and they are the nearest free builder to
             if not self.guard() and u < 55 and dd > 5 and not free:
                 continue
-            cap = 5 if u >= 100 else self.CAP.get(kind, 2)
+            cap = 5 if u >= 100 else 3 if t in self.unseal else self.CAP.get(kind, 2)
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
                 continue
             sc = u - dd + (15 if t == cur else 0)
@@ -413,12 +427,22 @@ class DefenseMixin:
             m.ebuild.pop(t, None)
             return False
         nspk = sum(1 for j in m.nb8(t) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN)
-        if nspk == 0 and ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True):
+        # a wall that seals our core (self.unseal): nothing else the stock buys brings titanium in while it stands, so
+        # no reserve is kept from its spike, and the hits need only their own 2 Ti. The passive 10 per 4 rounds
+        # (docs/florent-docs.md 943) pays one hitter's 2 a round: a barrier (30 HP) is down in 15 rounds and one inlet
+        # is open again (puppet mt137_hallands_A, base 063c3aa: Ti 0-99 r90-r750, under the harvester price + 30, no hit)
+        seal = t in self.unseal
+        keep = 0 if seal else self.reserve(ct, r, spike=True)
+        if nspk == 0 and ct.get_global_resources() >= ct.get_spike_cost() + keep:
             res = self.spike_beside(ct, t, "DEF.spike_by_wall")
             if res:
                 return res
+        # a sealing wall whose every stand is in an enemy spike's reach is answered by our spike beside it only
+        # (mem.safe_stand 1); its price is kept from the economy meanwhile (econ: reserve while sealed)
+        if seal and not self.stand_tiles(t):
+            return False
         tended = any(m.man(i, t) == 1 for i in m.ebot)
-        if tended or ct.get_global_resources() < ct.get_harvester_cost() + 30:
+        if tended or ct.get_global_resources() < (2 if seal else ct.get_harvester_cost() + 30):
             return False
         if self.adjacent(here, t):
             if ct.can_fire(p):
