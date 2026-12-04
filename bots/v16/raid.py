@@ -1248,6 +1248,11 @@ class RaidMixin:
         for i, c in cut.items():
             if c[0] != "c" or r - c[2] > ledger.REBUILD or m.bk[i] != K_NONE or not m.buildable(i):
                 continue
+            ring = m.core_cheb(i, ec) <= 2
+            # only a tile we can build on now, or a ring tile we would walk to: the upstream walk (up to 60 tiles,
+            # ledger._upstream) is run for those alone (10 ms a turn)
+            if not (self.adjacent(here, i) or (walk and ring and m.man(here, i) <= RAID_BACK)):
+                continue
             if i in resv or i in m.ebot or i in m.obot or not any(j in rsp for j in m.nb8(i)):
                 continue
             up = len(ledger._upstream(m, i, T_ENEMY, lambda j: True))
@@ -1256,7 +1261,6 @@ class RaidMixin:
                 price = self.raid_bar_price(ct, r)
             if val <= price:
                 continue
-            ring = m.core_cheb(i, ec) <= 2
             cands.append((0 if ring else 1, -val, m.core_cheb(i, ec), i, val, up))
         if not cands:
             return False
