@@ -524,15 +524,17 @@ class DefenseMixin:
         return self._wfield[1]
 
     def keep_pick(self, key, r, cands):
-        """The site picked for key in the last two rounds, when it is still among cands, the sites still in reach (else
-        None). A site re-picked every round from the builder's current tile flips as it walks (distances tie, enemy
-        bots move), and the builder circles: local senja B vs v75 seed 1 r173-r196, a builder 1-4 steps from sentinel (14,17) on our core
-        walked (11..14,18..19) for 24 rounds, its spike / gunner site changing every step, 2 spikes and 0 gunners
-        with 1,350-1,570 ammo and 117-285 Ti, the core 464 -> 0."""
+        """The site picked for key in the last two rounds, when it is still among cands (site -> score, the sites still
+        in reach) and no other scores better (else None): a walk on a shortest way to it brings it one step nearer a
+        round and no other site more, so it stays best unless the map changed; ties keep it. A site re-picked every
+        round from the builder's current tile flips between ties as it walks, and the builder circles: local senja B
+        vs v75 seed 1 r173-r196, a builder 1-4 steps from sentinel (14,17) on our core walked (11..14,18..19) for 24
+        rounds, its spike / gunner site changing every step, 2 spikes and 0 gunners with 1,350-1,570 ammo and 117-285
+        Ti, the core 464 -> 0."""
         if not hasattr(self, "picks"):
             self.picks = {}
         pk = self.picks.get(key)
-        if pk is not None and r - pk[1] <= 2 and pk[0] in cands:
+        if pk is not None and r - pk[1] <= 2 and pk[0] in cands and cands[pk[0]] <= min(cands.values()):
             return pk[0]
         return None
 
@@ -588,7 +590,7 @@ class DefenseMixin:
             cands[s] = (sc, stands, steps)
             if bsc is None or sc < bsc:
                 best, bsc, bstand = s, sc, stands
-        keep = self.keep_pick(("spk", t), m.round, {s for s, v in cands.items() if v[2] <= 12})
+        keep = self.keep_pick(("spk", t), m.round, {s: v[0] for s, v in cands.items() if v[2] <= 12})
         if keep is not None:
             best, bsc, bstand = keep, cands[keep][0], cands[keep][1]
         if best is None or cands[best][2] > 12:
@@ -1116,7 +1118,7 @@ class DefenseMixin:
                     cands[s] = (dist, stands, DIR8[k])
                 if bsc is None or dist < bsc:
                     best, bsc, bstand, bdir = s, dist, stands, DIR8[k]
-        keep = self.keep_pick(("cs", t), r, {s for s, v in cands.items() if v[0] <= (8 if gun else 16)})
+        keep = self.keep_pick(("cs", t), r, {s: v[0] for s, v in cands.items() if v[0] <= (8 if gun else 16)})
         if keep is not None:
             best, (bsc, bstand, bdir) = keep, cands[keep]
         if best is None or bsc > (8 if gun else 16):
