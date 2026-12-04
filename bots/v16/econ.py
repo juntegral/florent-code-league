@@ -765,7 +765,9 @@ class EconMixin:
         if best is not None:
             self.mark(ct, "ECON.relieve", m.xy(best), "L=%d" % bL)
             return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "own": True}
-        if crowded:
+        if crowded or (reach and not orphans and getattr(self, "relieve_r", -1) <= r):
+            # a line over LINE_CAP only queues stacks: it is split before more ore is taken (a new harvester adds 2.5
+            # Ti a round at most and raises every price 5%; a turned conveyor moves up to LINE_CAP harvesters' stacks)
             job = self.reaim(ct, r, ofield, claimed)
             if job is not None:
                 return job
@@ -832,6 +834,8 @@ class EconMixin:
         over = {i for i, n in load.items() if n > LINE_CAP}
         if not over:
             return None
+        if ofield is None:
+            ofield = nav.chain_field(m, 40, self.danger, lines=False)
         dist = ofield[0]
         feed = {}                             # conveyor -> conveyors whose arrow points into it
         for t in conn:
