@@ -1,0 +1,177 @@
+games 280 by version {'130': 35, '133': 35, '135': 35, '136': 35, '137': 35, '138': 35, '139': 35, '140': 35}
+seat check: ours ok 239 not ok 0 none 41 | other side decodes as ours 0
+
+== Q1 pairs (same file name, two versions)
+{'them_first': 266, 'us_first': 178, 'same_round': 20, 'identical': 5} same first ids 0 / 469
+  them-first Clankers_aland_A 130 136 us 27 them 4
+  them-first Clankers_aland_A 130 137 us 25 them 18
+  them-first Clankers_aland_A 130 140 us 25 them 2
+  them-first Clankers_aland_A 136 137 us 25 them 4
+  them-first Clankers_aland_A 136 140 us 25 them 2
+  them-first Clankers_aland_A 137 140 us 28 them 2
+  them-first Clankers_aland_B 133 135 us 57 them 3
+  them-first Clankers_aland_B 133 138 us 28 them 17
+  them-first Clankers_aland_B 133 139 us 35 them 13
+  them-first Clankers_aland_B 135 138 us 28 them 3
+  them-first Clankers_aland_B 135 139 us 35 them 3
+  them-first Clankers_aland_B 138 139 us 28 them 13
+  them-first Clankers_dovre_A 130 136 us 43 them 16
+  them-first Clankers_dovre_A 130 137 us 35 them 16
+  them-first Clankers_dovre_A 130 140 us 22 them 4
+  them-first Clankers_dovre_A 136 137 us 35 them 17
+  them-first Clankers_dovre_A 136 140 us 22 them 4
+  them-first Clankers_dovre_A 137 140 us 22 them 4
+  them-first Clankers_dovre_B 133 135 us 31 them 2
+  them-first Clankers_dovre_B 133 138 us 64 them 2
+  them-first Clankers_dovre_B 133 139 us 64 them 4
+  them-first Clankers_dovre_B 135 138 us 31 them 6
+  them-first Clankers_dovre_B 135 139 us 31 them 2
+  them-first Clankers_dovre_B 138 139 us 71 them 2
+  them-first Clankers_fano_A 130 136 us 13 them 4
+  them-first Clankers_fano_A 130 137 us 9 them 4
+  them-first Clankers_fano_A 130 140 us 9 them 4
+  them-first Clankers_fano_A 136 137 us 9 them 4
+  them-first Clankers_fano_A 137 140 us 12 them 4
+  them-first Clankers_fano_B 133 135 us 26 them 15
+  them-first Clankers_fano_B 133 138 us 8 them 4
+  them-first Clankers_fano_B 135 138 us 8 them 4
+  them-first Clankers_fano_B 138 139 us 18 them 4
+  them-first Clankers_hallands_A 130 136 us 27 them 9
+  them-first Clankers_hallands_A 130 140 us 15 them 3
+  them-first Clankers_hallands_A 136 137 us 15 them 9
+  them-first Clankers_hallands_A 136 140 us 15 them 3
+  them-first Clankers_hallands_A 137 140 us 21 them 3
+  them-first Clankers_hallands_B 133 135 us 33 them 18
+  them-first Clankers_hallands_B 133 138 us 12 them 9
+  same-round Fable_samso_B 138 140 51
+  same-round Fable_tjorn_A 133 139 10
+  same-round Fable_tjorn_A 135 139 10
+  same-round Fable_tjorn_A 136 139 10
+  same-round Fable_tjorn_A 137 139 10
+  same-round Merch_fano_A 135 137 10
+  same-round TF_aland_A 130 137 48
+  same-round TF_aland_A 130 139 48
+  same-round TF_dovre_A 130 137 22
+  same-round TF_dovre_A 130 139 22
+  same-round TF_dovre_A 130 140 22
+  same-round TF_dovre_A 135 137 22
+  same-round TF_dovre_A 135 139 22
+  same-round TF_dovre_A 135 140 22
+  same-round TF_dovre_A 136 137 22
+  same-round TF_dovre_A 136 139 22
+  same-round TF_dovre_A 136 140 22
+  same-round TF_dovre_B 133 138 84
+  same-round TF_lofoten_B 133 138 31
+  same-round TF_samso_B 133 138 10
+first divergence (us) between consecutive versions, quartiles:
+  130-133 n=7 min 6 q1 12 med 20 q3 32 max 42
+  133-135 n=28 min 4 q1 20 med 26 q3 39 max 57
+  135-136 n=14 min 11 q1 25 med 82 q3 140 max 322
+  136-137 n=28 min 7 q1 12 med 22 q3 27 max 48
+  137-138 n=7 min 7 q1 17 med 25 q3 38 max 41
+  138-139 n=21 min 6 q1 18 med 24 q3 29 max 71
+  139-140 n=16 min 9 q1 20 med 26 q3 200 max 301
+
+== Q2 cells over v135-v140 (W=1)
+  Clankers  aland     L    000000  [L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ]  130:0 133:0
+  Clankers  dovre     flip 000100  [L-tb-econ L-tb-econ L-tb-econ W-tb-close L-tb-econ L-tb-econ]  130:0 133:0
+  Clankers  fano      L    000000  [L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ]  130:0 133:1
+  Clankers  hallands  flip 100000  [W-corekill L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ]  130:0 133:0
+  Clankers  lofoten   L    000000  [L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ]  130:0 133:0
+  Clankers  samso     flip 110110  [W-corekill W-corekill L-tb-econ W-corekill W-corekill L-tb-econ]  130:0 133:0
+  Clankers  tjorn     flip 000001  [L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ W-corekill]  130:0 133:0
+  Cookie    aland     flip 011111  [L-tb-close W-tb-econ W-corekill W-corekill W-corekill W-corekill]  130:1 133:0
+  Cookie    dovre     flip 110111  [W-corekill W-tb-econ L-tb-econ W-corekill W-corekill W-corekill]  130:1 133:1
+  Cookie    fano      flip 001010  [L-tb-econ L-core-sentinel W-corekill L-core-sentinel W-corekill L-core-sentinel]  130:0 133:1
+  Cookie    hallands  flip 011010  [L-core-sentinel W-corekill W-corekill L-core-sentinel W-corekill L-core-sentinel]  130:1 133:1
+  Cookie    lofoten   flip 101101  [W-tb-econ L-tb-econ W-corekill W-corekill L-core-sentinel W-corekill]  130:0 133:0
+  Cookie    samso     flip 011110  [L-core-sentinel W-corekill W-corekill W-corekill W-corekill L-core-sentinel]  130:1 133:0
+  Cookie    tjorn     flip 000011  [L-tb-econ L-core-sentinel L-core-sentinel L-tb-econ W-corekill W-corekill]  130:0 133:0
+  Fable     aland     flip 000101  [L-tb-econ L-tb-econ L-tb-econ W-tb-econ L-tb-econ W-tb-econ]  130:0 133:0
+  Fable     dovre     flip 100000  [W-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ]  130:1 133:0
+  Fable     fano      flip 110010  [W-corekill W-corekill L-tb-econ L-core-sentinel W-corekill L-tb-econ]  130:0 133:1
+  Fable     hallands  flip 000111  [L-core-sentinel L-tb-econ L-tb-econ W-corekill W-corekill W-corekill]  130:0 133:1
+  Fable     lofoten   L    000000  [L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-tb-econ]  130:0 133:0
+  Fable     samso     flip 001101  [L-core-sentinel L-core-sentinel W-corekill W-corekill L-tb-econ W-corekill]  130:1 133:0
+  Fable     tjorn     flip 110111  [W-tb-econ W-tb-econ L-core-sentinel W-corekill W-corekill W-tb-econ]  130:1 133:0
+  Merch     aland     L    000000  [L-tb-econ L-tb-econ L-tb-econ L-tb-econ L-core-sentinel L-tb-econ]  130:0 133:0
+  Merch     dovre     L    000000  [L-tb-econ L-core-sentinel L-core-sentinel L-tb-close L-tb-econ L-core-sentinel]  130:0 133:0
+  Merch     fano      flip 100111  [W-corekill L-core-sentinel L-core-sentinel W-corekill W-corekill W-corekill]  130:0 133:0
+  Merch     hallands  L    000000  [L-tb-econ L-core-sentinel L-tb-econ L-tb-econ L-tb-econ L-tb-econ]  130:0 133:0
+  Merch     lofoten   flip 111011  [W-tb-econ W-tb-econ W-tb-econ L-tb-econ W-tb-econ W-tb-econ]  130:1 133:0
+  Merch     samso     flip 010011  [L-core-sentinel W-corekill L-core-sentinel L-core-sentinel W-corekill W-corekill]  130:1 133:0
+  Merch     tjorn     flip 001111  [L-tb-econ L-core-sentinel W-tb-econ W-corekill W-corekill W-corekill]  130:1 133:0
+  TF        aland     flip 001110  [L-tb-close L-core-sentinel W-corekill W-tb-econ W-tb-econ L-tb-econ]  130:0 133:1
+  TF        dovre     flip 000100  [L-tb-econ L-core-sentinel L-core-sentinel W-tb-econ L-tb-econ L-tb-econ]  130:0 133:1
+  TF        fano      flip 000100  [L-core-sentinel L-core-sentinel L-core-sentinel W-corekill L-core-sentinel L-core-sentinel]  130:0 133:0
+  TF        hallands  flip 110111  [W-corekill W-corekill L-core-sentinel W-corekill W-corekill W-corekill]  130:1 133:1
+  TF        lofoten   flip 010000  [L-tb-close W-corekill L-tb-econ L-core-sentinel L-core-sentinel L-core-sentinel]  130:0 133:1
+  TF        samso     flip 001111  [L-core-sentinel L-core-sentinel W-corekill W-corekill W-corekill W-corekill]  130:0 133:1
+  TF        tjorn     flip 001010  [L-core-sentinel L-core-sentinel W-corekill L-core-sentinel W-tb-econ L-core-sentinel]  130:1 133:0
+  {'L': 7, 'flip': 28}
+outcome classes v135-v140: {'L-tb-econ': 79, 'W-corekill': 62, 'L-tb-close': 4, 'L-core-sentinel': 45, 'W-tb-econ': 19, 'W-tb-close': 1}
+outcome classes all: {'L-tb-econ': 109, 'W-corekill': 79, 'L-core-sentinel': 61, 'W-tb-econ': 25, 'L-tb-close': 5, 'W-tb-close': 1}
+
+== Q2 adjacent flips (v135..v140)
+  Clankers  dovre     137->138  L=v137 L-tb-econ          div us rNone them rNone | W/L r100 tc 700/340 conn 4/0; r200 tc 1400/360 conn 6/0; r400 tc 3980/480 conn 8/0 | L hits {} first rNone turns 1000
+  Clankers  dovre     138->139  L=v139 L-tb-econ          div us r71 them r2 | W/L r100 tc 700/730 conn 4/4; r200 tc 1400/1330 conn 6/1; r400 tc 3980/1440 conn 8/0 | L hits {} first rNone turns 1000
+  Clankers  hallands  135->136  L=v136 L-tb-econ          div us rNone them rNone | W/L r100 tc 390/290 conn 0/0; r200 tc 740/590 conn 2/0; r400 tc 1970/800 conn 3/0 | L hits {} first rNone turns 1000
+  Clankers  samso     136->137  L=v137 L-tb-econ          div us r28 them r1 | W/L r100 tc 770/460 conn 5/3; r200 tc None/1140 conn None/4; r400 tc None/2920 conn None/1 | L hits {} first rNone turns 1000
+  Clankers  samso     137->138  L=v137 L-tb-econ          div us rNone them rNone | W/L r100 tc 660/460 conn 3/3; r200 tc 1710/1140 conn 10/4; r400 tc None/2920 conn None/1 | L hits {} first rNone turns 1000
+  Clankers  samso     139->140  L=v140 L-tb-econ          div us rNone them rNone | W/L r100 tc 660/500 conn 5/2; r200 tc 1440/1470 conn 9/7; r400 tc 5180/4270 conn 11/9 | L hits {} first rNone turns 1000
+  Clankers  tjorn     139->140  L=v139 L-tb-econ          div us rNone them rNone | W/L r100 tc 70/100 conn 2/2; r200 tc 590/590 conn 3/2; r400 tc None/850 conn None/0 | L hits {} first rNone turns 1000
+  Cookie    aland     135->136  L=v135 L-tb-close         div us rNone them rNone | W/L r100 tc 670/680 conn 1/3; r200 tc 1630/2140 conn 7/8; r400 tc 4830/4670 conn 7/13 | L hits {} first rNone turns 1000
+  Cookie    dovre     136->137  L=v137 L-tb-econ          div us r41 them r4 | W/L r100 tc 470/720 conn 2/3; r200 tc 780/1470 conn 1/3; r400 tc 1670/2400 conn 2/1 | L hits {} first rNone turns 1000
+  Cookie    dovre     137->138  L=v137 L-tb-econ          div us r38 them r4 | W/L r100 tc 640/720 conn 3/3; r200 tc 1610/1470 conn 5/3; r400 tc None/2400 conn None/1 | L hits {} first rNone turns 1000
+  Cookie    fano      136->137  L=v136 L-core-sentinel    div us r7 them r3 | W/L r100 tc 170/150 conn 2/2; r200 tc 420/150 conn 2/0; r400 tc None/150 conn None/0 | L hits {'sentinel': 33} first r579 turns 614
+  Cookie    fano      137->138  L=v138 L-core-sentinel    div us r7 them r4 | W/L r100 tc 170/100 conn 2/2; r200 tc 420/220 conn 2/1; r400 tc None/None conn None/None | L hits {'sentinel': 38} first r189 turns 244
+  Cookie    fano      138->139  L=v138 L-core-sentinel    div us r9 them r3 | W/L r100 tc 50/100 conn 0/2; r200 tc 230/220 conn 1/1; r400 tc None/None conn None/None | L hits {'sentinel': 38} first r189 turns 244
+  Cookie    fano      139->140  L=v140 L-core-sentinel    div us r9 them r6 | W/L r100 tc 50/50 conn 0/1; r200 tc 230/280 conn 1/1; r400 tc None/None conn None/None | L hits {'sentinel': 40} first r107 turns 230
+  Cookie    hallands  135->136  L=v135 L-core-sentinel    div us rNone them rNone | W/L r100 tc 390/180 conn 2/0; r200 tc 1150/430 conn 4/1; r400 tc None/None conn None/None | L hits {'sentinel': 36} first r249 turns 290
+  Cookie    hallands  137->138  L=v138 L-core-sentinel    div us r19 them r3 | W/L r100 tc 460/340 conn 3/0; r200 tc 1310/400 conn 2/0; r400 tc None/None conn None/None | L hits {'sentinel': 34} first r247 turns 340
+  Cookie    hallands  138->139  L=v138 L-core-sentinel    div us r19 them r4 | W/L r100 tc 430/340 conn 4/0; r200 tc 1710/400 conn 8/0; r400 tc None/None conn None/None | L hits {'sentinel': 34} first r247 turns 340
+  Cookie    hallands  139->140  L=v140 L-core-sentinel    div us r20 them r3 | W/L r100 tc 430/330 conn 4/0; r200 tc 1710/730 conn 8/2; r400 tc None/2470 conn None/4 | L hits {'sentinel': 62} first r274 turns 612
+  Cookie    lofoten   135->136  L=v136 L-tb-econ          div us rNone them rNone | W/L r100 tc 380/270 conn 3/0; r200 tc 1390/450 conn 7/0; r400 tc 5140/970 conn 10/2 | L hits {} first rNone turns 1000
+  Cookie    lofoten   136->137  L=v136 L-tb-econ          div us r25 them r2 | W/L r100 tc 510/270 conn 3/0; r200 tc 700/450 conn 0/0; r400 tc None/970 conn None/2 | L hits {} first rNone turns 1000
+  Cookie    lofoten   138->139  L=v139 L-core-sentinel    div us r39 them r3 | W/L r100 tc 540/280 conn 3/0; r200 tc 1340/310 conn 2/1; r400 tc None/630 conn None/0 | L hits {'sentinel': 32} first r335 turns 429
+  Cookie    lofoten   139->140  L=v139 L-core-sentinel    div us r25 them r2 | W/L r100 tc 540/280 conn 3/0; r200 tc 930/310 conn 1/1; r400 tc 1690/630 conn 2/0 | L hits {'sentinel': 32} first r335 turns 429
+  Cookie    samso     135->136  L=v135 L-core-sentinel    div us rNone them rNone | W/L r100 tc 550/570 conn 5/2; r200 tc None/1160 conn None/0; r400 tc None/None conn None/None | L hits {'sentinel': 43} first r153 turns 230
+  Cookie    samso     139->140  L=v140 L-core-sentinel    div us r20 them r3 | W/L r100 tc 410/570 conn 1/3; r200 tc 670/None conn 2/None; r400 tc None/None conn None/None | L hits {'sentinel': 39} first r142 turns 195
+  Cookie    tjorn     138->139  L=v138 L-tb-econ          div us r17 them r3 | W/L r100 tc 190/40 conn 0/0; r200 tc None/240 conn None/3; r400 tc None/1230 conn None/1 | L hits {'sentinel': 18} first r278 turns 1000
+  Fable     aland     137->138  L=v137 L-tb-econ          div us rNone them rNone | W/L r100 tc 630/560 conn 2/4; r200 tc 1640/2140 conn 4/8; r400 tc 4140/4400 conn 10/5 | L hits {} first rNone turns 1000
+  Fable     aland     138->139  L=v139 L-tb-econ          div us rNone them rNone | W/L r100 tc 630/500 conn 2/3; r200 tc 1640/1550 conn 4/5; r400 tc 4140/4150 conn 10/8 | L hits {} first rNone turns 1000
+  Fable     aland     139->140  L=v139 L-tb-econ          div us rNone them rNone | W/L r100 tc 630/500 conn 2/3; r200 tc 1640/1550 conn 4/5; r400 tc 4270/4150 conn 10/8 | L hits {} first rNone turns 1000
+  Fable     dovre     135->136  L=v136 L-tb-econ          div us r86 them r8 | W/L r100 tc 320/320 conn 1/1; r200 tc 810/570 conn 2/1; r400 tc 3310/1070 conn 2/1 | L hits {'sentinel': 152} first r472 turns 1000
+  Fable     fano      136->137  L=v137 L-tb-econ          div us r12 them r14 | W/L r100 tc 120/140 conn 1/1; r200 tc 640/300 conn 5/0; r400 tc None/760 conn None/1 | L hits {'sentinel': 42} first r642 turns 1000
+  Fable     fano      138->139  L=v138 L-core-sentinel    div us rNone them rNone | W/L r100 tc 110/240 conn 1/1; r200 tc 430/260 conn 3/0; r400 tc None/350 conn None/1 | L hits {'sentinel': 35} first r318 turns 427
+  Fable     fano      139->140  L=v140 L-tb-econ          div us rNone them rNone | W/L r100 tc 110/240 conn 1/1; r200 tc 430/260 conn 3/0; r400 tc None/480 conn None/0 | L hits {'sentinel': 30} first r363 turns 1000
+  Fable     hallands  137->138  L=v137 L-tb-econ          div us rNone them rNone | W/L r100 tc 520/110 conn 5/0; r200 tc 1650/530 conn 8/2; r400 tc None/2710 conn None/4 | L hits {} first rNone turns 1000
+  Fable     samso     136->137  L=v136 L-core-sentinel    div us r19 them r38 | W/L r100 tc 430/360 conn 5/2; r200 tc 1290/None conn 5/None; r400 tc None/None conn None/None | L hits {'sentinel': 40} first r123 turns 164
+  Fable     samso     138->139  L=v139 L-tb-econ          div us rNone them rNone | W/L r100 tc 760/400 conn 8/5; r200 tc None/1330 conn None/5; r400 tc None/1730 conn None/0 | L hits {'sentinel': 14} first r193 turns 1000
+  Fable     samso     139->140  L=v139 L-tb-econ          div us rNone them rNone | W/L r100 tc 780/400 conn 8/5; r200 tc None/1330 conn None/5; r400 tc None/1730 conn None/0 | L hits {'sentinel': 14} first r193 turns 1000
+  Fable     tjorn     136->137  L=v137 L-core-sentinel    div us r11 them r14 | W/L r100 tc 100/40 conn 1/2; r200 tc 840/290 conn 4/3; r400 tc 2840/1480 conn 4/3 | L hits {'sentinel': 28} first r511 turns 540
+  Fable     tjorn     137->138  L=v137 L-core-sentinel    div us rNone them rNone | W/L r100 tc 20/40 conn 1/2; r200 tc 310/290 conn 1/3; r400 tc 960/1480 conn 3/3 | L hits {'sentinel': 28} first r511 turns 540
+  Merch     fano      135->136  L=v136 L-core-sentinel    div us rNone them rNone | W/L r100 tc 430/270 conn 1/1; r200 tc None/420 conn None/0; r400 tc None/None conn None/None | L hits {'sentinel': 34} first r362 turns 393
+  Merch     fano      137->138  L=v137 L-core-sentinel    div us rNone them rNone | W/L r100 tc 110/140 conn 1/2; r200 tc 330/140 conn 2/0; r400 tc 1000/180 conn 5/0 | L hits {'sentinel': 36} first r486 turns 523
+  Merch     lofoten   137->138  L=v138 L-tb-econ          div us rNone them rNone | W/L r100 tc 630/190 conn 3/0; r200 tc 2160/190 conn 7/0; r400 tc 6500/190 conn 9/0 | L hits {} first rNone turns 1000
+  Merch     lofoten   138->139  L=v138 L-tb-econ          div us r15 them r0 | W/L r100 tc 640/190 conn 5/0; r200 tc 1540/190 conn 5/0; r400 tc 4480/190 conn 11/0 | L hits {} first rNone turns 1000
+  Merch     samso     135->136  L=v135 L-core-sentinel    div us rNone them rNone | W/L r100 tc 790/430 conn 8/2; r200 tc None/None conn None/None; r400 tc None/None conn None/None | L hits {'sentinel': 33} first r108 turns 137
+  Merch     samso     136->137  L=v137 L-core-sentinel    div us rNone them rNone | W/L r100 tc 790/200 conn 8/0; r200 tc None/530 conn None/1; r400 tc None/None conn None/None | L hits {'sentinel': 67} first r101 turns 288
+  Merch     samso     138->139  L=v138 L-core-sentinel    div us r26 them r0 | W/L r100 tc 780/270 conn 8/0; r200 tc None/400 conn None/3; r400 tc None/None conn None/None | L hits {'sentinel': 39} first r248 turns 321
+  Merch     tjorn     136->137  L=v136 L-core-sentinel    div us rNone them rNone | W/L r100 tc 70/140 conn 1/2; r200 tc 840/540 conn 6/0; r400 tc 3340/None conn 6/None | L hits {'sentinel': 35} first r228 turns 269
+  TF        aland     136->137  L=v136 L-core-sentinel    div us r48 them r53 | W/L r100 tc 860/870 conn 7/6; r200 tc 2820/2460 conn 12/11; r400 tc None/None conn None/None | L hits {'sentinel': 28} first r324 turns 348
+  TF        aland     139->140  L=v140 L-tb-econ          div us r27 them r0 | W/L r100 tc 870/820 conn 6/6; r200 tc 2340/2260 conn 9/11; r400 tc 5540/5580 conn 12/9 | L hits {'builder': 41, 'sentinel': 28} first r406 turns 1000
+  TF        dovre     137->138  L=v137 L-core-sentinel    div us rNone them rNone | W/L r100 tc 630/630 conn 4/3; r200 tc 1860/1400 conn 6/2; r400 tc 4260/None conn 8/None | L hits {'sentinel': 51} first r151 turns 392
+  TF        dovre     138->139  L=v139 L-tb-econ          div us rNone them rNone | W/L r100 tc 630/630 conn 4/3; r200 tc 1860/1400 conn 6/4; r400 tc 4260/2740 conn 8/2 | L hits {'sentinel': 29} first r158 turns 1000
+  TF        fano      137->138  L=v137 L-core-sentinel    div us rNone them rNone | W/L r100 tc 350/0 conn 3/0; r200 tc None/None conn None/None; r400 tc None/None conn None/None | L hits {'sentinel': 52} first r23 turns 136
+  TF        fano      138->139  L=v139 L-core-sentinel    div us rNone them rNone | W/L r100 tc 350/None conn 3/None; r200 tc None/None conn None/None; r400 tc None/None conn None/None | L hits {'sentinel': 36} first r37 turns 96
+  TF        hallands  136->137  L=v137 L-core-sentinel    div us r15 them r22 | W/L r100 tc 320/470 conn 2/5; r200 tc 1400/1440 conn 6/7; r400 tc None/4290 conn None/6 | L hits {'sentinel': 48} first r189 turns 675
+  TF        hallands  137->138  L=v137 L-core-sentinel    div us rNone them rNone | W/L r100 tc 440/470 conn 3/5; r200 tc 1250/1440 conn 5/7; r400 tc None/4290 conn None/6 | L hits {'sentinel': 48} first r189 turns 675
+  TF        lofoten   135->136  L=v135 L-tb-close         div us r25 them r161 | W/L r100 tc 620/620 conn 5/5; r200 tc 2040/2050 conn 5/6; r400 tc 4620/4860 conn 5/5 | L hits {} first rNone turns 1000
+  TF        lofoten   136->137  L=v137 L-tb-econ          div us r25 them r36 | W/L r100 tc 620/600 conn 5/3; r200 tc 2040/1390 conn 5/3; r400 tc 4620/3280 conn 5/6 | L hits {} first rNone turns 1000
+  TF        samso     136->137  L=v136 L-core-sentinel    div us r22 them r44 | W/L r100 tc 510/660 conn 3/4; r200 tc 1280/1600 conn 4/6; r400 tc 3340/None conn 9/None | L hits {'sentinel': 35} first r54 turns 215
+  TF        tjorn     136->137  L=v136 L-core-sentinel    div us r11 them r18 | W/L r100 tc 270/160 conn 2/3; r200 tc 910/None conn 1/None; r400 tc 2600/None conn 5/None | L hits {'sentinel': 35} first r18 turns 190
+  TF        tjorn     137->138  L=v138 L-core-sentinel    div us rNone them rNone | W/L r100 tc 270/90 conn 2/2; r200 tc 910/340 conn 1/2; r400 tc 2600/None conn 5/None | L hits {'sentinel': 47} first r24 turns 239
+  TF        tjorn     138->139  L=v138 L-core-sentinel    div us rNone them rNone | W/L r100 tc 220/90 conn 3/2; r200 tc 470/340 conn 3/2; r400 tc 970/None conn 3/None | L hits {'sentinel': 47} first r24 turns 239
+  TF        tjorn     139->140  L=v140 L-core-sentinel    div us r17 them r16 | W/L r100 tc 220/310 conn 3/3; r200 tc 470/None conn 3/None; r400 tc 970/None conn 3/None | L hits {'sentinel': 37} first r18 turns 187
+  {'L-tb-econ': 26, 'L-tb-close': 2, 'L-core-sentinel': 33}
