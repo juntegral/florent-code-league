@@ -46,15 +46,12 @@ def _bfs(m, start, block=(), limit=3000):
     dist = {start: 0}
     dq = deque([start])
     n = 0
+    nb4 = m.nb4
     while dq and n < limit:
         u = dq.popleft()
         n += 1
-        ux, uy = u % W, u // W
-        for _d, dx, dy in m.cd4:
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                continue
-            v = vy * W + vx
+        du = dist[u] + 1
+        for v, _d in nb4(u):
             if v in dist or v in block:
                 continue
             e = env[v]
@@ -63,7 +60,7 @@ def _bfs(m, start, block=(), limit=3000):
             k = bk[v]
             if not (k == K_NONE or k == K_CONV or k == K_SPLIT or (k == K_MINE and bt[v] == T_OWN)):
                 continue
-            dist[v] = dist[u] + 1
+            dist[v] = du
             dq.append(v)
     return dist
 
