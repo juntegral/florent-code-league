@@ -5,9 +5,10 @@ vision each turn. Symmetry (rotation / mirror x / mirror y) is narrowed from see
 core only once every candidate left agrees. tmpl.board(mem) turns these arrays into the template board (tmpl.py)."""
 from fcode import EntityType, Position
 
+import log
 import symm
 import tmpl
-from const import (CD, D8, E_UNK, E_WALL, E_VOID, ENV_CODE, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
+from const import (CD, D8, E_EMPTY, E_UNK, E_WALL, E_VOID, ENV_CODE, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
                    KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS, DIR8, K_SENT, K_GUN)
 
 
@@ -43,6 +44,12 @@ class Mem:
         self.round = 0
         self.ore = set()                  # ore tiles known (Ti and Voltium)
         self.emine = {}                   # tile -> round: hidden enemy mine found by a failed build check (builder.probe)
+        self.stall = {}                   # own conveyor tile in sight -> (stack id it holds, round first seen there)
+        self.doubt = {}                   # remembered line tile out of sight behind a stalled stack -> round (see_stalls)
+        try:
+            self.is_bot = ct.get_entity_type() == EntityType.BUILDER_BOT
+        except Exception:
+            self.is_bot = False
         self.pit = None
         try:
             self.pit = ct.get_pit()
@@ -210,8 +217,11 @@ class Mem:
             elif not (bk[i] == K_MINE and bt[i] == T_ENEMY):
                 del self.emine[i]
         # own pieces: memory and missing pieces
+        doubt = self.doubt
         for i in vis:
             k = bk[i]
+            if doubt and i in doubt:
+                del doubt[i]
             if bt[i] == T_OWN:
                 if k == K_CONV and bdir[i]:
                     self.net[i] = bdir[i] - 1
@@ -232,6 +242,8 @@ class Mem:
                     self.broken[i] = ("c", self.net[i], r)
                 if i in self.harv:
                     self.broken[i] = ("h", 0, r)
+        if r & 1 and self.is_bot:
+            self.see_stalls(ct, r)
         # bots
         ebot = {}
         obot = set()
@@ -384,6 +396,121 @@ class Mem:
                 load[i] = max(load.get(i, 0), 4)
         self._load, self._inlet, self._load_r = load, inlet, self.round
         return load, inlet
+
+    def see_stalls(self, ct, r):
+        """A stack that sits 4+ rounds on one of our conveyors in sight: the line is blocked ahead. Walk its arrows;
+        the first tile in sight that takes no stack (empty, or our own mine / spike / barrier) is a gap (m.broken),
+        facing as net remembers it, or else toward the neighbour that reaches the core. net and broken hold only what
+        this builder saw itself: server v130 vs TF dovre A, (12,13) empty r568-r999 with (11,13) east into it, our
+        builders saw it in 358 of those rounds, 15 of them by one that had seen the conveyor standing (the others
+        were born later or never near it), so nobody put it back (scratchpad agD/know.py, runs.py). When the walk
+        leaves our sight on remembered conveyors and the stack has sat 8+ rounds, the first unseen tile is doubted
+        (m.doubt): s_repair goes to look at it, and the gap found there is repaired or its harvesters relinked."""
+        if self.core is None:
+            return
+        old = self.stall
+        new = {}
+        walk = []
+        bk, bt = self.bk, self.bt
+        for t, b in self.bid.items():
+            if bk[t] != K_CONV or bt[t] != T_OWN:
+                continue
+            try:
+                sid = ct.get_stored_resource_id(b)
+            except Exception:
+                continue
+            if sid is None:
+                continue
+            o = old.get(t)
+            if o is not None and o[0] == sid:
+                new[t] = o
+                if r - o[1] >= 4:
+                    walk.append((t, r - o[1]))
+            else:
+                new[t] = (sid, r)
+        self.stall = new
+        for u in [u for u, rr in self.doubt.items() if r - rr > 40]:
+            del self.doubt[u]
+        if not walk:
+            return
+        done = set()
+        vs = set(self.vis)
+        coreset = set(self.core_tiles(self.core))
+        for t, age in walk[:8]:
+            if t in done:
+                continue
+            g = self.gap_walk(t, r, done, vs, coreset)
+            if g is None:
+                continue
+            if g[1] >= 0:
+                log.dl(ct, "GAP.stall", self.xy(g[0]), "d=%d" % g[1], "from", self.xy(t))
+            elif age >= 8 and g[0] not in self.doubt:
+                self.doubt[g[0]] = r
+                log.dl(ct, "GAP.doubt", self.xy(g[0]), "from", self.xy(t), "age=%d" % age)
+
+    def gap_walk(self, t, r, done, vs, coreset):
+        """Follow the arrows from own conveyor t to the first tile that takes no stack; a gap there in sight goes
+        into broken: (tile, dir). The walk reaches the core only through remembered tiles out of sight: (first such
+        tile, -1). Else None (core reached in sight, loop, head-on, wall, ore, a building, no direction known)."""
+        W, H = self.W, self.H
+        bk, bt, bdir = self.bk, self.bt, self.bdir
+        trail = set()
+        unseen = None
+        for _ in range(60):
+            if t in done:
+                return None
+            done.add(t)
+            trail.add(t)
+            d = bdir[t] - 1 if (bk[t] == K_CONV and bdir[t]) else self.net.get(t, -1)
+            if d < 0:
+                return None
+            x, y = t % W + CD[d][0], t // W + CD[d][1]
+            if not (0 <= x < W and 0 <= y < H):
+                return None
+            u = y * W + x
+            if u in coreset:
+                return None if unseen is None else (unseen, -1)
+            if u in trail:
+                return None
+            if unseen is None and u not in vs:
+                unseen = u
+            k = bk[u]
+            if k == K_CONV and bt[u] == T_OWN:
+                du = bdir[u] - 1 if bdir[u] else self.net.get(u, -1)
+                if du >= 0 and u % W + CD[du][0] == t % W and u // W + CD[du][1] == t // W:
+                    return None               # head-on: no repair puts that right
+                t = u
+                continue
+            if u not in vs or self.env[u] != E_EMPTY:
+                return None
+            if not (k == K_NONE or (bt[u] == T_OWN and k in (K_MINE, K_SPIKE, K_BAR))):
+                return None
+            du = self.net.get(u)
+            if du is None:
+                du = self.bridge(u, t, coreset)
+                if du is None:
+                    return None               # no facing known: track_orphans / pick_ore relink its harvesters
+                self.net[u] = du
+            self.broken[u] = ("c", du, r)
+            return u, du
+        return None
+
+    def bridge(self, u, src, coreset):
+        """Facing for a conveyor on gap u (fed from src) toward the core or a neighbouring own conveyor that reaches
+        it and does not face u; None when no neighbour does."""
+        W = self.W
+        conn = self.connected()
+        alt = None
+        for v, d in self.nb4(u):
+            if v == src:
+                continue
+            if v in coreset:
+                return d
+            if v in conn and self.bk[v] == K_CONV and self.bt[v] == T_OWN and alt is None:
+                dv = self.bdir[v] - 1 if self.bdir[v] else self.net.get(v, -1)
+                if dv >= 0 and (v % W + CD[dv][0], v // W + CD[dv][1]) != (u % W, u // W):
+                    alt = d
+        return alt
 
     def see_full(self, ct, r):
         """Lines seen carrying a stack on (nearly) every tile are full: one line takes one stack a round, four

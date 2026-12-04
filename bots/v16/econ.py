@@ -95,10 +95,15 @@ class EconMixin:
         for kind, t, d in self.threats(r):
             if kind == TH_LINE and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
                 cands[t] = ("c", d)
+                # kept past the report's 4 rounds (round r - 5: heard, not seen, so report() does not send it on):
+                # server v130 vs TF aland A, (12,4) empty 386 rounds, our builders within 16 of it for 382, in sight
+                # for 68 (scratchpad tfan/gapseen.py)
+                m.net.setdefault(t, d)
+                m.broken.setdefault(t, ("c", d, r - 5))
             elif kind == TH_HARV and t not in cands and (t not in m.vis or m.bk[t] == K_NONE):
                 cands[t] = ("h", 0)
         if not cands:
-            return False
+            return self.s_look(ct, r, here)
         best, bd = None, 99
         for i, (kind, d) in cands.items():
             if m.spike_danger(i) and (kind == "h" or self.siege_member() or not self.stand_tiles(i) or
@@ -127,7 +132,7 @@ class EconMixin:
             if dd < bd:
                 best, bd = i, dd
         if best is None or bd > 16:
-            return False
+            return self.s_look(ct, r, here)
         if self.busy_chain() and bd > 6:
             return False
         i = best
@@ -169,6 +174,30 @@ class EconMixin:
         if moved:
             return (i, J_FIX)
         self.ban[("fix", i)] = r + (30 if self.far else 10)
+        return False
+
+    def s_look(self, ct, r, here):
+        """No repair at hand: go and see a remembered line tile behind a stalled stack (mem.see_stalls doubt) within 12
+        tiles. Once in sight, sense() finds it standing or missing (then broken, or the harvesters behind it relink)."""
+        m = self.mem
+        if not m.doubt or self.busy_chain():
+            return False
+        best, bd = None, 13
+        for u in m.doubt:
+            if self.ban.get(("fix", u), -1) > r or u in self.danger:
+                continue
+            dd = m.man(here, u)
+            if dd < bd:
+                best, bd = u, dd
+        if best is None:
+            return False
+        self.far = False
+        self.detour_cap = 10
+        moved = self.go(ct, self.stand_tiles(best))
+        self.detour_cap = None
+        if moved:
+            return (best, J_FIX)
+        self.ban[("fix", best)] = r + 20
         return False
 
     def s_pulse(self, ct, r):
@@ -296,6 +325,12 @@ class EconMixin:
             self.job = job
         o = job["o"]
         p = m.pos(o)
+        if job.get("re") and self.linked(o):
+            # a relink whose harvester reaches the core again (a gap put back, or our memory of the line was stale):
+            # done, before the new chain overwrites conveyors of a working line
+            self.mark(ct, "ECON.relinked", m.xy(o))
+            self.job = None
+            return (o, J_ORE)
         # ---- harvester
         if not job["h"]:
             if m.bk[o] == K_HARV and m.bt[o] == T_OWN:
@@ -481,14 +516,17 @@ class EconMixin:
         cands = []
         best, bsc, bL = None, None, 0
         ec = m.enemy_core_guess()
-        # An own harvester cut off from the core, while a cut link waits behind an enemy spike (s_repair skips those
-        # tiles) or has waited 20+ rounds, gets a new chain around the danger (chain_field avoids it). Without this
-        # nothing relinks a standing harvester: v16 on the server lost all income in 37% of rounds after r100 against
-        # 0-2% for the top teams, with harvesters alive (experiments/2026-12-03-v16/cut_recovery.py, cut_where.py).
-        stuck = any(kind == "c" and (m.spike_danger(i) or r - rr > 20) for i, (kind, d, rr) in m.broken.items())
+        # An own harvester with no path to the core for 10+ rounds (track_orphans) gets a new chain around the danger
+        # (chain_field avoids it; it reuses our dead line tiles). Without this nothing relinks a standing harvester:
+        # v16 on the server lost all income in 37% of rounds after r100 against 0-2% for the top teams, with
+        # harvesters alive (experiments/2026-12-03-v16/cut_recovery.py, cut_where.py). It was asked only while a seen
+        # gap (m.broken) waited 20+ rounds or under a spike; a gap no builder of ours saw never opened it: v130/v133
+        # top-5 70 games, 10,080 / 8,847 harvester samples (4 rounds) cut off against 2,986 / 2,495 for the
+        # opponents; vs TF median 92 rounds to relink, far (6+ tiles) harvesters linked 23-63% of the time, TF's
+        # 99-100% (scratchpad tfan/why.py, latency.py).
         orphans = []
-        for o in (m.harv if stuck else ()):
-            if m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
+        for o, r0 in getattr(self, "unl", {}).items():
+            if r - r0 >= 10 and m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
                     self.ban.get(("ore", o), -1) <= r and not m.spike_danger(o) and not self.linked(o):
                 orphans.append(o)
         for o in m.ore:
@@ -544,13 +582,15 @@ class EconMixin:
         for o in orphans:                     # the harvester is paid for: the shortest relink comes first
             L, start = nav.ore_cost(m, field, o)
             if L >= nav.INF or start is None:
+                self.ban[("ore", o)] = r + 30  # no chain within reach now: chain_field is not cheap
+                self.mark(ct, "ECON.orphan_far", m.xy(o))
                 continue
             sc = 3 * L + m.man(here, o)
             if bsc is None or sc < bsc:
                 best, bsc, bL = o, sc, L
         if best is not None:
             self.mark(ct, "ECON.reroute", m.xy(best), "L=%d" % bL)
-            return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL}
+            return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "re": True}
         nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
         nti = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
         ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
@@ -585,6 +625,20 @@ class EconMixin:
             return None
         self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
         return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+
+    def track_orphans(self, r):
+        """Every 5 rounds (builder.turn): own harvesters in memory with no path to the core, from the round first
+        found so (self.unl, read by pick_ore)."""
+        m = self.mem
+        unl = getattr(self, "unl", None)
+        if unl is None:
+            unl = self.unl = {}
+        for h in m.harv:
+            if m.bk[h] == K_HARV and m.bt[h] == T_OWN and not self.linked(h):
+                if h not in unl:
+                    unl[h] = r
+            else:
+                unl.pop(h, None)
 
     def s_retire(self, ct, r):
         """Nothing to do for 30 rounds where no enemy can reach us (an uncrossable pit) or late in the game: the builder

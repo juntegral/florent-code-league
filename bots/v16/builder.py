@@ -245,6 +245,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         self.danger = dz
         self.report(ct, r)
         self.unblock(ct)
+        if r % 5 == 0:
+            self.track_orphans(r)
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
@@ -418,8 +420,12 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             if self.near_assets(i, assets, 2) or (k == K_SPIKE and self.spike_holds(i)):
                 x, y = m.xy(i)
                 b.put_threat(ct, r, TH_SPIKE if k == K_SPIKE else TH_TURRET, x, y)
-        for i, (kind, d, rr) in list(m.broken.items())[:2]:
-            if rr == r:
+        # gaps in sight this round, two a round in turn: only the first two entries of broken went out before, so a
+        # third gap was never reported however long it stood in sight
+        fresh = [(i, v) for i, v in m.broken.items() if v[2] == r]
+        if fresh:
+            k = r % len(fresh)
+            for i, (kind, d, rr) in (fresh[k:] + fresh[:k])[:2]:
                 x, y = m.xy(i)
                 b.put_threat(ct, r, TH_LINE if kind == "c" else TH_HARV, x, y, d)
 
