@@ -1544,10 +1544,16 @@ class DefenseMixin:
             p = m.pos(best_s)
             if m.bk[best_s] == K_MINE and m.bt[best_s] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
-            need = ct.get_spike_cost() + self.reserve(ct, r, spike=True)
+            # a spiker standing 2+ rounds within 4 of our lines (threat_list) is paid past the zero-income hold
+            # (reserve econ=True): it is what keeps the income at zero. Server v153 Coreflood hallands, the frozen
+            # stretch r200-r900: Ti 10-33 against a spike plus a harvester's price (experiments/2026-12-04-ideas
+            # batch2 H1/H6); the hold kept the answer back while the passive income went to lines the spikes killed
+            hs = self.hold(ct, r) if sp is not None else 0
+            need = ct.get_spike_cost() + self.reserve(ct, r, spike=True, econ=sp is not None)
             if ct.get_global_resources() >= need and ct.can_build_spike(p):
                 ct.build_spike(p)
-                self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e), "spiker=%d" % (sp is not None))
+                self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e), "spiker=%d" % (sp is not None),
+                          "hold_skipped=%d" % hs)
                 log.dot(ct, p, (255, 128, 0))
                 return (e, J_DEF)
             if sp is not None and self.ban.get(("spkw", e), -1) <= r:
