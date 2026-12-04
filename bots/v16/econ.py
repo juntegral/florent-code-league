@@ -126,8 +126,14 @@ class EconMixin:
             kind, d = cands[i]
             if m.spike_danger(i) and (kind == "h" or self.siege_member() or not self.stand_tiles(i) or
                                       (m.bk[i] == K_SPIKE and m.bt[i] == T_OWN) or
-                                      ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r, econ=True)):
+                                      ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(
+                                          ct, r, spike=True, econ=True)):
                 continue                      # kill the enemy spike first, then rebuild the harvester (user F1 #3)
+            # the relink does not keep the spike price back (spike=True): the spike answer spends titanium the moment
+            # the stock reaches a spike's price (defense 1346: spike + reserve(spike=True)), so a 3 Ti conveyor waiting
+            # for spike price + 3 never got it while the answer could not be placed either, and the cut line that
+            # would pay for both stayed dead. Server 1f53e278 g2 (lofoten B): spike (22,19) on our trunk cut 4 of 7
+            # harvesters r330-r373, stock 24-53 r360-r420, relink only r388-r401 (experiments/2026-12-04-health2)
             # a line tile under an enemy spike: put the conveyor back (3 Ti) from a stand out of the spike's reach. The
             # spike takes it in 2 shots (20 HP, 12 per 4 rounds) while the line it closes carries 2.5 Ti a round per
             # harvester. Server v133 top-5: the top teams set spikes beside our core's inlets and lines (Merch hallands

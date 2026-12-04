@@ -300,21 +300,33 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         nbs = [v for v, d in m.nb4(s) if m.walkable(v) and (blocked is None or v not in blocked)]
         if len(nbs) <= 1:
             return False
+        # a cut is a pocket: some side of s whose walkable tiles, with s blocked, are all found (the search ran dry)
+        # without reaching the other sides. A search that only ran out of its budget proved nothing; it used to count
+        # as a cut, so in a built-up base the last empty tiles by our line (long walks round our own barriers and
+        # spikes) were refused to wallsite, act_bot and the spike answers alike. Server v155 lofoten B vs Merch
+        # (1f53e278 g2): (21,20) between our new line (20,20) and our conveyor (22,20) under a parked enemy builder;
+        # from (22,20) the other sides are 88 tiles away by this search (limit 80), so the site was a "cut"; the enemy
+        # spiked it at r293 and cut our trunk to r401 (scratchpad sym/cutchk.py on the replay board)
         from collections import deque
-        seen = {nbs[0]}
-        dq = deque([nbs[0]])
-        want = set(nbs[1:])
-        n = 0
-        while dq and want and n < limit:
-            u = dq.popleft()
-            n += 1
-            for v, d in m.nb4(u):
-                if v == s or v in seen or not m.walkable(v) or (blocked is not None and v in blocked):
-                    continue
-                seen.add(v)
-                want.discard(v)
-                dq.append(v)
-        return bool(want)
+        for v0 in nbs:
+            seen = {v0}
+            dq = deque([v0])
+            want = set(nbs) - {v0}
+            n = 0
+            while dq and want and n < limit:
+                u = dq.popleft()
+                n += 1
+                for v, d in m.nb4(u):
+                    if v == s or v in seen or not m.walkable(v) or (blocked is not None and v in blocked):
+                        continue
+                    seen.add(v)
+                    want.discard(v)
+                    dq.append(v)
+            if not want:
+                return False          # every side joins the others
+            if not dq:
+                return True           # this side is a pocket
+        return False                  # every side is larger than the search: no pocket
 
     def stand_tiles(self, t, danger_ok=False, away_from=None):
         """Tiles orthogonally next to t a builder can stand on."""
