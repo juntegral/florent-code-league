@@ -269,19 +269,64 @@ class DefenseMixin:
         return True
 
     def act_hit(self, ct, r, t):
+        """Enemy wall (barrier / harvester / conveyor on our line, home ore or core ring). A builder hit is 2 damage
+        for 2 Ti (docs/florent-docs.md 1430): a barrier (30 HP, 3 Ti base) costs us 30 Ti to clear, and a heal gives 4
+        HP for 1 Ti, so a tended wall never falls to hits. Server v122 vs 13-17 (r0-400): AlphaDuck lofoten B 272 hits
+        on barriers by our core (income 270 all game, theirs 10,220), Sheeesh fano B 282 hits on one healed harvester
+        (our income 60 at r250, theirs 1,390). Our spike beside it first (12 every 4 rounds on the wall and on its
+        healer, kept for the walls built again); hits only with nobody tending it and titanium to spare."""
         m = self.mem
         here = self.me(ct)
         p = m.pos(t)
+        if t in m.vis and m.bt[t] != T_ENEMY:
+            m.eturret.pop(t, None)
+            m.ebuild.pop(t, None)
+            return False
+        nspk = sum(1 for j in m.nb8(t) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN)
+        if nspk == 0 and ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True):
+            res = self.spike_beside(ct, t, "DEF.spike_by_wall")
+            if res:
+                return res
+        tended = any(m.man(i, t) == 1 for i in m.ebot)
+        if tended or ct.get_global_resources() < ct.get_harvester_cost() + 30:
+            return False
         if self.adjacent(here, t):
-            if t in m.vis and m.bt[t] != T_ENEMY:
-                m.eturret.pop(t, None)
-                m.ebuild.pop(t, None)
-                return False
             if ct.can_fire(p):
                 ct.fire(p)
                 self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
             return (t, J_DEF)
         if self.go(ct, self.stand_tiles(t)):
+            return (t, J_DEF)
+        return False
+
+    def spike_beside(self, ct, t, tag):
+        """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a
+        line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there."""
+        m = self.mem
+        here = self.me(ct)
+        best, bsc, bstand = None, None, None
+        for s in m.nb8(t):
+            if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s) or m.env[s] in (E_TI, E_VOLT):
+                continue
+            stands = self.stand_tiles(s)
+            if not stands:
+                continue
+            dist = min(m.man(here, v) for v in stands)
+            if bsc is None or dist < bsc:
+                best, bsc, bstand = s, dist, stands
+        if best is None or bsc > 12:
+            return False
+        if here in bstand:
+            q = m.pos(best)
+            if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(q):
+                ct.destroy(q)
+            if ct.can_build_spike(q):
+                ct.build_spike(q)
+                self.mark(ct, tag, m.xy(best), "vs", m.xy(t))
+                log.dot(ct, q, (255, 0, 0))
+                return (t, J_DEF)
+            return False
+        if self.go(ct, bstand):
             return (t, J_DEF)
         return False
 
@@ -301,28 +346,9 @@ class DefenseMixin:
         # the first within 5 rounds; v16 needed to stand orthogonally next to the sentinel and did 9% locally
         # (experiments/2026-12-03-v16/sentinel_answer.py).
         if nspk < 2 and ct.get_global_resources() >= ct.get_spike_cost() + 10:
-            best, bsc, bstand = None, None, None
-            for s in m.nb8(t):
-                if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s) or m.env[s] in (E_TI, E_VOLT):
-                    continue
-                stands = self.stand_tiles(s)
-                if not stands:
-                    continue
-                dist = min(m.man(here, v) for v in stands)
-                if bsc is None or dist < bsc:
-                    best, bsc, bstand = s, dist, stands
-            if best is not None and bsc <= 12:
-                if here in bstand:
-                    q = m.pos(best)
-                    if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(q):
-                        ct.destroy(q)
-                    if ct.can_build_spike(q):
-                        ct.build_spike(q)
-                        self.mark(ct, "DEF.spike_by_turret", m.xy(best), "vs", m.xy(t))
-                        log.dot(ct, q, (255, 0, 0))
-                        return (t, J_DEF)
-                elif self.go(ct, bstand):
-                    return (t, J_DEF)
+            res = self.spike_beside(ct, t, "DEF.spike_by_turret")
+            if res:
+                return res
         cs = self.counter_sentinel(ct, r, t)
         if cs:
             return cs
