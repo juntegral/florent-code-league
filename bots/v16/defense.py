@@ -1197,7 +1197,14 @@ class DefenseMixin:
         # median 25-49 rounds; two or more kill 93-100%, median 9-16 rounds; v16 put a second one 1 time in 38.
         if ours and (len(ours) >= 2 or not healers):
             return self.tend_spike(ct, e, ours[0]) or self.heal_piece(ct, e)
-        afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True)
+        # an enemy spike whose 8 tiles hold one of our core inlets (inlet: every line into that inlet dies, a conveyor
+        # is 2 strikes; docs/florent-docs.md 1125, 1370) with no spike of ours beside it is paid past the zero-income
+        # hold (reserve econ=True), unless a turret hits our core (alarm 100 goes first). v150-v153 server games vs the
+        # top 5 (experiments/2026-12-04-ideas batch3 3): such a spike standing 300+ rounds in 22 of 46 losses, 0 of 38
+        # wins; the hold kept a harvester's price over the spike's while nothing fed the core (batch2 H6)
+        ring = not ours and self.alarm < 100 and any(self.inlet(j) for j in m.nb8(e))
+        hs = self.hold(ct, r) if ring else 0
+        afford = ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True, econ=ring)
         # a stand inside an enemy spike's reach is taken only when no safe one exists, the titanium is there now (the
         # builder builds on arrival and leaves) and it can take two hits (12 each, 40 HP: docs/florent-docs.md 1703).
         # Server v116: 45% of 716 enemy spikes by our pieces got a spike of ours beside them (top teams 81% of 249),
@@ -1266,9 +1273,12 @@ class DefenseMixin:
             if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
             if ct.can_build_spike(p):
+                ti0 = ct.get_global_resources()
                 ct.build_spike(p)
                 self.mark(ct, "DEF.side_spike", m.xy(best), "vs", m.xy(e), "healers_hit=%d" % (-bscore[1]),
                           "risky=%d" % risky)
+                if ring:
+                    self.mark(ct, "DEF.ringspike", m.xy(best), "vs", m.xy(e), "ti=%d" % ti0, "hold_skipped=%d" % hs)
                 log.dot(ct, p, (255, 0, 255))
             return (e, J_DEF)        # wait for titanium where we stand
         if self.def_go(ct, bstand, "spike", self.cut_rate(e), ct.get_spike_cost(), avoid_danger=not risky):
