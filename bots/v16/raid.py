@@ -310,7 +310,13 @@ class RaidMixin:
         return False
 
     def siege_role(self):
-        return self.phase == SIEGE and self.idx is not None and self.idx % 2 == 0 and not self.raider()
+        # siege hands only once three Ti harvesters of ours stand (as we remember them): server v131 Clankers tjorn A,
+        # both harvesters dead at r21, SIEGE at r50 sent half the builders to the enemy core with 300 Ti unspent, first
+        # far-ore harvester r137; local tjorn A TOPR: the r31 builder took an ore at r49 and walked to siege instead
+        if not (self.phase == SIEGE and self.idx is not None and self.idx % 2 == 0 and not self.raider()):
+            return False
+        m = self.mem
+        return sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken) >= 3
 
     def siege_member(self):
         """Builders on enemy-side duty (the defence reads this: they answer only threats on our core): the siege
