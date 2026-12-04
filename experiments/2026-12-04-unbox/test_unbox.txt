@@ -1,0 +1,15 @@
+# .venv/bin/python -I experiments/2026-12-04-unbox/test_unbox.py
+open side -> nothing               -> ret=False calls=[] marks=[] dead=None
+1 own barrier + own spike          -> ret=('claim', (5, 4)) calls=[('destroy', 5, 4), ('move', 'NORTH')] marks=['RAID.boxed', 'RAID.unbox_destroy', 'RAID.unbox_out'] dead=None
+1 own launcher + walls -> no destroy -> ret=('claim', (5, 5)) calls=[] marks=['RAID.boxed', 'RAID.unbox_wait'] dead=None
+1 own spike held -> not boxed work -> ret=False calls=[] marks=[] dead=None
+1 own spike, bot side -> wait      -> ret=('claim', (5, 5)) calls=[] marks=['RAID.boxed', 'RAID.unbox_wait'] dead=None
+2 enemy mine (user case)           -> ret=('claim', (6, 5)) calls=[('fire', 6, 5)] marks=['RAID.boxed', 'RAID.unbox_mine'] dead=None
+2 enemy mine, Ti 1                 -> ret=('claim', (5, 5)) calls=[] marks=['RAID.boxed', 'RAID.unbox_ti'] dead=None
+5 bots + walls -> wait             -> ret=('claim', (5, 5)) calls=[] marks=['RAID.boxed', 'RAID.unbox_wait'] dead=None
+4 enemy barriers                   -> ret=('claim', (5, 4)) calls=[('fire', 5, 4)] marks=['RAID.boxed', 'RAID.unbox_bar'] dead=None
+4 enemy barrier, Ti 0 -> waits     -> ret=('claim', (5, 5)) calls=[] marks=['RAID.boxed', 'RAID.unbox_ti'] dead=None
+4 enemy barrier under spike, hp 12 -> ret=('claim', (5, 5)) calls=[] marks=['RAID.boxed', 'RAID.unbox_stuck'] dead=10
+stuck: enemy spike + walls         -> ret=('claim', (5, 5)) calls=[] marks=['RAID.boxed', 'RAID.unbox_stuck'] dead=10
+walls only, rounds 10 and 12 -> sd -> ret=('claim', (5, 5)) calls=[('self_destruct',)] marks=['RAID.boxed', 'RAID.unbox_stuck', 'RAID.unbox_sd'] dead=12
+EXIT 0
