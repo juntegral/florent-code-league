@@ -61,6 +61,8 @@ class RaidMixin:
     def raider(self):
         """The raider while its raid is open: opening builder RAID_IDX on a board without a pit (walking only: a bot
         can never walk across a pit, docs "Islands")."""
+        if getattr(self, "raid_off", None) is not None:
+            return False                      # left the role: no raid spot it could reach for RAID_KEEP rounds (s_raid)
         if getattr(self, "reinf", None) is not None:
             return self.mem.pit is None       # a reinforcement raider (want_reinf / reinf_check): all its life
         if self.idx != RAID_IDX:
@@ -129,6 +131,8 @@ class RaidMixin:
             if 2 <= m.core_cheb(i, ec) <= 3:
                 trail.add(i)                  # R19: tiles enemy builders walked near their core
         keep = ct.get_spike_cost() + self.reserve(ct, r)
+        if getattr(self, "ract", None) is None:
+            self.ract = r                     # the clock of RAID.off starts with the enemy core known
         rj = getattr(self, "rj", None)
         rsp = getattr(self, "rsp", None)            # our raid spikes: tile -> [round built, round last seen standing]
         if rsp is None:
@@ -147,6 +151,7 @@ class RaidMixin:
                     break
         # 1 hold: stand by our spike and heal it while it still has prey or an enemy spike contests it
         if rj is not None and rj["s"] == "hold":
+            self.ract = r
             t = rj["t"]
             gone = t in m.vis and not (m.bt[t] == T_OWN and m.bk[t] == K_SPIKE)
             contested = not gone and self.raid_contested(t)
@@ -190,6 +195,7 @@ class RaidMixin:
                     rj = self.rj = None
         # 1b a reinforcement raider walks (hops when the Ti is there) to the side it was sent to first
         if getattr(self, "rtgt", None) is not None and self.reinf_walk(ct, r, here):
+            self.ract = r
             return (here, J_SIEGE)
         # 2 the best spot by enemy harvesters / lines (my own map); none while RAID_LIVE raid spikes stand
         cost = ct.get_spike_cost()
@@ -224,6 +230,13 @@ class RaidMixin:
             ban = self.raid_ban = {}
         if len(rsp) >= RAID_LIVE:
             cands = set()
+            self.ract = r                     # its spikes stand: the raid is on
+        # the walk to each spot is the walked distance (one field a turn from the raider), and a spot no walk reaches is
+        # dropped unless a launcher hop from a walked tile lands on one of its stands (raid_hop). By Manhattan the
+        # raiders picked spots no walk reached all game (health check 2026-12-04, gotland A: raiders 1 and 3 had 595
+        # RAID.pick, 438 RAID.far, 0 RAID.spike in 1000 rounds; nav.walk to the stands None with and without danger)
+        wd, hopf = None, None
+        bvia = None
         for t in m.order(cands):
             if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
                 continue
@@ -233,7 +246,19 @@ class RaidMixin:
             st = self.stand_tiles(t)
             if not st:
                 continue
-            d = min(m.man(here, v) for v in st)
+            if wd is None:
+                wd = nav.walk_dist_field(m, here, m.N, None if here in self.danger else self.danger)
+            ds = [wd[v] for v in st if v in wd]
+            via = None
+            if ds:
+                d = min(ds)
+            else:
+                if hopf is None:
+                    hopf = self.raid_hop_from(ct, r, wd) or ()
+                h = self.raid_hop(st, hopf)
+                if h is None:
+                    continue
+                d, via = h
             # farther from the enemy core = fewer of their healers and turrets near (dev b101: two healers out-healed a
             # spike by their core at r30-37); TF's line spikes sat a median 12 (Chebyshev) from our core, up to 23:
             # far lines, long walks for their menders. An enemy builder within 2 heals the prey or hits the spike.
@@ -241,7 +266,7 @@ class RaidMixin:
             sc = 4 * n - d + min(m.core_cheb(t, ec), 12) - 4 * eb + (3 if (rj is not None and rj["t"] == t) else 0)
             if bsc is None or sc > bsc:
                 second, ssc = best, bsc
-                best, bsc, bst = t, sc, st
+                best, bsc, bst, bvia = t, sc, st, via
             elif ssc is None or sc > ssc:
                 second, ssc = t, sc
         resv = {t for t in (best, second) if t is not None}   # spike tiles kept free of mines / barriers (R11: -9)
@@ -262,13 +287,35 @@ class RaidMixin:
                     else:
                         ban[best] = r + 30        # refused (a hidden mine or a bot on it)
                         self.rj = None
+                self.ract = r
                 return (best, J_SIEGE)
             if self.raid_mine(ct, here, keep, resv):
                 return (best, J_SIEGE)
-            if self.go(ct, bst):
+            if bvia is None:
+                if self.go(ct, bst):
+                    self.ract = r
+                    return (best, J_SIEGE)
+            elif here == bvia:
+                # at the launch tile: the hop (hop.route builds the launcher beside us toward the stands); the spike's
+                # price and the reserve stay in the stock
+                spare = ct.get_global_resources() - cost - self.reserve(ct, r)
+                if self.go(ct, bst, hop_ti=max(0, spare), hop_lam=max(1.0, ledger.our_income(m))):
+                    self.mark(ct, "RAID.hopto", m.xy(best), "via=%d,%d" % m.xy(bvia))
+                    self.ract = r
+                    return (best, J_SIEGE)
+            elif self.go(ct, {bvia}):
+                self.ract = r
                 return (best, J_SIEGE)
             ban[best] = r + 10
             self.rj = None
+        if r - self.ract > RAID_KEEP:
+            # no raid spike, no step toward a spot and no spot it could reach for RAID_KEEP rounds (the life of one line
+            # spike's cut): this builder leaves the raider role for the economy at home (gotland A above: two raiders,
+            # 0 spikes all game; local b05_rot_24x24 A: the late raider boxed in at (8,9) re-picked a spot every 10)
+            self.raid_off = r
+            self.rj = None
+            self.mark(ct, "RAID.off", "idle=%d" % (r - self.ract), "spikes=%d" % self.stats.get("RAID.spike", 0))
+            return False
         # 3 no spot known. R6 (user 2026-12-02 21:0x): with the symmetry confirmed (one candidate), the images of the ore
         # by our core are the enemy's first harvester sites - look there first. Else the ring around the enemy core.
         if self.raid_mine(ct, here, keep, resv):
@@ -518,6 +565,51 @@ class RaidMixin:
         self.board.put_threat(ct, r, TH_SENTRY, x, y, why)
         self.mark(ct, "RAID.want", "why=%s" % R_NAME[why], "to=%d,%d" % (x, y), "out=%d" % n_out, "dmg=%d" % dmg,
                   "price=%d" % price, "lead=%d" % ledger.lead(m))
+
+    def raid_hop_from(self, ct, r, wd):
+        """The state of the hop search this turn: (walked field wd, {launcher tile: (walk rounds to the tile beside it,
+        that tile) or None}, tiles a throw may not land on), or None without Ti for a launcher beyond the spike's price
+        and the reserve. Launcher tiles are looked at only where a stand needs them (raid_hop)."""
+        m = self.mem
+        try:
+            if ct.get_global_resources() < ct.get_launcher_cost() + ct.get_spike_cost() + self.reserve(ct, r):
+                return None
+        except Exception:
+            return None
+        nav.prep(m)                           # hop.land_ok reads mem._nf (the pit tiles)
+        return (wd, {}, self.danger | hop.enemy_launcher_reach(m))
+
+    def raid_hop(self, st, hopf):
+        """(rounds, launch tile) of the quickest walk + hop onto a stand in st (a hop is 2 rounds: build, thrown; a
+        throw lands within r^2 26 of the launcher, docs/florent-docs.md 1100), or None."""
+        if not hopf:
+            return None
+        wd, lc, bad = hopf
+        m = self.mem
+        W, H = m.W, m.H
+        best = None
+        for s in st:
+            if not hop.land_ok(m, s, bad):
+                continue
+            sx, sy = s % W, s // W
+            for dx, dy in hop.DISK:
+                x, y = sx + dx, sy + dy
+                if not (0 <= x < W and 0 <= y < H):
+                    continue
+                L = y * W + x
+                if L in lc:
+                    f = lc[L]
+                else:
+                    f = None
+                    if hop.launch_ok(m, L, L):
+                        for u, d in m.nb4(L):
+                            du = wd.get(u)
+                            if du is not None and (f is None or du < f[0]):
+                                f = (du, u)
+                    lc[L] = f
+                if f is not None and (best is None or f[0] + 2 < best[0]) and hop.pit_ok(m, L, s):
+                    best = (f[0] + 2, f[1])
+        return best
 
     def raid_walk(self, ct, r, goals, tag):
         """A step toward goals; goals walked toward for RAID_WALK rounds without being reached are given up (local
