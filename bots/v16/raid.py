@@ -1,5 +1,6 @@
 """Enemy-side domain of the v16 builder (RaidMixin): the early raider and the sentinel siege of the enemy core.
-Owned store use: claim job J_SIEGE. Builders: number RAID_IDX is the raider (to RAID_END, boards without a pit); number
+Owned store use: claim job J_SIEGE. Builders: number RAID_IDX is the raider (all game; RAID_IDX2 too from RAID_LATE;
+boards without a pit); number
 % 2 == 0 sieges in the SIEGE stance (core.py). Both count as away for the defence (siege_member). Order in the chain:
 s_siege, s_raid. docs/build-v16-2026-12-02.md 7, 8.
 
@@ -16,17 +17,32 @@ import tmpl
 from const import *  # noqa: F401,F403
 
 # the early raider (raid R1, 2026-12-02): opening builder RAID_IDX walks to the enemy side at once and spikes beside the
-# enemy's harvesters / lines, then stays by its spike healing it (TF's "sacrifice" post, user review 2026-12-02 00:2x).
+# enemy's harvesters / lines, stays RAID_HOLD rounds by each spike (longer while it is hurt) and walks on to the next.
 RAID_IDX = 1          # the first builder (born r0): speed is the life of a raid (user 2026-12-02 21:xx, 22:xx)
-RAID_END = 400        # no raid after this round (the siege stance takes the enemy side)
+# TF's line spikes (server r130c5 aland/dovre/lofoten A, 2026-12-04 agF/spikes.py, detail.py): 64 of 115 spikes went
+# beside our lines (median 3 conveyors at birth), 30 of them after r400 and 112 of their 213 kills; they leave each
+# spike at once (median 0 heals) and it lives a median 86 rounds; 5-7 of them alive at once late in aland / lofoten.
+# Ours: 40 line spikes, 2 after r400 (the raid ended at r400), the raider held one spike at a time.
+RAID_IDX2 = 3         # the late raider (odd: never a siege builder)
+RAID_LATE = 400       # its start: the economy is laid out; TF placed 30 of its 64 line spikes after r400
+RAID_HOLD = 8         # rounds by a new spike: two strikes (12 + 12) kill a 20 HP conveyor; then on to the next spot
+RAID_WALK = 40        # rounds a walk toward r6 / far goals may last before they are given up
+RAID_LOOK = 100       # rounds before the raider looks again at an enemy harvester site
+RAID_LIVE = 4         # raid spikes alive at most (+10% to every price each; TF late: 5-7 alive aland/lofoten A, 1 dovre)
+RAID_KEEP = 80        # a raid spike stands at least this long (TF line spikes: median life 86)
+RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF line spikes: median life 86)
 
 
 class RaidMixin:
     def raider(self):
         """The raider while its raid is open: opening builder RAID_IDX on a board without a pit (walking only: a bot
         can never walk across a pit, docs "Islands")."""
-        if self.idx != RAID_IDX or getattr(self, "raid_over", False):
-            return False
+        if self.idx != RAID_IDX:
+            # from RAID_LATE a second raider (TF: 4+ builders spiked our lines in aland A; our first raider died at
+            # r260 / r34 / r152 in server aland / dovre / lofoten A and no one took its place)
+            ct = getattr(self, "_ct", None)
+            if self.idx != RAID_IDX2 or ct is None or ct.get_current_round() < RAID_LATE:
+                return False
         return self.mem.pit is None
 
     def raid_prey(self, t):
@@ -62,10 +78,6 @@ class RaidMixin:
         m = self.mem
         if m.core is None:
             return False
-        if r >= RAID_END:
-            self.raid_over = True
-            self.mark(ct, "RAID.end", "round")
-            return False
         here = self.me(ct)
         if hop.settle(ct, m, self.board, here, self.mark):
             return True                       # waiting beside our launcher for the throw
@@ -94,25 +106,56 @@ class RaidMixin:
                 self.mark(ct, "RAID.clear", m.xy(t), "held=%d" % (r - rj["t0"]))
                 rj = self.rj = None
             else:
+                hurt = False
                 if self.adjacent(here, t):
                     bid = m.bid.get(t)
                     p = m.pos(t)
                     try:
-                        if bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid) and ct.can_heal(p):
+                        hurt = bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid)
+                        if hurt and ct.can_heal(p):
                             ct.heal(p)
                             self.stats["raid_heal"] = self.stats.get("raid_heal", 0) + 1
                             return (t, J_SIEGE)
                     except Exception:
                         pass
+                # leave a whole spike after RAID_HOLD rounds (TF: build and walk on), stay while it is being hurt
+                if r - rj["t0"] >= RAID_HOLD and not hurt:
+                    self.mark(ct, "RAID.leave", m.xy(t), "prey=%d" % self.raid_prey(t))
+                    rj = self.rj = None
+                elif self.adjacent(here, t):
                     if not self.raid_mine(ct, here, keep, {t}):
                         self.raid_bar(ct, here, ec, keep, {t})
                     return (t, J_SIEGE)
-                st = self.stand_tiles(t)
-                if st and self.go(ct, st):
-                    return (t, J_SIEGE)
-                rj = self.rj = None
-        # 2 the best spot by enemy harvesters / lines (my own map)
+                else:
+                    st = self.stand_tiles(t)
+                    if st and self.go(ct, st):
+                        return (t, J_SIEGE)
+                    rj = self.rj = None
+        # 2 the best spot by enemy harvesters / lines (my own map); none while RAID_LIVE raid spikes stand
         cost = ct.get_spike_cost()
+        rsp = getattr(self, "rsp", None)            # our raid spikes: tile -> [round built, round last seen standing]
+        if rsp is None:
+            rsp = self.rsp = {}
+        for t in list(rsp):
+            if t in m.bid and m.bt[t] == T_OWN and m.bk[t] == K_SPIKE:
+                rsp[t][1] = r
+            elif t in m.vis or r - rsp[t][1] > RAID_FORGET:
+                del rsp[t]
+        # an old raid spike with no prey left only adds 10% to every price: take it down when we pass it. Not a young
+        # one: the enemy puts its line back and the spike cuts it again for free (local n1 lofoten: taken down at 6
+        # rounds, the raider paid for 9 new spikes on the same 4 tiles)
+        for v, dd in m.nb4(here):
+            if v in rsp and r - rsp[v][0] >= RAID_KEEP and m.bt[v] == T_OWN and m.bk[v] == K_SPIKE \
+                    and self.raid_prey(v) == 0 and (rj is None or rj["t"] != v):
+                p = m.pos(v)
+                try:
+                    if ct.can_destroy(p):
+                        ct.destroy(p)
+                        del rsp[v]
+                        self.mark(ct, "RAID.down", m.xy(v))
+                        return (v, J_SIEGE)
+                except Exception:
+                    pass
         best, bsc, bst = None, None, None
         second, ssc = None, None
         cands = set()
@@ -122,6 +165,8 @@ class RaidMixin:
         ban = getattr(self, "raid_ban", None)
         if ban is None:
             ban = self.raid_ban = {}
+        if len(rsp) >= RAID_LIVE:
+            cands = set()
         for t in cands:
             if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
                 continue
@@ -133,8 +178,10 @@ class RaidMixin:
                 continue
             d = min(m.man(here, v) for v in st)
             # farther from the enemy core = fewer of their healers and turrets near (dev b101: two healers out-healed a
-            # spike by their core at r30-37)
-            sc = 4 * n - d + min(m.core_cheb(t, ec), 8) + (3 if (rj is not None and rj["t"] == t) else 0)
+            # spike by their core at r30-37); TF's line spikes sat a median 12 (Chebyshev) from our core, up to 23:
+            # far lines, long walks for their menders. An enemy builder within 2 heals the prey or hits the spike.
+            eb = sum(1 for i in m.ebot if m.cheb(i, t) <= 2)
+            sc = 4 * n - d + min(m.core_cheb(t, ec), 12) - 4 * eb + (3 if (rj is not None and rj["t"] == t) else 0)
             if bsc is None or sc > bsc:
                 second, ssc = best, bsc
                 best, bsc, bst = t, sc, st
@@ -154,6 +201,7 @@ class RaidMixin:
                         log.dot(ct, p, (255, 255, 0))
                         rj["s"] = "hold"
                         rj["t0"] = r
+                        rsp[best] = [r, r]
                     else:
                         ban[best] = r + 30        # refused (a hidden mine or a bot on it)
                         self.rj = None
@@ -175,8 +223,29 @@ class RaidMixin:
                     j = m.image(o, m.syms[0])
                     if m.env[j] == E_UNK:
                         goals.add(j)
-            if goals and self.go(ct, goals):
-                self.mark(ct, "RAID.r6", len(goals))
+            if self.raid_walk(ct, r, goals, "RAID.r6"):
+                return (here, J_SIEGE)
+            # then the images of all our ore not looked at for RAID_LOOK rounds: the enemy's far harvesters, whose long
+            # lines TF cut (spikes up to 23 from our core) and whose menders have the longest walk
+            look = getattr(self, "rlook", None)
+            if look is None:
+                look = self.rlook = {}
+            for j in m.vis:
+                if j in look:
+                    look[j] = r
+            goals = set()
+            for o in m.ore:
+                j = m.image(o, m.syms[0])
+                if m.core_cheb(j, ec) >= m.core_cheb(j, m.core):
+                    continue                  # our half: the image of the enemy's ore
+                if j not in look:
+                    look[j] = -RAID_LOOK
+                if r - look[j] >= RAID_LOOK:
+                    if m.walkable(j) and j not in self.danger:
+                        goals.add(j)
+                    else:
+                        goals.update(self.stand_tiles(j))
+            if self.raid_walk(ct, r, goals, "RAID.far"):
                 return (here, J_SIEGE)
             goals = set()
         for dx in range(-5, 7):
@@ -199,6 +268,29 @@ class RaidMixin:
             return (here, J_SIEGE)
         if self.raid_bar(ct, here, ec, keep, resv):
             return (here, J_SIEGE)
+        return False
+
+    def raid_walk(self, ct, r, goals, tag):
+        """A step toward goals; goals walked toward for RAID_WALK rounds without being reached are given up (local
+        n2 dovre: the late raider stepped between (18,17) and (18,18) toward an r6 goal from r433 to the game end)."""
+        gone = getattr(self, "rgone", None)
+        if gone is None:
+            gone = self.rgone = set()
+        goals = goals - gone
+        if not goals:
+            return False
+        key, t0, last = getattr(self, "rgo", (None, r, r))
+        if key != tag or r - last > 2:
+            t0 = r                            # a new walk (another goal kind, or other work in between)
+        elif r - t0 > RAID_WALK:
+            gone |= goals
+            self.rgo = (None, r, r)
+            self.mark(ct, tag + ".gone", len(goals))
+            return False
+        self.rgo = (tag, t0, r)
+        if self.go(ct, goals):
+            self.mark(ct, tag, len(goals))
+            return True
         return False
 
     def raid_probe(self, ct, r, here):
