@@ -494,7 +494,7 @@ class EconMixin:
             k = m.bk[t]
             if k == K_NONE or (m.bt[t] == T_OWN and k == K_MINE) or nav.own_clear(m, t):
                 continue
-            if m.bt[t] == T_OWN and k == K_CONV and (t not in conn or m.bdir[t] == d + 1):
+            if m.bt[t] == T_OWN and k == K_CONV and (t not in conn or m.bdir[t] == d + 1 or t == job.get("reaim")):
                 continue
             bad = t
             break
@@ -766,6 +766,9 @@ class EconMixin:
             self.mark(ct, "ECON.relieve", m.xy(best), "L=%d" % bL)
             return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "own": True}
         if crowded:
+            job = self.reaim(ct, r, ofield, claimed)
+            if job is not None:
+                return job
             self.relieve_r = r + 20           # no free inlet within reach: look again later (chain_field is not cheap)
         best, bsc, bL = None, None, 0
         for o in orphans:                     # the harvester is paid for: the shortest relink comes first
@@ -814,6 +817,62 @@ class EconMixin:
             return None
         self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
         return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+
+    def reaim(self, ct, r, ofield, claimed):
+        """No crowded harvester can start a line of its own (its sides are our own lines): a conveyor of a line over
+        LINE_CAP is turned instead, into a new chain to a free core tile (ofield: core tiles only), and the
+        harvesters upstream of it go with it. The conveyor picked moves the most stacks a round:
+        min(rest, LINE_CAP) + min(up, LINE_CAP) - min(load, LINE_CAP), then the shortest chain; none that would
+        close a free inlet (nav.seals). Local gotland A v75 r300 (h89/dbg_got_A.r26): 12 harvesters on 2 inlets
+        (6 + 6), 20 Ti a round, x=6 run (6,3)-(6,5) north into line 1 at (6,2) beside free inlet (4,3)."""
+        m = self.mem
+        W = m.W
+        conn = m.connected()
+        load, inlet = m.loads()
+        over = {i for i, n in load.items() if n > LINE_CAP}
+        if not over:
+            return None
+        dist = ofield[0]
+        feed = {}                             # conveyor -> conveyors whose arrow points into it
+        for t in conn:
+            d = m.bdir[t] - 1 if m.bdir[t] else m.net.get(t, 0)
+            dx, dy = CD[d]
+            nt = (t // W + dy) * W + (t % W + dx)
+            feed.setdefault(nt, []).append(t)
+        cand = []
+        for c in m.order(conn):
+            i = inlet.get(c)
+            if i not in over or c == i or c in m.broken or m.bk[c] != K_CONV or m.bt[c] != T_OWN:
+                continue
+            outs = [(v, d) for v, d in m.nb4(c) if v in dist and (dist[v] > 0 or m.bk[v] == K_CORE)]
+            if not outs:
+                continue
+            sub, st = {c}, [c]
+            while st:
+                for u in feed.get(st.pop(), ()):
+                    if u not in sub:
+                        sub.add(u)
+                        st.append(u)
+            hs = {h for u in sub for h, _ in m.nb4(u) if h in m.harv and h not in m.broken and m.bk[h] == K_HARV}
+            up = len(hs)
+            n = load[i]
+            gain = min(n - up, LINE_CAP) + min(up, LINE_CAP) - min(n, LINE_CAP)
+            if gain <= 0 or not hs:
+                continue
+            o = min(hs)
+            if o in claimed:
+                continue
+            for v, d in outs:
+                cand.append((-gain, dist[v], len(cand), c, v, d, o))
+        cand.sort()
+        for g, L, _, c, v, d, o in cand:      # the seal test floods the map: only until one passes
+            path = [] if m.bk[v] == K_CORE else nav.chain_path(m, ofield, v)
+            if nav.seals(m, path, o):
+                continue
+            self.mark(ct, "ECON.reaim", m.xy(c), "gain=%d" % -g, "L=%d" % (L + 1))
+            return {"k": "ore", "o": o, "h": True, "t0": r, "L": L + 1, "own": True, "reaim": c,
+                    "path": path[::-1] + [(c, d)]}
+        return None
 
     def track_orphans(self, r):
         """Every 5 rounds (builder.turn): own harvesters in memory with no path to the core, from the round first
