@@ -374,12 +374,6 @@ class DefenseMixin:
             if first and (u < 100 or kind == "turret" and not self.heal_need) and \
                     not (kind == "spike" and self.spike_holds(t)) and t not in self.unseal:
                 continue
-            # ... and a cut line with a cheap chain round the danger is relinked before an enemy spike or wall that
-            # holds a line (econ.relink_first: the chain costs at most the two spikes a healed enemy spike needs).
-            # Not before enemy builders or turrets: local v75 gen_mx_20x20 A (first version, every threat under 100
-            # skipped): a sentinel and a gunner went up by our core from r75, core 500 -> 0 at r384 (won r577 before)
-            if kind in ("spike", "wall") and u < 100 and t not in self.unseal and self.relink_first(ct, r):
-                continue
             # ... except an enemy spike on a harvester of ours on our half (spike_holds 2) within 5 steps: the builder is
             # at home then, not on enemy-side duty, and goes back to it once the side spike stands (act_spike gives it up
             # while ours is whole). Local v16 (af13246) vs TF puppet tf140 lofoten A: the raider stood at (5,25) with
