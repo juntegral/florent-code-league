@@ -218,7 +218,15 @@ class DefenseMixin:
         dclaims = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
         cur = self.djob["t"] if (self.djob is not None and self.djob["k"] == "def") else None
         best, bsc, bk = None, None, None
+        # a chain one or two conveyors from done is finished first (two rounds, a few Ti): local b208 A topr, the
+        # builder of (6,5) left for a launcher at r4 with one conveyor to go, the next one healed a side spike from r17
+        # on after taking the same chain, and the harvester stood unlinked to the core kill at r306 (0 Ti collected)
+        j = self.job
+        near_done = self.busy_chain() and j.get("path") is not None and len(j["path"]) <= 2 and \
+            ct.get_global_resources() >= 2 * ct.get_conveyor_cost()
         for u, t, kind in tl:
+            if near_done and u < 100:
+                continue
             dd = m.man(here, t)
             if dd > (30 if u >= 100 else 22 if u >= 50 else 12):
                 continue

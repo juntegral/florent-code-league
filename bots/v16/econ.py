@@ -430,13 +430,16 @@ class EconMixin:
         # tiles) or has waited 20+ rounds, gets a new chain around the danger (chain_field avoids it). Without this
         # nothing relinks a standing harvester: v16 on the server lost all income in 37% of rounds after r100 against
         # 0-2% for the top teams, with harvesters alive (experiments/2026-12-03-v16/cut_recovery.py, cut_where.py).
+        # With no cut link at all the harvester's chain was never finished (its builder left for a fight or died, and
+        # nobody claims it): it is relinked the same way. Local b208 A topr: (6,5), one conveyor from the core,
+        # unlinked from r2 to the core kill at r306, 0 Ti collected.
         stuck = any(kind == "c" and (m.spike_danger(i) or r - rr > 20) for i, (kind, d, rr) in m.broken.items())
+        fresh = any(kind == "c" for i, (kind, d, rr) in m.broken.items())
         orphans = []
-        if stuck:
-            for o in m.harv:
-                if m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
-                        self.ban.get(("ore", o), -1) <= r and not m.spike_danger(o) and not self.linked(o):
-                    orphans.append(o)
+        for o in (m.harv if stuck or not fresh else ()):
+            if m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
+                    self.ban.get(("ore", o), -1) <= r and not m.spike_danger(o) and not self.linked(o):
+                orphans.append(o)
         for o in m.ore:
             if m.bk[o] != K_NONE or o in claimed or self.ban.get(("ore", o), -1) > r:
                 continue
