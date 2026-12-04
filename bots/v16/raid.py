@@ -97,31 +97,66 @@ class RaidMixin:
     def raid_reroute(self, t, ec, r):
         """What a spike on t costs the enemy's lines beyond its prey (user 2026-12-04 19:1x, docs/RULINGS.md: put the
         spike where the enemy's line has to go the long, inefficient way round). Returns (stall, cut):
-          cut   enemy harvesters whose line runs through a belt in the spike's 8 tiles (ledger._upstream from each such
-                conveyor / splitter; harvesters inside the reach are prey, raid_prey, not counted here);
-          stall sum over those harvesters of the new conveyors the enemy must lay to link it to its core again around the
+          cut   lines the spike's 8 tiles break: from each enemy belt in the reach that leaves it (a conveyor not facing
+                another reach belt, or a splitter), walk back over the belts that feed it (ledger._upstream's rule) and
+                take the enemy harvesters beside them outside the reach (those inside are prey, raid_prey). A walk that
+                meets no harvester and whose belts touch a tile not in sight for ledger.STALE rounds is a line whose
+                harvesters we have not seen: one each (ledger.values e_l);
+          stall sum over those of the new conveyors the enemy must lay to link the line to its core again around the
                 spike's reach: a 0-1 BFS on my map from the enemy core, its belts outside the reach cost 0, an empty or
-                unknown tile 1, walls / void / other pieces and the reach itself blocked. A conveyor is at least one
-                build (one round) during which that harvester's RATE (2.5 Ti a round) is lost, so stall x RATE is a
-                lower bound on the Ti the cut takes; a harvester with no way round stays cut while the spike stands,
-                RAID_KEEP rounds (the life we give a raid spike).
-        Cached RAID_HOLD rounds per tile."""
+                unknown tile 1, walls / void / other pieces and the reach blocked (a harvester: from its 4 tiles; an
+                unseen line: from its belts upstream of the reach). A conveyor is at least one build (one round) during
+                which that harvester's RATE (2.5 Ti a round) is lost, so stall x RATE is a lower bound on the Ti the cut
+                takes; no way round: cut while the spike stands, RAID_KEEP rounds (the life we give a raid spike).
+        Cached per tile RAID_HOLD rounds while no enemy piece is added to or dropped from my map (len(m.ebuild))."""
         cache = getattr(self, "rr_cache", None)
         if cache is None:
             cache = self.rr_cache = {}
-        c = cache.get(t)
-        if c is not None and r - c[0] < RAID_HOLD:
-            return c[1]
         m = self.mem
-        bk, bt, env = m.bk, m.bt, m.env
+        ver = len(m.ebuild)
+        c = cache.get(t)
+        if c is not None and r - c[0] < RAID_HOLD and c[1] == ver:
+            return c[2]
+        bk, bt, bdir, env, W = m.bk, m.bt, m.bdir, m.env, m.W
+        ls = m.lg.seen                            # last round each tile was in sight (ledger.observe)
         reach = set(m.nb8(t))
         reach.add(t)
-        cut = set()
+
+        def belt(v):
+            return bt[v] == T_ENEMY and (bk[v] == K_SPLIT or (bk[v] == K_CONV and bdir[v]))
+        harv = set()
+        tails = []                                # belts upstream of the reach of each line with no harvester seen
         for j in reach:
-            if bt[j] == T_ENEMY and bk[j] in (K_CONV, K_SPLIT):
-                cut |= ledger._upstream(m, j, T_ENEMY, lambda h: h not in reach)
+            if not belt(j):
+                continue
+            if bk[j] == K_CONV:
+                dx, dy = CD[bdir[j] - 1]
+                x, y = j % W + dx, j // W + dy
+                if m.inb(x, y) and m.idx(x, y) in reach and belt(m.idx(x, y)):
+                    continue                      # feeds another belt of the reach: that one's walk covers it
+            todo, seen, hs = [j], {j}, set()
+            while todo and len(seen) <= 60:       # ledger._upstream's bound
+                i = todo.pop()
+                for v, d in m.nb4(i):
+                    if v in seen or bt[v] != T_ENEMY:
+                        continue
+                    if bk[v] == K_HARV:
+                        hs.add(v)
+                    elif bk[v] == K_SPLIT or (bk[v] == K_CONV and bdir[v] and (bdir[v] - 1 + 2) % 4 == d):
+                        seen.add(v)
+                        todo.append(v)
+            if hs:
+                harv |= hs - reach
+            else:
+                # no harvester behind it: a line whose harvesters we have not seen only when its belts touch a tile
+                # not in sight for ledger.STALE rounds (a tail in ground seen lately is a dead belt; local v75 dovre A:
+                # 8 of 10 picks on tails counted without this cut nothing on the true board)
+                up = seen - reach
+                if up and any(ls[w] < 0 or r - ls[w] > ledger.STALE for v in up for w, _d in m.nb4(v)
+                              if not belt(w) and bk[w] != K_HARV):
+                    tails.append(up)
         stall = 0
-        if cut:
+        if harv or tails:
             foot = set(m.core_tiles(ec))
             dist = {}
             dq = deque()
@@ -158,11 +193,11 @@ class RaidMixin:
                             dq.appendleft(v)
                         else:
                             dq.append(v)
-            for h in cut:
-                need = [dist[v] for v, _d in m.nb4(h) if v in dist]
+            for src in [[v for v, _d in m.nb4(h)] for h in harv] + tails:
+                need = [dist[v] for v in src if v in dist]
                 stall += min(min(need), RAID_KEEP) if need else RAID_KEEP
-        res = (stall, len(cut))
-        cache[t] = (r, res)
+        res = (stall, len(harv) + len(tails))
+        cache[t] = (r, ver, res)
         return res
 
     def raid_contested(self, t):
