@@ -469,7 +469,14 @@ class DefenseMixin:
                 add(i, "wall", 60)
             elif i in m.net or (i in m.ore and self.near_core(i, 8)) or self.near_core(i, 1):
                 add(i, "wall", 25)
-        for i in m.ebot:
+        # an enemy builder seen placing spikes (mem.see_spikers) within 4 of our pieces, lines or lost line tiles: 55,
+        # 60 from its second spike. Server v153 Coreflood hallands: three such builders placed 87 spikes that killed
+        # 336 of our pieces, 12 damage taken in all; one stood still 74 of 230 rounds beside our lines while our 5 home
+        # builders never went to it (35 only one tile from a standing piece; experiments/2026-12-04-ideas batch1 H1).
+        # Below a sentinel site on our core (60, listed first for the same builder) and a turret on the core (100).
+        self.spk_t = {}
+        lost = list(m.broken) if m.spiker else ()
+        for i, uid in m.ebot.items():
             if self.near_core(i, 2):
                 add(i, "bot", 55)
             elif self.near_assets(i, assets, 1):
@@ -481,6 +488,11 @@ class DefenseMixin:
             # at its birth in 2. It stood on its build stand a median 1 round: the answer has to come on the walk in.
             if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.sent_sites(i):
                 add(i, "site", 60)
+                continue
+            e = m.spiker.get(uid)
+            if e is not None and (self.near_assets(i, assets, 4) or any(m.cheb(i, b) <= 4 for b in lost)):
+                add(i, "bot", 60 if e[0] >= 2 else 55)
+                self.spk_t[i] = e
         for kind, t, d in self.threats(r):
             if t in out:
                 continue
@@ -499,7 +511,7 @@ class DefenseMixin:
         # equal scores in s_defend go to the first listed: turrets / spikes, then walls, then bots (the order the
         # sources are read above), and within one kind the seat-frame order (mem.set_frame), not the order the engine
         # listed the pieces in (absolute)
-        rank = {"spike": 0, "turret": 0, "wall": 1, "site": 2, "bot": 2}
+        rank = {"spike": 0, "turret": 0, "wall": 1, "site": 2, "bot": 3}      # a site before a spiker (both 60)
         return sorted(((u, t, kind) for t, (u, kind) in out.items()), key=lambda x: (rank[x[2]], m.ck(x[1])))
 
     CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1, "site": 1}
@@ -580,7 +592,7 @@ class DefenseMixin:
             # target the round after picking it and took it again the round after that (local lofoten A CUTT r101-139:
             # (4,1) <-> (5,7) every round, no side spike; the spike lived 290 rounds 2 tiles from our core; server
             # v119 Clankers aland/dovre/fano: spikes 2 tiles from our core lived 600-900 rounds)
-            free = kind in ("spike", "turret") and dd <= 22 and (t == cur or (
+            free = (kind in ("spike", "turret") or t in self.spk_t) and dd <= 22 and (t == cur or (
                 not any(m.cheb(c, t) <= 2 for c in dclaims) and self.nearest_free(r, t, dd)))
             if self.busy_chain() and u < 50 and dd > 6 and not free:
                 continue
@@ -597,8 +609,10 @@ class DefenseMixin:
             # the unarmed sentinel (7,6) at r11 and stood at (5,5)/(5,6) to r22 while the guard hit it; the spike (2,9)
             # took the unlinked harvester, 0 Ti collected to r80. Server v137 TF fano A: the same sentinel r9, first
             # shot r23, 10 Ti collected all game, core killed r136.
+            # ... nor past a spiker within 5 steps (threat_list): it is the one that kills the line being built
             if first and (u < 100 or kind == "turret" and not self.heal_need) and \
-                    not (kind == "spike" and self.spike_holds(t)) and t not in self.unstarve:
+                    not (kind == "spike" and self.spike_holds(t)) and t not in self.unstarve and \
+                    not (dd <= 5 and t in self.spk_t):
                 continue
             # ... except an enemy spike on a harvester of ours on our half (spike_holds 2) within 5 steps: the builder is
             # at home then, not on enemy-side duty, and goes back to it once the side spike stands (act_spike gives it up
@@ -616,7 +630,7 @@ class DefenseMixin:
             # nobody answers and they are the nearest free builder to
             if not self.guard() and u < 55 and dd > 5 and not free:
                 continue
-            cap = 5 if u >= 100 else 3 if t in self.unstarve else self.CAP.get(kind, 2)
+            cap = 5 if u >= 100 else 3 if t in self.unstarve else 2 if t in self.spk_t else self.CAP.get(kind, 2)
             if t != cur and sum(1 for c in dclaims if m.cheb(c, t) <= 2) >= cap:
                 continue
             sc = u - dd + (15 if t == cur else 0)
@@ -1504,6 +1518,10 @@ class DefenseMixin:
                 return False
         if ct.get_global_resources() < ct.get_spike_cost():
             return False
+        # a spiker (threat_list) gets the spike once it has held one tile 2 rounds (it builds from there; server v153
+        # Coreflood hallands: one stood 4-13 rounds per spot, 74 of 230 rounds): before that our builder follows it to
+        # a stand and waits, so the spike's 20 Ti and +10% price (docs/florent-docs.md 1334) are not left behind it
+        sp = getattr(self, "spk_t", {}).get(e)
         best_s, bsc, bst = None, None, None
         for s in m.nb8(e):
             if not m.buildable(s) or s in m.ebot or s in m.obot or s == here or self.cuts(s):
@@ -1521,14 +1539,20 @@ class DefenseMixin:
         if best_s is None:
             return False
         if here in bst:
+            if sp is not None and r - sp[3] < 2:
+                return (e, J_DEF)
             p = m.pos(best_s)
             if m.bk[best_s] == K_MINE and m.bt[best_s] == T_OWN and ct.can_destroy(p):
                 ct.destroy(p)
-            if ct.get_global_resources() >= ct.get_spike_cost() + self.reserve(ct, r, spike=True) and ct.can_build_spike(p):
+            need = ct.get_spike_cost() + self.reserve(ct, r, spike=True)
+            if ct.get_global_resources() >= need and ct.can_build_spike(p):
                 ct.build_spike(p)
-                self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e))
+                self.mark(ct, "DEF.bot_spike", m.xy(best_s), "vs", m.xy(e), "spiker=%d" % (sp is not None))
                 log.dot(ct, p, (255, 128, 0))
                 return (e, J_DEF)
+            if sp is not None and self.ban.get(("spkw", e), -1) <= r:
+                self.ban[("spkw", e)] = r + 25
+                self.mark(ct, "DEF.spiker_wait", m.xy(e), "ti=%d" % ct.get_global_resources(), "need=%d" % need)
             return False
         if self.go(ct, bst):
             return (e, J_DEF)

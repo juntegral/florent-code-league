@@ -369,6 +369,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                         self.slot = k
                         break
         m.sense(ct, r)
+        for uid, j, i in m.spk_new:
+            self.mark(ct, "DEF.spiker", uid, "n=%d" % m.spiker[uid][0], m.xy(j), "spike", m.xy(i))
         self.note_stock(ct, r)        # defense.py: a delivery seen in the stock lifts the zero-income hold
         self.sentry_check(ct, r)
         self.reinf_check(ct, r)       # raid.py: spawned as a reinforcement raider
