@@ -39,6 +39,7 @@ N_CLAIM = 8
 
 # threat kinds
 TH_BOT, TH_SPIKE, TH_TURRET, TH_WALL, TH_LINE, TH_HARV = 1, 2, 3, 4, 5, 6
+TH_SENTRY = 7     # not a threat: a builder asks the core for a sentry posted at (x, y) (ledger.sentry_pays)
 
 # claim jobs
 J_ORE, J_FIX, J_DEF, J_SIEGE, J_MINE, J_HEAL, J_PULSE = 1, 2, 3, 4, 5, 6, 7

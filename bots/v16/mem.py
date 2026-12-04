@@ -5,10 +5,11 @@ vision each turn. Symmetry (rotation / mirror x / mirror y) is narrowed from see
 core only once every candidate left agrees. tmpl.board(mem) turns these arrays into the template board (tmpl.py)."""
 from fcode import EntityType, Position
 
+import ledger
 import log
 import symm
 import tmpl
-from const import (CD, D8, E_EMPTY, E_TI, E_UNK, E_VOLT, E_WALL, E_VOID, ENV_CODE, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE,
+from const import (CD, D8, E_EMPTY, E_TI, E_UNK, E_VOLT, E_WALL, E_VOID, ENV_CODE, K_BAR, K_CONV, K_CORE, K_HARV, K_MINE, K_NONE, K_SPIKE, K_SPLIT,
                    KIND_CODE, T_ENEMY, T_NONE, T_OWN, TURRETS, DIR8, K_SENT, K_GUN)
 
 
@@ -60,6 +61,7 @@ class Mem:
         self.cd4 = tuple((d, CD[d][0], CD[d][1]) for d in self.o4)
         self.d8 = D8                      # D8 offsets in seat-frame order
         self._fkey = None
+        ledger.attach(self)               # self.lg: income ledger; self.ecut: enemy harvester / belt tiles seen gone
 
     # ---------------------------------------------------------------- geometry
     def idx(self, x, y):
@@ -329,9 +331,12 @@ class Mem:
         self.vis = vis
         # remember what stood here before, to see own pieces go missing
         prev_own = {}
+        prev_en = {}
         for i in vis:
             if bt[i] == T_OWN and (bk[i] == K_CONV or bk[i] == K_HARV):
                 prev_own[i] = bk[i]
+            elif bt[i] == T_ENEMY and (bk[i] == K_CONV or bk[i] == K_HARV or bk[i] == K_SPLIT):
+                prev_en[i] = (bk[i], bdir[i])
             bk[i] = K_NONE
             bt[i] = T_NONE
             bdir[i] = 0
@@ -412,6 +417,14 @@ class Mem:
                     self.broken[i] = ("c", self.net[i], r)
                 if i in self.harv:
                     self.broken[i] = ("h", 0, r)
+        # ledger (ledger.py): enemy harvesters / belts that stood in sight and are gone now
+        gone = {}
+        for i, v in prev_en.items():
+            if not (bt[i] == T_ENEMY and (bk[i] == K_CONV or bk[i] == K_HARV or bk[i] == K_SPLIT)):
+                gone[i] = v
+        ledger.observe(self, r, gone)
+        if r % 50 == 0 and (not self.is_bot or self.lg.ecut):
+            log.dl(ct, "LEDGER", *ledger.mark_args(self))
         if r & 1 and self.is_bot:
             self.see_stalls(ct, r)
         # bots

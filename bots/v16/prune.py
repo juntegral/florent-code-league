@@ -10,7 +10,7 @@ side spikes left after the enemy spike died (act_spike only drops the threat), 3
 Per builder memory (self.ospk): own spike tile -> [first seen, last round an enemy was near it, its enemy spike died].
 "Near" = an enemy builder within Chebyshev 2, an enemy building on its 8 tiles, a known enemy turret within 2, a team
 threat report within 2 (4 rounds old at most), or the spike is hurt."""
-from const import J_FIX, K_MINE, K_SPIKE, T_ENEMY, T_OWN, TH_LINE, TH_HARV
+from const import J_FIX, K_MINE, K_SPIKE, T_ENEMY, T_OWN, TH_LINE, TH_HARV, TH_SENTRY
 
 # Rounds with no enemy near before a spike goes. Server v130/v133 vs top 5 (experiments/2026-12-04-v16-prune/ret.out):
 # of own spikes idle 50 rounds an enemy came back onto their 8 tiles within 100 rounds in 35% (1,123 cases), idle 100
@@ -47,7 +47,7 @@ class PruneMixin:
         vset = set(vis)
         eturret = m.eturret
         rep = [m.idx(x, y) for (kind, x, y, a, d) in self.board.threats(r, 4)
-               if kind not in (TH_LINE, TH_HARV) and m.inb(x, y)]
+               if kind not in (TH_LINE, TH_HARV, TH_SENTRY) and m.inb(x, y)]
         for s, st in ospk.items():
             near = any(m.cheb(s, j) <= 2 for j in eturret) or any(m.cheb(s, j) <= 2 for j in rep)
             if not near and s in vset:

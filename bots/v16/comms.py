@@ -52,8 +52,14 @@ class Board:
         v = self.words[S_SPAWN]
         return v & 255, (v >> 8) & 1023
 
-    def put_spawn(self, ct, n, r):
-        self.put(ct, S_SPAWN, (n & 255) | ((r & 1023) << 8))
+    def spawn_sentry(self):
+        """(x, y) of the post when the last spawn was a sentry (bit 18, post in bits 19-28; core.spawn), else None."""
+        v = self.words[S_SPAWN]
+        return ((v >> 19) & 31, (v >> 24) & 31) if (v >> 18) & 1 else None
+
+    def put_spawn(self, ct, n, r, post=None):
+        sv = 0 if post is None else (1 | ((post[0] & 31) << 1) | ((post[1] & 31) << 6))
+        self.put(ct, S_SPAWN, (n & 255) | ((r & 1023) << 8) | (sv << 18))
 
     # enemy core
     def ecore(self):
