@@ -46,7 +46,9 @@ def spawn_want(core, r, ti, threat, cost, alive):
     # the core ring. Server v121 vs The Flotte Experience (13-17 burst): four core kills at r141-195 by 2-4 sentinels
     # placed within 5 rounds by our core; dovre B r114-167 we held 511-557 Ti, all five builders 6-26 tiles out, 43
     # heals against 18 a round; the home-threat stop above kept the core from spawning healers.
-    if getattr(core, "heal", 0) >= 3 and alive < 8 and ti >= cost + 40:
+    # Not from the opening stock: server v133 vs TF tjorn B, a sentinel at r9 three tiles from our core, four builders
+    # spawned r10-r13 took 269 Ti to 55 with one harvester and its line unfinished; 0 Ti collected by r154.
+    if getattr(core, "heal", 0) >= 3 and alive < 8 and ti >= cost + 150:
         return True
     if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
             and not core.island:
@@ -389,7 +391,11 @@ class EconMixin:
             return (o, J_ORE)
         q = m.pos(t)
         if self.adjacent(here, t):
-            if ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r, spike=not self.earning()):
+            # no defence share while no harvester of ours feeds the core: the passive 2.5 a round is all we get, and
+            # the counter-sentinel share kept it at 36-55 Ti for 100 rounds while two healers spent it, one
+            # conveyor short of the first line (server v133 vs TF tjorn B r16-r134: 0 Ti collected by r154)
+            keep = self.reserve(ct, r) if self.earning() else 0
+            if ct.get_global_resources() < ct.get_conveyor_cost() + keep:
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
             if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV) and ct.can_destroy(q):
