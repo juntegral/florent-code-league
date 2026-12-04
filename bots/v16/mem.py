@@ -16,6 +16,8 @@ from const import (CD, D8, LINE_CAP, E_EMPTY, E_TI, E_UNK, E_VOLT, E_WALL, E_VOI
 assert (symm.E_UNK, symm.E_WALL, symm.E_TI, symm.E_VOLT) == (E_UNK, E_WALL, 3, 4)
 assert (tmpl.K_CORE, tmpl.K_HARV, tmpl.K_MINE, tmpl.E_VOID) == (K_CORE, K_HARV, K_MINE, E_VOID)
 
+_NB = {}                              # (4|8, W, H, offsets) -> per-tile neighbour tuples (nb4 / nb8)
+
 
 class Mem:
     def __init__(self, ct):
@@ -74,22 +76,46 @@ class Mem:
         return 0 <= x < self.W and 0 <= y < self.H
 
     def nb4(self, i):
-        x, y = i % self.W, i // self.W
-        out = []
-        for d, dx, dy in self.cd4:
-            nx, ny = x + dx, y + dy
-            if 0 <= nx < self.W and 0 <= ny < self.H:
-                out.append((ny * self.W + nx, d))
-        return out
+        c = self.__dict__.get("_nb4c")
+        if c is None or c[0] is not self.cd4:
+            W, H = self.W, self.H
+            tab = _NB.get((4, W, H, self.cd4))
+            if tab is not None:
+                c = self._nb4c = (self.cd4, tab)
+                return tab[i]
+            tab = []
+            for j in range(self.N):
+                x, y = j % W, j // W
+                out = []
+                for d, dx, dy in self.cd4:
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < W and 0 <= ny < H:
+                        out.append((ny * W + nx, d))
+                tab.append(tuple(out))
+            _NB[(4, W, H, self.cd4)] = tab
+            c = self._nb4c = (self.cd4, tab)
+        return c[1][i]
 
     def nb8(self, i):
-        x, y = i % self.W, i // self.W
-        out = []
-        for dx, dy in self.d8:
-            nx, ny = x + dx, y + dy
-            if 0 <= nx < self.W and 0 <= ny < self.H:
-                out.append(ny * self.W + nx)
-        return out
+        c = self.__dict__.get("_nb8c")
+        if c is None or c[0] is not self.d8:
+            W, H = self.W, self.H
+            tab = _NB.get((8, W, H, self.d8))
+            if tab is not None:
+                c = self._nb8c = (self.d8, tab)
+                return tab[i]
+            tab = []
+            for j in range(self.N):
+                x, y = j % W, j // W
+                out = []
+                for dx, dy in self.d8:
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < W and 0 <= ny < H:
+                        out.append(ny * W + nx)
+                tab.append(tuple(out))
+            _NB[(8, W, H, self.d8)] = tab
+            c = self._nb8c = (self.d8, tab)
+        return c[1][i]
 
     def cheb(self, a, b):
         W = self.W
