@@ -46,9 +46,7 @@ def spawn_want(core, r, ti, threat, cost, alive):
     # the core ring. Server v121 vs The Flotte Experience (13-17 burst): four core kills at r141-195 by 2-4 sentinels
     # placed within 5 rounds by our core; dovre B r114-167 we held 511-557 Ti, all five builders 6-26 tiles out, 43
     # heals against 18 a round; the home-threat stop above kept the core from spawning healers.
-    # The spike beside the sentinel is paid first: server v122 Sheeesh tjorn B, sentinel by the core at r40, three
-    # healers spawned r41-44 took Ti 197 -> 43, no side spike, the core died at r101 (v121 won that game).
-    if getattr(core, "heal", 0) >= 3 and alive < 8 and ti >= cost + getattr(core, "spike_price", 20) + 40:
+    if getattr(core, "heal", 0) >= 3 and alive < 8 and ti >= cost + 40:
         return True
     if r >= 80 and alive < 8 and ti >= cost + 200 + 20 * alive and core.board.idle_claims(r) == 0 \
             and not core.island:
