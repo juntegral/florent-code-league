@@ -2,7 +2,7 @@
 pulse, retiring idle builders. Owned store use: claim jobs J_ORE / J_FIX / J_PULSE (claim slots 8-15 are per
 builder, shared by all domains). Titanium: spends only above reserve() (defence share). Spawn budget: core.py calls
 spawn_want() here. Order in the chain: s_repair, s_econ, s_pulse, s_retire. docs/build-v16-2026-12-02.md 7."""
-from fcode import EntityType  # noqa: F401
+from fcode import EntityType, GameConstants  # noqa: F401
 
 import comms
 import log  # noqa: F401
@@ -703,6 +703,9 @@ class EconMixin:
                 continue
             if m.env[o] == E_VOLT and self.race():
                 continue                      # race map: Voltium only buys ammo, the harvester only raises the scale
+            if m.env[o] == E_VOLT and any(m.bt[v] == T_ENEMY and m.bk[v] in (K_CONV, K_SPLIT) for v, _ in m.nb4(o)):
+                continue                      # a harvester feeds any touching conveyor: jazz took 2,130 of our ~4,300
+                                              # Voltium on aland v145 (experiments/2026-12-04-voltium)
             if ec is not None and m.ecore is not None:
                 if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
                     continue
@@ -761,7 +764,7 @@ class EconMixin:
             return {"k": "ore", "o": best, "h": True, "path": None, "t0": r, "L": bL, "re": True}
         nvolt = sum(1 for h in m.harv if m.env[h] == E_VOLT and h not in m.broken)
         nti = sum(1 for h in m.harv if m.env[h] == E_TI and h not in m.broken)
-        ammo = ct.get_global_ammo() + 2 * ct.get_global_voltium()
+        vneed = self.volt_need()
         best, bsc, bL = None, None, 0
         for o in cands:
             L, start = nav.ore_cost(m, field, o)
@@ -778,12 +781,10 @@ class EconMixin:
             if nti == 0 and r < 40 and m.env[o] == E_VOLT:
                 continue                      # the Ti may be just out of sight (heimaey: picked at r4 from (5,4))
             # Voltium buys only ammo, adds nothing to the titanium tiebreak, and each harvester raises every price 5%:
-            # with two Voltium harvesters and 200+ ammo in hand, no more (local 186, 488e2f8: 35 Voltium of 290
-            # harvesters at r500 against v75; b226 A, 1 Ti and 3 Voltium, lost the tiebreak 2,520 to 2,690; ammo sat
-            # at 120-300 unspent in the core-kill losses read today)
-            if m.env[o] == E_VOLT and nvolt >= 2 and ammo >= 200:
+            # no more Voltium harvesters than our ammo turrets burn (volt_need)
+            if m.env[o] == E_VOLT and nvolt >= vneed:
                 continue
-            vpen = 40 if nti == 0 else 12 if nti < 3 else -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
+            vpen = 40 if nti == 0 else 12 if nti < 3 else -6
             sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
             if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
                 sc += 8
@@ -793,6 +794,21 @@ class EconMixin:
             return None
         self.mark(ct, "ECON.pick", m.xy(best), "L=%d" % bL, "sc=%d" % bsc)
         return {"k": "ore", "o": best, "h": False, "path": None, "t0": r, "L": bL}
+
+    def volt_need(self):
+        """Voltium harvesters worth having: what our standing ammo turrets burn, at least one off race maps (the ammo
+        for one sentinel counter, defense). A harvester gives 10 Voltium every 4 rounds (R-HAR-02) = 5 ammo a round
+        (convert_ammo: 2 per Voltium); a sentinel spends SENTINEL_AMMO_COST 10 per shot every 2 rounds = 5 a round, a
+        gunner GUNNER_AMMO_COST 4 a round. Top teams that build sentinels keep 1 Voltium harvester alive in 58 of 93
+        games, 2 in 30; we ran 3+ in 38 of 69 and ended with 1,000-1,800 ammo unspent
+        (experiments/2026-12-04-voltium, user 2026-12-04 17:2x)."""
+        m = self.mem
+        burn = 0
+        for i in range(len(m.bk)):
+            if m.bt[i] == T_OWN and m.bk[i] in (K_SENT, K_GUN):
+                burn += (GameConstants.SENTINEL_AMMO_COST // 2) if m.bk[i] == K_SENT else GameConstants.GUNNER_AMMO_COST
+        per = 2 * GameConstants.STACK_SIZE // 4   # ammo a round from one Voltium harvester (a stack every 4 rounds)
+        return max(1, -(-burn // per))
 
     def track_orphans(self, r):
         """Every 5 rounds (builder.turn): own harvesters in memory with no path to the core, from the round first
