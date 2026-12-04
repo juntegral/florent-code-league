@@ -46,8 +46,9 @@ RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF
 # and every enemy healer by it. Against TF 166 of 265 killed pieces were never rebuilt (no change needed there).
 RAID_GUARD_TI = 2     # heals on one contested spike, in spike prices (beyond, a fresh cut elsewhere is cheaper)
 RAID_BACK = 8         # walk (Manhattan) the raider goes back to guard a contested raid spike
-RR_TIES = 4           # tied best spike spots scored by raid_reroute a round (CPU bound: one 0-1 BFS of my map each,
-#                       cached RAID_HOLD rounds per tile)
+RAID_PT = 4           # score points of one prey point (s_raid: RAID_PT x raid_prey; one walk step is 1 point)
+RR_TIES = 4           # near-tied best spike spots scored by raid_reroute a round (CPU bound: one 0-1 BFS of my map
+#                       each, cached RAID_HOLD rounds per tile)
 # siege role (server v130/v133 top-5, 40 games with SIEGE, scratchpad agI/sent.py, first.py): 132 of 149 gaps between
 # our successive siege sentinels were <= 60 rounds (next 86); the first one came a median 36, p90 90 rounds after entry
 SIEGE_KEEP = 60       # rounds a builder keeps the role after its last siege sentinel
@@ -299,7 +300,7 @@ class RaidMixin:
                     pass
         best, bsc, bst = None, None, None
         second, ssc = None, None
-        tied = []
+        scored = []
         cands = set()
         for i, (k, rr) in m.ebuild.items():
             if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY:
@@ -342,24 +343,29 @@ class RaidMixin:
             # spike by their core at r30-37); TF's line spikes sat a median 12 (Chebyshev) from our core, up to 23:
             # far lines, long walks for their menders. An enemy builder within 2 heals the prey or hits the spike.
             eb = sum(1 for i in m.ebot if m.cheb(i, t) <= 2)
-            sc = 4 * n - d + min(m.core_cheb(t, ec), 12) - 4 * eb + (3 if (rj is not None and rj["t"] == t) else 0)
+            sc = RAID_PT * n - d + min(m.core_cheb(t, ec), 12) - RAID_PT * eb + \
+                (3 if (rj is not None and rj["t"] == t) else 0)
+            scored.append((sc, t, st, via))
             if bsc is None or sc > bsc:
                 second, ssc = best, bsc
                 best, bsc, bst, bvia = t, sc, st, via
-                tied = [(t, st, via)]
-            else:
-                if sc == bsc:
-                    tied.append((t, st, via))
-                if ssc is None or sc > ssc:
-                    second, ssc = t, sc
-        # two (or more) spots the score cannot tell apart: the one that costs the enemy's lines more (raid_reroute: more
-        # harvester-rounds of re-laying around the spike, then more harvesters cut). The first in map order otherwise.
+            elif ssc is None or sc > ssc:
+                second, ssc = t, sc
+        # two (or more) spots within one prey point of the best (RAID_PT: the gap is walk / distance only, not what the
+        # spike hits): the one that costs the enemy's lines more (raid_reroute: more harvester-rounds of re-laying
+        # around the spike, then more harvesters cut); the best score otherwise. User 2026-12-04 19:1x ("기존 로직에
+        # 있어서 두가지 선택지가 존재한다면"). Local v75 aland / fano A (c0b2142): 1 exact tie in 15 picks; the second
+        # best was 0-3 points behind in 4 of 12, 4-9 in the rest.
         rr_note = None
-        if best is not None and len(tied) > 1:
-            d0 = tied[0][0]
+        tied = [x for x in scored if bsc is not None and x[0] > bsc - RAID_PT]
+        if len(tied) > 1:
+            tied.sort(key=lambda x: -x[0])
+            d0 = best
             k0 = self.raid_reroute(d0, ec, r)
             kb = k0
-            for (t, st, via) in tied[1:RR_TIES]:
+            for (_s, t, st, via) in tied[:RR_TIES]:
+                if t == d0:
+                    continue
                 k = self.raid_reroute(t, ec, r)
                 if k > kb:
                     kb = k
