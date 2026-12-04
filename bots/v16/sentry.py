@@ -127,7 +127,7 @@ class SentryMixin:
             if j == J_DEF and m.inb(x, y) and any(m.cheb(m.idx(x, y), h) <= 2 for h in hs):
                 return
         ok, worth, price = ledger.sentry_pays(m, r, ledger.RATE * len(hs), ct.get_builder_bot_cost(),
-                                              ct.get_scale_percent() / 100.0)
+                                              ct.get_scale_percent() / 100.0, harv_cost=ct.get_harvester_cost())
         if not ok:
             return
         post, pk = None, None
