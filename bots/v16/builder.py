@@ -28,7 +28,7 @@ from raid import RaidMixin
 from prune import PruneMixin
 from sentry import SentryMixin
 from wallsite import WallSiteMixin
-from fcode import Direction
+from fcode import Direction, GameConstants
 
 DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
         Direction.SOUTHWEST, Direction.WEST, Direction.NORTHWEST)
@@ -37,6 +37,9 @@ GOLDEN = 2.399963
 THROW_BAN = 50       # rounds the tiles by an enemy launcher that threw us stay banned (note_throw)
 IDLE_HOME = 8        # an idle builder farther than this (Chebyshev) from our core walks back (s_idle)
 HOME_POCKET = 6      # the fallback walk holds a builder this close to our core out of danger (go)
+MINE_HP = GameConstants.MINE_MAX_HP              # 5: hits to clear a found enemy mine (s_unmine)
+HIT_DMG = GameConstants.BUILDER_BOT_ATTACK_DAMAGE  # 2 a hit
+HIT_COST = GameConstants.BUILDER_BOT_ATTACK_COST   # 2 Ti a hit
 STILL_MAX = 40       # rounds without a move or an action over 16 tiles from the core before a recall (turn)
 
 
@@ -88,6 +91,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
             if not goals:
                 return False
         here = self.me(ct)
+        self.gwant = (m.round, goals)     # the walk s_unmine checks a found enemy mine against (mine_slows)
         if hop_ti > 0 or getattr(m, "_hop", None) is not None:
             if hop.step(ct, m, self.board, here, goals, hop_ti, self.danger if avoid_danger else None, self.mark,
                         hop_lam):
@@ -444,25 +448,122 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         return False
 
     def s_unmine(self, ct, r):
-        """Hit a found enemy mine beside us (5 HP, 2 per hit: 3 rounds, 6 Ti) when it sits where we build or walk home:
-        ore, our line or harvester tiles, or the core's ring. Elsewhere walking around it is enough."""
+        """Hit a found enemy mine beside us (5 HP, 2 per hit: 3 rounds, 6 Ti) when it sits where we build or walk:
+        ore, our line or harvester tiles, the core's ring, or a tile whose mine makes a walk of ours longer (mine_slows:
+        the walk from our core to one of our pieces, or this builder's own walk to its goal). Elsewhere walking around
+        it is enough. Once the mine is gone, a walk-only tile gets our own mine (cover_ok): we walk over it, the enemy
+        cannot mine the tile again and an enemy builder stepping there takes 40 (user 2026-12-04 18:1x; server Fable
+        fano B r57-r63: Fable hit our mine (7,4) three times, laid its own there the same round and walked over it)."""
         m = self.mem
-        if not m.emine or not ct.can_act():
+        if not hasattr(self, "mhit"):
+            self.mhit = {}                # found enemy mine beside us -> our hits on it so far
+        if not (m.emine or self.mhit) or not ct.can_act():
             return False
         here = self.me(ct)
+        for v in [v for v in self.mhit if m.man(here, v) != 1]:
+            del self.mhit[v]
         for v, d in m.nb4(here):
+            if v not in m.emine and v not in self.mhit:
+                continue
+            p = m.pos(v)
+            # (probe_mines may already have read the tile buildable this turn and dropped it from emine)
+            if v in self.mhit and ct.can_build_mine(p):
+                # our hits took it down (the tile reads buildable again): cover it or leave it clear
+                del self.mhit[v]
+                m.emine.pop(v, None)
+                m.bk[v] = K_NONE
+                m.bt[v] = T_NONE
+                if self.cover_ok(v) and ct.get_global_resources() >= ct.get_mine_cost() + self.reserve(ct, r):
+                    ct.build_mine(p)
+                    m.bk[v] = K_MINE
+                    m.bt[v] = T_OWN
+                    self.mark(ct, "MINE.cover", *m.xy(v))
+                    return (v, J_FIX)
+                continue
             if v not in m.emine:
+                del self.mhit[v]
                 continue
             useful = (m.env[v] in (E_TI, E_VOLT) or v in m.net or v in m.harv or v in m.broken
                       or (m.core is not None and m.core_cheb(v, m.core) <= 3))
             if not useful:
-                continue
-            p = m.pos(v)
+                # a route mine: paid only from Ti the reserve leaves, for the hits still needed and the cover mine
+                left = -(-MINE_HP // HIT_DMG) - self.mhit.get(v, 0)
+                if ct.get_global_resources() < max(left, 0) * HIT_COST + ct.get_mine_cost() + self.reserve(ct, r):
+                    continue
+                if not self.mine_slows(v, here, r):
+                    continue
             if ct.can_fire(p):
                 ct.fire(p)
+                self.mhit[v] = self.mhit.get(v, 0) + 1
                 self.mark(ct, "MINE.hit", *m.xy(v))
                 return (v, J_FIX)
         return False
+
+    def cover_ok(self, v):
+        """v may hold our own mine: an empty walk-only tile (not ore, not our line, harvester, lost piece or this
+        builder's planned chain, not the core ring, and no cut of our walks or lines). Where we will build it stays clear."""
+        m = self.mem
+        if m.env[v] != E_EMPTY or v in m.net or v in m.harv or v in m.broken:
+            return False
+        if m.core is not None and m.core_cheb(v, m.core) <= 1:
+            return False
+        j = self.job
+        if j is not None and j.get("path") and any(t == v for t, _d in j["path"]):
+            return False
+        return not self.cuts(v)
+
+    def mine_slows(self, v, here, r):
+        """The found enemy mine on v makes one of our walks longer: from our core to one of our pieces (harvesters,
+        line tiles), or this builder's last walk (go) to its goal. Compared with the same walk with v open; a mine
+        that only ties with the walk round it is left."""
+        m = self.mem
+        cache = getattr(self, "_mslow", None)
+        if cache is not None and cache[0] == r and v in cache[1]:
+            return cache[1][v]
+        if cache is None or cache[0] != r:
+            cache = self._mslow = (r, {})
+        gw = getattr(self, "gwant", None)
+        own = gw[1] if gw is not None and r - gw[0] <= 1 else None
+        pieces = set(m.harv) | {t for t in m.net if m.bk[t] == K_CONV and m.bt[t] == T_OWN}
+        lim = m.W * m.H
+
+        def lens():
+            a = None
+            if own:
+                res = nav.walk(m, here, own, None, lim)
+                a = res[1] if res is not None and res[0] >= 0 else None
+            b = None
+            if m.core is not None and pieces:
+                f = nav.goal_field(m, m.core_tiles(m.core), None, lim)
+                b = {}
+                for t in pieces:
+                    if t in f:
+                        b[t] = f[t]
+                    else:
+                        ds = [f[u] + 1 for u, _d in m.nb4(t) if u in f]
+                        if ds:
+                            b[t] = min(ds)
+            return a, b
+
+        a0, b0 = lens()
+        k, tm = m.bk[v], m.bt[v]
+        m.bk[v] = K_NONE
+        m.bt[v] = T_NONE
+        try:
+            a1, b1 = lens()
+        except Exception:
+            a1, b1 = None, None
+        m.bk[v] = k                    # (the sandbox refuses finally blocks)
+        m.bt[v] = tm
+        slow = a1 is not None and (a0 is None or a1 < a0)
+        if not slow and b1:
+            for t, d in b1.items():
+                d0 = b0.get(t) if b0 else None
+                if d0 is None or d < d0:
+                    slow = True
+                    break
+        cache[1][v] = slow
+        return slow
 
     # ================================================================ reports
     def report(self, ct, r):
