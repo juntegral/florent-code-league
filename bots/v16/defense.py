@@ -3,6 +3,7 @@ Owned store use: threat slots 3-7 (written by report() in builder.py and by the 
 J_MINE. Titanium: reserve() is the defence share every other domain leaves in the stock. Order in the chain:
 s_safety, s_healcore, s_defend (and later s_holes). docs/build-v16-2026-12-02.md 7."""
 from fcode import EntityType, GameConstants  # noqa: F401
+from fcode import GameConstants as GC
 
 import ledger
 import log  # noqa: F401
@@ -27,6 +28,9 @@ class DefenseMixin:
         foot = m.core_tiles(m.core)
         if m.core_cheb(here, m.core) > 20 or self.siege_member():
             return False
+        res = self.mob(ct, r, here)
+        if res:
+            return res
         am_healer = self.djob is not None and self.djob.get("k") == "heal"
         if need == 1 and not am_healer and m.core_cheb(here, m.core) > 8:
             return False                      # heal-back of a core nothing shoots (core.py): a builder near home only
@@ -133,6 +137,105 @@ class DefenseMixin:
                 self.djob["cross"] = r
             return (c0, J_HEAL)
         return False
+
+    def mob(self, ct, r, here):
+        """Every builder that can reach an enemy sentinel / gunner shooting our core hits it (2 HP for 2 Ti a hit) when
+        the ledger says the kill comes before the core dies, or heals cannot hold the core; a spike / counter-sentinel
+        we can pay now and that kills sooner is left to act_turret. Server v149 vs the top five: 6 of 18 losses were
+        sentinel core kills; in 4 of them our builders hit the sentinels 0 times, our stock 15-34 Ti at the first core
+        hit in 5 of 6 against a spike of ~48 (experiments/2026-12-04-v149health/sentinels.txt: Fable fano B r158-195,
+        Merch aland B r540-565). Where they did hit (Merch dovre B (23,27), 20 hits) the sentinel died.
+        Ledger (engine constants): the core loses SENTINEL_DAMAGE / SENTINEL_FIRE_COOLDOWN a round per sentinel (GUNNER_
+        likewise) and gains HEAL_AMOUNT per healer; the turret loses BUILDER_BOT_ATTACK_DAMAGE per attacker (one per
+        free orthogonal stand, from our builders in reach) less HEAL_AMOUNT if we saw it healed."""
+        m = self.mem
+        shooters = [(i, k) for i, (k, rr) in m.eturret.items()
+                    if k in (K_SENT, K_GUN) and r - rr <= 5 and self.hits_core(i, k)]
+        if not shooters:
+            return False
+        ti = ct.get_global_resources()
+        dmg_in = sum(GC.SENTINEL_DAMAGE / GC.SENTINEL_FIRE_COOLDOWN if k == K_SENT else
+                     GC.GUNNER_DAMAGE / GC.GUNNER_FIRE_COOLDOWN for i, k in shooters)
+        healers = sum(1 for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_HEAL)
+        heal_in = GC.HEAL_AMOUNT * healers
+        chp = GC.CORE_MAX_HP
+        try:
+            c = m.core_tiles(m.core)[0]
+            if c in m.bid:
+                chp = ct.get_hp(m.bid[c])
+        except Exception:
+            pass
+        core_left = chp / (dmg_in - heal_in) if dmg_in > heal_in else 10 ** 6
+        # heals alone (ours and this builder's) cannot hold: they only delay the core's death
+        no_hold = dmg_in > heal_in + GC.HEAL_AMOUNT
+        lines = [(i, k) for i, (k, rr) in m.eturret.items() if k in (K_SENT, K_GUN) and r - rr <= 30]
+        dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
+        cur = self.djob["t"] if (self.djob is not None and self.djob.get("k") == "def") else None
+        for t, k in sorted(shooters, key=lambda s: (s[0] != cur, m.man(here, s[0])))[:3]:
+            if t in m.vis and m.bt[t] != T_ENEMY:
+                continue
+            # stands orthogonally next to it, out of enemy spike reach (stand_tiles) and off every other turret's line
+            goals = {v for v in self.stand_tiles(t) if not any(j != t and self.on_line(j, kj, v) for j, kj in lines)}
+            if here in goals or self.adjacent(here, t) and not any(j != t and self.on_line(j, kj, here)
+                                                                    for j, kj in lines):
+                steps = 0
+            else:
+                w = nav._walk(m, here, goals, None, 3000, self.danger) if goals else None
+                if w is None:
+                    continue
+                steps = w[1]
+            thp = GC.SENTINEL_MAX_HP if k == K_SENT else GC.GUNNER_MAX_HP
+            try:
+                if t in m.bid:
+                    thp = ct.get_hp(m.bid[t])
+            except Exception:
+                pass
+            healed = self.turret_healed(ct, r, t)
+            # attackers: our builders that reach a stand before the core dies, one per stand tile
+            ours = 1 + max(sum(1 for b in m.obot if m.man(b, t) - 1 < core_left), sum(1 for c in dcl if c == t))
+            att = min(max(1, len(goals | ({here} if steps == 0 else set()))), ours)
+            net = GC.BUILDER_BOT_ATTACK_DAMAGE * att - (GC.HEAL_AMOUNT if healed else 0)
+            if net <= 0:
+                continue
+            kill_at = steps + -(-thp // net)
+            if not (kill_at < core_left or (no_hold and steps < core_left)):
+                continue
+            # a spike / counter-sentinel we can pay now and that kills sooner: act_turret builds it instead
+            nspk = sum(1 for j in m.nb8(t) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN)
+            if nspk < 2 and ti >= ct.get_spike_cost() and self.site_free(t, here) and \
+                    steps + 1 + -(-thp // GC.SPIKE_DAMAGE) * GC.SPIKE_FIRE_COOLDOWN <= kill_at:
+                return False
+            if k == K_SENT and (ti >= ct.get_sentinel_cost() or self.gun_ok(ct, ti)) and \
+                    steps + 1 + -(-thp // GC.SENTINEL_DAMAGE) * GC.SENTINEL_FIRE_COOLDOWN <= kill_at:
+                return False
+            self.djob = {"k": "def", "t": t, "kind": "turret", "t0": r}
+            if steps == 0:
+                p = m.pos(t)
+                if ti >= GC.BUILDER_BOT_ATTACK_COST and ct.can_fire(p):
+                    ct.fire(p)
+                    if t in getattr(self, "ehp", {}):
+                        self.ehp[t][3] = True
+                    self.mark(ct, "DEF.mob", "hit", m.xy(t), "hp=%d" % thp, "att=%d" % att, "kill=%d" % kill_at,
+                              "core=%d" % min(core_left, 9999), "ti=%d" % ti)
+                else:
+                    self.mark(ct, "DEF.mob", "wait", m.xy(t), "ti=%d" % ti)
+                return (t, J_DEF)
+            if self.go(ct, goals):
+                self.mark(ct, "DEF.mob", "walk", m.xy(t), "steps=%d" % steps, "kill=%d" % kill_at,
+                          "core=%d" % min(core_left, 9999), "ti=%d" % ti)
+                return (t, J_DEF)
+        return False
+
+    def on_line(self, j, k, v):
+        """Tile v on a line enemy turret j (sentinel / gunner) fires along (hits_core's geometry)."""
+        m = self.mem
+        jx, jy = m.xy(j)
+        vx, vy = m.xy(v)
+        dx, dy = vx - jx, vy - jy
+        st, dg = (5, 4) if k == K_SENT else (3, 2)
+        if dx == 0 or dy == 0:
+            return 0 < max(abs(dx), abs(dy)) <= st
+        return abs(dx) == abs(dy) and abs(dx) <= dg
 
     def s_safety(self, ct, r):
         here = self.me(ct)
