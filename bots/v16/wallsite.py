@@ -71,9 +71,10 @@ class WallSiteMixin:
     def _wl_piece(self, m, j):
         return m.bt[j] == T_OWN and m.bk[j] in LINE and (m.bk[j] == K_HARV or j in m.net) and j not in m.broken
 
-    def _wl_value(self, ct, m, r, s, lv):
+    def _wl_value(self, ct, m, r, s, lv, memo=None):
         """Ti a spike on s would cost us: (the harvesters it cuts x their line value x the threat's life) plus the
-        rebuild price of the pieces it kills."""
+        rebuild price of the pieces it kills. memo: belt tile -> its upstream harvesters, shared over many sites
+        (standmine.py's threat map values every site beside our line at once)."""
         cut = set()
         rebuild = 0
         for j in m.nb8(s):
@@ -83,7 +84,12 @@ class WallSiteMixin:
                 cut.add(j)
                 rebuild += ct.get_harvester_cost()
             else:
-                cut |= ledger._upstream(m, j, T_OWN, lambda h: h not in m.broken)
+                up = memo.get(j) if memo is not None else None
+                if up is None:
+                    up = ledger._upstream(m, j, T_OWN, lambda h: h not in m.broken)
+                    if memo is not None:
+                        memo[j] = up
+                cut |= up
                 rebuild += ct.get_conveyor_cost()
         life = min(max(0, 1000 - r), ledger.RESPONSE + ledger.SPIKE_LIFE)
         return sum(lv.get(h, 0.0) for h in cut) * life + rebuild, len(cut)

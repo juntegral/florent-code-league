@@ -28,6 +28,7 @@ from raid import RaidMixin
 from prune import PruneMixin
 from sentry import SentryMixin
 from wallsite import WallSiteMixin
+from standmine import StandMineMixin
 from fcode import Direction, GameConstants
 
 DIR8 = (Direction.NORTH, Direction.NORTHEAST, Direction.EAST, Direction.SOUTHEAST, Direction.SOUTH,
@@ -43,7 +44,7 @@ HIT_COST = GameConstants.BUILDER_BOT_ATTACK_COST   # 2 Ti a hit
 STILL_MAX = 40       # rounds without a move or an action over 16 tiles from the core before a recall (turn)
 
 
-class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallSiteMixin):
+class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallSiteMixin, StandMineMixin):
     def __init__(self, ct):
         self.mem = Mem(ct)
         self.board = Board()
@@ -301,7 +302,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
-        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_wallsite, self.s_repair,
+        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_wallsite, self.s_standmine,
+                 self.s_repair,
                  self.s_ring, self.s_siege, self.s_raid, self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes,
                  self.s_explore)
         if self.sentry is not None:
