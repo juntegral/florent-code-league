@@ -48,7 +48,13 @@ class DefenseMixin:
         hurt_now = ti >= ct.get_spike_cost() + 10 and (need < 5 or rich)
         kcap = 3 if need < 5 else 2
         dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
-        for i, (k, rr) in (m.eturret.items() if hurt_now else ()):
+        # A builder already beside it (2 steps or less) goes even while the core drops 12+ a round: local lofoten B vs
+        # v75 (1e783ba) r814-818, two unhealed sentinels (20,26)/(21,26) on our core, our builder at (20,25) with 56-103
+        # Ti walked on to heal (need 5, one healer came), the core died in 37 rounds; one spike at (20,25) hits both.
+        near_ok = ti >= 10                    # a hit is 2 Ti; the spike beside it comes once the Ti is there
+        for i, (k, rr) in (m.eturret.items() if hurt_now or near_ok else ()):
+            if not hurt_now and m.man(here, i) > 2:
+                continue
             if k in (K_SENT, K_GUN) and r - rr <= 5 and m.man(here, i) <= 8 and self.hits_core(i, k) \
                     and sum(1 for c in dcl if m.cheb(c, i) <= 1) < kcap and self.ban.get(("kill", i), -1) <= r:
                 if am_healer:
@@ -261,7 +267,10 @@ class DefenseMixin:
             self.mark(ct, "DEF.pick", bk, m.xy(best), "score=%d" % bsc)
         t = best
         self.far = False
-        self.detour_cap = 10
+        # a turret on our core is worth the long walk round: local lofoten B vs v75 (1e783ba) r810-848, two sentinels
+        # beside our core (20,26)/(21,26), three builders 9-12 tiles off all DEF.far (detour over 10), 93-250 Ti, the
+        # core died in 37 rounds
+        self.detour_cap = 10 if bsc - (15 if t == cur else 0) + m.man(here, t) < 100 else 30
         if bk == "spike":
             res = self.act_spike(ct, r, t)
         elif bk == "turret":
@@ -317,32 +326,49 @@ class DefenseMixin:
             return (t, J_DEF)
         return False
 
-    def spike_beside(self, ct, t, tag):
+    def spike_beside(self, ct, t, tag, own=False):
         """Our spike on a tile beside enemy building t (Chebyshev 1; not ore, not a tile whose block would cut a walk or a
-        line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there."""
+        line), built from a tile orthogonally next to it within 12 steps. (t, J_DEF) when built or walking there.
+        own: also on a tile holding our own conveyor / launcher / barrier / splitter, destroyed first (destroy is free,
+        docs/florent-docs.md 1040), free tiles before them. For a turret shooting our core: local hallands A vs CUTT
+        (1e783ba), sentinel (2,7) on our core from r609, its 8 neighbours a wall, an enemy spike, its healer's tile, our
+        launcher and three of our conveyors; one spike on the only free tile (12 every 4 rounds) lost to the healer's 4 a
+        round, the core died at r697 with 1,000+ Ti banked."""
         m = self.mem
         here = self.me(ct)
         best, bsc, bstand = None, None, None
+        # for a turret on our core the steps are walked ones (round the danger), not Manhattan: local lofoten B vs v75
+        # r811-818, a tile 5 away by Manhattan stood behind both sentinels' fire lines, our builder walked off to it
+        field = nav.walk_dist_field(m, here, 3000, self.danger) if own else None
         for s in m.nb8(t):
-            if not m.buildable(s) or s in m.ebot or s in m.obot or self.cuts(s) or m.env[s] in (E_TI, E_VOLT):
+            mine = own and m.bt[s] == T_OWN and m.bk[s] in (K_CONV, K_LAU, K_BAR, K_SPLIT)
+            if s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT):
+                continue
+            if not mine and not m.buildable(s):
+                continue
+            cut = self.cuts(s, line=not mine)
+            if cut and not own:
                 continue
             if self.inlet(s):
                 continue                      # our own spike would close the inlet it is there to open
             stands = self.stand_tiles(s)
             if not stands:
                 continue
-            dist = min(m.man(here, v) for v in stands)
+            dist = min(m.man(here, v) if field is None else field.get(v, 99) for v in stands)
             # one spike hits all 8 tiles round it (R-SPK-03): the tile touching most enemy buildings first (AlphaDuck's
             # inlet barriers stand in pairs on a core side: a core corner tile reaches two sides' inlets)
-            hits = sum(1 for j in m.nb8(s) if m.bt[j] == T_ENEMY and m.bk[j] not in (K_NONE, K_CORE))
-            sc = (-hits, dist)
+            hits = sum(1 for j in m.nb8(s) if (m.bt[j] == T_ENEMY and m.bk[j] not in (K_NONE, K_CORE)) or j in m.ebot)
+            # a tile that splits our walks only for a turret on our core, and only when no other is within 4 steps: local
+            # lofoten B vs v75 (1e783ba) r811-818, the tiles by (20,25) beside both sentinels split a corridor, the one
+            # left had its only stand round their fire lines, our builder walked past them to heal
+            sc = (int(mine) if field is None else 0, -hits, dist + (4 if cut else 0) + (3 if mine else 0))
             if bsc is None or sc < bsc:
                 best, bsc, bstand = s, sc, stands
-        if best is None or bsc[1] > 12:
+        if best is None or bsc[2] > 12:
             return False
         if here in bstand:
             q = m.pos(best)
-            if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(q):
+            if m.bk[best] != K_NONE and m.bt[best] == T_OWN and ct.can_destroy(q):
                 ct.destroy(q)
             if ct.can_build_spike(q):
                 ct.build_spike(q)
@@ -370,9 +396,18 @@ class DefenseMixin:
         # the first within 5 rounds; v16 needed to stand orthogonally next to the sentinel and did 9% locally
         # (experiments/2026-12-03-v16/sentinel_answer.py).
         if nspk < 2 and ct.get_global_resources() >= ct.get_spike_cost() + 10:
-            res = self.spike_beside(ct, t, "DEF.spike_by_turret")
+            res = self.spike_beside(ct, t, "DEF.spike_by_turret", own=self.hits_core(t, m.bk[t]))
             if res:
                 return res
+        # beside an unhealed one we hit it now (2 for 2 Ti) instead of walking off to a counter-sentinel tile we cannot
+        # pay for yet: local lofoten B vs v75 r814-817, our builder at (20,25) beside an unhealed sentinel on our core
+        # (spike 110 Ti, 56 in hand) walked east toward a sentinel tile, then left to heal; the core died at r848
+        if self.adjacent(here, t) and not healed:
+            p = m.pos(t)
+            if ct.can_fire(p):
+                ct.fire(p)
+                self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
+            return (t, J_DEF)
         cs = self.counter_sentinel(ct, r, t)
         if cs:
             return cs
