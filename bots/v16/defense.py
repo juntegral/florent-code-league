@@ -316,7 +316,11 @@ class DefenseMixin:
             # no harvester of ours feeds the core yet: the builder on its way to an ore keeps going unless a turret
             # hits the core (local fano A vs TOPR: ore picked r2, spike answers from r5, first harvester r53; server
             # v131 TF fano A: 20 Ti collected in 131 rounds, two of our three Ti ores never built, core killed r131)
-            if first and u < 100:
+            # ... but not past an enemy spike holding a lost piece of ours: that spike is why nothing feeds the core, so
+            # waiting for income first waits forever (local v16 vs Clankers puppet fano A: spike (2,6) on our only
+            # line from r24, two builders picked it at r26-29, took ore jobs at r30 and skipped it from then on; it
+            # lived to r110 on the server, 80 Ti collected in 1000 rounds)
+            if first and u < 100 and not (kind == "spike" and self.spike_holds(t)):
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue

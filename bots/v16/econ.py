@@ -119,6 +119,8 @@ class EconMixin:
             # Not the raider or the siege builders (local b208 A TOPR: the raider came home to put (6,4) back 6 times
             # r41-r95 instead of spiking their harvesters, core won r268 -> core lost r136), and not below the reserve
             # (the spike answer's price: without it 121-65 against 134-52 on the local 186).
+            if kind == "c" and m.spike_danger(i) and not self.fix_pays(i, d):
+                continue                      # a rebuild there carries nothing before the spike takes it (fix_pays)
             if kind == "h" and m.fire_line(i):
                 # a harvester (30 HP) on an enemy sentinel's line dies to two shots (18 each): server v122 vs TF tjorn
                 # A, harvester (9,16) built 78 times under the sentinel at (14,16) (157 shots), lost 2,140 to 2,490
@@ -175,6 +177,45 @@ class EconMixin:
         if moved:
             return (i, J_FIX)
         self.ban[("fix", i)] = r + (30 if self.far else 10)
+        return False
+
+    def fix_pays(self, i, d):
+        """Line tile i (arrow d) in an enemy spike's reach: put back only when the line through it can carry stacks
+        before the spike's next two shots take the conveyor again. That needs the tile it feeds to be our core or a
+        conveyor that reaches it, a standing harvester of ours upstream, and at most two of our line tiles in the reach
+        of the spikes on i (one builder cannot keep more alive between shots). Local v16 vs the Clankers puppets
+        (server v135/v136 moves): fano A, spike (2,6) beside five tiles of our only line, 20 rebuilds r32-r98 and 50 Ti
+        collected all game; dovre A, spikes on our core inlets (5,3)/(3,5) from r70, (9,6)/(9,7) rebuilt every 8 rounds
+        r254-r372+ under spike (8,7), the passive 2.5 Ti a round gone and our Ti held at 20-40 against a 50 spike price;
+        server v135/v136 vs Clankers: 173 conveyors (1,252 Ti) built in enemy spike reach in 14 games, tjorn A (8,15)
+        12 times after both harvesters it served had died (scratchpad agL/inreach.py, dbg_dovre)."""
+        m = self.mem
+        W = m.W
+        dx, dy = CD[d]
+        x, y = i % W + dx, i // W + dy
+        if not m.inb(x, y):
+            return False
+        nxt = m.idx(x, y)
+        if m.core is None or not (nxt in m.core_tiles(m.core) or nxt in m.connected()):
+            return False
+        spk = [j for j, (k, _) in m.eturret.items() if k == K_SPIKE and m.cheb(i, j) <= 1]
+        if sum(1 for t in m.net if any(m.cheb(t, j) <= 1 for j in spk)) > 2:
+            return False
+        up, todo = {i}, [i]
+        while todo and len(up) < 200:
+            u = todo.pop()
+            for v, _ in m.nb4(u):
+                if v in up or v not in m.net:
+                    continue
+                ex, ey = CD[m.net[v]]
+                if (v % W + ex, v // W + ey) == (u % W, u // W):
+                    up.add(v)
+                    todo.append(v)
+        for h in m.harv:
+            if h in m.broken or not (m.bk[h] == K_HARV and m.bt[h] == T_OWN):
+                continue
+            if any(v in up for v, _ in m.nb4(h)):
+                return True
         return False
 
     def s_look(self, ct, r, here):
