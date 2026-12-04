@@ -1,0 +1,30 @@
+v147 server burst diagnosis (2026-12-04). Replays in the session scratchpad d147/ (not committed); seats are ours.
+Scripts here: summ.py (economy/army at r50..r1000, builder spawns, core damage), div.py (first divergent round of two
+replays, ids by birth order), turrets.py (our turret lives and shots, core hp curves), siege.py (per-round shots, ammo,
+enemy core hp), builders.py (our builder lives and death tiles). Voltium counts: experiments/2026-12-04-voltium/volt.py.
+
+1 Fable B fano (v146 W r346 core kill -> v147 L r416 core lost). Same-seat flip, cause on our side.
+  first divergence r44 (div.py): builder#10 heads south; v147 builds Ti harvester (7,14) r53 (v146 only at r254).
+  harvesters placed (ours): v146 V (9,8) r25, V (8,8) r175, V (8,7) r286; v147 V (9,8) r25 then no second Voltium
+  (rebuilt (9,8) r270). volt.py vh alive r50/100/200/400: v146 1,1,2,3  v147 1,1,1,0; Voltium collected 1310 vs 450;
+  sentinels 9 vs 4, sentinel shots 222 vs 70.
+  siege.py v147: enemy core 482 (r79) -> 56 (r123) with our ammo 210 -> 40; then ammo pinned at exactly 30 from r127 to
+  r183 (COUNTER_AMMO = ceil(40/18)*10 = 30, H10 keep) while the enemy core healed 66 (r127) -> 500 (r171).
+  Our sentinels died r139/167/175/180. v146 spent its ammo to 0 (r153, core 14) and kept 2-4 sentinels firing to r270.
+  Interaction: H10's kept 30 ammo counts in econ.ammo_stock (ammo + 2*Voltium = 50 >= COUNTER_AMMO*max(1,eamm) = 30,
+  Fable had no ammo turret before r312), so H9 volt_need drops its "second harvester until stock" clause and needs
+  ceil(burn/5) for standing turrets only: 1 Voltium harvester, the siege runs dry, and H10 stops the last 3 shots.
+2 Coreflood B samso (v145 W r103 core kill -> v147 L tiebreak 310 vs 17,860). Pair is v145 vs v147 (v146 parts differ too).
+  first divergence r30: v145 builds harvester on Voltium (16,14); v147 builds Ti chain (16,23)->(15,23) and lays a mine
+  on Voltium (16,14) at r34. vh alive v145 2,2,... (4 sentinels from r71, kill r103); v147 1,1,1,0, Voltium 30,
+  0 sentinels; Ti collected frozen at 310 from r100 (Coreflood spikes on our south lines). Mechanism: Voltium pick lost
+  to Ti at r30 (H9 cap or P1 seal guard; not separable without marks: unconfirmed).
+3 Fable B dovre (L both, v147 far worse: Ti 470 vs 1350 at r500). First divergence r48 ours: reinforcement spawns at
+  r48, r54, r60 (REINF_GAP 6 apart) -> builders 7 at r100, Ti stored 60 vs 180, Ti collected 420 flat r100-r200.
+  Later core besieged (first damage r265); r538-r997 17 builders spawned, each dies at (24,29) (3 from our core) within
+  8-13 rounds beside enemy sentinel (23,28). Which spawn rule made the late ones: unconfirmed (no marks).
+4 Fable B lofoten / hallands / aland: first divergence is on Fable's side (r38 / r66 / r168), so not caused by a
+  decision of ours; both versions lost. Economy freezes: lofoten Ti 630 from r200 (v146 1860 from r300).
+5 Merch A (1W): lofoten Ti 5500 frozen r480-r1000 with 10 harvesters: Merch spikes (r384-r614) and barriers on
+  inlets (3,2) r452, (3,1) r473, (3,0) r475, later (0,2),(0,3),(1,3); inlets.py r500: fed 2, income 0. H11 starved
+  unseal and ring walls did not reopen any inlet in 500 rounds. v142/v137 Merch A also lost most maps (1W / 2W).
