@@ -453,7 +453,8 @@ class RaidMixin:
                     self.mark(ct, "RAID.leave", m.xy(t), "prey=%d" % self.raid_prey(t))
                     rj = self.rj = None
                 elif self.adjacent(here, t):
-                    if not self.raid_mine(ct, here, keep, {t}):
+                    if not self.raid_deadbar(ct, r, here, ec, keep, {t}, False) and \
+                            not self.raid_mine(ct, here, keep, {t}):
                         self.raid_bar(ct, here, ec, keep, {t})
                     return (t, J_SIEGE)
                 else:
@@ -464,6 +465,10 @@ class RaidMixin:
                     rj = self.rj = None
         # 1b a reinforcement raider walks (hops when the Ti is there) to the side it was sent to first
         if getattr(self, "rtgt", None) is not None and self.reinf_walk(ct, r, here):
+            self.ract = r
+            return (here, J_SIEGE)
+        # 1c a line our raid spike killed at the enemy core's ring: its barrier now (user 2026-12-04 21:0x, "1,3 콜라보")
+        if self.raid_deadbar(ct, r, here, ec, keep, set(), True):
             self.ract = r
             return (here, J_SIEGE)
         # 2 the best spot by enemy harvesters / lines (my own map); none while RAID_LIVE raid spikes stand
@@ -656,7 +661,7 @@ class RaidMixin:
             return False
         # 3 no spot known. R6 (user 2026-12-02 21:0x): with the symmetry confirmed (one candidate), the images of the ore
         # by our core are the enemy's first harvester sites - look there first. Else the ring around the enemy core.
-        if self.raid_mine(ct, here, keep, resv):
+        if self.raid_deadbar(ct, r, here, ec, keep, resv, False) or self.raid_mine(ct, here, keep, resv):
             return (here, J_SIEGE)
         goals = set()
         if len(m.syms) == 1:
@@ -1204,6 +1209,75 @@ class RaidMixin:
                     ct.build_mine(p)
                     trail.discard(v)
                     self.mark(ct, "RAID.mine", m.xy(v))
+                    return True
+        return False
+
+    def raid_bar_open(self, here, v):
+        """raid_unbox's test after a barrier on v: one side of here still walkable and free of builders."""
+        m = self.mem
+        occ = m.obot | set(m.ebot)
+        return any(u != v and m.walkable(u) and u not in occ for u, d in m.nb4(here))
+
+    def raid_bar_price(self, ct, r):
+        """A barrier's price: its cost plus its +1% scale tax on what we still spend (wallsite._wl_price)."""
+        return self._wl_price(ct, self.mem, r)
+
+    def raid_deadbar(self, ct, r, here, ec, keep, resv, walk):
+        """Dead-line barrier (user 2026-12-04 21:0x, docs/RULINGS.md "분탕 벽 1·2·3"): an enemy conveyor / splitter our
+        raid spike killed (ledger ecut, a "c" cut still seen empty within ledger.REBUILD rounds, on a tile beside one of
+        our raid spikes) gets a barrier on its empty tile, so the enemy clears BARRIER_MAX_HP (30) with 2-damage hits
+        (15 hits, 30 Ti, one a round) before it can relay there. Merch did this to us (server v153 lofoten: 6 barriers
+        on our core inlets r752-789, our income 0 from r760). Our spike beside it hits every enemy builder that comes
+        to hit it (12 every 4 rounds, docs Spike).
+        Value: the enemy harvesters upstream of the dead piece (ledger._upstream, as ledger.line_values) x RATE x the
+        15 rounds of clearing; price: raid_bar_price. Placed only when value > price, with the spike price and the
+        reserve kept (keep), never on a reserved spike tile and never where the raider would be boxed (raid_bar_open).
+        The dead piece on or next to the enemy core's ring (core_cheb <= 2, every line of theirs ends there) first and
+        walked to at once (walk); others only from where the raider stands."""
+        m = self.mem
+        rsp = getattr(self, "rsp", None)
+        cut = m.lg.ecut
+        if not rsp or not cut:
+            return False
+        bc = ct.get_barrier_cost()
+        if ct.get_global_resources() < bc + keep:
+            return False
+        clear = -(-GameConstants.BARRIER_MAX_HP // HIT_DMG)
+        price = None
+        cands = []
+        for i, c in cut.items():
+            if c[0] != "c" or r - c[2] > ledger.REBUILD or m.bk[i] != K_NONE or not m.buildable(i):
+                continue
+            if i in resv or i in m.ebot or i in m.obot or not any(j in rsp for j in m.nb8(i)):
+                continue
+            up = len(ledger._upstream(m, i, T_ENEMY, lambda j: True))
+            val = ledger.RATE * max(1, up) * clear
+            if price is None:
+                price = self.raid_bar_price(ct, r)
+            if val <= price:
+                continue
+            ring = m.core_cheb(i, ec) <= 2
+            cands.append((0 if ring else 1, -val, m.core_cheb(i, ec), i, val, up))
+        if not cands:
+            return False
+        cands.sort()
+        for (rk, _nv, _cd, i, val, up) in cands:
+            if not self.adjacent(here, i):
+                continue
+            if not self.raid_bar_open(here, i):
+                continue
+            p = m.pos(i)
+            if ct.can_build_barrier(p):
+                ct.build_barrier(p)
+                self.mark(ct, "RAID.deadbar", m.xy(i), "value=%d" % val, "price=%d" % price, "up=%d" % up,
+                          "ring=%d" % (1 - rk))
+                return True
+        if walk:
+            for (rk, _nv, _cd, i, val, up) in cands:
+                if rk != 0 or m.man(here, i) > RAID_BACK:
+                    continue
+                st = self.stand_tiles(i)
+                if st and self.go(ct, st):
                     return True
         return False
 
