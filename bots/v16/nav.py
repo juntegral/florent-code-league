@@ -116,8 +116,7 @@ def _walk(mem, start, goals, avoid, limit, danger):
             return None
         ux, uy = u % W, u // W
         du = dist[u]
-        for d in range(4):
-            dx, dy = CD[d]
+        for d, dx, dy in mem.cd4:
             vx, vy = ux + dx, uy + dy
             if vx < 0 or vy < 0 or vx >= W or vy >= H:
                 continue
@@ -156,7 +155,7 @@ def walk_dist_field(mem, start, limit=3000, danger=None):
         u = dq.popleft()
         n += 1
         ux, uy = u % W, u // W
-        for dx, dy in CD:
+        for _d, dx, dy in mem.cd4:
             vx, vy = ux + dx, uy + dy
             if vx < 0 or vy < 0 or vx >= W or vy >= H:
                 continue
@@ -197,7 +196,7 @@ def goal_field(mem, goals, start=None, limit=3000, danger=None):
         n += 1
         ux, uy = u % W, u // W
         du = dist[u] + 1
-        for dx, dy in CD:
+        for _d, dx, dy in mem.cd4:
             vx, vy = ux + dx, uy + dy
             if vx < 0 or vy < 0 or vx >= W or vy >= H:
                 continue
@@ -270,14 +269,15 @@ def chain_field(mem, cap=30, danger=None, lines=True):
     out = {}
     buckets = {}
     if mem.core is not None:
-        for j in mem.core_tiles(mem.core):
+        for j in mem.order(mem.core_tiles(mem.core)):   # seat-frame order: equal chains go symmetric
             dist[j] = 0
             cost[j] = 0
             out[j] = -1
             buckets.setdefault(0, []).append(j)
     conn = mem.connected()
     load, inlet = mem.loads()
-    for c, d in (mem.net.items() if lines else ()):
+    for c in (mem.order(mem.net) if lines else ()):
+        d = mem.net[c]
         ld = load.get(inlet.get(c), 0)
         if c in conn and c not in mem.broken and ld < 4 and c not in dist:
             dist[c] = 0
@@ -301,8 +301,7 @@ def chain_field(mem, cap=30, danger=None, lines=True):
                 continue
             ux, uy = u % W, u // W
             ou = out.get(u, -1)
-            for d in range(4):
-                dx, dy = CD[d]
+            for d, dx, dy in mem.cd4:
                 vx, vy = ux + dx, uy + dy
                 if vx < 0 or vy < 0 or vx >= W or vy >= H:
                     continue

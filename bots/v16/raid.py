@@ -209,7 +209,7 @@ class RaidMixin:
             ban = self.raid_ban = {}
         if len(rsp) >= RAID_LIVE:
             cands = set()
-        for t in cands:
+        for t in m.order(cands):
             if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
                 continue
             n = self.raid_prey(t)
@@ -531,7 +531,8 @@ class RaidMixin:
         if mine >= 6 or ct.get_global_ammo() < 30:
             return None
         best, bsc, bst = None, None, None
-        for t, (fd, n) in tiles.items():
+        for t in m.order(tiles):
+            fd, n = tiles[t]
             if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
                 continue
             if m.env[t] in (E_TI, E_VOLT) or self.siege_ban.get(t) == self.since:

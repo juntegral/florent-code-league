@@ -108,7 +108,8 @@ class EconMixin:
         if not cands:
             return self.s_look(ct, r, here)
         best, bd = None, 99
-        for i, (kind, d) in cands.items():
+        for i in m.order(cands):
+            kind, d = cands[i]
             if m.spike_danger(i) and (kind == "h" or self.siege_member() or not self.stand_tiles(i) or
                                       (m.bk[i] == K_SPIKE and m.bt[i] == T_OWN) or
                                       ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r)):
@@ -236,7 +237,7 @@ class EconMixin:
         if not m.doubt or self.busy_chain():
             return False
         best, bd = None, 13
-        for u in m.doubt:
+        for u in m.order(m.doubt):
             if self.ban.get(("fix", u), -1) > r or u in self.danger:
                 continue
             dd = m.man(here, u)
@@ -291,7 +292,7 @@ class EconMixin:
             load, inlet = m.loads()
             best, bd = None, None
             alt, ad = None, None
-            for h in m.harv:
+            for h in m.order(m.harv):
                 if h in taken or h in m.broken or m.env[h] != E_TI:
                     continue
                 if not (m.bk[h] == K_HARV and m.bt[h] == T_OWN):
@@ -784,7 +785,8 @@ class EconMixin:
         unl = dict(getattr(self, "unl", {}))
         if not self.earning():
             unl.update({h: r - 10 for h in m.harv if h in self.fed_set()})
-        for o, r0 in unl.items():
+        for o in m.order(unl):
+            r0 = unl[o]
             if r - r0 >= 10 and m.bk[o] == K_HARV and m.bt[o] == T_OWN and o not in claimed and \
                     self.ban.get(("ore", o), -1) <= r and not m.spike_danger(o) and not self.linked(o):
                 orphans.append(o)
@@ -799,6 +801,7 @@ class EconMixin:
                 if m.core_d2(o, ec) < m.core_d2(o, m.core) * 0.6:
                     continue
             cands.append(o)
+        cands = m.order(cands)
         # No ore left and an own Ti harvester whose every line already carries 5+ harvesters (a line takes one stack a
         # round, a harvester gives one every 4: 4 fill it, mem.loads): it gets a line of its own to a free core inlet
         # (core tiles only as receivers: joining a line with room filled the lines the pulses used, b123 B seed 1:
@@ -813,7 +816,7 @@ class EconMixin:
         if not cands and not orphans and getattr(self, "relieve_r", -1) <= r and r - getattr(self, "pulse_none", -99) <= 3:
             conn = m.connected()
             load, inlet = m.loads()
-            for o in m.harv:
+            for o in m.order(m.harv):
                 if m.env[o] != E_TI or m.bk[o] != K_HARV or m.bt[o] != T_OWN or o in claimed or o in m.broken:
                     continue
                 if self.ban.get(("ore", o), -1) > r or m.spike_danger(o):

@@ -90,7 +90,9 @@ def landings(mem, L, danger):
     W, H = mem.W, mem.H
     lx, ly = L % W, L // W
     out = []
+    sx, sy = (-1 if mem.fx else 1), (-1 if mem.fy else 1)   # seat frame order (mem.set_frame): ties go symmetric
     for dx, dy in DISK:
+        dx, dy = dx * sx, dy * sy
         x, y = lx + dx, ly + dy
         if 0 <= x < W and 0 <= y < H:
             T = y * W + x
@@ -190,6 +192,19 @@ def _union():
 
 
 UNION = _union()
+_UNION_F = {}
+
+
+def union_of(mem):
+    """UNION in the seat frame (mem.set_frame): offsets flipped and dirs mapped, same order, so the first of equal hops
+    is the symmetric image of the other seat's."""
+    key = (mem.fx, mem.fy)
+    u = _UNION_F.get(key)
+    if u is None:
+        sx, sy = (-1 if mem.fx else 1), (-1 if mem.fy else 1)
+        u = [((dx * sx, dy * sy), [mem.o4[d] for d in dirs]) for (dx, dy), dirs in UNION]
+        _UNION_F[key] = u
+    return u
 
 
 def best_hop(mem, u, D, danger, chain=0, gain=3):
@@ -201,7 +216,7 @@ def best_hop(mem, u, D, danger, chain=0, gain=3):
     du = D.get(u, INF)
     okL = {}
     best = None
-    for (dx, dy), dirs in UNION:
+    for (dx, dy), dirs in union_of(mem):
         x, y = ux + dx, uy + dy
         if x < 0 or y < 0 or x >= W or y >= H:
             continue
@@ -574,7 +589,7 @@ def _eta_field(mem, src, hops, limit, danger):
         n += 1
         ux, uy = u % W, u // W
         du = dist[u] + 1
-        for dx, dy in CD:
+        for _d, dx, dy in mem.cd4:
             vx, vy = ux + dx, uy + dy
             if vx < 0 or vy < 0 or vx >= W or vy >= H:
                 continue

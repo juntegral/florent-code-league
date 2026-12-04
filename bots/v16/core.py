@@ -212,7 +212,7 @@ class Core:
         # back rides on the stance word (the 5 threat slots churn with line / harvester reports: local puppet
         # mt137_hallands_A r135-r175, no wall report in them at any read)
         un = m.unseal_tiles()
-        seal = m.xy(max(un, key=lambda i: (un[i], -i))) if un else None
+        seal = m.xy(max(un, key=lambda i: (un[i], -m.ck(i)))) if un else None
         if seal != getattr(self, "seal", None):
             log.dl(ct, "CORE.seal", seal, "inlets_open=%d" % m.inlet_routes())
             self.seal = seal
@@ -316,10 +316,14 @@ class Core:
         elif not econ.spawn_want(self, r, ti, threat, cost, alive):
             return
         cx, cy = m.core
-        tgt = m.enemy_core_guess() or (m.W // 2, m.H // 2)
+        # target in doubled coordinates (tile centre 2x+1): the enemy core's centre, else the map centre. The top-left
+        # tile of the enemy core and (W // 2, H // 2) sit off the symmetric point by a tile, so the two seats measured
+        # their ring tiles to different points (server-map v16 mirror games: first spawn tiles not symmetric, r1).
+        ec = m.enemy_core_guess()
+        tgt = (2 * ec[0] + 2, 2 * ec[1] + 2) if ec else (m.W, m.H)
         if self.heal >= 3:
-            tgt = (m.core[0], m.core[1])     # any ring tile will do
-        best, bd = None, 1 << 30
+            tgt = (2 * cx + 2, 2 * cy + 2)     # any ring tile will do
+        best, bd = None, None
         for dx in range(-1, 3):
             for dy in range(-1, 3):
                 if 0 <= dx <= 1 and 0 <= dy <= 1:
@@ -330,14 +334,15 @@ class Core:
                 q = Position(x, y)
                 if not ct.can_spawn(q):
                     continue
-                d = (x - tgt[0]) ** 2 + (y - tgt[1]) ** 2
+                d = (2 * x + 1 - tgt[0]) ** 2 + (2 * y + 1 - tgt[1]) ** 2
                 if (self.spawned % 2) == 1:
                     d = -d if self.spawned > 2 else d
                 if m.spike_danger(m.idx(x, y)):
                     # a ring tile an enemy spike reaches comes last: server v133 Fable lofoten A, spike (4,2) by the
                     # core (1,1); 9 builders spawned at (3,3) from r420 each died there 12 rounds later (~300 Ti)
-                    d += 1 << 20
-                if d < bd:
+                    d += 1 << 22
+                d = (d, m.ckxy(x, y))       # equal tiles: the seat frame decides (mem.set_frame)
+                if bd is None or d < bd:
                     best, bd = q, d
         if best is None:
             return

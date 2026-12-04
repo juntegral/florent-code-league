@@ -142,17 +142,12 @@ class DefenseMixin:
                 and self.heal_need >= 3:
             return False
         m = self.mem
-        goals = set()
-        for v, d in m.nb4(here):
-            if m.walkable(v) and v not in self.danger:
-                goals.add(v)
-        if goals:
-            for v in goals:
-                for k, (dx, dy) in enumerate(CD):
-                    if here + dy * m.W + dx == v and ct.can_move(CARD[k]):
-                        ct.move(CARD[k])
-                        self.mark(ct, "SAFE.out")
-                        return (v, J_DEF)
+        # the first safe step in seat-frame order (m.nb4, mem.set_frame); a set's order is the absolute tile index
+        for v, k in m.nb4(here):
+            if m.walkable(v) and v not in self.danger and ct.can_move(CARD[k]):
+                ct.move(CARD[k])
+                self.mark(ct, "SAFE.out")
+                return (v, J_DEF)
         return False
 
     # ================================================================ 2 defence: one ranked list of threats
@@ -305,7 +300,11 @@ class DefenseMixin:
                 add(t, "wall", 25)
             elif kind == TH_BOT and self.near_core(t, 2):
                 add(t, "bot", 50)
-        return [(u, t, kind) for t, (u, kind) in out.items()]
+        # equal scores in s_defend go to the first listed: turrets / spikes, then walls, then bots (the order the
+        # sources are read above), and within one kind the seat-frame order (mem.set_frame), not the order the engine
+        # listed the pieces in (absolute)
+        rank = {"spike": 0, "turret": 0, "wall": 1, "bot": 2}
+        return sorted(((u, t, kind) for t, (u, kind) in out.items()), key=lambda x: (rank[x[2]], m.ck(x[1])))
 
     CAP = {"spike": 2, "turret": 3, "wall": 2, "bot": 1}
 
@@ -976,7 +975,7 @@ class DefenseMixin:
                 if ddx == 0 or ddy == 0 or abs(ddx) == abs(ddy):
                     ray.add(((ddx > 0) - (ddx < 0), (ddy > 0) - (ddy < 0)))
         best, bsc, bstand, bdir = None, None, None, None
-        for k, (dx, dy) in enumerate(D8):
+        for k, (dx, dy) in sorted(enumerate(D8), key=lambda kd: m.d8.index(kd[1])):   # seat-frame order
             if gun:
                 reach = 2 if dx and dy else 3
                 if (-dx, -dy) in ray:
@@ -1100,7 +1099,7 @@ class DefenseMixin:
                 w += 1.0 * ((m.core_d2(t, ec) ** 0.5) - base)
             cands.append((t, w))
         conn = m.connected()
-        anchors = [h for h in m.harv if h not in m.broken and any(v in conn for v, d in m.nb4(h))
+        anchors = [h for h in m.order(m.harv) if h not in m.broken and any(v in conn for v, d in m.nb4(h))
                    and m.core_cheb(h, m.core) <= 6]
         for a in anchors:
             for t in m.nb8(a):

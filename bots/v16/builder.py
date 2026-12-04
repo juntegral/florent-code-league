@@ -126,7 +126,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             ct.move(d)
             return True
         # blocked by a unit: try the other cardinal steps that do not increase the distance much
-        for k in range(4):
+        for k in m.o4:
             if k != res[0] and ct.can_move(CARD[k]):
                 dx, dy = CD[k]
                 v = here + dy * m.W + dx
@@ -521,6 +521,12 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             ang = (self.idx or 1) * GOLDEN
             import math
             ux, uy = math.cos(ang), math.sin(ang)
+            # the angle is taken in the seat frame (mem.set_frame): with an absolute angle builder k of seat A went
+            # toward, say, the map's middle and builder k of seat B (core in the opposite corner) toward its own edge
+            if m.fx:
+                ux = -ux
+            if m.fy:
+                uy = -uy
             cx, cy = m.core if m.core is not None else m.xy(here)
             best, bsc = None, None
             W = m.W
@@ -537,7 +543,9 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
                     continue
                 if home and (ec is None or m.core_d2(v, ec) < m.core_d2(v, m.core)):
                     continue
-                rx, ry = vx - cx, vy - cy
+                # from the core's centre (doubled: tile centre 2v+1, core centre 2c+2); from its top-left tile the two
+                # seats measured from points a tile apart and explored different tiles (local v16 mirror dovre r14)
+                rx, ry = 2 * vx - 2 * cx - 1, 2 * vy - 2 * cy - 1
                 n = (rx * rx + ry * ry) ** 0.5 or 1.0
                 sc = dv - 4.0 * (rx * ux + ry * uy) / n - unk
                 if bsc is None or sc < bsc:

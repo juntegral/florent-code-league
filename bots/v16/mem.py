@@ -55,6 +55,11 @@ class Mem:
             self.pit = ct.get_pit()
         except Exception:
             self.pit = None
+        self.fx = self.fy = False         # seat frame (set_frame): flip x / y that brings our core to the bottom-right
+        self.o4 = (0, 1, 2, 3)            # CD indices in seat-frame order N, E, S, W
+        self.cd4 = tuple((d, CD[d][0], CD[d][1]) for d in self.o4)
+        self.d8 = D8                      # D8 offsets in seat-frame order
+        self._fkey = None
 
     # ---------------------------------------------------------------- geometry
     def idx(self, x, y):
@@ -69,7 +74,7 @@ class Mem:
     def nb4(self, i):
         x, y = i % self.W, i // self.W
         out = []
-        for d, (dx, dy) in enumerate(CD):
+        for d, dx, dy in self.cd4:
             nx, ny = x + dx, y + dy
             if 0 <= nx < self.W and 0 <= ny < self.H:
                 out.append((ny * self.W + nx, d))
@@ -78,7 +83,7 @@ class Mem:
     def nb8(self, i):
         x, y = i % self.W, i // self.W
         out = []
-        for dx, dy in D8:
+        for dx, dy in self.d8:
             nx, ny = x + dx, y + dy
             if 0 <= nx < self.W and 0 <= ny < self.H:
                 out.append(ny * self.W + nx)
@@ -229,6 +234,61 @@ class Mem:
         dy = 0 if c[1] <= y <= c[1] + 1 else min(abs(y - c[1]), abs(y - c[1] - 1))
         return dx * dx + dy * dy
 
+    # ---------------------------------------------------------------- seat frame
+    def set_frame(self):
+        """Seat frame: flip x (fx) / flip y (fy) so our core lies in the bottom-right quarter. Server maps are point- or
+        line-symmetric, so the enemy seat's frame is ours composed with the map's symmetry, and a tie broken in frame
+        coordinates (ck, o4, d8: scan rows then columns ascending, N-E-S-W first) picks the symmetric image of the
+        tile / direction the other seat picks, and leans toward the enemy's side of the map. Ties broken on absolute
+        coordinates lean toward the top-left for both seats: toward the middle for the seat whose core is bottom-right
+        and toward its own corner for the other. In local v16 mirror games the seats parted at r1-r2 (spawn tile,
+        first hop; tjorn, fano, aland, ...), and on the server (v130-v140 top-5) seat A, top-left on the local copies of
+        the server maps, won 27% to seat B's 49% (docs/analysis-2026-12-04-variance.md 4). The bottom-right frame keeps
+        seat B's former choices and gives seat A their mirror image. Local vs v75 seed 1, 7 server maps + 8 bank maps,
+        both seats: before A 8/15 B 12/15; top-left frame (A's old leaning for both) A 9/15 B 7/15; this frame A 11/15
+        B 10/15, Ti collected at r150 on the server maps A 973 / B 974 (before 857 / 961). A core centre on a centre
+        line leaves that axis to the symmetry: rotation flips it with the other axis, a mirror leaves it (unknown:
+        left)."""
+        c = self.core
+        if c is None:
+            return
+        s = self.syms[0] if len(self.syms) == 1 else None
+        if s is None and self.ecore is not None:
+            hit = [t for t in self.syms if symm.core_image(self.W, self.H, c, t) == self.ecore]
+            s = hit[0] if len(hit) == 1 else None
+        key = (c, s)
+        if key == self._fkey:
+            return
+        self._fkey = key
+        sx, sy = 2 * c[0] + 2 - self.W, 2 * c[1] + 2 - self.H
+        fx, fy = sx < 0, sy < 0
+        if sx == 0:
+            fx = fy if s == "rot" else False
+        if sy == 0:
+            fy = fx if s == "rot" else False
+        self.fx, self.fy = fx, fy
+        o4 = tuple(((d + 2) % 4 if (fy if d % 2 == 0 else fx) else d) for d in range(4))
+        self.o4 = o4
+        self.cd4 = tuple((d, CD[d][0], CD[d][1]) for d in o4)
+        self.d8 = tuple((-dx if fx else dx, -dy if fy else dy) for dx, dy in D8)
+
+    def ck(self, i):
+        """Tile i's index in the seat frame (set_frame): the tie-break key that is the same for symmetric tiles."""
+        x, y = i % self.W, i // self.W
+        if self.fx:
+            x = self.W - 1 - x
+        if self.fy:
+            y = self.H - 1 - y
+        return y * self.W + x
+
+    def ckxy(self, x, y):
+        return self.ck(y * self.W + x)
+
+    def order(self, tiles):
+        """tiles (a set / dict of tile indices) in seat-frame order: a loop that keeps the first of equal scores picks
+        the symmetric image of the other seat's pick (set / dict order follows the absolute index)."""
+        return sorted(tiles, key=self.ck)
+
     # ---------------------------------------------------------------- symmetry
     def image(self, i, s):
         return symm.image(self.W, self.H, i, s)
@@ -375,6 +435,7 @@ class Mem:
         self.obot = obot
         if len(self.syms) > 1:
             self.syms = symm.check_core(self.syms, env, W, self.H, self.core, self.ecore)
+        self.set_frame()
 
     # ---------------------------------------------------------------- tile questions
     def walkable(self, i):

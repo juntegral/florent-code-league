@@ -108,7 +108,7 @@ class PruneMixin:
         here = self.me(ct)
         taken = {m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_FIX and m.inb(x, y)}
         best, bd = None, None
-        for s in self.ospk:
+        for s in m.order(self.ospk):
             if s in taken or m.bk[s] != K_SPIKE or m.bt[s] != T_OWN or not self.prune_ok(r, s):
                 continue
             if self.ban.get(("prune", s), -1) > r:
