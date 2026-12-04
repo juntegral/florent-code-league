@@ -304,7 +304,7 @@ class EconMixin:
                     if self.go(ct, dry):
                         return (o, J_ORE)
                 if self.adjacent(here, o):
-                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r):
+                    if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(ct, r, spike=not self.earning()):
                         return (o, J_ORE)        # titanium kept for the answer to a turret on our core
                     if ct.can_build_harvester(p):
                         ct.build_harvester(p)
@@ -368,7 +368,7 @@ class EconMixin:
             return (o, J_ORE)
         q = m.pos(t)
         if self.adjacent(here, t):
-            if ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r):
+            if ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r, spike=not self.earning()):
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
             if m.bt[t] == T_OWN and m.bk[t] in (K_MINE, K_CONV) and ct.can_destroy(q):
@@ -394,6 +394,27 @@ class EconMixin:
             job["path"] = None
             job["fail"] = 0
         return (o, J_ORE)
+
+    def earning(self):
+        """Some Ti harvester of ours feeds the core (beside it, or beside a conveyor that reaches it). With none, the
+        price of a spike is not kept back from the line that brings income back (reserve(spike=True)): the spike
+        answer spends titanium as soon as it reaches a spike's price, so a line waiting for spike price + conveyor
+        never gets it. Server v130 vs Clankers aland (we B): 5-7 harvesters and no line into the core from r100 to
+        r1000 (empty tiles at the line ends, our Ti 20-31), 550 collected at r100 and 730 at r1000, against 22,600."""
+        m = self.mem
+        if getattr(self, "_earn_r", -1) == m.round:
+            return self._earn
+        conn = m.connected()
+        foot = set(m.core_tiles(m.core)) if m.core is not None else set()
+        ok = False
+        for h in m.harv:
+            if h in m.broken or m.env[h] != E_TI or not (m.bk[h] == K_HARV and m.bt[h] == T_OWN):
+                continue
+            if any(v in conn or v in foot for v, d in m.nb4(h)):
+                ok = True
+                break
+        self._earn, self._earn_r = ok, m.round
+        return ok
 
     def linked(self, o):
         """Harvester tile o touches the core or a conveyor whose arrows reach the core (as remembered)."""
