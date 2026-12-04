@@ -6,6 +6,7 @@ from fcode import Position
 
 import econ
 import log
+import sentry
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
                    T_OWN, TH_SENTRY, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
@@ -26,8 +27,6 @@ HOLD = 80              # rounds no replacement is spawned after two young deaths
 # came 111-568 rounds after entry, and TF puppet dovre A's core kill (r467, sentinels from r429) became a tiebreak when
 # the siege never came back. A look costs the even builders at most SIEGE_LOOK rounds each (raid.py siege_live).
 SIEGE_IDLE = 100
-SENTRY_GAP = 60       # rounds before a post may get another sentry (the first one died or never got there)
-SENTRY_MAX = 12       # builders alive above which no sentry is spawned
 
 
 class Core:
@@ -57,7 +56,7 @@ class Core:
         self.ammo_after = 0      # ammo after last turn's conversion (a drop since = our turrets fired)
         self.last_spend = -1000
         self.left = -1000        # round SIEGE was last left
-        self.posts = {}          # sentry post (x, y) -> round its sentry was spawned
+        self.posts = {}          # sentry post (x, y) -> round its sentry was spawned (sentry.core_post)
         self.last_flag = -1000   # last round a builder reported siege work (claim bit 26)
         try:
             self.island = ct.get_pit() is not None and not ct.pit_crossable()
@@ -312,17 +311,10 @@ class Core:
         m = self.mem
         alone = self.heal >= 3 and r - self.last_hit < 6 and ti >= cost + 10 and \
             not any(m.core_cheb(i, m.core) <= 3 for i in m.obot)
-        # a sentry asked for by a builder whose ledger says it pays (ledger.sentry_pays, builder.want_sentry): one per
-        # post per SENTRY_GAP rounds, at most SENTRY_MAX builders alive (the unit cap is 50 with turrets)
+        # a sentry asked for by a builder whose ledger says it pays (sentry.py)
         post = None
         if not alone and not (self.spike_open and ti < cost + ct.get_spike_cost()):
-            for (kind, x, y, a, d) in self.board.threats(r, 3):
-                if kind != TH_SENTRY or alive >= SENTRY_MAX:
-                    continue
-                if any(max(abs(x - px), abs(y - py)) <= 3 and r - pr < SENTRY_GAP for (px, py), pr in self.posts.items()):
-                    continue
-                post = (x, y)
-                break
+            post = sentry.core_post(self.board, self.posts, r, alive)
         if alone:
             log.dl(ct, "SPAWN.alone", "ti=%d" % ti, "alive=%d" % alive)
         elif post is not None:

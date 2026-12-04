@@ -262,8 +262,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
             dz.update(self.tban)
         self.danger = dz
         self.report(ct, r)
-        if self.sentry is None and r % 2 == 0:
-            self.want_sentry(ct, r)
+        self.want_sentry(ct, r)
         self.unblock(ct)
         self.prune(ct, r)            # own spikes whose job is done: destroyed (free), prune.py
         if r % 5 == 0:
@@ -276,8 +275,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
                  self.s_ring, self.s_siege, self.s_raid, self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes,
                  self.s_explore)
         if self.sentry is not None:
-            # a sentry leaves its post only on its triggers (sentry.py); the core's own fire still calls it (s_healcore)
-            steps = (self.s_safety, self.s_healcore, self.s_trap, self.s_sentry)
+            steps = (self.s_sentry,)     # a sentry builder: its whole turn is sentry.py
         for step in steps:
             res = step(ct, r)
             if res:
