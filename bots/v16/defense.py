@@ -148,6 +148,12 @@ class DefenseMixin:
                     add(i, "spike", 50)
                 elif self.near_assets(i, assets, 2):
                     add(i, "spike", 30)
+                elif self.near_core(i, 8) and any(j in m.ore and m.env[j] == E_TI for j in m.nb8(i)):
+                    # an enemy spike on our home ore holds it after our harvesters there died: answered like one on
+                    # our pieces (server v119 Clankers lofoten A: spike (6,6) beside ore (5,5)-(5,6), placed ~r45,
+                    # healed by a builder at (6,5), alive at r200; our three harvesters died at r49, income stopped at
+                    # r75 at 260; top teams vs Clankers r300 880-1,180, us 310: experiments/2026-12-04-v16)
+                    add(i, "spike", 45)
             elif k == K_LAU:
                 if self.near_assets(i, assets, 3):
                     add(i, "turret", 30)
