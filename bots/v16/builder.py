@@ -175,6 +175,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         for v, d in m.nb4(s):
             # v lies in direction d from s; its conveyor points back into s when it faces the opposite way
             if bk[v] == K_CONV and bt[v] == T_OWN and bdir[v] == (d + 2) % 4 + 1:
+                if self.feed_detour(v, s):
+                    continue                  # the chain at v turns past s at the price of a one-tile bypass
                 if getattr(self, "_feed_mk", None) != m.round:
                     self._feed_mk = m.round
                     ct = getattr(self, "_ct", None)
@@ -182,6 +184,64 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                         self.mark(ct, "FEED.skip", m.xy(s), "from", m.xy(v))
                 return True
         return False
+
+    def feed_detour(self, v, s, cap=600):
+        """The line whose open end is conveyor v (pointing into s) can still reach the core without s, no longer than
+        through s plus a one-tile bypass (2 more conveyors, 6 Ti: what going round one blocked tile costs on a grid).
+        User 2026-12-04 19:4x: "다른 bfs 길이 있거나 상대 스파이크의 위치에 의한 변수" - a site in front of our line is
+        refused only when it really ends that line. Walk: buildable tiles out of every known enemy spike's reach (a
+        conveyor laid there dies to it, nav spike_danger); goals: our core's ring tiles and our conveyors that reach
+        the core. Breadth-first from the goals, once per (round, s)."""
+        m = self.mem
+        c = getattr(self, "_fd", None)
+        if c is None or c[0] != m.round:
+            c = self._fd = (m.round, {})
+        if (v, s) in c[1]:
+            return c[1][(v, s)]
+        if m.core is None:
+            return False
+        foot = set(m.core_tiles(m.core))
+        conn = m.connected()
+        goals = set()
+        for f in foot:
+            for u, _ in m.nb4(f):
+                if u not in foot:
+                    goals.add(u)
+        goals |= conn
+
+        def walk(block):
+            dist = {}
+            todo = []
+            for g in goals:
+                if g != block and (g in conn or m.buildable(g)):
+                    dist[g] = 0
+                    todo.append(g)
+            k = 0
+            while k < len(todo) and len(dist) < cap:
+                u = todo[k]
+                k += 1
+                for w, _ in m.nb4(u):
+                    if w in dist or w == block or w in foot:
+                        continue
+                    if not m.buildable(w) or m.spike_danger(w):
+                        continue
+                    dist[w] = dist[u] + 1
+                    todo.append(w)
+            return dist
+
+        def via(dist, exclude):
+            best = None
+            for w, _ in m.nb4(v):
+                if w in dist and w not in exclude:
+                    best = dist[w] if best is None else min(best, dist[w])
+            return best
+
+        with_s = walk(None)
+        through = with_s.get(s)
+        alt = via(walk(s), {s})
+        ok = alt is not None and (through is None or alt <= through + 2)
+        c[1][(v, s)] = ok
+        return ok
 
     def cuts(self, s, limit=80, line=True, blocked=None):
         """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
