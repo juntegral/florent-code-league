@@ -308,23 +308,48 @@ class RaidMixin:
             pass
         late = r > VOLT_LATE
         out = None
+        lone = None
         for (sc, t, st, via, d) in scored:
             if via is not None:
                 continue                          # a hop spot: the raider walks to Voltium, it does not jump there
-            h = None
-            for j in m.nb8(t):
-                if j in vw and j not in self.vdone and m.bt[j] == T_ENEMY and m.bk[j] == K_HARV and m.env[j] == E_VOLT:
-                    h = j
-                    break
-            if h is None:
+            # cover (user 2026-12-04 21:0x; server v150 TF hallands: one spike at (16,16) r210 killed all three TF
+            # Voltium harvesters at r219): the standing enemy Voltium harvesters and the Voltium tiles in the spike's
+            # reach (its 8 tiles, R-SPK-03) - it breaks what stands and denies the empty tiles a rebuild would use
+            hs = [j for j in m.nb8(t) if j in vw and j not in self.vdone and m.bt[j] == T_ENEMY and m.bk[j] == K_HARV
+                  and m.env[j] == E_VOLT]
+            if not hs:
                 continue
+            h = hs[0]
             why = "a" if self.vsg is not None else ("b" if late else ("c" if m.cheb(here, h) <= VOLT_NEAR else None))
             if why is None:
                 continue
+            if any(m.cheb(j, t) <= 2 for j in m.eturret):
+                continue                          # their spike / turret by it: a fight, left to the raid as it was
             if best is not None and best != t and d + m.man(t, best) - bd > VOLT_DETOUR:
                 continue
-            if out is None or d < out[4]:
-                out = (t, st, h, why, d)
+            nv = sum(1 for j in m.nb8(t) if m.env[j] == E_VOLT)
+            cover = len(hs) + nv
+            if nv <= 1:
+                if lone is None:
+                    lone = h                      # the spike would hit one harvester and deny no other tile
+                continue
+            if out is None or (-cover, d) < (-out[5], out[4]):
+                out = (t, st, h, why, d, cover)
+        if out is None and lone is not None and self.vbar is None:
+            # no spot covers more than that one tile: barriers instead, on the empty Voltium tiles by it (volt_bar)
+            e = None
+            ec = m.enemy_core_guess()
+            for j in m.order(m.ore):
+                if ec is None or m.core_d2(j, ec) >= m.core_d2(j, m.core):
+                    continue                      # their side only: our own Voltium tiles stay free for us
+                if m.env[j] == E_VOLT and m.bk[j] == K_NONE and j not in self.vdone and m.cheb(j, lone) <= VOLT_NEAR \
+                        and m.cheb(here, j) <= VOLT_NEAR and not any(m.cheb(q, j) <= 2 for q in m.eturret):
+                    if e is None or m.man(here, j) < m.man(here, e):
+                        e = j
+            if e is not None:
+                self.vdone.add(e)
+                self.vbar = (e, r)
+                self.mark(ct, "RAID.volt", m.xy(lone), "bar=%d,%d" % m.xy(e), "cover=1")
         return out
 
     def raid_spot_ok(self, t, ec):
@@ -564,7 +589,7 @@ class RaidMixin:
                 self.mark(ct, "RAID.pick", m.xy(best), "prey=%d" % self.raid_prey(best), "score=%d" % bsc)
                 if vnote is not None:
                     self.mark(ct, "RAID.volt", m.xy(vnote[2]), "spot=%d,%d" % m.xy(best), "why=%s" % vnote[3],
-                              "d=%d" % vnote[4], "moved=%d" % vnote[5])
+                              "d=%d" % vnote[4], "cover=%d" % vnote[5], "moved=%d" % vnote[6])
                 if rr_note is not None:
                     d0, k0, kb = rr_note
                     self.mark(ct, "RAID.reroute", m.xy(best), "stall=%d" % kb[0], "cut=%d" % kb[1], "over",
@@ -580,7 +605,9 @@ class RaidMixin:
                         rj["t0"] = r
                         rsp[best] = [r, r]
                         if rj.get("vh") is not None:
-                            self.vdone.add(rj["vh"])      # H2: spiked once; never gone back to
+                            for j in m.nb8(best):         # H2: spiked once; never gone back to
+                                if m.env[j] == E_VOLT and m.bt[j] == T_ENEMY and m.bk[j] == K_HARV:
+                                    self.vdone.add(j)
                     else:
                         ban[best] = r + 30        # refused (a hidden mine or a bot on it)
                         self.rj = None
