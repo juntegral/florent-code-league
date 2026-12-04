@@ -25,7 +25,9 @@ RAID_IDX = 1          # the first builder (born r0): speed is the life of a raid
 # beside our lines (median 3 conveyors at birth), 30 of them after r400 and 112 of their 213 kills; they leave each
 # spike at once (median 0 heals) and it lives a median 86 rounds; 5-7 of them alive at once late in aland / lofoten.
 # Ours: 40 line spikes, 2 after r400 (the raid ended at r400), the raider held one spike at a time.
-RAID_IDX2 = 3         # the late raider (odd: never a siege builder)
+RAID_IDX2 = 5         # the late raider: odd (never a siege builder, raid.siege_role) and not 3 mod 4 (never the home guard,
+#                       defense.guard): as builder 3 the guard became the raider at RAID_LATE and s_defend skipped most
+#                       threats for it from then on (siege_member), so nobody guarded (health check 2026-12-04)
 RAID_LATE = 400       # its start: the economy is laid out; TF placed 30 of its 64 line spikes after r400
 RAID_HOLD = 8         # rounds by a new spike: two strikes (12 + 12) kill a 20 HP conveyor; then on to the next spot
 RAID_WALK = 40        # rounds a walk toward r6 / far goals may last before they are given up
@@ -123,7 +125,8 @@ class RaidMixin:
             return self.raid_probe(ct, r, here)
         if not getattr(self, "sym_done", False):
             self.sym_done = True
-            self.mark(ct, "RAID.sym", ",".join(m.syms), "ec=%d,%d" % ec, "hops=%d" % getattr(self, "probe_hops", 0))
+            self.mark(ct, "RAID.sym", ",".join(m.syms), "ec=%d,%d" % ec, "hops=%d" % getattr(self, "probe_hops", 0),
+                      "idx=%s" % self.idx)
         trail = getattr(self, "etrail", None)
         if trail is None:
             trail = self.etrail = set()
