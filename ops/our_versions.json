@@ -1,6 +1,6 @@
 {
   "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
-  "active": 160,
+  "active": 161,
   "versions": {
     "1": {
       "bot": "bots/submit_v1",
@@ -793,6 +793,12 @@
       "name": "v16-160",
       "uploaded": "2026-12-04T22:30Z",
       "note": "v159 + builder.cuts() counts only a proven pocket as a cut, not a search out of its 80-tile budget (server lofoten 1f53e278 g2: (21,20) refused to wallsite / act_bot / spike answers as a 'cut' at 88 > 80 tiles in the bot's neighbour order; enemy spike there r293 cut the trunk to r401); local v75 62: 39-23 (I14 38-24, flips 3 L->W / 2 W->L), 0 TLE 0 ERR; ACTIVE 22:30"
+    },
+    "161": {
+      "commit": "fb29e80 (integ2, merged)",
+      "name": "v16-161",
+      "uploaded": "2026-12-04T22:33Z",
+      "note": "v160 + econ relink under enemy spike reach does not keep the spike price (reserve spike=True; health check agent 0fc910e) + trunk urgency 90 counted before our pieces die (by what will die); local v75 62: 39-23, same results as I15 in all 62, 0 TLE 0 ERR; ACTIVE 22:33"
     }
   }
 }
