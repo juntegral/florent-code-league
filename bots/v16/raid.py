@@ -64,6 +64,18 @@ R_NAME = {R_LEAD: "lead", R_CUT: "cut", R_STUCK: "stuck"}
 REINF_GAP = 6         # rounds between two reinforcement spawns: the request word lives 3 rounds (core reads threats(r, 3))
 #                       and the new raider's claim shows 2 rounds after its birth (R-STORE-03), so it is counted by then
 REINF_TREND = 40      # rounds back the lead is compared with (the slope of the ledger's tiebreak lead)
+# H2 (experiments/2026-12-04-ideas batch1/batch2 H2, user ok 2026-12-04 20:4x): the enemy's Voltium harvesters are
+# its sentinels' only ammo (docs Resources: 10 ammo a shot). All 8 core-kill losses of the v153 burst were sentinel
+# kills after the enemy built Voltium harvesters we never broke, though our builders passed within 3 tiles (Merch
+# hallands: (15,17) r192, (16,16) r205; four sentinels r384-392 fired exactly the 280 ammo those 140 Voltium gave).
+VOLT_DETOUR = 6       # walk the raider adds to its current target to spike a Voltium harvester (batch1 H2 4)
+VOLT_NEAR = 6         # reason c: the raider passes within this many tiles (Chebyshev) of it (batch1 H2 4 c)
+VOLT_LATE = 150       # reason b: the 8 losses' Voltium harvesters stood r11-r206, the sentinels came 50-200 later
+VOLT_LOW_HP = 2 * 12  # the raider stays off it at or below two spike strikes of HP (SPIKE_DAMAGE 12, builder 40)
+VOLT_REBUILD = 100    # a new enemy Voltium harvester seen this soon after one went is a rebuild (TF pattern). Below the
+#                       one Merch gap we have between a broken one and its next (v153 fano: broken r47 / r52, next
+#                       (9,8) r187, 135 rounds), so a late Merch harvester is not read as a rebuild; TF's rebuild gap is
+#                       not measured (unverified), and sight lags the build, so this is measured on our sight
 
 
 class RaidMixin:
@@ -211,6 +223,79 @@ class RaidMixin:
                 return True
         return False
 
+    def volt_watch(self, r):
+        """Watch the enemy's Voltium harvesters (my map) for H2: tile -> round last seen standing (vwatch), the last
+        round one was seen gone (vbroke), and whether the enemy rebuilt after that (vrebuilt, the round). Why a rebuild
+        ends the job for the rest of the game (batch2 H2, coordinator 2026-12-04 20:5x): TF builds its Voltium
+        harvesters at r5-r34 and rebuilds them - in v150 TF hallands we broke them 7 times and still lost to its
+        sentinels (the sentinel prevention in defense.py takes that pattern); Merch / Fable build one or two late
+        (r90-r384) and were never broken by us. A round threshold on the first one seen has no basis (Merch fano v150
+        r90 would fall on the TF side of r100) and reads our sight, not their build round. A rebuild is a Voltium
+        harvester on a tile not standing in vwatch, seen within VOLT_REBUILD rounds after one was seen gone, on the same
+        or another Voltium tile. Also notes once an enemy sentinel or gunner has been seen (vsg, reason a)."""
+        m = self.mem
+        vw = getattr(self, "vwatch", None)
+        if vw is None:
+            vw = self.vwatch = {}
+            self.vbroke = None
+            self.vrebuilt = None
+            self.vsg = None
+        for i, (k, rr) in m.ebuild.items():
+            if k == K_HARV and m.env[i] == E_VOLT and m.bt[i] == T_ENEMY:
+                if i not in vw and self.vbroke is not None and self.vrebuilt is None \
+                        and r - self.vbroke[0] <= VOLT_REBUILD:
+                    self.vrebuilt = r
+                    self.mark(self._ct, "RAID.volt", m.xy(i), "why=rebuilt_stop", "gone=%d,%d" % m.xy(self.vbroke[1]),
+                              "at=%d" % self.vbroke[0])
+                vw[i] = r
+        for i in list(vw):
+            if i in m.vis and not (m.bt[i] == T_ENEMY and m.bk[i] == K_HARV):
+                self.vbroke = (r, i)
+                del vw[i]
+                self.mark(self._ct, "RAID.volt_gone", m.xy(i))
+        if self.vsg is None:
+            for _j, (k, _rr) in m.eturret.items():
+                if k == K_SENT or k == K_GUN:
+                    self.vsg = r
+                    break
+
+    def volt_pick(self, ct, r, here, best, bd, scored):
+        """H2: the spike spot beside a standing enemy Voltium harvester the raider takes instead of its best spot when
+        the walk to it adds at most VOLT_DETOUR to the walk to the best (walk to it + Manhattan from it to the best -
+        walk to the best; walking is 4-way, nav.walk_dist_field). Only while one of (a) an enemy sentinel or gunner
+        has been seen, (b) the round is past VOLT_LATE, (c) the raider is within VOLT_NEAR of that harvester holds, and
+        none of: the enemy has rebuilt a broken one (volt_watch), the raider is low on HP or boxed in (its walk reaches
+        no tile 2 steps away), our core is under fire (core_fire). Returns (spot, stands, harvester, reason) or None."""
+        m = self.mem
+        vw = self.vwatch
+        if not vw or self.vrebuilt is not None or self.core_fire():
+            return None
+        try:
+            if ct.get_hp() <= VOLT_LOW_HP:
+                return None
+        except Exception:
+            pass
+        late = r > VOLT_LATE
+        out = None
+        for (sc, t, st, via, d) in scored:
+            if via is not None:
+                continue                          # a hop spot: the raider walks to Voltium, it does not jump there
+            h = None
+            for j in m.nb8(t):
+                if j in vw and m.bt[j] == T_ENEMY and m.bk[j] == K_HARV and m.env[j] == E_VOLT:
+                    h = j
+                    break
+            if h is None:
+                continue
+            why = "a" if self.vsg is not None else ("b" if late else ("c" if m.cheb(here, h) <= VOLT_NEAR else None))
+            if why is None:
+                continue
+            if best is not None and best != t and d + m.man(t, best) - bd > VOLT_DETOUR:
+                continue
+            if out is None or d < out[4]:
+                out = (t, st, h, why, d)
+        return out
+
     def raid_spot_ok(self, t, ec):
         m = self.mem
         if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
@@ -342,6 +427,7 @@ class RaidMixin:
         best, bsc, bst = None, None, None
         second, ssc = None, None
         scored = []
+        self.volt_watch(r)
         cands = set()
         for i, (k, rr) in m.ebuild.items():
             if k in (K_HARV, K_CONV, K_SPLIT) and m.bt[i] == T_ENEMY:
@@ -358,6 +444,7 @@ class RaidMixin:
         # RAID.pick, 438 RAID.far, 0 RAID.spike in 1000 rounds; nav.walk to the stands None with and without danger)
         wd, hopf = None, None
         bvia = None
+        sd = {}                                   # walk (or hop) distance to each scored spot (volt_pick)
         for t in m.order(cands):
             if ban.get(t, -1) > r or not self.raid_spot_ok(t, ec):
                 continue
@@ -387,6 +474,7 @@ class RaidMixin:
             sc = RAID_PT * n - d + min(m.core_cheb(t, ec), 12) - RAID_PT * eb + \
                 (3 if (rj is not None and rj["t"] == t) else 0)
             scored.append((sc, t, st, via))
+            sd[t] = d
             if bsc is None or sc > bsc:
                 second, ssc = best, bsc
                 best, bsc, bst, bvia = t, sc, st, via
@@ -414,11 +502,27 @@ class RaidMixin:
             if best != d0:
                 second = d0
                 rr_note = (d0, k0, kb)
+        # H2: a spot beside an enemy Voltium harvester within VOLT_DETOUR of the way (volt_pick); not while boxed in
+        vnote = None
+        if scored and wd is not None and max(wd.values()) >= 2:
+            vp = self.volt_pick(ct, r, here, best, sd.get(best, 0),
+                                [(x[0], x[1], x[2], x[3], sd[x[1]]) for x in scored])
+            if vp is not None:
+                d_best = best
+                if vp[0] != best:
+                    second = best
+                    best, bst, bvia = vp[0], vp[1], None
+                    bsc = next(x[0] for x in scored if x[1] == best)
+                    rr_note = None
+                vnote = vp + (int(vp[0] != d_best),)
         resv = {t for t in (best, second) if t is not None}   # spike tiles kept free of mines / barriers (R11: -9)
         if best is not None:
             if rj is None or rj["t"] != best:
                 rj = self.rj = {"s": "go", "t": best, "t0": r}
                 self.mark(ct, "RAID.pick", m.xy(best), "prey=%d" % self.raid_prey(best), "score=%d" % bsc)
+                if vnote is not None:
+                    self.mark(ct, "RAID.volt", m.xy(vnote[2]), "spot=%d,%d" % m.xy(best), "why=%s" % vnote[3],
+                              "d=%d" % vnote[4], "moved=%d" % vnote[5])
                 if rr_note is not None:
                     d0, k0, kb = rr_note
                     self.mark(ct, "RAID.reroute", m.xy(best), "stall=%d" % kb[0], "cut=%d" % kb[1], "over",
