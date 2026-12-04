@@ -187,13 +187,8 @@ def goal_field(mem, goals, start=None, limit=3000, danger=None):
     while dq and n < limit:
         u = dq.popleft()
         n += 1
-        ux, uy = u % W, u // W
         du = dist[u] + 1
-        for _d, dx, dy in mem.cd4:
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                continue
-            v = vy * W + vx
+        for v, _d in mem.nb4(u):
             if v in dist:
                 continue
             e = env[v] or nf[v]
@@ -507,12 +502,7 @@ def open_inlets(mem, block=(), skip=None):
             u = q.pop()
             if env[u] == E_UNK:
                 live = True
-            ux, uy = u % W, u // W
-            for d, dx, dy in mem.cd4:
-                vx, vy = ux + dx, uy + dy
-                if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                    continue
-                v = vy * W + vx
+            for v, d in mem.nb4(u):
                 if v in comp or v in block or v in coreset:
                     continue
                 e = env[v]
