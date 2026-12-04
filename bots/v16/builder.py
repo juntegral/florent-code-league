@@ -444,7 +444,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         claim = (here, 0)
         done = False
         could_act = ct.can_act()
-        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_standmine, self.s_wallsite,
+        steps = (self.s_safety, self.s_recall, self.s_healcore, self.s_trap, self.s_defend, self.s_standmine, self.s_wallsite, self.s_unmine,
                  self.s_repair,
                  self.s_ring, self.s_siege, self.s_raid, self.s_econ, self.s_scout, self.s_pulse, self.s_prune, self.s_holes,
                  self.s_explore)
