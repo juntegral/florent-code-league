@@ -90,6 +90,9 @@ class Core:
         spk = [i for i, (k, rr) in m.eturret.items() if k == K_SPIKE and r - rr <= 3 and m.core_d2(i, m.core) <= HOME_D2]
         spk += [m.idx(x, y) for (kind, x, y, a, d) in b.threats(r, 3) if kind == TH_SPIKE
                 and m.core_d2(m.idx(x, y), m.core) <= HOME_D2]
+        # and a sentinel / gunner on a core line with none of our spikes beside it (server v133 TF samso B r92/r94: two
+        # builders spawned while sentinel (22,14) shot the core, the stock 190 -> 39, its spike waited to r112)
+        spk += [i for i, (k, rr) in m.eturret.items() if k in (K_SENT, K_GUN) and r - rr <= 3 and self.hits_core(i, k)]
         so = any(not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) for i in spk)
         if so != self.spike_open:
             log.dl(ct, "SPAWN.hold" if so else "SPAWN.free", "spikes=%d" % len(set(spk)), "ti=%d" % ti)

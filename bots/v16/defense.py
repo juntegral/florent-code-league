@@ -33,33 +33,48 @@ class DefenseMixin:
         # (hits 2 a round each, a spike beside it 3) instead of healing (4 a round against its 9). Local 186 games:
         # we killed 33% of enemy sentinels aimed at our core with 67.7 core heals and 0.6 builder hits each, 51 of 83
         # losses by core kill; server Clankers killed 26 of 26 with 8.7 hits each, 92% hit (sentinel_kill_how.py).
-        # Only with the titanium for a spike beside it now (act_turret's first answer): without it the builder stood by
+        # Only when the kill path acts now or on arrival (act_turret strict, below): without that the builder stood by
         # the sentinel doing nothing while the core died, healing none (server v118 Fable fano r275-299: 2 builders 3-7
         # tiles from the core, Ti 10-50, 0 heals, 0 hits; Cookie aland/fano, Merch tjorn the same, 28 shots = 500 HP).
-        # A heal (4 HP for 1 Ti) holds one sentinel (9 a round) on the passive income alone.
-        # Nor while the core loses 12+ a round (the core's need >= 5: dead within ~40 rounds): then heals buy the time
-        # (local fano B v75 r105-141: Ti 160-260, the one builder near went for the sentinel, reached a hit at r136,
-        # no healer joined, the core died in 36 rounds).
+        # A heal (4 HP for 1 Ti) holds one sentinel (9 a round) on the passive income alone. A walk to it is capped at
+        # 4 steps over the straight distance (local fano B v75 r105-141: Ti 160-260, the one builder near went for the
+        # sentinel, reached a hit only at r136, the core died in 36 rounds).
         # With the titanium for two spikes and heals besides, two builders still go even while the core drops 12+ a
         # round, the others heal: server v121 vs The Flotte Experience tjorn B r120-195, 320-350 Ti in hand, four
         # builders by the core healed 155 times, one spike, 3-5 sentinels killed the core in 70 rounds.
-        ti = ct.get_global_resources()
-        rich = ti >= 2 * ct.get_spike_cost() + 40
-        hurt_now = ti >= ct.get_spike_cost() + 10 and (need < 5 or rich)
         kcap = 3 if need < 5 else 2
         dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
         # A builder already beside it (2 steps or less) goes even while the core drops 12+ a round: local lofoten B vs
         # v75 (1e783ba) r814-818, two unhealed sentinels (20,26)/(21,26) on our core, our builder at (20,25) with 56-103
         # Ti walked on to heal (need 5, one healer came), the core died in 37 rounds; one spike at (20,25) hits both.
-        near_ok = ti >= 10                    # a hit is 2 Ti; the spike beside it comes once the Ti is there
-        for i, (k, rr) in (m.eturret.items() if hurt_now or near_ok else ()):
-            if not hurt_now and m.man(here, i) > 2:
+        # The kill path is run from here, and only what acts now or walks to act on arrival counts (act_turret
+        # strict): a spike we can pay now, hits on a sentinel we have not seen healed, a counter-sentinel we can pay.
+        # Anything else heals this round. The old gate (spike + 10 in hand, or 2 steps away) left most sentinels on our
+        # core to the healers: server v130/v133 vs the top five (70 games), 77 enemy sentinels shot our core, 32 were
+        # never hit; 17 of the unanswered or late ones had a builder within 8 and 20+ Ti under the spike + 10 (spike
+        # 37-105 by then): TF tjorn B (14,10) r17-r133, Ti 36-57 against a spike of ~49, builders 2-4 tiles off, 276
+        # core heals before the first hit at r134; TF fano B (12,7), TF lofoten A (4,3) r417-557 the same. And the gate
+        # handed off without checking the kill path could act, so the builder neither hit nor healed: Cookie samso A
+        # r619-642, our builder beside (1,9)/(0,8) with 17-57 Ti, 0 hits, 0 heals, the core 482 -> 0.
+        owed = False
+        tries = 0                             # at most two kill paths a round (CPU: each may walk a field)
+        # the builder already on a kill keeps it past the cap (claims are read a round late): without this, three
+        # builders took the same sentinel in one round, saw each other's claims the next and all went back to heal,
+        # every other round (local TF puppet fano B (15,12) r124-r170: 0 heals, 0 spikes, the core 400 -> 0)
+        cur = self.djob["t"] if (self.djob is not None and self.djob.get("k") == "def") else None
+        for i, (k, rr) in m.eturret.items():
+            if k not in (K_SENT, K_GUN) or r - rr > 5 or not self.hits_core(i, k):
                 continue
-            if k in (K_SENT, K_GUN) and r - rr <= 5 and m.man(here, i) <= 8 and self.hits_core(i, k) \
-                    and sum(1 for c in dcl if m.cheb(c, i) <= 1) < kcap and self.ban.get(("kill", i), -1) <= r:
-                if am_healer:
-                    self.djob = None
-                return False
+            if not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(i)) and self.site_free(i, here):
+                owed = True
+            if tries < 2 and m.man(here, i) <= 8 and (i == cur or sum(1 for c in dcl if m.cheb(c, i) <= 1) < kcap) \
+                    and self.ban.get(("kill", i), -1) <= r:
+                tries += 1
+                res = self.act_turret(ct, r, i, strict=True)
+                if res:
+                    self.djob = {"k": "def", "t": i, "kind": "turret", "t0": r}
+                    self.mark(ct, "HEAL.kill", m.xy(i), "ti=%d" % ct.get_global_resources())
+                    return res
         need = min(need, max(1, self.board.alive_claims(r) - 1))
         if not am_healer:
             n = sum(1 for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_HEAL)
@@ -71,8 +86,20 @@ class DefenseMixin:
         for t in foot:
             if self.adjacent(here, t):
                 p = m.pos(t)
+                # heals leave the price of the spike owed to a sentinel on our core while the core can wait for it
+                # (a heal is 1 Ti; a spike kills the sentinel in ~14 rounds, heals only hold it): server v133 TF tjorn B
+                # r17-r133, the healers spent 276 Ti on core heals while the stock stayed 36-57 against a spike of ~49
+                # (+10 asked; reached in 6 of the 117 rounds), the sentinel (14,10) shot 70 times and lived to r155.
+                # Of 41 enemy sentinels we answered on the server, the spike beside them killed them in a median 14
+                # rounds after it stood (r130/r133 top five).
+                hp = 500
                 try:
-                    if ct.can_heal(p):
+                    hp = ct.get_hp(m.bid[t]) if t in m.bid else 500
+                except Exception:
+                    pass
+                keep = ct.get_spike_cost() if owed and hp >= 250 else 0
+                try:
+                    if ct.get_global_resources() - 1 >= keep and ct.can_heal(p):
                         ct.heal(p)
                         self.stats["heal"] = self.stats.get("heal", 0) + 1
                 except Exception:
@@ -250,8 +277,11 @@ class DefenseMixin:
         here = self.me(ct)
         tl = self.threat_list(r)
         self.alarm = max([u for u, t, kind in tl] or [0])
-        self.spike_need = any((kind == "spike" and u >= 45 or kind == "wall" and u >= 60) and
-                              not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(t)) for u, t, kind in tl)
+        # a sentinel / gunner on our core keeps the spike's price too (reserve): server v133 TF samso B r92-r111, the
+        # sentinel (22,14) on our core from r92, a builder by it from r93; the stock (110-190) went to two builders
+        # (r92, r94), mines and our own sentinel at (4,11) (r101), the spike beside it stood at r112
+        self.spike_need = any((kind == "spike" and u >= 45 or kind == "wall" and u >= 60 or kind == "turret" and u >= 100)
+                              and not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(t)) for u, t, kind in tl)
         if not tl:
             if self.djob is not None and self.djob["k"] == "def":
                 self.djob = None
@@ -381,7 +411,12 @@ class DefenseMixin:
         best, bsc, bstand = None, None, None
         # for a turret on our core the steps are walked ones (round the danger), not Manhattan: local lofoten B vs v75
         # r811-818, a tile 5 away by Manhattan stood behind both sentinels' fire lines, our builder walked off to it
-        field = nav.walk_dist_field(m, here, 3000, self.danger) if own else None
+        field = None
+        if own:
+            ck = (m.round, here)
+            if getattr(self, "_wfield", (None, None))[0] != ck:
+                self._wfield = (ck, nav.walk_dist_field(m, here, 3000, self.danger))
+            field = self._wfield[1]
         for s in m.nb8(t):
             mine = own and m.bt[s] == T_OWN and m.bk[s] in (K_CONV, K_LAU, K_BAR, K_SPLIT)
             if s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT):
@@ -422,22 +457,80 @@ class DefenseMixin:
             return (t, J_DEF)
         return False
 
-    def act_turret(self, ct, r, t):
-        """Enemy sentinel / gunner / launcher: our sentinel on its line when we hold ammo, our spike beside it, hits."""
+    def turret_healed(self, ct, r, t):
+        """An enemy turret we have seen healed in the last 12 rounds: its HP rose, or did not drop after our hit. An
+        enemy builder beside it is not enough: server v130/v133 vs the top five, an enemy builder stood beside 30 of 74
+        sentinels on our core for most of their wait, and 10 of the 41 we hit were healed after our first hit (TF
+        parks builders by its sentinels: TF lofoten A (4,3) r417-557, builder (4,4) beside it, 1 heal in 92 rounds after our
+        first hit). With "healed"
+        read from the neighbour our builder beside it neither hit it nor healed (Cookie samso A r619-642)."""
+        m = self.mem
+        if not hasattr(self, "ehp"):
+            self.ehp, self.eheal_seen = {}, {}
+        bid = m.bid.get(t)
+        if bid is not None:
+            try:
+                hp = ct.get_hp(bid)
+            except Exception:
+                hp = None
+            if hp is not None:
+                prev = self.ehp.get(t)
+                if prev is not None and prev[2] == bid and r - prev[1] <= 3 and (hp > prev[0] or (prev[3] and hp >= prev[0])):
+                    self.eheal_seen[t] = r
+                self.ehp[t] = [hp, r, bid, False]
+        return self.eheal_seen.get(t, -99) >= r - 12
+
+    def hit_turret(self, ct, t):
+        p = self.mem.pos(t)
+        if ct.can_fire(p):
+            ct.fire(p)
+            if t in getattr(self, "ehp", {}):
+                self.ehp[t][3] = True
+            self.mark(ct, "DEF.hit", self.mem.xy(t), "k=%d" % self.mem.bk[t])
+            return True
+        return False
+
+    def site_free(self, t, here):
+        """A tile beside t a spike of ours could stand on, with a safe stand next to it that a safe walk from here
+        reaches (spike_beside's site test): none, nothing to save the spike's price for. Once a round per t."""
+        m = self.mem
+        key = (m.round, t)
+        if getattr(self, "_site", (None, None))[0] == key:
+            return self._site[1]
+        goals = set()
+        for s in m.nb8(t):
+            if s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT) or not m.buildable(s) or self.inlet(s):
+                continue
+            goals |= self.stand_tiles(s)
+        ok = False
+        if goals:
+            ok = here in goals or nav._walk(m, here, goals, None, 3000, self.danger) is not None   # safe walks only
+        self._site = (key, ok)
+        return ok
+
+    def act_turret(self, ct, r, t, strict=False):
+        """Enemy sentinel / gunner / launcher: our sentinel on its line when we hold ammo, our spike beside it, hits.
+        strict (called by s_healcore while the core is shot): only an action now, or a walk that acts on arrival; any
+        waiting returns False and the builder heals instead."""
         m = self.mem
         here = self.me(ct)
         if t in m.vis and m.bt[t] != T_ENEMY:
             m.eturret.pop(t, None)
             return False
-        healed = any(m.man(i, t) == 1 for i in m.ebot)
+        healed = self.turret_healed(ct, r, t)
         nspk = sum(1 for j in m.nb8(t) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN)
+        ti = ct.get_global_resources()
         # a spike on any tile beside it (Chebyshev 1), built from a safe tile orthogonally next to that tile (builds are
         # orthogonal only, docs/florent-docs.md 1004); two beside it: 6 a round on it and 12 every 4 on each healer,
         # where builder hits (2 for 2 Ti) are lost against a healer's 4 a heal (dev b34 A: 46 hits on a healed
         # sentinel). Top teams' server games: Clankers puts a spike beside 73% of enemy sentinels aimed at its core,
         # the first within 5 rounds; v16 needed to stand orthogonally next to the sentinel and did 9% locally
         # (experiments/2026-12-03-v16/sentinel_answer.py).
-        if nspk < 2 and ct.get_global_resources() >= ct.get_spike_cost() + 10:
+        # At the spike's price, not 10 over it: server v133 TF tjorn B r17-r133, Ti 36-57 against a spike of ~49 (at
+        # or over it in 53 of the 117 rounds, over it + 10 in 6) while sentinel (14,10) shot our core; Fable fano B
+        # (11,15) Ti reached the ~47 price at r195, + 10 only at r203 (the core died at r205). Prices estimated from
+        # the replay's building counts (scratchpad agA/save.py).
+        if nspk < 2 and ti >= ct.get_spike_cost():
             res = self.spike_beside(ct, t, "DEF.spike_by_turret", own=self.hits_core(t, m.bk[t]))
             if res:
                 return res
@@ -445,32 +538,48 @@ class DefenseMixin:
         # pay for yet: local lofoten B vs v75 r814-817, our builder at (20,25) beside an unhealed sentinel on our core
         # (spike 110 Ti, 56 in hand) walked east toward a sentinel tile, then left to heal; the core died at r848
         if self.adjacent(here, t) and not healed:
-            p = m.pos(t)
-            if ct.can_fire(p):
-                ct.fire(p)
-                self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
-            return (t, J_DEF)
-        cs = self.counter_sentinel(ct, r, t)
-        if cs:
-            return cs
+            if self.hit_turret(ct, t) or not strict or ti >= 2:
+                return (t, J_DEF)
+            return False
+        # the counter-sentinel is waited for (in place, for its titanium) only while the core is not being shot: local
+        # fano B vs v75 seed 1 r88-104, the guard and the siege builder stood 16 rounds at their counter-sentinel tiles
+        # 1-2 steps from two sentinels on our core with 48-72 Ti and 280 ammo, the core 284 -> 88, dead at r115
+        if (not strict and not self.heal_need) or ti >= ct.get_sentinel_cost():
+            cs = self.counter_sentinel(ct, r, t)
+            if cs:
+                return cs
         if self.adjacent(here, t):
-            p = m.pos(t)
-            saving = ct.get_global_ammo() >= 30 and ct.get_global_resources() < ct.get_sentinel_cost() + 20
+            if strict:
+                return False                  # healed and no spike in hand: heal the core meanwhile
+            saving = ct.get_global_ammo() >= 30 and ti < ct.get_sentinel_cost() + 20
             if healed and nspk >= 1:
                 return False                  # the spikes do it; this builder goes back to work
-            if not saving and not healed and ct.can_fire(p):
-                ct.fire(p)
-                self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
+            if not saving and not healed and self.hit_turret(ct, t):
                 return (t, J_DEF)
-            if healed and ct.get_global_resources() < ct.get_spike_cost():
+            if healed and ti < ct.get_spike_cost():
                 return False
             return (t, J_DEF)
+        # strict: walk up only to hit an unhealed one with the Ti for 5 hits on arrival (server v118 Fable fano
+        # r275-299: two builders walked to sentinels with 10-50 Ti and a spike unaffordable, 0 hits, 0 heals), a few
+        # steps over the straight distance (local fano B v75 r105-141: the builder reached a hit only at r136); no
+        # way to hit is not "no way to it" (the 30-round kill ban also stopped the spike once paid: local fano B v75
+        # (8,15) r90, the healer's hit walk failed, its heals then spent the stock the spike waited for)
+        if strict:
+            if healed or ti < 10 or self.ban.get(("hit", t), -1) > r:
+                return False
+            self.detour_cap, self.far = 4, False
+            ok = self.go(ct, self.stand_tiles(t))
+            self.detour_cap = None
+            if ok:
+                return (t, J_DEF)
+            self.ban[("hit", t)] = r + 15
+            return False
         # a turret on our core that no walk reaches is reached by launcher hops (hop.route): local b214 B vs v75 (x,
         # d7fdb6e), sentinels (9,3)/(9,2) in a walled pocket 3 tiles from our core shot it from r309 to its death at
         # r512 while our 8 builders held 1,700+ Ti and pulsed (DEF.noway every 30 rounds)
         hop_ti = 0
-        if self.hits_core(t, m.bk[t]) and ct.get_global_resources() >= ct.get_launcher_cost() + ct.get_spike_cost():
-            hop_ti = ct.get_global_resources() - ct.get_spike_cost()
+        if self.hits_core(t, m.bk[t]) and ti >= ct.get_launcher_cost() + ct.get_spike_cost():
+            hop_ti = ti - ct.get_spike_cost()
         if self.go(ct, self.stand_tiles(t), hop_ti=hop_ti):
             return (t, J_DEF)
         # no way to it from here: s_healcore stops sending this builder to it for 30 rounds (server v119 Fable dovre
