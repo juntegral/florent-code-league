@@ -19,7 +19,7 @@ import log
 import nav
 from comms import Board
 from const import (CARD, CD, D8, DEFEND, N_CLAIM, E_EMPTY, E_TI, E_UNK, E_VOID, E_VOLT, E_WALL, J_DEF, J_FIX, J_HEAL, J_PULSE, J_MINE, J_ORE, J_SIEGE,
-                   K_BAR, K_CONV, K_CORE, K_GUN, K_HARV, K_LAU, K_MINE, K_NONE, K_SENT, K_SPIKE, OPEN, RACE, SIEGE,
+                   K_BAR, K_CONV, K_CORE, K_GUN, K_HARV, K_LAU, K_MINE, K_NONE, K_SENT, K_SPIKE, K_SPLIT, OPEN, RACE, SIEGE,
                    T_ENEMY, T_NONE, T_OWN, TH_BOT, TH_HARV, TH_LINE, TH_SPIKE, TH_TURRET, TH_WALL)
 from mem import Mem
 from defense import DefenseMixin
@@ -157,6 +157,32 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                         return True
         return False
 
+    def feeds_into(self, s):
+        """s is the tile a standing conveyor of ours points into while s holds no piece of our line: the open end of a
+        chain being laid from its harvester (the rest of its plan lives only in that builder's job, so the other
+        builders' wallsite / standmine / trap / spike sites do not see it) or of a line whose next tile was never
+        remembered (not in mem.net / mem.broken). A mine, spike or barrier there stops everything upstream of it: a
+        conveyor outputs only into a building that takes resources (docs/florent-docs.md 1157). Local v16 vs v75 62
+        games (E37, experiments/2026-12-04-selfblock/selfblock.py): 63 of our mines / spikes / barriers went down in
+        front of a standing feeder of ours, 48 with harvesters upstream; sognefjord A barrier (11,15) r470
+        (DEF.wallsite) in front of conveyor (12,15) west laid at r462, stood to r1000 (530 rounds, 1 harvester cut);
+        sognefjord B barrier (22,9) r552, 448 rounds; lofoten B barrier (15,10) r757, 243 rounds, 2 harvesters.
+        Marked FEED.skip (at most once a round per builder) when it refuses a site (cuts with line=True)."""
+        m = self.mem
+        bk, bt, bdir = m.bk, m.bt, m.bdir
+        if bt[s] == T_OWN and bk[s] in (K_CONV, K_SPLIT, K_HARV):
+            return False
+        for v, d in m.nb4(s):
+            # v lies in direction d from s; its conveyor points back into s when it faces the opposite way
+            if bk[v] == K_CONV and bt[v] == T_OWN and bdir[v] == (d + 2) % 4 + 1:
+                if getattr(self, "_feed_mk", None) != m.round:
+                    self._feed_mk = m.round
+                    ct = getattr(self, "_ct", None)
+                    if ct is not None:
+                        self.mark(ct, "FEED.skip", m.xy(s), "from", m.xy(v))
+                return True
+        return False
+
     def cuts(self, s, limit=80, line=True, blocked=None):
         """True when a blocking building on s would split the walkable tiles around it (our own spike walling our
         base in: game b226 r100, docs/build-v16-2026-12-02.md 5), or s is a tile our own line ran over and lost (it
@@ -167,6 +193,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         a block on a tile of blocked."""
         m = self.mem
         if line and (s in m.broken or (s in m.net and not (m.bk[s] == K_CONV and m.bt[s] == T_OWN))):
+            return True
+        if line and self.feeds_into(s):
             return True
         # the 8 tiles beside our core are its inlets (one stack a round each): server v113/v114 put own turrets there
         # by r300 in 63-71% of games, top teams 0-5% (experiments/2026-12-03-v16/core_side.py); fano v114 vs

@@ -23,7 +23,8 @@ Rule (s_wallsite, a builder step after s_defend; t_wall in the sentry's chain):
     spending to the end of the game (the barrier is not taken down again);
   - one-tile gap: a walkable tile on the enemy's shortest walk to that site, whose block makes the enemy's walk to every
     site of the horizon longer than the horizon, built when it is nearer to us than the site;
-  - hard: no barrier on our core's ring, on a tile whose block closes an open inlet (nav.open_inlets before / after), on
+  - hard: no barrier on our core's ring, on a tile a standing conveyor of ours points into (builder.feeds_into: the open
+    end of a chain being laid), on a tile whose block closes an open inlet (nav.open_inlets before / after), on
     ore or beside unbuilt ore, on our own line, lost line or own planned chain tiles, or where our own walks are cut
     (a site: builder.cuts; a gap: our core must still walk to every live line piece and to the enemy core guess).
   - not while the Ti is held for a spike answer (defense.reserve, spike=False keeps a spike's price when one waits)."""
@@ -106,6 +107,8 @@ class WallSiteMixin:
             return False
         if s in m.net or s in m.broken or s in m.harv or s in plan or s in m.ebot or s in m.obot:
             return False
+        if self.feeds_into(s):
+            return False              # the open end of a chain being laid (builder.feeds_into; gaps do not call cuts)
         if m.core is not None and m.core_cheb(s, m.core) <= 1:
             return False
         for v, d in m.nb4(s):

@@ -1585,7 +1585,8 @@ class DefenseMixin:
             return False
         if t in m.ebot or t in m.obot:
             return False
-        return True
+        # nor in front of a standing conveyor of ours (builder.feeds_into): a mine there ends that line
+        return not self.feeds_into(t)
 
     def do_hole(self, ct, r, t):
         m = self.mem
