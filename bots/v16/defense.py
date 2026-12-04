@@ -361,7 +361,13 @@ class DefenseMixin:
             # holds a line (econ.relink_first: the chain costs at most the two spikes a healed enemy spike needs).
             # Not before enemy builders or turrets: local v75 gen_mx_20x20 A (first version, every threat under 100
             # skipped): a sentinel and a gunner went up by our core from r75, core 500 -> 0 at r384 (won r577 before)
-            if kind in ("spike", "wall") and u < 100 and t not in self.unseal and self.relink_first(ct, r):
+            # A spike already in a duel (an own spike beside it) is no longer weighed so: the side spike's price is
+            # spent, the enemy healer keeps the enemy spike up if the duel is left, and relink_first's price (two
+            # spikes) is half paid. Local v75 heimaey A cutt r90 (first version of this rule): side spike (2,2) vs
+            # (3,1) built r89, its healer left it at r90, core 500 -> 0 at r237 (won r297 before; with this check won
+            # on titanium, 18,120 to 6,050)
+            if kind in ("spike", "wall") and u < 100 and t not in self.unseal and \
+                    not any(m.bk[j] == K_SPIKE and m.bt[j] == T_OWN for j in m.nb8(t)) and self.relink_first(ct, r):
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
                 continue
