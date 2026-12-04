@@ -272,6 +272,12 @@ class DefenseMixin:
         self.unstarve = set()
         if seal is not None and m.inb(seal[0], seal[1]):
             self.unstarve = set(m.unseal_tiles()) | {m.idx(seal[0], seal[1])}
+            # ... and every enemy building on our ring this builder knows of: the core names one tile, and when its
+            # stands are blocked (enemy builders parked on them) the builder bans it (DEF.far) and had nothing else.
+            # Local v16 vs the ring-barrier probe (lofoten A): the named (0,3) had its one outer stand under a parked
+            # probe builder, DEF.far r74 and r150, the first hit came at r154 on (2,3)
+            self.unstarve |= {i for i in m.ebuild if self.near_core(i, 1) and m.bt[i] == T_ENEMY
+                              and m.bk[i] not in (K_NONE, K_MINE, K_CORE)}
             # self.unseal (read by econ: the lines keep their reserve while sealed) only when no inlet is open; a core
             # only starved (mem.unseal_tiles starved, an inlet still open) leaves the economy as it was
             if m.inlet_routes() == 0:
@@ -463,15 +469,36 @@ class DefenseMixin:
         # (mem.safe_stand 1); its price is kept from the economy meanwhile (econ: reserve while sealed)
         if seal and not self.stand_tiles(t):
             return False
-        tended = any(m.man(i, t) == 1 for i in m.ebot)
+        # On our core ring a wall is tended only when a heal is seen (turret_healed: its HP rose, or held after our
+        # hit), not for an enemy builder parked beside it: local v16 vs a ring-barrier probe (lofoten A, scratch
+        # ringw), 7 barriers on our ring r45-r65 with probe builders standing beside them and never healing, our
+        # builders picked the sealing wall from r67 and never hit it (tended), 280 Ti collected in 1,000 rounds with
+        # 800-2,300 Ti in hand.
+        ring = self.near_core(t, 1)
+        tended = self.turret_healed(ct, r, t) if ring else any(m.man(i, t) == 1 for i in m.ebot)
         if tended or ct.get_global_resources() < (2 if seal else ct.get_harvester_cost() + 30):
             return False
         if self.adjacent(here, t):
-            if ct.can_fire(p):
+            if ring:
+                self.hit_turret(ct, t)
+            elif ct.can_fire(p):
                 ct.fire(p)
                 self.mark(ct, "DEF.hit", m.xy(t), "k=%d" % m.bk[t])
             return (t, J_DEF)
-        if self.go(ct, self.stand_tiles(t)):
+        stands = self.stand_tiles(t)
+        if ring:
+            # an enemy builder parked on a stand of a ring wall: builders hit buildings only (docs/florent-docs.md
+            # 1016), so the free stands are walked to and, with none reachable, the parked builder gets our spike
+            # beside it (act_bot). Local v16 vs the ring-barrier probe (lofoten A): (1,3)'s one stand (1,4) and (0,3)'s
+            # outer stand (0,4) held by parked probe builders, two of our builders walked (0,6)-(1,7) r75-r144.
+            free = {v for v in stands if v not in m.ebot}
+            if free and self.go(ct, free):
+                return (t, J_DEF)
+            blk = [v for v in stands if v in m.ebot]
+            if blk:
+                return self.act_bot(ct, r, min(blk, key=lambda v: m.man(here, v)))
+            return False
+        if self.go(ct, stands):
             return (t, J_DEF)
         return False
 
@@ -496,7 +523,9 @@ class DefenseMixin:
             field = self._wfield[1]
         for s in m.nb8(t):
             mine = own and m.bt[s] == T_OWN and m.bk[s] in (K_CONV, K_LAU, K_BAR, K_SPLIT)
-            if s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT):
+            # not the tile we stand on (no build there, act_bot alike): stepping off to a stand of it made another
+            # site the nearest, and back (local v16 vs the ring-barrier probe, lofoten A: (4,2)/(4,3) r70-r160)
+            if s == here or s in m.ebot or s in m.obot or m.env[s] in (E_TI, E_VOLT):
                 continue
             if not mine and not m.buildable(s):
                 continue
