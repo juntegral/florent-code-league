@@ -207,8 +207,12 @@ class DefenseMixin:
             if dd > (30 if u >= 100 else 22 if u >= 50 else 12):
                 continue
             # an enemy spike or turret by our pieces that nobody answers yet goes to the nearest free builder
-            free = kind in ("spike", "turret") and t != cur and dd <= 22 \
-                and not any(m.cheb(c, t) <= 2 for c in dclaims) and self.nearest_free(r, t, dd)
+            # the current target stays ours: with `t != cur` here a non-guard builder more than 5 away dropped its
+            # target the round after picking it and took it again the round after that (local lofoten A CUTT r101-139:
+            # (4,1) <-> (5,7) every round, no side spike; the spike lived 290 rounds 2 tiles from our core; server
+            # v119 Clankers aland/dovre/fano: spikes 2 tiles from our core lived 600-900 rounds)
+            free = kind in ("spike", "turret") and dd <= 22 and (t == cur or (
+                not any(m.cheb(c, t) <= 2 for c in dclaims) and self.nearest_free(r, t, dd)))
             if self.busy_chain() and u < 50 and dd > 6 and not free:
                 continue
             if self.siege_member() and (u < 100 or dd > 8):
