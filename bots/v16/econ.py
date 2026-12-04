@@ -166,8 +166,15 @@ class EconMixin:
                 self.board.clear_threat(ct, p.x, p.y)
                 self.mark(ct, "FIX", kind, m.xy(i))
                 return (i, J_FIX)
-            if ct.get_global_resources() < 40:
+            # the build did not go in: wait beside the tile while the reason passes by itself - titanium below this
+            # piece's price (conveyor 3 / harvester 20 Ti x scale, docs/florent-docs.md 1219, 1259, 1334) or a builder
+            # standing on it (976) - else ban the tile. A fixed 40 Ti did not scale: local v16 vs v75 (dev rot_12x12,
+            # my_30x30) a harvester rebuild at 40-49 Ti with the price at 70-74 was banned 15 rounds instead of waited for
+            # (experiments/2026-12-04-thresholds/econ_raid_builder.md)
+            price = ct.get_conveyor_cost() if kind == "c" else ct.get_harvester_cost()
+            if ct.get_global_resources() < price or ct.get_tile_builder_bot_id(p) is not None:
                 return (i, J_FIX)
+            self.mark(ct, "FIX.ban", m.xy(i), kind, "ti=%d" % ct.get_global_resources(), "price=%d" % price)
             self.ban[("fix", i)] = r + 15
             return False
         stands = self.stand_tiles(i)
