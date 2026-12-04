@@ -832,21 +832,27 @@ class RaidMixin:
         mine = sum(1 for t in tiles if m.bk[t] == K_SENT and m.bt[t] == T_OWN)
         if mine >= 6 or ct.get_global_ammo() < 30:
             return None
-        best, bsc, bst = None, None, None
+        cands = []
         for t in m.order(tiles):
             fd, n = tiles[t]
             if m.env[t] == E_UNK or not m.buildable(t) or t in m.ebot or t in m.obot or t in self.danger:
                 continue
             if m.env[t] in (E_TI, E_VOLT) or self.siege_ban.get(t) == self.since:
                 continue
+            # never on our own core's ring (its 8 inlets, one stack a round each): local b081_mx_25x25 A, siege
+            # sentinels on (10,8) and (10,7) beside our core (8,7) sealed two inlets (health check 2026-12-04)
+            if m.core is not None and m.core_cheb(t, m.core) <= 1:
+                continue
             stands = self.stand_tiles(t)
             if not stands:
                 continue
             dist = min(m.man(here, v) for v in stands)
-            sc = dist - 4 * n
-            if bsc is None or sc < bsc:
-                best, bsc, bst = t, sc, stands
-        return None if best is None else (best, bst)
+            cands.append((dist - 4 * n, len(cands), t, stands))
+        # best first; a tile that cuts our walks or lies on our line (builder.cuts) is passed over
+        for sc, k, t, stands in sorted(cands):
+            if not self.cuts(t):
+                return (t, stands)
+        return None
 
     def siege_member(self):
         """Builders on enemy-side duty (the defence reads this: they answer only threats on our core): the siege

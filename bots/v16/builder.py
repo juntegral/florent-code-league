@@ -409,6 +409,11 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
             # at r344 on the gap (18,13) of our line kept harvesters (23,4),(24,4) cut to r996 (agent agE chainend)
             if t in m.net or t in m.broken:
                 continue
+            # nor on our core's ring (its inlets: a mine there takes the tile a conveyor needs) or a tile whose block
+            # cuts our walks or lies on our line (cuts): local b081_mx_25x25 A, our trap mines on (10,7) r71, (10,8)
+            # r74 and an own mine on inlet (8,6) of core (8,7) (health check 2026-12-04)
+            if (m.core is not None and m.core_cheb(t, m.core) <= 1) or self.cuts(t):
+                continue
             p = m.pos(t)
             if ct.can_build_mine(p):
                 ct.build_mine(p)
