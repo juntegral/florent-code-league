@@ -388,7 +388,13 @@ class DefenseMixin:
             if healed and ct.get_global_resources() < ct.get_spike_cost():
                 return False
             return (t, J_DEF)
-        if self.go(ct, self.stand_tiles(t)):
+        # a turret on our core that no walk reaches is reached by launcher hops (hop.route): local b214 B vs v75 (x,
+        # d7fdb6e), sentinels (9,3)/(9,2) in a walled pocket 3 tiles from our core shot it from r309 to its death at
+        # r512 while our 8 builders held 1,700+ Ti and pulsed (DEF.noway every 30 rounds)
+        hop_ti = 0
+        if self.hits_core(t, m.bk[t]) and ct.get_global_resources() >= ct.get_launcher_cost() + ct.get_spike_cost():
+            hop_ti = ct.get_global_resources() - ct.get_spike_cost()
+        if self.go(ct, self.stand_tiles(t), hop_ti=hop_ti):
             return (t, J_DEF)
         # no way to it from here: s_healcore stops sending this builder to it for 30 rounds (server v119 Fable dovre
         # r883-978: four builders walled in by the core, 1,288+ Ti, sent to kill two sentinels they could not reach,

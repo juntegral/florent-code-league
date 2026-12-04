@@ -182,12 +182,24 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
             m.ecore = ec
         if m.ecore is not None and ec is None:
             b.put_ecore(ct, m.ecore)
-        # danger: the reach of known enemy spikes
+        # danger: the reach of known enemy spikes, and the fire line of enemy sentinels / gunners whose facing we saw
+        # (a sentinel hits 18 every 2 rounds along one line, 5 straight / 4 diagonal; gunner 7 a round, 3 / 2; neither
+        # turns: R-TUR-02). Local b226 A vs v75 (x): sentinel (2,7) on our core's column shot 150 times from r107 to
+        # the core's death at r407; the builders sent to it walked up that column and died after 1-2 steps.
         dz = set()
+        W = m.W
         for i, (k, rr) in m.eturret.items():
             if k == K_SPIKE:
                 dz.add(i)
                 dz.update(m.nb8(i))
+            elif k in (K_SENT, K_GUN) and i in m.efacing:
+                dx, dy = D8[m.efacing[i]]
+                reach = (4 if dx and dy else 5) if k == K_SENT else (2 if dx and dy else 3)
+                x, y = i % W, i // W
+                for n in range(1, reach + 1):
+                    if not m.inb(x + dx * n, y + dy * n):
+                        break
+                    dz.add(m.idx(x + dx * n, y + dy * n))
         self.danger = dz
         self.report(ct, r)
         claim = (here, 0)
