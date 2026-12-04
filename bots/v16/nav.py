@@ -151,15 +151,12 @@ def walk_dist_field(mem, start, limit=3000, danger=None):
     dist = {start: 0}
     dq = deque([start])
     n = 0
+    nb4 = mem.nb4
     while dq and n < limit:
         u = dq.popleft()
         n += 1
-        ux, uy = u % W, u // W
-        for _d, dx, dy in mem.cd4:
-            vx, vy = ux + dx, uy + dy
-            if vx < 0 or vy < 0 or vx >= W or vy >= H:
-                continue
-            v = vy * W + vx
+        du = dist[u] + 1
+        for v, _d in nb4(u):
             if v in dist:
                 continue
             e = env[v]
@@ -170,7 +167,7 @@ def walk_dist_field(mem, start, limit=3000, danger=None):
                 continue
             if danger is not None and v in danger:
                 continue
-            dist[v] = dist[u] + 1
+            dist[v] = du
             dq.append(v)
     return dist
 
