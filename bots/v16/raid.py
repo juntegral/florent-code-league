@@ -444,6 +444,11 @@ class RaidMixin:
                 # reinf_pays); the spike's price and the reserve stay in the stock.
                 spare = ct.get_global_resources() - cost - self.reserve(ct, r)
                 lam = max(1.0, ledger.our_income(m), ledger.enemy_income_est(m))
+                if not m.eturret:
+                    # no enemy spike / sentinel / gunner seen yet: the first raid spike lands before their answer
+                    # exists, which the income price does not see (user 2026-12-04 20:0x "점프 가치가 초반에 엄청나").
+                    # Every round saved then pays the launcher: the round is priced at the launcher itself.
+                    lam = max(lam, float(ct.get_launcher_cost()))
                 if self.go(ct, bst, hop_ti=max(0, spare), hop_lam=lam):
                     self.ract = r
                     return (best, J_SIEGE)
