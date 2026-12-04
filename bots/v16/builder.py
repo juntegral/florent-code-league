@@ -193,7 +193,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         claim = (here, 0)
         done = False
         for step in (self.s_safety, self.s_healcore, self.s_trap, self.s_defend, self.s_unmine, self.s_repair, self.s_ring, self.s_siege, self.s_raid,
-                     self.s_econ, self.s_pulse, self.s_holes, self.s_explore):
+                     self.s_econ, self.s_scout, self.s_pulse, self.s_holes, self.s_explore):
             res = step(ct, r)
             if res:
                 if isinstance(res, tuple):
@@ -360,11 +360,27 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
         return out
 
     # ================================================================ 9 explore / idle
-    def s_explore(self, ct, r):
+    def s_scout(self, ct, r):
+        """Before r600 an idle builder looks at the unseen tiles of our half before it pulses: sight is the only way
+        to learn the map (get_tile_env raises 'Position out of vision range' outside it, local probe 2026-12-04), and a
+        new harvester pays its price back in about 30 rounds while a pulse turns ~70 Ti into 10 collected. Local inari
+        B CUTT r100-140: the builders knew 16 ore tiles, ~15 Ti ore on our half unseen, 2,000-3,700 Ti in stock, all
+        four builders pulsing; server v124 inari r100 25 harvesters to the top teams' 32."""
+        if r >= 600 or self.mem.core is None or getattr(self, "scout_none", -1) > r:
+            return False
+        res = self.s_explore(ct, r, home=True)
+        if not res:
+            self.scout_none = r + 20          # nothing unseen on our half (or no agreed enemy core): look again later
+        return res
+
+    def s_explore(self, ct, r, home=False):
         m = self.mem
         here = self.me(ct)
         tgt = self.expl
         if tgt is not None and (m.env[tgt[0]] != E_UNK or r - tgt[1] > 25):
+            tgt = None
+        ec = m.enemy_core_guess() if home else None
+        if home and tgt is not None and ec is not None and m.core_d2(tgt[0], ec) < m.core_d2(tgt[0], m.core):
             tgt = None
         if tgt is None:
             dist = nav.walk_dist_field(m, here, 2500, self.danger)
@@ -384,6 +400,8 @@ class Builder(DefenseMixin, EconMixin, RaidMixin):
                     if 0 <= nx < W and 0 <= ny < m.H and m.env[ny * W + nx] == E_UNK:
                         unk += 1
                 if not unk:
+                    continue
+                if home and (ec is None or m.core_d2(v, ec) < m.core_d2(v, m.core)):
                     continue
                 rx, ry = vx - cx, vy - cy
                 n = (rx * rx + ry * ry) ** 0.5 or 1.0
