@@ -11,7 +11,7 @@ heal 4 HP for 1 Ti (Builder Bot); harvester 30 HP, conveyor 20 HP (unit table); 
 (Resources); a sentinel fires a 1-wide line along its facing, 5 straight / 4 diagonal (Sentinel)."""
 from collections import deque
 
-from fcode import EntityType  # noqa: F401
+from fcode import EntityType, GameConstants  # noqa: F401
 
 import hop
 import ledger
@@ -54,6 +54,8 @@ RR_TIES = 4           # near-tied best spike spots scored by raid_reroute a roun
 SIEGE_KEEP = 60       # rounds a builder keeps the role after its last siege sentinel
 SIEGE_LOOK = 100      # rounds of siege work a builder gets per SIEGE period without a sentinel of its own
 FIRE_NEED = 3         # the core's heal need from which siege work pauses (core_fire)
+HIT_DMG = GameConstants.BUILDER_BOT_ATTACK_DAMAGE  # 2 a hit (raid_unbox)
+HIT_COST = GameConstants.BUILDER_BOT_ATTACK_COST   # 2 Ti a hit
 # reinforcement raiders (user 2026-12-04 17:2x, docs/RULINGS.md: "계산기 + 위기 감지", the empty side, a stuck raider's
 # trigger keeps its job and the reinforcement carries the raid on). A builder asks with a TH_SENTRY word whose dir field
 # is the reason (R_*); the core spawns one (core_reinf) and puts target and reason in its spawn word (comms.put_spawn).
@@ -232,6 +234,10 @@ class RaidMixin:
         if hop.settle(ct, m, self.board, here, self.mark):
             return True                       # waiting beside our launcher for the throw
         ec = m.enemy_core_guess()
+        if ec is not None:
+            ub = self.raid_unbox(ct, r, here, ec)
+            if ub:
+                return ub
         if ec is None:
             return self.raid_probe(ct, r, here)
         if not getattr(self, "sym_done", False):
@@ -531,6 +537,148 @@ class RaidMixin:
             return (here, J_SIEGE)
         return False
 
+    # ================================================================ boxed in on the enemy half
+    def raid_unbox(self, ct, r, here, ec):
+        """The raider on the enemy half with all 4 sides closed (a builder steps only N/E/S/W and builds a launcher
+        only on an orthogonal side, docs "Move" / "Build": no side open = no walk and no launcher tile). User
+        2026-12-04 20:1x (docs/RULINGS.md): break a blocking mine and walk or hop out. Server d148-d152, 105 games
+        (experiments/2026-12-04-unbox/boxed_server.txt): raider boxes of 3+ rounds were closed by our own raid spike /
+        barrier (6: TF aland A (26,28) 33 rounds by 2 own barriers + own spike, then died), an enemy mine (jazz tjorn
+        A (15,9): 3 walls + 1 mine, 59 rounds to the game's end), enemy barriers (TF aland A (16,28): 29 rounds, died)
+        and enemy builders (opened by themselves). Cheapest first:
+          1 our own barrier / raid spike: destroy it (free, no action cooldown, docs "Destroy") and step out through
+            it the same round when the engine allows; lowest price first, a spike with the fewest prey last; never
+            the spike being held (rj hold), never a launcher (a hop's);
+          2 a known enemy mine (mem.emine): hit it (MINE_HP 5 / 2 a hit = 3 hits, 6 Ti); probe_mines clears it;
+          3 the launcher hop needs an open side: the next walk (go with hop_ti) builds one when it pays;
+          5 a builder on a side: wait, it moves on its own (before 4: no Ti spent on a box that opens by itself);
+          4 an enemy building: hit it when its hits cost less Ti than a new builder (the raider is lost otherwise)
+            and end before an enemy spike by us kills us (12 every 4 rounds);
+          else nothing opens a side: ask for a reinforcement (want_reinf R_STUCK, rbox_dead); walled in by terrain
+            alone (never opens): self-destruct after that ask.
+        Not while holding by our raid spike (it has no walk to make then)."""
+        m = self.mem
+        if m.core is None or m.core_cheb(here, ec) >= m.core_cheb(here, m.core):
+            return False
+        rj = getattr(self, "rj", None)
+        if rj is not None and rj["s"] == "hold" and self.adjacent(here, rj["t"]):
+            return False
+        sides = m.nb4(here)
+        occ = m.obot | set(m.ebot)
+        if any(m.walkable(v) and v not in occ for v, d in sides):
+            self.rbox = None
+            return False
+        box = getattr(self, "rbox", None)
+        if box is None or box["q"] != here:
+            box = self.rbox = {"q": here, "r0": r, "said": set(), "hit": {}}
+            self.mark(ct, "RAID.boxed", m.xy(here), "sides=" + "/".join(
+                ("bot" if (m.walkable(v) and v in occ) else
+                 ("%s%d" % ("o" if m.bt[v] == T_OWN else "e", m.bk[v]) if m.bk[v] != K_NONE else "w"))
+                for v, d in sides))
+        said = box["said"]
+
+        def once(tag, *a):
+            if tag not in said:
+                said.add(tag)
+                self.mark(ct, tag, *a)
+        held = rj["t"] if (rj is not None and rj["s"] == "hold") else None
+        # a builder on a side moves on its own; our launcher on a side throws (a hop: ours or a builder's beside us)
+        bots_side = any((m.walkable(v) and v in occ) or (m.bt[v] == T_OWN and m.bk[v] == K_LAU) for v, d in sides)
+        # 1 our own piece the raider builds out here: a barrier first (lowest price); a raid spike (its cut is lost)
+        # only when no builder on a side will open one by itself, the fewest prey first. Not a launcher: it is another
+        # builder's hop (hop.route; local b226 B vs v75 r113-r174: the raider destroyed builder 929517474's hop
+        # launcher on its only side 7 times, the hop gave up each time) or our own (hop.settle waits for its throw)
+        price = {K_BAR: ct.get_barrier_cost(), K_SPIKE: ct.get_spike_cost()}
+        d_of = {v: d for v, d in sides}
+        own = [v for v, d in sides if m.bt[v] == T_OWN and m.bk[v] in price and v != held
+               and not (bots_side and m.bk[v] == K_SPIKE)]
+        own.sort(key=lambda v: (price[m.bk[v]], self.raid_prey(v) if m.bk[v] == K_SPIKE else 0))
+        for v in own:
+            p = m.pos(v)
+            try:
+                if ct.can_destroy(p):
+                    k = m.bk[v]
+                    ct.destroy(p)
+                    if v in getattr(self, "rsp", {}):
+                        del self.rsp[v]
+                    self.mark(ct, "RAID.unbox_destroy", m.xy(v), "k=%d" % k, "box=%d" % (r - box["r0"]))
+                    # out through it this round (destroy takes no action cooldown): beside the enemy core the freed
+                    # tile took an enemy spike the next round (local b208 A vs v75: barrier (5,13) destroyed r20,
+                    # enemy spike there r21, the raider dead r34)
+                    try:
+                        if ct.can_move(CARD[d_of[v]]):
+                            ct.move(CARD[d_of[v]])
+                            self.mark(ct, "RAID.unbox_out", m.xy(v))
+                    except Exception:
+                        pass
+                    return (v, J_SIEGE)
+            except Exception:
+                pass
+        if not ct.can_act():
+            return (here, J_SIEGE)
+        ti = ct.get_global_resources()
+        # 2 a known enemy mine
+        for v, d in sides:
+            if v in m.emine and v not in occ:
+                p = m.pos(v)
+                if ti < HIT_COST:
+                    once("RAID.unbox_ti", m.xy(v), "ti=%d" % ti)
+                    return (here, J_SIEGE)        # the hit waits for the Ti; not hopeless
+                if ct.can_fire(p):
+                    ct.fire(p)
+                    box["hit"][v] = box["hit"].get(v, 0) + 1
+                    self.mark(ct, "RAID.unbox_mine", m.xy(v), "hit=%d" % box["hit"][v], "box=%d" % (r - box["r0"]))
+                    return (v, J_SIEGE)
+        # 5 first: a builder on a side moves on its own (server d148-d152: 377 of 408 enemy-half boxes of our builders
+        # had a builder on a side; boxes of 3+ rounds were 32 in all, so most opened within 2 rounds without a hit)
+        if bots_side:
+            once("RAID.unbox_wait", m.xy(here))
+            return (here, J_SIEGE)
+        # 4 an enemy building whose hits cost less than a builder and end in our life under an enemy spike
+        life = None
+        if m.spike_danger(here):
+            try:
+                hp = ct.get_hp(ct.get_id())
+            except Exception:
+                hp = GameConstants.BUILDER_BOT_MAX_HP
+            life = -(-hp // GameConstants.SPIKE_DAMAGE) * GameConstants.SPIKE_FIRE_COOLDOWN
+        best, bh = None, None
+        for v, d in sides:
+            if m.bt[v] != T_ENEMY or m.bk[v] in (K_NONE, K_CORE, K_MINE) or v in occ:
+                continue
+            bid = m.bid.get(v)
+            try:
+                hp = ct.get_hp(bid) if bid is not None else None
+            except Exception:
+                hp = None
+            if hp is None:
+                continue
+            hits = -(-hp // HIT_DMG)
+            if hits * HIT_COST > ct.get_builder_bot_cost() or (life is not None and hits >= life):
+                continue
+            if bh is None or hits < bh:
+                best, bh = v, hits
+        if best is not None:
+            p = m.pos(best)
+            if ti >= HIT_COST + self.reserve(ct, r) and ct.can_fire(p):
+                ct.fire(p)
+                self.mark(ct, "RAID.unbox_bar", m.xy(best), "k=%d" % m.bk[best], "left=%d" % (bh - 1),
+                          "box=%d" % (r - box["r0"]))
+                return (best, J_SIEGE)
+            once("RAID.unbox_ti", m.xy(best), "ti=%d" % ti)
+            return (here, J_SIEGE)                # the hit waits for the Ti; not hopeless
+        # nothing here opens a side
+        self.rbox_dead = r
+        once("RAID.unbox_stuck", m.xy(here), "life=%s" % life)
+        if all(m.env[v] in (E_WALL, E_VOID) for v, d in sides) and r - box["r0"] >= 2:
+            # walls / pit / the board's edge on all 4 sides never open (local b226 A vs v75: an enemy launcher threw
+            # the raider into the walled tile (8,0) at r161; it stood there 404 rounds to the game's end). A builder
+            # adds 20% to every price while it lives (docs "Cost scaling"); after two rounds (want_reinf asks on odd
+            # rounds) it frees that and its unit-cap place (docs "Self-destruct")
+            self.mark(ct, "RAID.unbox_sd", m.xy(here), "box=%d" % (r - box["r0"]))
+            ct.self_destruct()
+        return (here, J_SIEGE)
+
     # ================================================================ reinforcement raiders
     def reinf_check(self, ct, r):
         """Our first rounds: the core's spawn word says we were spawned as a reinforcement raider, with its target."""
@@ -693,6 +841,8 @@ class RaidMixin:
         rj = getattr(self, "rj", None)
         if raid and rj is not None and rj["s"] == "hold" and r - rj["t0"] > RAID_HOLD:
             why = R_STUCK
+        if raid and r - getattr(self, "rbox_dead", -99) <= 2:
+            why = R_STUCK                     # boxed in with no side to open (raid_unbox step 5): its raid is over
         n_out, tiles = self.raid_out(r, ec)
         if not why and not raid and n_out == 0 and hist and r - hist[0][0] >= REINF_TREND:
             r0, l0 = hist[0]
