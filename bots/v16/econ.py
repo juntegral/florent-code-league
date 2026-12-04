@@ -521,6 +521,12 @@ class EconMixin:
             # out of sight when it picked, and collected 0 Ti in 503 rounds (core lost).
             if nti == 0 and r < 40 and m.env[o] == E_VOLT:
                 continue                      # the Ti may be just out of sight (heimaey: picked at r4 from (5,4))
+            # Voltium buys only ammo, adds nothing to the titanium tiebreak, and each harvester raises every price 5%:
+            # with two Voltium harvesters and 200+ ammo in hand, no more (local 186, 488e2f8: 35 Voltium of 290
+            # harvesters at r500 against v75; b226 A, 1 Ti and 3 Voltium, lost the tiebreak 2,520 to 2,690; ammo sat
+            # at 120-300 unspent in the core-kill losses read today)
+            if m.env[o] == E_VOLT and nvolt >= 2 and ammo >= 200:
+                continue
             vpen = 40 if nti == 0 else 12 if nti < 3 else -6 if (nvolt < 2 and ammo < 200) else 12 if ammo < 300 else 30
             sc = 3 * L + m.man(here, o) + m.core_cheb(o, m.core) + (vpen if m.env[o] == E_VOLT else 0)
             if ec is not None and m.core_d2(o, ec) < m.core_d2(o, m.core):
