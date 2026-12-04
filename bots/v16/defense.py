@@ -44,7 +44,7 @@ class DefenseMixin:
         dcl = [m.idx(x, y) for (x, y, j) in self.board.claims(r, 2, self.slot) if j == J_DEF and m.inb(x, y)]
         for i, (k, rr) in (m.eturret.items() if hurt_now else ()):
             if k in (K_SENT, K_GUN) and r - rr <= 5 and m.man(here, i) <= 8 and self.hits_core(i, k) \
-                    and sum(1 for c in dcl if m.cheb(c, i) <= 1) < 3:
+                    and sum(1 for c in dcl if m.cheb(c, i) <= 1) < 3 and self.ban.get(("kill", i), -1) <= r:
                 if am_healer:
                     self.djob = None
                 return False
@@ -313,6 +313,12 @@ class DefenseMixin:
             return (t, J_DEF)
         if self.go(ct, self.stand_tiles(t)):
             return (t, J_DEF)
+        # no way to it from here: s_healcore stops sending this builder to it for 30 rounds (server v119 Fable dovre
+        # r883-978: four builders walled in by the core, 1,288+ Ti, sent to kill two sentinels they could not reach,
+        # 0 heals, the core died to 28 shots)
+        if self.ban.get(("kill", t), -1) <= r:
+            self.mark(ct, "DEF.noway", m.xy(t))
+        self.ban[("kill", t)] = r + 30
         return False
 
     def act_spike(self, ct, r, e):
