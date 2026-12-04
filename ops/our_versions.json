@@ -1,6 +1,6 @@
 {
   "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
-  "active": 153,
+  "active": 156,
   "versions": {
     "1": {
       "bot": "bots/submit_v1",
@@ -764,5 +764,11 @@
     "name": "v16-155",
     "uploaded": "2026-12-04T21:57Z",
     "note": "v154 + H11' payback gate (G < C x 10/hc, pulse rate; fires only on end-game far lines locally) + H12 s_safety multi-step walk out of enemy spike reach (900e729 fix: spike reach only); local v75 62: 34-28 (v154 35-27, 3 flips 2/1), 0 TLE 0 ERR; ACTIVE 21:57"
+  },
+  "156": {
+    "commit": "89faf3a (integ2, merged)",
+    "name": "v16-156",
+    "uploaded": "2026-12-04T22:13Z",
+    "note": "v155 + batch14 I2/I4 interaction fixes + DEF.prewalk (builder waiting for the side spike's Ti waits on the site's safe stand; median answer delay to enemy inlet spikes 31 -> 10 rounds on 4 maps x 2 seeds); local v75 62: 34-28 (I9 35-27, 5 flips 3/2), 0 TLE 0 ERR; H14+I5 variant I11 30-32 (4 W->L) not taken; ACTIVE 22:13"
   }
 }
