@@ -3088,3 +3088,9 @@
   이걸 줄이는 빌드는 근거(어느 규칙이 상위 팀 상대로만 지는지)가 없어 짓지 않음. 근거 없는 수정은 규칙 위반.
 - v161 서버 판(TF tjorn W, lofoten L): TLE 0, 최대 8.6 ms(v155 판 6.3 ms). cuts() 변경으로 시간 초과 늘지 않음.
 - 최종 활성 v161. 동결 뒤 올리기 없음.
+- (22:4x, 사용자 "아니 우리 봇에 있는 상수 말하는거임") 상수 과적합 점검: bots/v16 모듈 상수 91개(const.py 제외).
+  엔진에서 나온 것 20 / 관측 판에서 맞춘 것 21 / 주석에 근거 없음 50. 관측 21개는 대부분 옛 지도·옛 상대에서 왔다:
+  raid.py RAID_LATE 400(TF), RAID_LIVE 4·RAID_WALK 40·RAID_LOOK 100(TF lofoten/aland/dovre), RAID_KEEP 80·RAID_FORGET 150(TF·Clankers),
+  econ.py VD_TILES 4·VD_LATE 150·VD_NEAR 6(진 판 8개), prune.py WALK_R 600·WALK_MAX 20·GONE_IDLE 50(Fable aland), RACE_KEEP 1(v75),
+  raid.py VOLT_* · REINF_TREND · RR_TIES, econ.py PULSE_*. threat_list 급함 숫자 21곳(25–100)은 순서 척도.
+  판정: 새 지도 본선에서 가장 위험한 것은 관측 21개(시점·개수가 옛 상대의 습관). 18분 안에 근거 있는 규칙으로 바꾸고 62판 확인까지 "제대로" 끝낼 수 없어 빌드하지 않음. 최종 v161.
