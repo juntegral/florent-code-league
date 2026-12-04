@@ -1,6 +1,6 @@
 {
   "_note": "Our server submission versions -> bot folder and store layout (tools/replay/losstag.py comms: v1 head has no strike, v2 head layout without a strike, v3 head with strike phase bits 18-20). Sources: experiments/2026-11-19-v2a-server/submit.txt (version 2 = bots/v2), submit_v3.txt (version 3 = bots/v3); version 1 = the first upload, bots/submit_v1 (SUBMIT.md:5; bots/v1 layout). Add a line per new upload. active: null = the our_version of our latest match in ops/results.jsonl.",
-  "active": 157,
+  "active": 158,
   "versions": {
     "1": {
       "bot": "bots/submit_v1",
@@ -775,6 +775,12 @@
       "name": "v16-157",
       "uploaded": "2026-12-04T22:16Z",
       "note": "v156 + a builder with a settled symmetry posts the enemy core it implies (server lofoten 1f53e278 g2 r55-61: builders walked to the mx/my images while the raider had settled rot; local repro: builders 2/4 kept mirror candidates to r72, after the fix all five agree by r24); local v75 62: 37-25 (I10 34-28, flips 7 L->W, 2 W->L), 0 TLE 0 ERR; ACTIVE 22:16"
+    },
+    "158": {
+      "commit": "1a877b3 (integ2, merged)",
+      "name": "v16-158",
+      "uploaded": "2026-12-04T22:19Z",
+      "note": "v157 + an enemy spike holding our trunk (its tiles carry >= half of our standing Ti harvesters, >= 2) ranks 90 like an inlet spike (server lofoten 1f53e278 g2 r330-401 and r624-756); local v75 62: 38-24 (I12 37-25, flips 2 L->W / 1 W->L), 0 TLE 0 ERR; ACTIVE 22:19"
     }
   }
 }
