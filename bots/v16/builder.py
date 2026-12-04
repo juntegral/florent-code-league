@@ -368,6 +368,10 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin):
             t = m.idx(nx, ny)
             if m.man(here, t) != 1 or m.bk[t] != K_NONE or t in m.ebot or t in m.obot or t in m.emine or not m.walkable(t):
                 continue
+            # not on a tile of our line (a gap a cut left, or one still to fill): local lofoten cutt seed 1 A, a trap mine
+            # at r344 on the gap (18,13) of our line kept harvesters (23,4),(24,4) cut to r996 (agent agE chainend)
+            if t in m.net or t in m.broken:
+                continue
             p = m.pos(t)
             if ct.can_build_mine(p):
                 ct.build_mine(p)
