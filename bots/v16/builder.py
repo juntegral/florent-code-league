@@ -408,7 +408,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         m = self.mem
         prev = self.eprev
         self.eprev = {u: i for i, u in m.ebot.items()}
-        if not m.ebot or not ct.can_act() or ct.get_global_resources() < ct.get_mine_cost():
+        if not m.ebot or not ct.can_act() or self.spare(ct, r) < ct.get_mine_cost():
             return False
         here = self.me(ct)
         W = m.W

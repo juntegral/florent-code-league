@@ -153,23 +153,60 @@ class DefenseMixin:
         return False
 
     # ================================================================ 2 defence: one ranked list of threats
-    def reserve(self, ct, r, spike=False):
+    def reserve(self, ct, r, spike=False, econ=False):
         """Titanium the economy leaves untouched while enemies are at home: the price of one counter-sentinel. Without
         it the sentinel squads of v15/RUSHT met us with 19-50 Ti in hand (dev games b062/b101, build doc 5).
         While an enemy spike on our pieces has no spike of ours beside it, the price of one spike stays too (spike=True:
         the spike answer itself does not keep it): server v114/v115 could pay that spike in 0.67/0.53 of the rounds
         it waited, top teams 0.91-1.00, and spent most of the wait on harvesters (212 per 100 rounds, v115;
-        experiments/2026-12-03-v16/answer_wait.py)."""
+        experiments/2026-12-03-v16/answer_wait.py).
+        econ=True: the spend is a harvester or its own chain; it does not keep the zero-income hold (hold)."""
         base = 0
-        if self.alarm >= 100:
+        if self.alarm >= 100 and self.gun_now(r):
             # dev b072 B vs v15: 17 harvesters to 9 and ahead on titanium, lost at r246 to two healed sentinels with
             # 122 Ti in hand against a 138 one. Not on a race map (no enemy can reach us, race()): there the reserve
             # only stopped the last pulses (local b48 vs v75, seed 1: pulsing stopped at r980 with 79 Ti, the
             # harvester at 29 plus a 55 reserve; 11,000 collected against 11,070, the same in all six b48 games)
+            # Only while an enemy sentinel / gunner is known now (gun_now): the alarm keeps a turret 25 rounds after
+            # its last sight, and server v148 tiebreak losses held this price over the harvester's (trap.txt: stock
+            # >= harvester price 103-443 rounds, >= harvester + this reserve 14-114)
             base = min(220, ct.get_sentinel_cost() + 10)
         if not spike and self.spike_need:
             base += ct.get_spike_cost()
+        if not econ:
+            base += self.hold(ct, r)
         return base
+
+    def gun_now(self, r):
+        """An enemy sentinel / gunner is known now: seen within a report's age (4 rounds, Builder.threats) or in a fresh
+        turret report."""
+        m = self.mem
+        if any(k in (K_SENT, K_GUN) and r - rr <= 4 for k, rr in m.eturret.values()):
+            return True
+        return any(kind == TH_TURRET for kind, t, d in self.threats(r))
+
+    def hold(self, ct, r):
+        """Zero income (econ.earning False: no harvester of ours feeds the core): the price of a harvester is held
+        ahead of every spend that is not a harvester or its own chain (those pass reserve(econ=True)); the passive
+        2.5 Ti a round is then the only way back to income. Server v148 tiebreak losses (experiments/2026-12-04-
+        v148econ): enemy spikes killed our first harvesters at r39-65 in 8 of 13, and after that heals, dead-line
+        rebuilds, our spikes / mines and the defence reserve took the passive income: the stock reached a harvester's
+        price plus the reserve in 14-64 of 1000 rounds and the economy never came back (Coreflood samso B 430 Ti
+        collected all game, Fable lofoten A 120).
+        Not while our core is under fire (core_fire: the core's heal need at FIRE_NEED or more) or an enemy sentinel /
+        gunner is known now with a turret alarm on the core (alarm >= 100, threat_list hits_core): a core kill ends
+        the game at once, an empty economy only loses the tiebreak at r1000."""
+        if self.earning() or self.core_fire() or (self.alarm >= 100 and self.gun_now(r)):
+            return 0
+        h = ct.get_harvester_cost()
+        if getattr(self, "_zi_r", -99) <= r - 25:
+            self._zi_r = r
+            self.mark(ct, "ECON.zeroinc", "hold=%d" % h, "ti=%d" % ct.get_global_resources())
+        return h
+
+    def spare(self, ct, r):
+        """Titanium a spend outside reserve() may use: the stock less the zero-income hold."""
+        return ct.get_global_resources() - self.hold(ct, r)
 
     def inlet(self, i):
         """i is one of the 8 tiles orthogonally beside our 2x2 core (a line ending there feeds the core)."""
@@ -703,7 +740,7 @@ class DefenseMixin:
             return False
         healed = self.turret_healed(ct, r, t)
         nspk = sum(1 for j in m.nb8(t) if m.bk[j] == K_SPIKE and m.bt[j] == T_OWN)
-        ti = ct.get_global_resources()
+        ti = self.spare(ct, r)      # the zero-income hold (hold) is 0 while this turret fires on our core
         # a spike on any tile beside it (Chebyshev 1), built from a safe tile orthogonally next to that tile (builds are
         # orthogonal only, docs/florent-docs.md 1004); two beside it: 6 a round on it and 12 every 4 on each healer,
         # where builder hits (2 for 2 Ti) are lost against a healer's 4 a heal (dev b34 A: 46 hits on a healed
@@ -921,6 +958,8 @@ class DefenseMixin:
             hurt = False
         if not hurt:
             return False       # our spike is whole: work meanwhile, come back when it is hit (a heal is 4 HP, 1 Ti)
+        if self.spare(ct, m.round) < 1:
+            return False       # the zero-income hold (hold): the harvester's price first
         if here in stand:
             if ct.can_heal(m.pos(s)):
                 ct.heal(m.pos(s))

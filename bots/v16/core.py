@@ -360,6 +360,16 @@ class Core:
         # vs v75 seed 1: 17 builders, 357 slot-sharing samples). No spawn then, but for a core under fire alone
         if alive >= N_CLAIM and not alone:
             return
+        # zero income (no delivery for STARVE rounds: no harvester of ours feeds the core) with a builder alive to lay
+        # one: the harvester's price is held ahead of a new builder (builder side: DefenseMixin.hold). Not for a core
+        # under fire alone (a core kill ends the game) and not with no builder left (none could build the harvester).
+        # Server v148 tiebreak losses: the stock reached a harvester's price plus the reserve in 14-64 of 1000 rounds
+        # after enemy spikes killed our first harvesters (experiments/2026-12-04-v148econ/trap.txt)
+        if not alone and alive >= 1 and r - self.last_in > STARVE and ti < cost + ct.get_harvester_cost():
+            if getattr(self, "_zi_r", -99) <= r - 25:
+                self._zi_r = r
+                log.dl(ct, "ECON.zeroinc", "spawn", "ti=%d" % ti, "alive=%d" % alive)
+            return
         # a sentry asked for by a builder whose ledger says it pays (sentry.py)
         post = None
         if not alone and not (self.spike_open and ti < cost + ct.get_spike_cost()):

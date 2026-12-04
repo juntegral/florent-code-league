@@ -171,7 +171,7 @@ class RaidMixin:
                     p = m.pos(t)
                     try:
                         hurt = bid is not None and ct.get_hp(bid) < ct.get_max_hp(bid)
-                        if hurt and guard.get(t, 0) < gcap and ct.can_heal(p):
+                        if hurt and guard.get(t, 0) < gcap and self.spare(ct, r) >= 1 and ct.can_heal(p):
                             ct.heal(p)
                             guard[t] = guard.get(t, 0) + 1
                             self.stats["raid_heal"] = self.stats.get("raid_heal", 0) + 1

@@ -118,7 +118,7 @@ class EconMixin:
             kind, d = cands[i]
             if m.spike_danger(i) and (kind == "h" or self.siege_member() or not self.stand_tiles(i) or
                                       (m.bk[i] == K_SPIKE and m.bt[i] == T_OWN) or
-                                      ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r)):
+                                      ct.get_global_resources() < ct.get_conveyor_cost() + self.reserve(ct, r, econ=True)):
                 continue                      # kill the enemy spike first, then rebuild the harvester (user F1 #3)
             # a line tile under an enemy spike: put the conveyor back (3 Ti) from a stand out of the spike's reach. The
             # spike takes it in 2 shots (20 HP, 12 per 4 rounds) while the line it closes carries 2.5 Ti a round per
@@ -365,7 +365,7 @@ class EconMixin:
         if self.adjacent(here, h):
             self.pfail = 0
             cost = ct.get_harvester_cost()
-            if ct.get_global_resources() < cost + self.reserve(ct, r):
+            if ct.get_global_resources() < cost + self.reserve(ct, r, econ=True):
                 if burst and r < 900:
                     self.djob = None          # burst over: wait for the next one off the job
                     return False
@@ -470,7 +470,7 @@ class EconMixin:
                         return (o, J_ORE)
                 if self.adjacent(here, o):
                     if ct.get_global_resources() < ct.get_harvester_cost() + self.reserve(
-                            ct, r, spike=not self.earning() and not self.unseal):
+                            ct, r, spike=not self.earning() and not self.unseal, econ=True):
                         return (o, J_ORE)        # titanium kept for the answer to a turret on our core
                     if ct.can_build_harvester(p):
                         ct.build_harvester(p)
@@ -593,7 +593,7 @@ class EconMixin:
             # price sooner than waiting for it does. Server v140 Merch hallands B r42-r46: the builder by (26,26) held a
             # 7 Ti conveyor for the 48 Ti spike price five rounds while that line was dead (user ruling 2026-12-04 16:2x H6)
             last = len(path) == 1 and m.bk[o] == K_HARV and m.bt[o] == T_OWN
-            keep = self.reserve(ct, r) if (self.earning() or self.unseal) and not last else 0
+            keep = self.reserve(ct, r, econ=True) if (self.earning() or self.unseal) and not last else 0
             if ct.get_global_resources() < ct.get_conveyor_cost() + keep:
                 return (o, J_ORE)    # destroy only when the new conveyor goes in this turn: else s_repair puts the old
                 # one back next round and we pay again (local sognefjord B v75: one tile built 226 times from r96)
