@@ -1,0 +1,72 @@
+# tf136 puppets: mkpup_tf.py on the 5 server v136 (b93a635) core-kill losses vs TF (tjorn aland fano samso dovre, our seat A)
+# base = be87221 bots/v16 (branch head); new2 = base + core.py (sentinel heal need only after a hit; SPAWN.alone)
+## base, seeds 1 2 3
+aland     A tf136_aland_A     W titanium_collected r1000* us 13900 pup  2650 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 630/1030 1380/3340 2650/3340 | srv them core_destroyed r348
+aland     A tf136_aland_A     W titanium_collected r1000* us 13900 pup  2650 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 630/1030 1380/3340 2650/3340 | srv them core_destroyed r348
+aland     A tf136_aland_A     W titanium_collected r1000* us 12130 pup  2660 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 630/1030 1380/3340 2660/3340 | srv them core_destroyed r348
+dovre     A tf136_dovre_A     W core_destroyed     r233   us  2230 pup  2020 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 2020/5320 2020/5320 | srv them core_destroyed r47
+dovre     A tf136_dovre_A     W core_destroyed     r233   us  2230 pup  2020 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 2020/5320 2020/5320 | srv them core_destroyed r47
+dovre     A tf136_dovre_A     W core_destroyed     r233   us  2230 pup  2020 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 2020/5320 2020/5320 | srv them core_destroyed r47
+fano      A tf136_fano_A      W core_destroyed     r318 * us    40 pup  1460 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1260 1460/1360 1460/1360 | srv them core_destroyed r214
+fano      A tf136_fano_A      W core_destroyed     r318 * us    40 pup  1460 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1260 1460/1360 1460/1360 | srv them core_destroyed r214
+fano      A tf136_fano_A      W core_destroyed     r318 * us    40 pup  1460 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1260 1460/1360 1460/1360 | srv them core_destroyed r214
+samso     A tf136_samso_A     W core_destroyed     r154   us  1060 pup   870 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/1260 870/1370 870/1370 | srv them core_destroyed r215 p
+samso     A tf136_samso_A     W core_destroyed     r154   us  1070 pup   870 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/1260 870/1370 870/1370 | srv them core_destroyed r215 p
+samso     A tf136_samso_A     W core_destroyed     r154   us  1060 pup   870 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/1260 870/1370 870/1370 | srv them core_destroyed r215 p
+tjorn     A tf136_tjorn_A     L core_destroyed     r760 * us  3330 pup  2300 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 550/1160 1540/1160 2300/1160 | srv them core_destroyed r190
+tjorn     A tf136_tjorn_A     W core_destroyed     r217 * us   720 pup   270 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 270/1160 270/1160 270/1160 | srv them core_destroyed r190 p
+tjorn     A tf136_tjorn_A     W core_destroyed     r192 * us   580 pup   500 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 500/1160 500/1160 500/1160 | srv them core_destroyed r190 p
+SUMMARY bot head: wins 14/15, sum(our Ti - puppet Ti) +30480, tracebacks 0, tle 0
+## new2, seeds 1 2 3
+aland     A tf136_aland_A     W titanium_collected r1000* us 13900 pup  2650 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 630/1030 1380/3340 2650/3340 | srv them core_destroyed r348
+aland     A tf136_aland_A     W titanium_collected r1000* us 13900 pup  2650 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 630/1030 1380/3340 2650/3340 | srv them core_destroyed r348
+aland     A tf136_aland_A     W titanium_collected r1000* us 12130 pup  2660 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 630/1030 1380/3340 2660/3340 | srv them core_destroyed r348
+dovre     A tf136_dovre_A     W core_destroyed     r233   us  2230 pup  2020 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 2020/5320 2020/5320 | srv them core_destroyed r47
+dovre     A tf136_dovre_A     W core_destroyed     r233   us  2230 pup  2020 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 2020/5320 2020/5320 | srv them core_destroyed r47
+dovre     A tf136_dovre_A     W core_destroyed     r233   us  2230 pup  2020 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1620/1680 2020/5320 2020/5320 | srv them core_destroyed r47
+fano      A tf136_fano_A      W core_destroyed     r275 * us   430 pup  1240 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1260 1240/1360 1240/1360 | srv them core_destroyed r214
+fano      A tf136_fano_A      W core_destroyed     r209   us   260 pup   920 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1260 920/1360 920/1360 | srv them core_destroyed r214 p
+fano      A tf136_fano_A      W core_destroyed     r275 * us   430 pup  1240 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 880/1260 1240/1360 1240/1360 | srv them core_destroyed r214
+samso     A tf136_samso_A     W core_destroyed     r154   us  1060 pup   870 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/1260 870/1370 870/1370 | srv them core_destroyed r215 p
+samso     A tf136_samso_A     W core_destroyed     r154   us  1070 pup   870 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/1260 870/1370 870/1370 | srv them core_destroyed r215 p
+samso     A tf136_samso_A     W core_destroyed     r154   us  1060 pup   870 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 870/1260 870/1370 870/1370 | srv them core_destroyed r215 p
+tjorn     A tf136_tjorn_A     W core_destroyed     r276 * us  1420 pup   220 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 220/1160 220/1160 220/1160 | srv them core_destroyed r190 p
+tjorn     A tf136_tjorn_A     W core_destroyed     r266 * us  1190 pup   220 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 220/1160 220/1160 220/1160 | srv them core_destroyed r190 p
+tjorn     A tf136_tjorn_A     W core_destroyed     r276 * us  1420 pup   220 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 220/1160 220/1160 220/1160 | srv them core_destroyed r190 p
+SUMMARY bot new2: wins 15/15, sum(our Ti - puppet Ti) +34270, tracebacks 0, tle 0
+## diagnostic: raid and siege off in a scratch copy (puppet Ti close to the server's: aland 1170/1030 r200, dovre 1680/1680), seed 1
+## base
+aland     A tf136_aland_A     W titanium_collected r1000* us 17540 pup  9170 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1170/1030 4180/3340 9170/3340 | srv them core_destroyed r34
+dovre     A tf136_dovre_A     W titanium_collected r1000* us 12620 pup 12230 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1680/1680 5670/5320 12230/5320 | srv them core_destroyed r4
+fano      A tf136_fano_A      L core_destroyed     r105   us    50 pup   560 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 560/1260 560/1360 560/1360 | srv them core_destroyed r214 p
+samso     A tf136_samso_A     L core_destroyed     r950 * us 10090 pup 16780 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 2000/1260 6850/1370 16780/1370 | srv them core_destroyed r2
+tjorn     A tf136_tjorn_A     W titanium_collected r1000* us 11680 pup  5410 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1260/1160 2870/1160 5410/1160 | srv them core_destroyed r19
+SUMMARY bot headnr: wins 3/5, sum(our Ti - puppet Ti) +7830, tracebacks 0, tle 0
+## new2
+aland     A tf136_aland_A     W titanium_collected r1000* us 17540 pup  9170 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1170/1030 4180/3340 9170/3340 | srv them core_destroyed r34
+dovre     A tf136_dovre_A     W titanium_collected r1000* us 12620 pup 12230 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1680/1680 5670/5320 12230/5320 | srv them core_destroyed r4
+fano      A tf136_fano_A      L core_destroyed     r92    us    40 pup   470 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 470/1260 470/1360 470/1360 | srv them core_destroyed r214 p
+samso     A tf136_samso_A     L titanium_collected r1000* us 14690 pup 18450 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 2000/1260 6980/1370 18450/1370 | srv them core_destroyed r2
+tjorn     A tf136_tjorn_A     L titanium_collected r1000* us  5930 pup 10540 tb 0 tle 0 | pup/TFsrv Ti@200,500,1000 1260/1160 4300/1160 10540/1160 | srv them core_destroyed r1
+SUMMARY bot new2nr: wins 2/5, sum(our Ti - puppet Ti) -40, tracebacks 0, tle 0
+## local, seed 1: base then new2 (opp v75 = scratchpad/opp/v75, topraid = experiments/2026-12-02-v16/opp_topraid)
+head  v75      tjorn     A W core_destroyed     r160  us   500 them   110 tb 0 tle 0 alone 0
+head  v75      fano      A W core_destroyed     r134  us   700 them   150 tb 0 tle 0 alone 0
+head  v75      aland     A W core_destroyed     r365  us  4470 them   970 tb 0 tle 0 alone 0
+head  v75      samso     A W core_destroyed     r209  us  2520 them   980 tb 0 tle 0 alone 0
+head  v75      dovre     A W titanium_collected r1000 us 10880 them  8760 tb 0 tle 0 alone 0
+head  v75      lofoten   A L core_destroyed     r284  us   270 them  1960 tb 0 tle 0 alone 0
+head  topraid  tjorn     B W core_destroyed     r442  us  1760 them   480 tb 0 tle 0 alone 0
+head  topraid  fano      B W core_destroyed     r102  us   540 them     0 tb 0 tle 0 alone 0
+head  topraid  dovre     B W titanium_collected r1000 us 13470 them   500 tb 0 tle 0 alone 0
+head  topraid  hallands  B W core_destroyed     r247  us  2240 them   140 tb 0 tle 0 alone 0
+new2  v75      tjorn     A W core_destroyed     r160  us   500 them   110 tb 0 tle 0 alone 0
+new2  v75      fano      A W core_destroyed     r134  us   700 them   150 tb 0 tle 0 alone 0
+new2  v75      aland     A W core_destroyed     r365  us  4470 them   970 tb 0 tle 0 alone 0
+new2  v75      samso     A W core_destroyed     r209  us  2520 them   980 tb 0 tle 0 alone 0
+new2  v75      dovre     A W titanium_collected r1000 us 10880 them  8760 tb 0 tle 0 alone 0
+new2  v75      lofoten   A L core_destroyed     r269  us   270 them  1850 tb 0 tle 0 alone 0
+new2  topraid  tjorn     B W core_destroyed     r310  us   880 them   490 tb 0 tle 0 alone 0
+new2  topraid  fano      B W core_destroyed     r102  us   540 them     0 tb 0 tle 0 alone 0
+new2  topraid  dovre     B W titanium_collected r1000 us 13470 them   500 tb 0 tle 0 alone 0
+new2  topraid  hallands  B W core_destroyed     r247  us  2240 them   140 tb 0 tle 0 alone 0

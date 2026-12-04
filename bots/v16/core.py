@@ -167,7 +167,12 @@ class Core:
         for i, (k, rr) in m.eturret.items():
             if rr == r and k in (K_SENT, K_GUN) and self.hits_core(i, k):
                 nsent += 1
-        if nsent:
+        # Only once the core has been hit: an unarmed sentinel is answered by s_defend (its kill pick) while the others
+        # keep building. Branch head (raid off) vs TF puppet fano A: sentinel (7,6) r11 on a core diagonal, TF ammo 0,
+        # the need of 3 took all three builders r12-r36 (two stood by the full core) with our first line unfinished;
+        # harvester (1,8) died r31 before it linked, 1 harvester to TF's 4 by r40. TF's first shot came at r24. With
+        # the raid on, the same need spawned two healers at r12/r13 (spawn_want, 278 -> 150 Ti): 40 Ti collected by r318.
+        if nsent and r - self.last_hit < 12:
             heal = max(heal, min(7, 2 * nsent + 1))
         if heal != self.heal:
             log.dl(ct, "HEAL.need", heal, "hp=%d" % hp, "rate=%.1f" % rate)
@@ -268,11 +273,22 @@ class Core:
         # from an enemy spike's first kill to our side spike: we could pay a spike in 36% of them and spent most on
         # new builders, 151 Ti per 100 rounds; v111 96%, top teams 90-100%; experiments/2026-12-03-v16/answer_wait.py).
         # Builders killed by the spike were replaced at once; each also adds 20% to the spike's price.
-        if self.spike_open and alive >= 2 and ti < cost + ct.get_spike_cost():
-            return
-        if not econ.spawn_want(self, r, ti, threat, cost, alive):
-            return
+        # The core is being shot and no builder of ours stands within 3 of it (all out on raids, siege or far ore):
+        # one spawns now, past the spike hold and the builder cap; it starts on the ring, heals 4 a round for 1 Ti
+        # and takes the kill path (s_healcore). Once it stands by the core this stops by itself. Branch head vs TF
+        # puppet tjorn A seed 1 (v75 core after r190): sentinels (7,13)/(4,8)/(4,9) r734-745, our 3 builders 6-17
+        # tiles out (two raiders), the hold kept the stock (71 -> 261) to r750, the first spawn at core 212, dead r759.
+        # Server v136 TF aland A r323-347: 9 builders 9-27 tiles out, 444-671 Ti, the 8-builder cap: no spawn, 0
+        # heals, four sentinels took the core 500 -> 0 in 24 rounds.
         m = self.mem
+        alone = self.heal >= 3 and r - self.last_hit < 6 and ti >= cost + 10 and \
+            not any(m.core_cheb(i, m.core) <= 3 for i in m.obot)
+        if alone:
+            log.dl(ct, "SPAWN.alone", "ti=%d" % ti, "alive=%d" % alive)
+        elif self.spike_open and alive >= 2 and ti < cost + ct.get_spike_cost():
+            return
+        elif not econ.spawn_want(self, r, ti, threat, cost, alive):
+            return
         cx, cy = m.core
         tgt = m.enemy_core_guess() or (m.W // 2, m.H // 2)
         if self.heal >= 3:
