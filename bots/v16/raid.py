@@ -30,6 +30,7 @@ RAID_IDX = 1          # the first builder (born r0): speed is the life of a raid
 RAID_IDX2 = 5         # the late raider: odd (never a siege builder, raid.siege_role) and not 3 mod 4 (never the home guard,
 #                       defense.guard): as builder 3 the guard became the raider at RAID_LATE and s_defend skipped most
 #                       threats for it from then on (siege_member), so nobody guarded (health check 2026-12-04)
+RAID_LATE = 400       # its start: the economy is laid out; TF placed 30 of its 64 line spikes after r400
 RAID_HOLD = 8         # rounds by a new spike: two strikes (12 + 12) kill a 20 HP conveyor; then on to the next spot
 RAID_WALK = 40        # rounds a walk toward r6 / far goals may last before they are given up
 RAID_LOOK = 100       # rounds before the raider looks again at an enemy harvester site
@@ -90,10 +91,8 @@ class RaidMixin:
         if self.idx != RAID_IDX:
             # from RAID_LATE a second raider (TF: 4+ builders spiked our lines in aland A; our first raider died at
             # r260 / r34 / r152 in server aland / dovre / lofoten A and no one took its place)
-            # it starts when our economy is laid out -- the stock pulses (core stance pulse_need: more than the keep, a
-            # harvester and 60 over, nothing left to build) -- not at a round taken from one opponent (RAID_LATE 400:
-            # TF placed 30 of its 64 line spikes after r400); a new map lays its economy out earlier or later
-            if self.idx != RAID_IDX2 or not getattr(self, "pulse_need", False):
+            ct = getattr(self, "_ct", None)
+            if self.idx != RAID_IDX2 or ct is None or ct.get_current_round() < RAID_LATE:
                 return False
         return self.mem.pit is None
 

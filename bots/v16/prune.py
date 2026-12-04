@@ -21,6 +21,7 @@ IDLE = 100
 # again beside ours within 100 rounds in 34%, median 19 rounds after (25% within 4), enemy builders back in 49%: so not
 # at once, after a quiet spell.
 GONE_IDLE = 50
+WALK_R = 600         # from here (or while pulsing) builders with nothing better walk to such spikes
 WALK_MAX = 20        # Manhattan cap of that walk: a spike is ~0.45 Ti a round of scale tax late (Fable aland A)
 
 
@@ -101,9 +102,7 @@ class PruneMixin:
         """Late (r600+) or while pulsing, a builder with nothing better walks to a nearby own spike whose job is done
         and destroys it: from then on every Ti of scale tax is a Ti not pulsed (agC 1: ~+190-250 collected in Fable
         aland A, a 140 loss)."""
-        # only while pulsing: the scale tax a spike adds is Ti not pulsed only then (WALK_R 600 was a round from Fable
-        # aland A for the same state)
-        if not self.pulse_need or not getattr(self, "ospk", None):
+        if not (r >= WALK_R or self.pulse_need) or not getattr(self, "ospk", None):
             return False
         m = self.mem
         here = self.me(ct)
