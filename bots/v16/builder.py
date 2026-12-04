@@ -18,7 +18,7 @@ import hop
 import log
 import nav
 from comms import Board
-from const import (CARD, CD, D8, DEFEND, E_EMPTY, E_TI, E_UNK, E_VOID, E_VOLT, E_WALL, J_DEF, J_FIX, J_HEAL, J_PULSE, J_MINE, J_ORE, J_SIEGE,
+from const import (CARD, CD, D8, DEFEND, N_CLAIM, E_EMPTY, E_TI, E_UNK, E_VOID, E_VOLT, E_WALL, J_DEF, J_FIX, J_HEAL, J_PULSE, J_MINE, J_ORE, J_SIEGE,
                    K_BAR, K_CONV, K_CORE, K_GUN, K_HARV, K_LAU, K_MINE, K_NONE, K_SENT, K_SPIKE, OPEN, RACE, SIEGE,
                    T_ENEMY, T_NONE, T_OWN, TH_BOT, TH_HARV, TH_LINE, TH_SPIKE, TH_TURRET, TH_WALL)
 from mem import Mem
@@ -226,7 +226,16 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin):
         if self.idx is None:
             n, rr = b.spawn()
             self.idx = n if ((r - 1 - rr) & 1023) <= 1 and n > 0 else (ct.get_id() % 8) + 1
-            self.slot = (self.idx - 1) % 8
+            # the claim slot: our number's slot when its heartbeat (the claim word's round) is older than 2 rounds, else
+            # the first such slot. By number alone builder 9 (born r688) wrote slot 0 over live builder 1 in local
+            # andoya A (health check 2026-12-04); reinforcement raiders and sentries raise the numbers further
+            live = {k for k, j in b.claim_slots(r, 2)}
+            self.slot = (self.idx - 1) % N_CLAIM
+            if self.slot in live:
+                for k in range(N_CLAIM):
+                    if k not in live:
+                        self.slot = k
+                        break
         m.sense(ct, r)
         self.sentry_check(ct, r)
         self.reinf_check(ct, r)       # raid.py: spawned as a reinforcement raider
