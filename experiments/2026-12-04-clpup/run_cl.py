@@ -20,7 +20,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-HERE = '/home/user/florent-code-league/.claude/worktrees/agent-af1f2c73393cdf4cd/experiments/2026-12-04-tfpup'
+HERE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '2026-12-04-tfpup')
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools", "replay"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "mapgen"))
