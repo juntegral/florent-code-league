@@ -26,7 +26,7 @@
 | 결선 제출 마감 | 마지막 작업 커밋 `7d13d81` 01-29 16:14 뒤 9일 공백. 다른 팀 caterpillow의 "final tournament bot"이 태그 `jan29` (`subscribe-to-fish/README.md:6-7`) | ≈ 01-29 | **추론**(두 신호가 같은 날을 가리킴) |
 | 정리 | `f72d798` "forgot to commit"(bot1–bot11 폴더 삭제, −706,708줄), `df7e6e1` 머지 | 02-07 ~ 02-08 | 사실 |
 
-엔진 판 올림이 시즌 중 19번(`java/engine_version.txt`: 1.0.2 `de3194e` → 1.2.6 `f72d798`; 명령 `git log -- java/engine_version.txt`). 규칙·균형 변경을 자주 따라갔다(`Makefile:79-80` `update` 목표). 예: `9b8fdc0` "Balance changes"가 1.1.5로 올림.
+엔진 판 올림 커밋 19개, 이 가운데 시즌 중은 17번(독립 검토 정정: 첫 가져오기 `de3194e`와 시즌 뒤 `f72d798` 제외)(`java/engine_version.txt`: 1.0.2 `de3194e` → 1.2.6 `f72d798`; 명령 `git log -- java/engine_version.txt`). 규칙·균형 변경을 자주 따라갔다(`Makefile:79-80` `update` 목표). 예: `9b8fdc0` "Balance changes"가 1.1.5로 올림.
 
 ## 2. 커밋별 시간표
 
