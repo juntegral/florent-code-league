@@ -32,7 +32,7 @@
   - 묶음 팔 하나에 부품 여럿을 싣고, 표는 10장이다.
   - 독립 검토는 논증 하나에 한 번이다. 재검토는 측정 방법이 바뀔 때만 한다.
 - 하루에 바퀴 하나다. 판을 가르는 곳만 겨눈다.
-- 에이전트는 **동시에 둘까지**다. 끝날 때마다 `ops/token_log.jsonl`에 한 줄을 더한다(t, agent, kind, model, stage, tokens, tool_uses, ms).
+- 에이전트가 끝날 때마다 `ops/token_log.jsonl`에 한 줄을 더한다(t, agent, kind, model, stage, tokens, tool_uses, ms).
 - 모델:
   - 메인 세션은 Opus다.
   - Opus: 판단, 논증, 독립 검토, 구조를 바꾸는 짓기, 트리 카드 쓰기. **이것들은 줄이지 않는다.**
