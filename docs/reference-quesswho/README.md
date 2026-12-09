@@ -10,4 +10,4 @@
 
 메인 세션이 다시 확인한 인용(명령 출력으로): `subscribe-to-fish/README.md:21-22`, `tools/sprtmath.py:37-52`, 커밋 본문의 `Claude-Session:` 줄, `KingTraps.java:13-14`, `BattleCode2026` 커밋 작성자 수(quesswho 162 / 164)와 "We got into finals"(2026-01-25), `Turbo9000/AGENTS.md:1-9`, `looped-transformer/program.md:32-40,130-132`, `miles-blog/about.md:8`.
 
-확인 못 한 것: UNSW Battlecode 참가(어느 레포·커밋에도 흔적 없음), BC 2026 최종 순위.
+확인 못 한 것: UNSW Battlecode 참가는 어느 레포·커밋에도 흔적이 없다. 사용자 확인(2026-12-09): "이 사람 맞고 그냥 래퍼가 비공개인 것 같아." 같은 사람으로 보고, UNSW 쪽 레포는 비공개로 본다. BC 2026 최종 순위는 미확인.
