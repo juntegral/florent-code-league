@@ -1,0 +1,426 @@
+"""eval BASE HEAD: is HEAD stronger than BASE? (DESIGN.md; game-independent core, standard library only)
+
+  eval BASE HEAD [--ref REF] [-j N] [--elo0 E0] [--elo1 E1] [--alpha A] [--beta B] [--max-pairs N] [--seed S]
+                 [--order-salt TEXT] [--cache DIR] [--out FILE] [--no-cache-read] [--debug-delay SEC --debug-seed N]
+  sameplay OLD_TOOL_KEY [--sample N] [-j N] [--cache DIR]
+  keys [--cache DIR]
+A candidate is REV or REV:PATH; only PATH is taken from REV (tree.py). One unit = one map played twice with the seats
+swapped and the same seed (and, with --ref, REF's two games on that map). Units are scored in dispatch order only.
+Exit: 0 H1 accepted (HEAD stronger), 1 H0 accepted, 2 undecided (pair cap, map cap, interrupted), 3 broken.
+"""
+import argparse
+import hashlib
+import json
+import os
+import signal
+import sys
+import tempfile
+import time
+
+from . import gsprt
+from .cache import GameCache
+from .runner import LocalRunner, default_workers
+from .tree import TreeError, materialize, resolve
+
+EXIT_H1, EXIT_H0, EXIT_UNDECIDED, EXIT_BROKEN = 0, 1, 2, 3
+
+# Constants: each has its reason in DESIGN.md section 4 (the numbers that depend on the adapter's map pool are computed
+# there by oc_sim.py and passed as defaults by the adapter's entry script).
+ALPHA = 0.05        # false acceptance of H1 at elo0 (Fishtest default; DESIGN 4.1)
+BETA = 0.05         # false acceptance of H0 at elo1 (same; DESIGN 4.1)
+ELO0 = 0.0          # H0: HEAD is not stronger (DESIGN 4.2)
+MIN_PAIRS = 20      # no verdict before this many scored units (DESIGN 4.4, oc_sim.py)
+ATTEMPTS = 2        # a game that fails is played once more; failing twice makes the run broken (DESIGN 4.5)
+
+
+def sha256_json(x):
+    return hashlib.sha256(json.dumps(x, sort_keys=True).encode()).hexdigest()
+
+
+def file_sha(p):
+    with open(p, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def files_hash(paths):
+    h = hashlib.sha256()
+    for p in sorted(paths):
+        with open(p, "rb") as f:
+            h.update(os.path.basename(p).encode() + b"\0" + f.read() + b"\0")
+    return h.hexdigest()
+
+
+def core_files():
+    d = os.path.dirname(os.path.abspath(__file__))
+    return [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(".py")]
+
+
+def tool_key(adapter):
+    """Engine identity + the judge's own source + the adapter's source. Any byte changed -> a new key (DESIGN 5.1)."""
+    return sha256_json({"engine": adapter.engine_identity(), "core": files_hash(core_files()),
+                        "adapter": files_hash(adapter.source_files())})[:24]
+
+
+def game_key(tk, a_tree, b_tree, map_sha, seed, params):
+    """The physical game: (tool key, slot A tree, slot B tree, map bytes, seed, engine settings). Equivalent to
+    (BASE, HEAD, seat) for BASE != HEAD, and lets eval X Y, eval Y X and --ref share games (DESIGN 5.2)."""
+    return sha256_json([tk, a_tree, b_tree, map_sha, seed, params])
+
+
+def map_units(adapter, salt):
+    """Distinct map files (by content) in a fixed order: sha256(salt + map sha). Every prefix is a well-mixed sample
+    of the pool and reruns meet the same maps in the same order (DESIGN 2.3)."""
+    seen, out = set(), []
+    for p in adapter.maps():
+        s = file_sha(p)
+        if s not in seen:
+            seen.add(s)
+            out.append({"path": p, "sha": s, "name": os.path.relpath(p, adapter.repo_root())})
+    out.sort(key=lambda m: hashlib.sha256((salt + m["sha"]).encode()).hexdigest())
+    return out
+
+
+def load1():
+    try:
+        with open("/proc/loadavg") as f:
+            return float(f.read().split()[0])
+    except OSError:
+        return None
+
+
+class Interrupted(Exception):
+    pass
+
+
+def classify(pts):
+    """Pair points (0..2 in halves) -> pentanomial class 0..4."""
+    return int(round(2 * pts))
+
+
+def run_eval(adapter, a, runner=None):
+    """-> (exit code, result dict). `a` holds the parsed command line (see main)."""
+    t_start = time.time()
+    repo = adapter.repo_root()
+    cache_root = os.path.abspath(a.cache)
+    res = {"verdict": None, "exit": None, "reason": None, "adapter": adapter.name}
+    stop = {"sig": None}
+
+    def on_signal(signum, _frame):
+        stop["sig"] = signum
+    old = {s: signal.signal(s, on_signal) for s in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        return _run(adapter, a, runner, repo, cache_root, res, stop, t_start)
+    finally:
+        for s, h in old.items():
+            signal.signal(s, h)
+
+
+def _broken(res, why, t_start):
+    res.update(verdict="BROKEN", exit=EXIT_BROKEN, reason=why, wall_s=round(time.time() - t_start, 1))
+    return EXIT_BROKEN, res
+
+
+def _run(adapter, a, runner, repo, cache_root, res, stop, t_start):
+    tk = tool_key(adapter)
+    cache = GameCache(cache_root, tk, adapter.ledger_path(), read=not a.no_cache_read)
+    builds = os.path.join(cache_root, "builds")
+    bots = {}
+    roles = [("base", a.base), ("head", a.head)] + ([("ref", a.ref)] if a.ref else [])
+    try:
+        for role, spec in roles:
+            c = resolve(repo, spec, adapter.default_bot_path)
+            c["tree"], c["dir"] = materialize(repo, c, builds, adapter.prepare)
+            c["reads_time"] = bool(adapter.time_sensitive and adapter.reads_time(c["dir"]))
+            bots[role] = c
+    except (TreeError, Exception) as e:     # a candidate that cannot be materialized or built is broken
+        return _broken(res, "build: %s: %s" % (type(e).__name__, e), t_start)
+    for role, c in bots.items():
+        res[role] = {k: c[k] for k in ("spec", "path", "commit", "tree", "reads_time")}
+    params = adapter.game_params()
+    lower, upper = gsprt.bounds(a.alpha, a.beta)
+    unit_games = 2
+    nclass = 9 if a.ref else 5
+    res.update(tool_key=tk, trusted_keys=cache.trusted, set_aside=cache.aside(),
+               test={"elo0": a.elo0, "elo1": a.elo1, "alpha": a.alpha, "beta": a.beta, "min_pairs": a.min_pairs,
+                     "max_pairs": a.max_pairs, "reg_eps": gsprt.REG_EPS, "model": "normalized Elo, GSPRT",
+                     "unit": "map, seats swapped, same seed" + (", minus REF's pair on the same map" if a.ref else ""),
+                     "classes": nclass, "lower": round(lower, 6), "upper": round(upper, 6)},
+               seed=a.seed, order_salt=a.order_salt, workers=a.workers)
+
+    maps = map_units(adapter, a.order_salt)
+    if a.max_pairs:
+        maps = maps[:a.max_pairs]
+    res["maps_available"] = len(maps)
+
+    # games of every unit, in dispatch order; identical physical games are played once
+    games, order, units = {}, [], []
+    for m in maps:
+        u = {"map": m["name"], "keys": []}
+        plays = [("head", bots["head"], bots["base"], "A"), ("head", bots["base"], bots["head"], "B")]
+        if a.ref:
+            plays += [("ref", bots["ref"], bots["base"], "A"), ("ref", bots["base"], bots["ref"], "B")]
+        for role, ba, bb, seat in plays:
+            k = game_key(tk, ba["tree"], bb["tree"], m["sha"], a.seed, params)
+            u["keys"].append((k, role, seat))
+            if k not in games:
+                games[k] = {"a": ba, "b": bb, "map": m, "state": "new", "attempts": 0, "outcome": None}
+                order.append(k)
+        units.append(u)
+
+    own_runner = runner is None
+    if own_runner:
+        runner = LocalRunner(a.workers, debug_delay=a.debug_delay, debug_seed=a.debug_seed)
+    counts = [0] * nclass
+    seq, pairs_log = [], []
+    stats = {"played": 0, "cache_hits": 0, "retries": 0, "time_event_games": 0, "counted_games": 0}
+    nxt = 0          # next game in `order` to dispatch
+    scored = 0       # units scored (prefix)
+    inflight = 0
+    verdict = None
+    load_seen = []
+
+    def outcome_of(k):
+        return games[k]["outcome"]
+
+    def dispatch_one(k):
+        g = games[k]
+        hit = cache.get(k) if g["attempts"] == 0 else None
+        if hit is not None:
+            stats["cache_hits"] += 1
+            if a.debug_delay > 0:
+                runner.submit_value(k, {"cached": hit})
+                g["state"] = "running"
+                return 1
+            g["outcome"], g["state"] = hit, "done"
+            return 0
+        scratch = tempfile.mkdtemp(prefix="g-", dir=os.path.join(cache_root, "scratch"))
+        runner.submit(k, adapter.spec(g["a"]["dir"], g["b"]["dir"], g["map"]["path"], a.seed, scratch))
+        g["state"] = "running"
+        g["attempts"] += 1
+        return 1
+
+    os.makedirs(os.path.join(cache_root, "scratch"), exist_ok=True)
+    try:
+        while verdict is None:
+            if stop["sig"] is not None:
+                raise Interrupted()
+            while inflight < a.workers and nxt < len(order):
+                inflight += dispatch_one(order[nxt])
+                nxt += 1
+            # score the prefix of complete units, in dispatch order
+            while scored < len(units) and verdict is None:
+                u = units[scored]
+                if any(games[k]["state"] != "done" for k, _, _ in u["keys"]):
+                    if any(games[k]["state"] == "broken" for k, _, _ in u["keys"]):
+                        bad = [games[k]["error"] for k, _, _ in u["keys"] if games[k]["state"] == "broken"]
+                        raise RuntimeError("game failed %d times on %s: %s" % (ATTEMPTS, u["map"], bad[0]))
+                    break
+                pts = {"head": 0.0, "ref": 0.0}
+                for k, role, seat in u["keys"]:
+                    w = outcome_of(k)["winner"]
+                    pts[role] += 0.5 if w == "draw" else (1.0 if w == seat else 0.0)
+                    stats["counted_games"] += 1
+                    if outcome_of(k).get("time_events", 0) > 0:
+                        stats["time_event_games"] += 1
+                cls = classify(pts["head"] - pts["ref"] + 2) if a.ref else classify(pts["head"])
+                counts[cls] += 1
+                scored += 1
+                pairs_log.append([u["map"], cls])
+                if scored >= a.min_pairs:
+                    l = gsprt.llr(counts, a.elo0, a.elo1, unit_games)
+                    seq.append([scored, round(l, 9)])
+                    if l >= upper:
+                        verdict = ("H1", EXIT_H1, "LLR %.4f >= upper bound %.4f" % (l, upper))
+                    elif l <= lower:
+                        verdict = ("H0", EXIT_H0, "LLR %.4f <= lower bound %.4f" % (l, lower))
+            if verdict is not None:
+                break
+            if scored == len(units):
+                verdict = ("UNDECIDED", EXIT_UNDECIDED,
+                           "pair cap (--max-pairs %d)" % a.max_pairs if a.max_pairs and len(maps) == a.max_pairs
+                           else "map cap: all %d maps used" % len(units))
+                break
+            if inflight == 0 and nxt >= len(order):
+                continue        # everything resolved; the scoring loop above will finish
+            ev = runner.get(timeout=0.5)
+            if ev is None:
+                continue
+            k, rr = ev
+            inflight -= 1
+            g = games[k]
+            if isinstance(rr, dict) and "cached" in rr:          # --debug-delay: a cache hit arriving late
+                g["outcome"], g["state"] = rr["cached"], "done"
+                continue
+            if rr.killed:
+                g["state"] = "killed"
+                continue
+            if rr.spawn_error or rr.timed_out:
+                out = None
+                err = rr.spawn_error or "timeout after %.0f s" % rr.wall_s
+            else:
+                try:
+                    o = adapter.parse(rr)
+                    out, err = o, o.error
+                except Exception as e:      # a result the adapter cannot read is a tool error, never a loss
+                    out, err = None, "parse: %s: %s" % (type(e).__name__, e)
+            if err:
+                g["error"] = err
+                if g["attempts"] < ATTEMPTS:
+                    stats["retries"] += 1
+                    inflight += dispatch_one(k)
+                else:
+                    g["state"] = "broken"
+                continue
+            entry = {"winner": out.winner, "digest": out.digest, "time_events": out.time_events, "info": out.info,
+                     "load_sensitive": bool(adapter.time_sensitive and (out.time_events > 0 or g["a"]["reads_time"]
+                                                                         or g["b"]["reads_time"])),
+                     "a_tree": g["a"]["tree"], "b_tree": g["b"]["tree"], "map_sha": g["map"]["sha"],
+                     "map": g["map"]["name"], "seed": a.seed, "params": params,
+                     "recorded": {"workers": a.workers, "load1": load1(), "wall_s": round(rr.wall_s, 2),
+                                  "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}}
+            load_seen.append(entry["recorded"]["load1"])
+            cache.put(k, entry)
+            stats["played"] += 1
+            g["outcome"], g["state"] = entry, "done"
+    except Interrupted:
+        verdict = ("UNDECIDED", EXIT_UNDECIDED, "interrupted by signal %d" % stop["sig"])
+    except RuntimeError as e:
+        verdict = ("BROKEN", EXIT_BROKEN, str(e))
+    finally:
+        runner.cancel_all()
+        if own_runner:
+            runner.close()
+
+    wall = time.time() - t_start
+    last = gsprt.llr(counts, a.elo0, a.elo1, unit_games) if scored else 0.0
+    res.update(verdict=verdict[0], exit=verdict[1], reason=verdict[2], pairs=scored,
+               counts=dict(zip(["LL", "LD", "WL+DD", "DW", "WW"] if not a.ref else
+                               ["%+.1f" % (i / 2 - 2) for i in range(9)], counts)),
+               llr=round(last, 6), llr_sequence=seq, estimate=gsprt.estimate(counts, unit_games),
+               games=stats, wall_s=round(wall, 1),
+               games_per_min=round(stats["played"] / (wall / 60), 2) if wall > 0 else None,
+               load1_while_playing=[min(load_seen), max(load_seen)] if load_seen else None,
+               pairs_by_map=pairs_log)
+    if adapter.time_sensitive and stats["counted_games"]:
+        res["time_event_share"] = round(stats["time_event_games"] / stats["counted_games"], 4)
+    return verdict[1], res
+
+
+def run_sameplay(adapter, a):
+    """Replay a sample of an older tool key's games with the current tools; trust the old key only when every replayed
+    game is identical (winner and full game digest). Appends one ledger line either way (DESIGN 5.3)."""
+    tk = tool_key(adapter)
+    cache = GameCache(os.path.abspath(a.cache), tk, adapter.ledger_path())
+    old = a.old_key
+    entries = cache.entries(old)
+    if not entries:
+        print("no games under tool key %s" % old)
+        return EXIT_BROKEN
+    maps = {m["sha"]: m for m in map_units(adapter, "")}
+    builds = os.path.join(cache.root, "builds")
+    usable, skipped = [], {"missing_build_or_map": 0}
+    for e in entries:
+        if e["map_sha"] not in maps or not all(os.path.isdir(os.path.join(builds, t)) for t in (e["a_tree"], e["b_tree"])):
+            skipped["missing_build_or_map"] += 1
+            continue
+        usable.append(e)
+    # reproducible games first (their whole record must match), then by sha256(game key): a fixed, content-blind order
+    usable.sort(key=lambda e: (bool(e.get("load_sensitive")), hashlib.sha256(e["key"].encode()).hexdigest()))
+    sample = usable[:a.sample]
+    if len(sample) < a.sample:
+        print("only %d usable games (need %d); nothing trusted" % (len(sample), a.sample))
+        return EXIT_UNDECIDED
+    runner = LocalRunner(a.workers)
+    os.makedirs(os.path.join(cache.root, "scratch"), exist_ok=True)
+    for i, e in enumerate(sample):
+        scratch = tempfile.mkdtemp(prefix="s-", dir=os.path.join(cache.root, "scratch"))
+        runner.submit(i, adapter.spec(os.path.join(builds, e["a_tree"]), os.path.join(builds, e["b_tree"]),
+                                      maps[e["map_sha"]]["path"], e["seed"], scratch))
+    same, diffs, t0, digest_checked = 0, [], time.time(), 0
+    for _ in sample:
+        ev = None
+        while ev is None:
+            ev = runner.get(timeout=1)
+        i, rr = ev
+        e = sample[i]
+        o = adapter.parse(rr) if not (rr.spawn_error or rr.timed_out) else None
+        # a game whose play can depend on machine speed must keep its winner; any other game its whole record
+        need_digest = not e.get("load_sensitive") and not (o is not None and o.time_events > 0)
+        digest_checked += need_digest
+        if o is not None and not o.error and o.winner == e["winner"] and (o.digest == e["digest"] or not need_digest):
+            same += 1
+        if o is None or o.error or o.digest != e["digest"]:
+            diffs.append({"map": e["map"], "load_sensitive": e.get("load_sensitive"), "old": [e["winner"], e["digest"][:16], e.get("time_events")],
+                          "new": None if o is None else [o.winner, o.digest[:16], o.time_events, o.error]})
+    runner.close()
+    row = {"old": old, "new": tk, "checked": len(sample), "identical": same, "digest_checked": digest_checked,
+           "digest_differs": sum(1 for d in diffs if d["new"] is not None and d["new"][1] != d["old"][1]),
+           "self_check": old == tk,
+           "how": "replayed %d of %d games of the old key (reproducible games first, then by sha256(game key)) with "
+                  "%d workers; identical = same winner, and for the %d games that cannot depend on machine speed also "
+                  "the same full game digest; skipped %s" % (len(sample), len(entries), a.workers, digest_checked,
+                                                             json.dumps(skipped)),
+           "wall_s": round(time.time() - t0, 1)}
+    if diffs:
+        row["differences"] = diffs[:10]
+    cache.append_ledger(row)
+    print(json.dumps(row, indent=1))
+    return 0 if same == len(sample) else EXIT_H0
+
+
+def parser(defaults):
+    ap = argparse.ArgumentParser(prog="eval", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd")
+    cache_default = defaults.get("cache") or os.path.join(os.path.expanduser("~"), ".cache", "judge-eval")
+    for name in ("run", "sameplay", "keys"):
+        p = sub.add_parser(name)
+        p.add_argument("--cache", default=cache_default)
+        p.add_argument("-j", "--workers", type=int, default=default_workers())
+    r = sub.choices["run"]
+    r.add_argument("base")
+    r.add_argument("head")
+    r.add_argument("--ref")
+    r.add_argument("--elo0", type=float, default=ELO0)
+    r.add_argument("--elo1", type=float, default=defaults["elo1"])
+    r.add_argument("--alpha", type=float, default=ALPHA)
+    r.add_argument("--beta", type=float, default=BETA)
+    r.add_argument("--min-pairs", type=int, default=MIN_PAIRS)
+    r.add_argument("--max-pairs", type=int, default=0, help="0 = all maps")
+    r.add_argument("--seed", type=int, default=defaults.get("seed", 1))
+    r.add_argument("--order-salt", default="")
+    r.add_argument("--out")
+    r.add_argument("--no-cache-read", action="store_true")
+    r.add_argument("--debug-delay", type=float, default=0.0, help="test only: random delay before each result")
+    r.add_argument("--debug-seed", type=int, default=0)
+    s = sub.choices["sameplay"]
+    s.add_argument("old_key")
+    s.add_argument("--sample", type=int, default=defaults.get("sample", 60))
+    return ap
+
+
+def main(adapter, argv=None, defaults=None):
+    defaults = dict(defaults or {})
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] not in ("run", "sameplay", "keys", "-h", "--help"):
+        argv = ["run"] + argv
+    a = parser(defaults).parse_args(argv)
+    if a.cmd == "keys":
+        tk = tool_key(adapter)
+        c = GameCache(os.path.abspath(a.cache), tk, adapter.ledger_path())
+        print(json.dumps({"tool_key": tk, "trusted": c.trusted, "set_aside": c.aside()}, indent=1))
+        return 0
+    if a.cmd == "sameplay":
+        return run_sameplay(adapter, a)
+    code, res = run_eval(adapter, a)
+    out = a.out or os.path.join(os.path.abspath(a.cache), "results", "%s-%s-vs-%s.json" % (
+        time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()), (res.get("head") or {}).get("tree", "x")[:8],
+        (res.get("base") or {}).get("tree", "x")[:8]))
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(res, f, indent=1, sort_keys=True)
+    short = {k: res.get(k) for k in ("verdict", "exit", "reason", "pairs", "counts", "llr", "estimate", "wall_s",
+                                      "games_per_min", "games", "time_event_share")}
+    short["test"] = {k: res.get("test", {}).get(k) for k in ("elo0", "elo1", "lower", "upper")}
+    print(json.dumps(short))
+    print("result: %s" % out)
+    return code
