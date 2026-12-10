@@ -1,4 +1,4 @@
-# AlexT와의 디스코드 DM 원문 (2026-12-05 – 12-09)
+# AlexT와의 디스코드 DM 원문 (2026-12-05 – 12-11)
 
 - 사용자(Quasar, 팀 meowsaurus)와 AlexT(PTN, gg wp) 사이의 DM이다. 사용자가 2026-12-09에 붙여 넣은 원문을 그대로 옮겼다.
 - 시각은 사용자의 디스코드 화면 기준이다. "어제"는 2026-12-08이고, 날짜 없이 시각만 있는 것(01:00부터)은 2026-12-09다.
@@ -172,4 +172,28 @@ thanks for your detailed respond.. didn't even think about this amount of local 
    5. steering: with several agents running at once, how did you keep track of what each was doing (diffs, agent summaries, watching games)? what usually made you step in? and roughly how many agents did you run at once on max?
 86. Quasar [NURO],  — 10:30
 to add to #3, that's actually the part i care about most. a lot of my ideas did nothing on their own until another fix removed whatever was blocking them, so testing one feature at a time would've thrown them away. did you run into that? how did you test changes that only work together, and when several went in at once, how did you work out which part was doing the work, and what feedback did you give the agents?
+```
+
+## 2026-12-11 이어짐 (KST, 사용자 스크린샷 4장에서 옮김)
+
+- 사용자가 2026-12-11 08:19–08:22 KST에 찍은 디스코드 화면 4장에서 글자를 그대로 옮겼다(그림 속 글자를 사람이 읽어 옮김, 사용자가 원문 텍스트를 보내면 대조한다). 화면끼리 겹치는 부분은 한 번만 적었다.
+- 시각은 화면 기준 KST다(UTC는 9시간 빼서 2026-12-10 21:12, 21:19). 87은 85에 단 답글이고 "(수정됨)" 표시가 있다.
+- 92는 사용자가 보낸 답이다. 보낸 시각은 화면에 없다(08:22 KST 뒤, 미확인).
+
+```text
+87. AlexT [PTN],  — 2026. 12. 11. 06:12  (답글: 85 "five questions according to your answer + my personal workflow flaws that i ...")
+1.  all on my computer (12 cores / 24 threads). It was only doable because I ported everything to C++ which was a lot faster. I think the batches were taking 5-10 min? But it was fully playing out all of the games. I just asked Claude to port to C++ and it would run games to make sure they play out the same way. I wasn't uploading to ladder for testing so I didn't worry about keeping the python bot synced until the end.
+2.  yeah agreed with not adding switches, I had my claude just directly make the change without a feature flag, and would merge it in if it did good. Sometimes agents would all arrive on the same thing and then I'd try to merge in the best parts of each. I retested after each merge. So generally process would look like base -> split off into 4 worktrees -> each agent does its thing, works and tests for several hours to build the best possible bot -> a new merge agent starts with the best bot, then adds in features from the others, testing after each merge. and I wouldn't start new worktrees until everything is done so they can start from the new base.
+3.  It was mainly me judging if a change is good, just based on if it makes sense or not. For example, one change an agent proposed was to stop repairing broken conveyor lines because it improved win rate. But obviously that makes no sense because economy is important and so there's likely some issue with how the bot prioritizes repairs etc.
+4.  Yep it was running its own tests and iterating. But it would iterate slowly (i.e. make a large change or batch of changes, audit code for correctness and make any fixes, then test, then repeat) so that it's only really running 3-5 tests over the several hours. For knowing when to give up, I tried to prompt it in a certain direction (i.e. telling it to look for large macro changes, avoid tuning small features, to not assume a failure means the idea doesn't work, but also not to waste time on losing changes).
+5.  for steering, I'd ask the main agent occasionally for progress updates on what all of the worktree agents are doing. I didn't watch games but based on the summaries I'd ask agents to switch tasks or stop them, etc. Only 4-6 worktree agents at a time but they'd spawn their own agents for implementation, so it ended up at maybe 20 max cumulatively
+(수정됨)
+88. AlexT [PTN]
+For your follow up, that's why I prompted agents to focus on large macro changes. I gave most agents the same starting prompt and part of that was saying something like "Avoid getting stuck in local maxima, where any small change makes the bot worse, but a large macro refactor or combining new angles could be an overall improvement". I would allow agents to merge in changes that don't increase win rate if they sound like clear bug fixes or logically make sense. But other than that I'd try to get them to bundle multiple small features together.
+89. AlexT [PTN],  — 2026. 12. 11. 06:19
+A good way to think about features is that you want your bot to be modeled after the engine as closely as possible. For example, most people will use heuristics like "heal sentinel if it has less than X health and we are within Y tiles". But a better way to do this would be to calculate whether or not you could keep it alive based on how many enemy turrets could damage it, turns it will take to reach the sentinel, etc. FCL has really lenient limits on runtime per turn, so you can and should calculate as much stuff as possible rather than using heuristics
+90. I also recommend checking out my cambridge battlecode repo: https://github.com/AlexT101/cambc-autumn
+91. One thing I did was make a cambc-rules.yaml file that contains every game rule. If an agent is ever confused about how the game works, it checks the engine and updates the file with that behavior. And every agent has this rules file added to their context from the first turn. It's very helpful because agents literally never misunderstand the game rules, and you can also read the file yourself to get a better understanding
+92. Quasar [NURO]  (사용자가 보냄, 시각 미확인)
+thank you so much, this is way more than i expected 🙏 i'll go through cambc-autumn properly and try out some of these ideas myself to really understand them, then get back to you once i've thought it through. really appreciate you taking the time
 ```
