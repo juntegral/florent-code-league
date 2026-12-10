@@ -70,8 +70,8 @@ class Adapter:
         """Fixed engine settings that enter every game key (e.g. a time limit)."""
         return {}
 
-    def reads_time(self, bot_dir: str) -> bool:
-        """True when this bot's play can depend on machine speed (it reads a clock). Only for time_sensitive engines."""
+    def may_vary(self, bot_dir: str) -> bool:
+        """True when this bot can play differently from run to run by itself (reads a clock, unseeded randomness)."""
         return False
 
     def prepare(self, bot_dir: str) -> None:

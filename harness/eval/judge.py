@@ -135,12 +135,12 @@ def _run(adapter, a, runner, repo, cache_root, res, stop, t_start):
         for role, spec in roles:
             c = resolve(repo, spec, adapter.default_bot_path)
             c["tree"], c["dir"] = materialize(repo, c, builds, adapter.prepare)
-            c["reads_time"] = bool(adapter.time_sensitive and adapter.reads_time(c["dir"]))
+            c["may_vary"] = bool(adapter.time_sensitive and adapter.may_vary(c["dir"]))
             bots[role] = c
     except (TreeError, Exception) as e:     # a candidate that cannot be materialized or built is broken
         return _broken(res, "build: %s: %s" % (type(e).__name__, e), t_start)
     for role, c in bots.items():
-        res[role] = {k: c[k] for k in ("spec", "path", "commit", "tree", "reads_time")}
+        res[role] = {k: c[k] for k in ("spec", "path", "commit", "tree", "may_vary")}
     params = adapter.game_params()
     lower, upper = gsprt.bounds(a.alpha, a.beta)
     unit_games = 2
@@ -277,8 +277,8 @@ def _run(adapter, a, runner, repo, cache_root, res, stop, t_start):
                     g["state"] = "broken"
                 continue
             entry = {"winner": out.winner, "digest": out.digest, "time_events": out.time_events, "info": out.info,
-                     "load_sensitive": bool(adapter.time_sensitive and (out.time_events > 0 or g["a"]["reads_time"]
-                                                                         or g["b"]["reads_time"])),
+                     "load_sensitive": bool(adapter.time_sensitive and (out.time_events > 0 or g["a"]["may_vary"]
+                                                                         or g["b"]["may_vary"])),
                      "a_tree": g["a"]["tree"], "b_tree": g["b"]["tree"], "map_sha": g["map"]["sha"],
                      "map": g["map"]["name"], "seed": a.seed, "params": params,
                      "recorded": {"workers": a.workers, "load1": load1(), "wall_s": round(rr.wall_s, 2),
@@ -379,7 +379,7 @@ def run_sameplay(adapter, a):
     ok = old != tk and tally["repro_differs"] == 0 and tally["errors"] == 0 and n_repro >= MIN_SAMEPLAY
     row = {"old": old, "new": tk, "checked": n_repro if ok else 0, "identical": tally["repro_same"] if ok else 0,
            "trusted": ok, "self_check": old == tk, "tally": tally, "workers": a.workers,
-           "how": "replayed %d reproducible games (bots that read no clock, no time events; first %d by sha256(game "
+           "how": "replayed %d reproducible games (bots that cannot vary by themselves, no time events; first %d by sha256(game "
                   "key) of %d) and %d load-sensitive games of the old key's %d; trust needs every reproducible "
                   "replay identical in winner and full game digest and at least %d of them; %d games skipped (map or "
                   "build gone)" % (n_repro, n_repro, len(repro), len(sample) - n_repro, len(entries), MIN_SAMEPLAY,

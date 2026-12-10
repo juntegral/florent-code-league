@@ -23,9 +23,14 @@ import statehash  # noqa: E402
 
 TLE_MS = 10            # the server's turn limit (fcode run --help: "server uses 10"); CLAUDE.md "--tle 10"
 REPLAY = "r.replay26"
-# A bot reads machine time when its source calls the CPU-time API or imports time (the engine measures thread CPU time
-# per turn; bots/v15 and bots/v16 decide how much to compute from it). Such games are not reproducible move for move.
-READS_TIME = re.compile(rb"get_cpu_time_elapsed|^\s*(import time|from time import)", re.M)
+# A bot can play differently from run to run by itself when its source
+#  - reads machine time: calls the CPU-time API or imports time (the engine measures thread CPU time per turn;
+#    bots/v15 and bots/v16 decide how much to compute from it), or
+#  - draws from the unseeded module-level generator (random.shuffle, from random import ...; bots/starter does this,
+#    and check e found all 42 of its replays differed while every winner matched). A private random.Random(seed) is fine.
+# Such games are not reproducible move for move.
+MAY_VARY = re.compile(rb"get_cpu_time_elapsed|^\s*(import time|from time import|from random import)"
+                      rb"|\brandom\.(?!Random\b)[A-Za-z_]+\s*\(", re.M)
 
 
 def _venv():
@@ -102,12 +107,12 @@ class FlorentAdapter(Adapter):
         units = int(re.search(r"MAX_TEAM_UNITS\s*=\s*(\d+)", src).group(1))
         return turns * 2 * units * TLE_MS / 1000.0
 
-    def reads_time(self, bot_dir):
+    def may_vary(self, bot_dir):
         for base, _, files in os.walk(bot_dir):
             for f in files:
                 if f.endswith(".py"):
                     with open(os.path.join(base, f), "rb") as fh:
-                        if READS_TIME.search(fh.read()):
+                        if MAY_VARY.search(fh.read()):
                             return True
         return False
 
