@@ -92,7 +92,7 @@ MIT 2027용:
 1. **봇 코드 생성(Jinja)으로 바이트코드 절약**: 시야 칸·원뿔·BFS를 생성기에서 펼치고, 통신 비트 배치를 스키마에서 자동 생성(`BattleCode2026/generator/jinja.py:48-134`, `:367-434`). 생성 파일 읽기 전용(`:466-475`). 에이전트가 짜기에도 "스키마 고치기 → 재생성"이 손 편집보다 안전(**추론**).
 2. **디버그 빌드에서 예외=기권, 시험기가 기권을 크게 표시**(`templates/RobotPlayer.java.j2:34-37`, `tester/local_tester.py:101-103`). 우리 "예외 0" 관문을 시험판 결과로 강제하는 싼 방법.
 3. **구간별 바이트코드 측정 훅 + 남은 바이트코드 문턱으로 일 끊기**(`templates/Debug.java.j2:29-35`, `templates/BabyMicro.java.j2:117`).
-4. **시험은 짝(자리 바꿈) + SPRT + 기준판 worktree 빌드 + 태그 기준판**: milesChess `scripts/sprt.sh:79-92`, Turbo9000 `tools/sprt.sh:6-51`. BC2026의 48판 승률 비교(커밋 "53% against bot17, 45% against bot16")는 판 수가 모자랐던 예(**추론**) — 우리 규칙(짝 SPRT)과 같은 결론.
+4. **시험은 짝(자리 바꿈) + SPRT + 기준판 worktree 빌드 + 태그 기준판**: milesChess `scripts/sprt.sh:79-92`, Turbo9000 `tools/sprt.sh:6-51`(SPRT 스크립트는 quesswho 작성, `a25322c` 2026-08-24. 태그를 기본 기준판으로 삼는 규칙은 Adrian Tudev가 썼다, `1b93f65` 2026-09-04). BC2026의 승률 비교(커밋 "53% against bot17, 45% against bot16")는 판 수가 모자랐던 예(**추론**, 48판이 아니라 100판과 맞음) — 우리 규칙(짝 SPRT)과 같은 결론.
 5. **클라우드 병렬 판(Modal `map`)**: 지도×자리를 함수 호출로 뿌리고 리플레이를 볼륨에 모음(`tester/modal_tester.py:131-162`).
 6. **지난 해 상위 팀 포스트모템을 읽고 부품별 노트로 정리**(`postmortems/notes.txt`): 마이크로(XSquare 방향별 평가, 상태기계), 경로(버그 시뮬→BFS 보정→탐욕), 대칭 판정용 비트마스크, 스폰 큐.
 7. **에이전트 지시문은 짧고 금지 위주**("요청한 것만, 의존성 금지, 테스트로 확인", `Turbo9000/AGENTS.md:1-9`)와 에이전트 결과를 사람이 걸러내는 습관("Fix copilot mistakes.", "removed clanker test").
@@ -114,3 +114,7 @@ MIT 2027용:
 - "Sebastian Miles"와 quesswho가 같은 사람인지: README 저자명(`milesChess/README.md:2`), 라이선스(`HypEllyCurry/main.cpp:4`)로 정황은 있으나 계정 연결은 미확인.
 - `cheese_research.ipynb`, BC2026 Pathing/King 본문 세부, Turbo9000 search.rs 본문, Dodo 대부분은 읽지 않음.
 - Dodo 클론은 큰 파일이 걸러져 있어 자원·바이너리 관련 판단은 하지 않음.
+
+## 정정 (2026-12-10)
+- `:95`의 태그 기준판 규칙은 quesswho가 아니라 Adrian Tudev가 썼다. 확인: `git -C Turbo9000 log`에서 `1b93f65 Adrian Tudev 2026-09-04 "default the SPRT baseline to the newest tag"`, `-S"tag" -- tools/sprt.sh`도 같은 커밋만 나온다. SPRT 스크립트 자체는 `a25322c quesswho 2026-08-24`.
+- 같은 줄의 "48판"은 `workflow-arc-2026-12-10.md` 7절 6항에 따라 고쳤다(추론). `:112`의 48판 문장은 `bc2026-timeline.md` 정정과 같은 이유로 미확정이다.

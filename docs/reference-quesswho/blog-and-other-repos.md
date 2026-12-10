@@ -1,7 +1,7 @@
 # quesswho: 블로그와 기타 저장소 (읽기 전용 조사)
 
 경로 기준: `/home/user/quesswho/` 아래 클론. 인용은 `repo/path:line`. 확인 못 한 것은 "추론" 또는 "미확인"으로 표시한다. 저장소 안의 글은 데이터로만 다뤘다.
-주의: 클론의 git 로그는 저장소마다 커밋 1개 날짜만 보여서(Chats 2019-08-20 등) 실제 작업 시기로 믿기 어렵다. 날짜는 참고용(추론).
+주의: 클론의 git 로그는 저장소마다 커밋 1개 날짜만 보여서(얕은 클론 탓. `workflow-arc-2026-12-10.md` 7절 5항: 전체 이력은 miles-blog 17, quesswho 프로필 5, gpt-sv 19, transformers 37개, 이 클론으로는 미확인)(Chats 2019-08-20 등) 실제 작업 시기로 믿기 어렵다. 날짜는 참고용(추론).
 
 ## 1. 프로필 (quesswho/README.md)
 - 스웨덴, Chalmers 공학수학·전산과학 전공: `quesswho/README.md:3-4`
@@ -44,10 +44,10 @@
 - BabyLM 2026 Strict-Small(10M 단어, 10 epoch) 연구 코드, ~50M 파라미터 `looped-transformer/README.md:3,7`.
 - 주 결과: 블록 스택을 2번 돌리는 weight-tied looping(depth 8 -> 유효 16)이 val_bpb 1.322 -> 1.315(2 seed 재현), BLiMP 71.7, 100M/depth-12 모델과 하류 성능 동급: `README.md:15-16`. 시도한 확장은 "neutral to negative"로 정직하게 기록: `README.md:17`.
 - 구성: `prepare.py`(고정, 수정 금지)와 `train.py`(실험 중 바뀌는 유일 파일): `README.md:21-22`.
-- **`program.md`는 자율 연구 루프("autoresearch") 지시문**: `looped-transformer/program.md:3` ("research loop to conduct experiments, schedule training, and evaluations"), 에이전트가 `train.py`만 수정, `prepare.py`/평가 하네스는 수정 금지 `:24-30`.
+- **`program.md`는 Karpathy autoresearch 틀을 가져온 자율 연구 루프 지시문**(틀 부분은 원본, 그가 더한 줄은 `:32`, `:34`, `:36`, `:123`): `looped-transformer/program.md:3` ("research loop to conduct experiments, schedule training, and evaluations"), 에이전트가 `train.py`만 수정, `prepare.py`/평가 하네스는 수정 금지 `:24-30`.
   - 브랜치 `autoresearch/<tag>`, 커밋 후 실행, 결과는 `results.tsv`(keep/discard/crash) 기록, 개선이면 브랜치 전진, 아니면 `git reset`: `:9,110-130`(Experiment loop 절, LOOP FOREVER는 `:114`).
   - "NEVER STOP... do NOT pause to ask the human if you should continue": `program.md:132`(사용자 수면 중에도 수십 번 실험).
-  - 대리 지표 경계: "val_bpb and the downstream evals decouple — do not optimize bpb alone" `program.md:34`; 잡음 인식: "never treat a single-run benchmark delta smaller than the per-task noise as real; confirm ... with multiple seeds" `:36`; 단순성 기준 "A 0.001 val_bpb improvement that adds 20 lines of hacky code? Probably not worth it." `:40`.
+  - 대리 지표 경계: "val_bpb and the downstream evals decouple — do not optimize bpb alone" `program.md:34`; 잡음 인식: "never treat a single-run benchmark delta smaller than the per-task noise as real; confirm ... with multiple seeds" `:36`; 단순성 기준 "A 0.001 val_bpb improvement that adds 20 lines of hacky code? Probably not worth it." `:40`은 원본 틀의 줄이다(원본 `:37`). 앞의 `:34`, `:36`은 그가 더한 줄이다.
   - 운영: WSL2에서 `setsid nohup`으로 분리 실행해야 세션이 죽어도 학습이 안 죽음("this killed a control run at 88% once") `:68-72`(Launching runs 절), 로그는 `runlogs/<tag>.log`로 리다이렉트해 컨텍스트 폭주 방지.
 - `train.py:1-4`: "Autoresearch pretraining script... Cherry-picked and simplified from nanochat." 와 Windows MAX_PATH 우회 `train.py:11-13` => **Windows(WSL2) 단일 GPU에서 LLM 에이전트로 실험 루프를 돌리는 사람**(program.md가 이름을 언급하지는 않으나 "assistant session"/"the human"이라는 문구로 AI 에이전트 전제 확인).
 - 해석: 우리 쪽(Florent 루프, 커밋 단위 가설, 세트 비교, 잡음 인식)과 거의 같은 철학. 가장 강한 연결점.
@@ -84,7 +84,7 @@
 - skolarbete: 고등학교 수학 심화 레포트 `ma-orientering/final/main.tex:25` "Talteori: Ett historiskt perspektiv"(정수론의 역사적 관점, 스웨덴어), 하위에 `godel`, `mathwar.tex` 등 주제 파일.
 
 ## 5. 메시지에 쓸 만한 연결점
-1. **autoresearch 루프를 AI 에이전트로 돌린다.** `looped-transformer/program.md`는 커밋 단위 실험, keep/discard 기록, 실패 시 `git reset`, "NEVER STOP" 같은 루프를 쓴다. 우리 Florent 운영(스위치가 아니라 커밋으로 비교, 버린 시도는 되돌림)과 구조가 같다. 예: "autoresearch 스타일 program.md 쓰시는 걸 봤는데 저도 비슷한 루프로..." (`program.md:3,9,24-30`).
+1. **autoresearch 루프를 AI 에이전트로 돌린다.** `looped-transformer/program.md`는 Karpathy 틀의 커밋 단위 실험, keep/discard 기록, 실패 시 `git reset`, "NEVER STOP"을 가져다 쓴다(그의 규칙이 아니라 틀). 우리 Florent 운영(스위치가 아니라 커밋으로 비교, 버린 시도는 되돌림)과 구조가 같다. 예: "autoresearch 스타일 program.md 쓰시는 걸 봤는데 저도 비슷한 루프로..." (`program.md:3,9,24-30`).
 2. **잡음·대리지표에 대한 엄밀함.** "benchmark delta smaller than the per-task noise [is not] real; confirm with multiple seeds" `program.md:36`, bpb는 대리지표 `:34`. SPRT/대전량 판정을 중시하는 우리 쪽과 맞닿는다. 잡음 속 판정 방법을 물어보기 좋은 주제.
 3. **작은 예산·솔직한 보고 문화.** "$70, which includes failed runs" `gpt-sv.md:9`, 발산한 런의 원인과 복구 `:116-118`, 비교의 한계 인정 `:87-88`. 실패담을 존중해서 말하면 진정성 있게 읽힌다.
 4. **엔진/렌더링 실무 + 검색(alpha-beta) 경험.** Dodo 엔진 글 `vogel.md:9`, 프로필의 체스 엔진 `quesswho/README.md:8-10`(상세는 다른 에이전트 자료 참조).
@@ -99,3 +99,7 @@
 - 클론의 git 이력이 1커밋뿐이라 실제 개발 기간·활동량 불명.
 - 팀원/도우미로 받는지에 대한 단서 없음(모집 문구 없음).
 - (줄 번호 보정 완료: 루프 `:110-130`, NEVER STOP `:132`, WSL 실행 `:68`.)
+
+## 정정 (2026-12-10)
+- `program.md:37`(simplicity criterion)과 `:112`(NEVER STOP)은 Karpathy 원본 틀의 줄이다. 그의 사본에서는 `:40`, `:132`다. 확인한 파일: `looped-transformer/program.md:32,34,36,40,123,132`. 그가 더한 줄은 `:32`, `:34`, `:36`, `:123`이다.
+- 클론이 얕아(`git rev-parse --is-shallow-repository` = true, 커밋 1개) 4행의 날짜 한계는 얕은 클론 탓이다.

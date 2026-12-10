@@ -7,7 +7,7 @@
 
 - 커밋 하나짜리 스냅숏이다: `d1277a24`, 2026-11-25, 작성자 quesswho, 메시지 "awubot at 90.9% vs jan29, with the fish engine, tools and maps"
   (`git log`). 커밋 메시지 꼬리에 `Claude-Session:` 줄이 있다(`git log` 출력). 곧 Claude Code 세션이 커밋을 만들었다(에이전트 사용 흔적은 6절).
-- 구성: 봇 `src/awubot`, 출발점 봇 `opponents/jan29/awubot`(팀 caterpillow의 최종 대회 봇, `awu7/battlecode-2026` 태그 `jan29`),
+- 구성: 봇 `src/awubot`, 출발점 봇 `opponents/jan29/awubot`(팀 caterpillow의 최종 대회 봇. README는 "the team's final tournament bot"이라 부른다. 지금 원격에 태그 `jan29`는 없고 awu7 커밋 `a70328e`와 파일이 같다고 `workflow-arc-2026-12-10.md` 7절 7항에 적혀 있다, 미확인),
   C++ 엔진 fish(`engine/`), 시험 도구(`tools/`), 지도(`maps/` 공식·팀 지도, `testmaps/gen` 80장, `testmaps/jitter` 166장) (`README.md:3-8`, `ls` 셈).
 - 결과: 345장 전체(`--maps all`), 여는 판마다 자리 바꿔 두 번, 시드 66000000, 6560짝(13120판)에서 jan29 상대 **+399.6 [+389.1, +410.8] Elo,
   90.9% 승**(진 판 1195) (`README.md:12-17`). 재현 명령: `tools/sprt wt --base opponents/jan29/awubot --maps all --seed 66000000 --max-pairs 6560 --elo0 381 --elo1 386` (`README.md:17`).
@@ -52,8 +52,8 @@
 - 부동소수: `-ffp-contract=off`로 FMA를 막아 시야 원뿔·치즈 굴림이 자바와 같게 (`engine/README.md:31`, `engine/Makefile:6-7`).
 - 알려진 차이: `setWinnerArbitrary`의 `Math.random()`을 fish는 시드에서 뽑는다 → 동전 던지기 동점은 다를 수 있음 (`engine/README.md:32-33`).
 - 봇 쪽: 공식 계측기(TeamClassLoaderFactory, InstrumentingMethodVisitor, RobotMonitor)를 그대로 써서 바이트코드 수, API 비용, 예외 벌점, Clock이 같다 (`engine/README.md:38-39`). JDK 21 고정: 봇에 주는 `java.util` 계측 사본의 비용이 실행 JDK에서 나오기 때문 (`engine/README.md:17-19`, `tools/setup:2-3`).
-- **`tools/verify`**: 같은 (지도, 시드)를 두 엔진에서 돌려 매 라운드 상태 해시(FNV 꼴: 모든 로봇의 id·팀·종류·위치·방향·체력·치즈·쿨다운, 팀 자원·수, 지도 치즈·흙, 협동 여부)를 비교하고, 처음 갈린 라운드를 양쪽에서 덤프해 "only in ref / only in fish" 줄을 보여 준다 (`tools/verify:1-12`, `:57-82`, `engine/src/game/world.cpp:1555-1583`, `engine/README.md:68-72`). 엔진을 건드린 뒤 돌린다 (`README.md:119-120`). 기본: maps/ 전부, 시드 0, 작업 트리 봇끼리, 끝은 "N/M games identical", 모두 같으면 exit 0 (`tools/verify:7-12`, `:85-104`).
-- **same-play 키**: 엔진 코드가 바뀌면 게임 캐시 키(engine_key = `engine/src`+`engine/java` 해시)가 바뀌어 캐시가 비지만, 옛 엔진 키의 캐시된 판을 새 엔진으로 다시 돌려 모두 같으면 그 키를 `engine/same-play.txt`에 적어 옛 판을 계속 쓴다. 실제 기록: `a5c03b65bb22  # ... 1200/1200 games same` (`tools/fishlib.py:287-310`, `engine/same-play.txt:1-3`). 다시 돌리는 도구 `tools/sameplay`는 스냅숏에 없다(8절).
+- **`tools/verify`**: 같은 (지도, 시드)를 두 엔진에서 돌려 매 라운드 상태 해시(FNV 꼴: 모든 로봇의 id·팀·종류·위치·방향·체력·치즈·쿨다운, 팀 자원·수, 지도 치즈·흙, 협동 여부)를 비교하고, 처음 갈린 라운드를 양쪽에서 덤프해 "only in ref / only in fish" 줄을 보여 준다 (`tools/verify:1-12`, `:57-82`, `engine/src/game/world.cpp:1555-1583`, `engine/README.md:68-72`). 엔진을 건드린 뒤 돌린다 (`README.md:119-120`). 기본: `pool`(maps/ 중 SKIP 제외, `tools/verify:95`), 시드 0, 작업 트리 봇끼리, 끝은 "N/M games identical", 모두 같으면 exit 0 (`tools/verify:7-12`, `:85-104`).
+- **same-play 키**: 엔진 코드가 바뀌면 게임 캐시 키(engine_key = `engine/src`+`engine/java` 해시)가 바뀌어 캐시가 비지만, 옛 엔진 키의 캐시된 판 표본("a sample of its cached games", `tools/fishlib.py:289`)을 새 엔진으로 다시 돌려 모두 같으면 그 키를 `engine/same-play.txt`에 적어 옛 판을 계속 쓴다. 실제 기록: `a5c03b65bb22  # ... 1200/1200 games same` (`tools/fishlib.py:287-310`, `engine/same-play.txt:1-3`). 다시 돌리는 도구 `tools/sameplay`는 스냅숏에 없다(8절).
 - 측정 속도: 저장소에 숫자 없음. `tools/bench`가 games/s, rounds/s를 재고 `--official`로 공식 엔진 한 판 시간을 잰다 (`tools/bench:1-6`, `:42-49`). 나는 빌드하지 않았다(JDK 21 내려받기와 Gradle 배포·엔진 jar가 네트워크를 요구, `tools/setup:9`, `gradle/wrapper/gradle-wrapper.properties` distributionUrl, `build.gradle:74`).
 
 ## 3. 시험 도구 (`tools/`)
@@ -71,7 +71,7 @@
 ### 3.2 게임 캐시(내용 기준)
 
 - 키 = `{A봇키}_{B봇키}[_xray..][_p<props 해시>]/{지도이름}_{지도 파일 SHA-256 앞10}_{시드}` (`tools/fishlib.py:243-246`, `:252-256`), 저장 위치 `.fish/games/<engine_key>/` (`tools/fishlib.py:259-266`). engine_key = `engine/src/**`와 `engine/java/**.java` 내용 해시 앞 12자 (`tools/fishlib.py:305-310`).
-- 오류 결과는 캐시하지 않는다 (`tools/fishlib.py:279-281`). timeline은 캐시하지 않는다고 적힘 (`tools/fishlib.py:239`).
+- 오류 결과는 캐시하지 않는다 (`tools/fishlib.py:279-281`). timeline은 캐시하지 않는다고 적힘 (`tools/fishlib.py:239`). 키에 없어서가 아니라 쓰임새 때문이다(`fish-design-2026-12-10.md` 3.8).
 - 효과: "rerunning a test, or testing against the same base again, only plays new games" (`README.md:76-78`). 판은 (지도, 시드, 봇 코드)에 결정적이다 (`README.md:14`).
 
 ### 3.3 워커 풀
@@ -96,8 +96,8 @@
 
 ### 3.5 oracle 빌드와 런타임 조율
 
-- **x-ray oracle**: `--xray`면 후보 쪽 쥐가 시야 반경 안 전방향(원뿔 대신 원)을 본다. `robots`만, `map`만, `team`(아군 쥐가 보는 로봇을 다 봄 = 완벽한 공유)도 고를 수 있다. 공격·뒤에서 잡기 등 방향에 달린 행동은 진짜 원뿔 유지 (`tools/sprt:66-69`, `:193-196`, `engine/src/game/world.hpp:171-177`, `engine/src/game/world.cpp:698-714`, `:724`). 캐시 키에 `_xray`가 붙는다 (`tools/fishlib.py:244`).
-  - 쓰임: "완벽한 시야가 얼마의 값인가"를 Elo로 잰다 (`tools/sprt:67`). README는 oracle 빌드로 남은 Elo가 아기 쥐 생존(적 덫·잡기)에 있지 왕 죽음이 아님을 보았다고 적었다 (`README.md:44-45`). README의 "rule bent for one team" 중 저장소에 남은 oracle은 x-ray뿐이다(grep `oracle` 결과). 다른 oracle(예: 덫 무시)은 스냅숏에 없다(미확인).
+- **x-ray oracle**: `--xray`면 후보 쪽 쥐가 시야 반경 안 전방향(원뿔 대신 원)을 본다. `robots`만, `map`만, `team`(아군 쥐가 자기 시야 반경 안에서 보는 로봇을 다 봄, `world.hpp:174`, `world.cpp:703`)도 고를 수 있다. 공격·뒤에서 잡기 등 방향에 달린 행동은 진짜 원뿔 유지 (`tools/sprt:66-69`, `:193-196`, `engine/src/game/world.hpp:171-177`, `engine/src/game/world.cpp:698-714`, `:724`). 캐시 키에 `_xray`가 붙는다 (`tools/fishlib.py:244`).
+  - 쓰임: "완벽한 시야가 얼마의 값인가"를 Elo로 잰다 (`tools/sprt:67`). README는 oracle 빌드로 남은 Elo가 아기 쥐 생존에 있지 왕 죽음이 아님을 보았다고 적었다 (`README.md:44-45`). x-ray는 적 함정을 보여 주지 않으므로(`engine/src/host/jvm.cpp:49`, `trapAt(l, self.team)`) 이것을 적 덫 탐지의 값으로 읽을 수 없다. 원인별 통계와의 연결은 추론이다. README의 "rule bent for one team" 중 저장소에 남은 oracle은 x-ray뿐이다(grep `oracle` 결과). 다른 oracle(예: 덫 무시)은 스냅숏에 없다(미확인).
 - **원인별 피해 통계**도 같은 질문(무엇이 우리를 죽이나)에 답한다: `kingKilledBy`, `ratKilledBy` (3.3).
 - **bc.testing props**: `props="A.name=value;B.name=value"`를 워커에 넘기면 봇이 `System.getProperty`로 읽는다 → 상수 조율에 재컴파일 불필요. 앞 판의 키는 빈 값으로 지운다 (`engine/java/fish/Host.java:121-138`, `engine/src/main.cpp:72`). 캐시 키에 props 해시 (`tools/fishlib.py:245`). 다만 `src/awubot`에서 `getProperty`/`bc.testing` 사용은 grep에 안 나온다 → 최종 봇엔 남지 않았다.
 - **timeline**: N라운드마다 팀별 [아기 쥐, 왕, 치즈, 왕 체력, 옮긴 치즈, 고양이 피해, 쥐 덫] 기록 (`engine/src/main.cpp:119-131`, `tools/run:59-65`).
@@ -122,7 +122,7 @@
 
 ## 4. 지도 생성기 (`tools/mapgen`, `tools/mapcodec.py`)
 
-- 명령: `fresh N [--seed S] [--out] [--prefix]`, `jitter MAP… | --all [--copies 4] [--seed]`, `show MAP`(글자 그림) (`tools/mapgen:4-8`, `:556-606`, `:540-553`). 출력은 `--seed`에 결정적: fresh는 `Random(seed·1000003 + i)`, jitter는 `Random(crc32("이름/k/seed"))` (`tools/mapgen:582`, `:598`).
+- 명령: `fresh N [--seed S] [--out] [--prefix]`, `jitter MAP… | --all [--copies 4(기본값, 스냅숏에는 원본당 2장 `_j0`, `_j1`)] [--seed]`, `show MAP`(글자 그림) (`tools/mapgen:4-8`, `:556-606`, `:540-553`). 출력은 `--seed`에 결정적: fresh는 `Random(seed·1000003 + i)`, jitter는 `Random(crc32("이름/k/seed"))` (`tools/mapgen:582`, `:598`).
 - `.map26`(flatbuffer)을 flatbuffers 패키지 없이 직접 읽고 쓰는 코덱 (`tools/mapcodec.py:1-6`, `:87`, `:201`, `:233`).
 - **풀의 "꼴"을 빌린다**: 공식·팀 지도(SKIP 제외)마다 크기, 대칭, 벽 비율, 흙 비율, 칸당 광산 수, 고양이 수, 왕 사이 거리(대각선 대비), 고양이 경유점 수를 뽑아 둔다 (`tools/mapgen:35-51`).
 - **fresh**: 풀 지도 하나를 골라 그 값에 흩뿌림을 준다 — 폭·높이 ±6(20–60로 자름), 대칭은 70% 그대로, 벽 목표 ×0.7–1.3(최대 0.19), 흙 ×0.6–1.4(최대 0.45), 광산 ×0.7–1.3(짝수), 고양이 짝 1–4 (`tools/mapgen:410-419`). 벽 모티프 가중치: 긴 막대(틈 있음) 5, 호 3, 문 달린 방 2, 격자 1, 덩어리 3, 기둥 1; 흙 모티프: 덩어리 4, 모서리 2, 띠 1, 점박이 3, 고리 1 (`tools/mapgen:104-208`). 모든 칸은 대칭으로 거울 복사 (`tools/mapgen:66-76`). 엔진 한도(벽 0.195, 흙 0.48)를 넘기면 그 모티프를 되돌리고 멈춤 (`tools/mapgen:422-432`). 60번 시도 안에 못 만들면 건너뜀 (`tools/mapgen:420`, `:585-587`).
@@ -176,7 +176,7 @@
 - **채택 규칙**: "Every change was a paired test against the version before it on the same openings, and kept only if it won on fresh seeds and lost nowhere else; a week of these added up" (`README.md:21-22`). 풀어 쓰면(추론 포함): (1) 직전 판 대비 짝 시험, (2) 새 시드에서 다시 이김(같은 시드 재사용으로 고른 것이 아님), (3) 다른 어떤 묶음(지도 묶음·상대)에서도 지지 않음. 근거 구조: 시드는 `--seed`로 바꾸고 캐시는 시드별이라 새 시드는 새 판이다 (`tools/sprt:62`, `tools/fishlib.py:246`).
 - **상대 여럿**: 주석에 "v3", "both opponents", challenger가 나온다 (`src/awubot/robot/rat/CatLaneTrap.java:22` "-8 vs v3", `KingFormationCoordinatorStrategy.java:349` "replayed losses against v3", `engine/same-play.txt:3` "vs jan29 and vs challenger"). 곧 jan29만이 아니라 자기 옛 판(v3)과 다른 팀 파생 봇(challenger)에도 시험했다. 스냅숏엔 `opponents/jan29`만 있다.
 - **지도 세 층**: pool(공식), gen(풀 꼴을 빌린 새 지도), jitter(풀의 가까운 사본). 최종 수치는 세 층을 다 쓴다 (`README.md:12`, `:92-101`). 주석의 실패 사례도 gen·jitter 지도에서 나온다(`gen_1_30`, `t_minus_five_minutes_j0`, `Stash_j0`, `clockwisdom_j1`, diff).
-- **진 판 → 리플레이 → 원인 → 규칙 → 짝 시험**: sprt가 약한 지도를 찍고(`tools/sprt:236-239`), fish와 공식 엔진이 같은 판을 두므로 `tools/replay`로 그 판을 클라이언트에서 본다 (`README.md:87-88`). 원인별 사망 통계와 x-ray oracle은 "어디에 Elo가 남았나"를 먼저 정한다 (`README.md:43-45`).
+- **진 판 → 리플레이 → 원인 → 규칙 → 짝 시험**: sprt가 약한 지도를 찍고(`tools/sprt:236-239`), fish와 공식 엔진이 같은 판을 두므로 `tools/replay`로 그 판을 클라이언트에서 본다 (`README.md:87-88`). 원인별 사망 통계와 oracle 빌드는 "어디에 Elo가 남았나"를 먼저 정한다 (`README.md:43-45`; x-ray는 적 함정을 보여 주지 않음, `jvm.cpp:49`. 통계와의 연결은 추론).
 - **지우기도 실험이다**: 66개 규칙을 하나씩 빼 보는 ablation으로 해로운 규칙 2개를 지움 (`README.md:40-41`).
 - **결정성으로 정직하게**: 판은 (지도 내용, 시드, 봇 코드, 엔진)에 결정적이고, sprt 판정은 끝난 앞부분만 세어 판 끝나는 순서와 캐시에 무관 (`README.md:14`, `tools/sprt:21-22`). 그래서 README 한 줄로 최종 수치를 재현할 수 있다 (`README.md:16-17`).
 - **엔진 바꿈 관리**: 엔진 키가 바뀌면 캐시가 비고, 옛 판과 같게 두는지 재생해 확인한 키만 `same-play.txt`에 넣는다 (`tools/fishlib.py:287-302`). 엔진을 건드리면 `tools/verify` (`README.md:119-120`).
@@ -221,3 +221,9 @@
 - 생성물(`CellTracker.java` 등)이 템플릿과 맞게 생성되었는지 확인 안 함. `Outliner`·`SharedLoader` 본문(재작성 세부)은 머리 주석 위주로 읽었다(SharedLoader 140/602줄, Outliner 60/536줄).
 - `world.cpp`는 머리·감지·해시 부분만 읽었다(1607줄 중 일부). 규칙 이식의 정확성은 저장소의 주장과 verify 설계로만 판단.
 - 다른 팀 상대 강함(대회 기준): 90.9%는 jan29 상대이고, 자기 옛 판 v3·challenger 상대 수치는 주석 조각 외에 없음.
+
+## 정정 (2026-12-10)
+- x-ray는 적 함정을 보여 주지 않는다: `engine/src/host/jvm.cpp:49` `w.trapAt(l, self.team)`(자기 팀 함정만 기록).
+- `tools/verify` 기본 지도는 `pool`이다: `tools/verify:95` `F.resolve_maps(args.maps or "pool")`.
+- jitter 사본은 `testmaps/jitter` 166장 = 원본 83장 x `_j0`, `_j1`(`ls`로 셈). 기본값 4는 도구 설정이다.
+- 캐시 표본, SEE_TEAM 시야 반경, timeline 사유, jan29 태그는 `fish-design-2026-12-10.md` 7절, `workflow-arc-2026-12-10.md` 7절 7항에 따랐다(`fishlib.py:289`는 이번에 다시 열지 않음).
