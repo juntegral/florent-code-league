@@ -273,7 +273,9 @@ game key = sha256(A 자리 tree, B 자리 tree, 지도 sha, 시드, 엔진 설�
 - 단위 시험: `cd harness && python3 -I -m unittest discover -s eval/tests -t .` (가짜 엔진 `tests/fake_engine.py`, 지도 200장).
   출력은 `results/unit_tests.txt`.
 - 작동 특성: `results/oc_sim.txt`.
-- Florent 인수 시험 a–f: 대회 레포 `experiments/2026-12-10-judge/acceptance.sh` → `acceptance.out`.
+- Florent 인수 시험 a–g: 대회 레포 `experiments/2026-12-10-judge/acceptance.sh SCRATCH [구역 글자]` → `acceptance.out`
+  (g는 종료 코드 3과 어댑터 시험). 2026-12-10 독립 검토 뒤의 싼 시험 a·b·d·g는 `acceptance-review.out`.
+- Florent 어댑터 시험(`may_vary` 규칙, 카나리아 짝이 재현 가능으로 남는지): 대회 레포 `python3 -I tools/eval/test_florent.py -v`.
 
 ## 10. 열린 문제
 

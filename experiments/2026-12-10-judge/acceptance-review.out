@@ -1,0 +1,80 @@
+# commit e05ce2a, 2026-12-10T09:02:54Z, nproc 4, load 0.58 0.77 1.38
+
+## a. identical copies (v16 vs v16)
+$ # expect exit 1
+$ python3 -I tools/eval/eval.py HEAD:bots/v16 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/a --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/a.json
+{"verdict": "H0", "exit": 1, "reason": "LLR -2.9548 <= lower bound -2.9444", "pairs": 73, "counts": {"LL": 0, "LD": 0, "WL+DD": 73, "DW": 0, "WW": 0}, "llr": -2.954752, "estimate": {"units": 73, "mean": 0.5, "nelo": null, "nelo_95": null}, "wall_s": 586.7, "games_per_min": 7.77, "games": {"played": 76, "cache_hits": 0, "retries": 0, "time_event_games": 88, "counted_games": 146}, "time_event_share": 0.6027, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/a.json
+exit 1
+
+## b. idle fixture vs v16
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:tools/eval/fixtures/idle HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/b --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/b.json
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.6370 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 0, "DW": 0, "WW": 20}, "llr": 3.637023, "estimate": {"units": 20, "mean": 0.999875, "nelo": null, "nelo_95": null}, "wall_s": 39.4, "games_per_min": 63.94, "games": {"played": 42, "cache_hits": 0, "retries": 0, "time_event_games": 13, "counted_games": 40}, "time_event_share": 0.325, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/b.json
+exit 0
+
+## d. kill midway (SIGTERM after 150 s), then resume
+$ # expect exit 2
+$ timeout --preserve-status -s TERM 150 python3 -I tools/eval/eval.py HEAD:bots/v16 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d1.json
+{"verdict": "UNDECIDED", "exit": 2, "reason": "interrupted by signal 15", "pairs": 16, "counts": {"LL": 0, "LD": 0, "WL+DD": 16, "DW": 0, "WW": 0}, "llr": -0.642858, "estimate": {"units": 16, "mean": 0.5, "nelo": null, "nelo_95": null}, "wall_s": 150.3, "games_per_min": 7.19, "games": {"played": 18, "cache_hits": 0, "retries": 0, "time_event_games": 14, "counted_games": 32}, "time_event_share": 0.4375, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d1.json
+exit 2
+
+$ python3 -I - /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1
+exit 2 interrupted by signal 15 pairs 16 games played 18 cache files 18 without a result 0
+scratch left: []
+EXIT 0
+
+$ sh -c pgrep -f 'fcode run' -a | grep -c '/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d/' || true
+1
+EXIT 0
+
+$ # expect exit 1
+$ python3 -I tools/eval/eval.py HEAD:bots/v16 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d2.json
+{"verdict": "H0", "exit": 1, "reason": "LLR -2.9548 <= lower bound -2.9444", "pairs": 73, "counts": {"LL": 0, "LD": 0, "WL+DD": 73, "DW": 0, "WW": 0}, "llr": -2.954752, "estimate": {"units": 73, "mean": 0.5, "nelo": null, "nelo_95": null}, "wall_s": 423.8, "games_per_min": 8.35, "games": {"played": 59, "cache_hits": 18, "retries": 0, "time_event_games": 72, "counted_games": 146}, "time_event_share": 0.4932, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d2.json
+exit 1
+
+$ python3 -I -c import json; a=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/a.json')); d=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d2.json')); print('resume cache hits', d['games']['cache_hits'], 'played', d['games']['played']); print('same verdict, pairs, per-map classes as a:', (a['verdict'],a['pairs'],a['pairs_by_map'])==(d['verdict'],d['pairs'],d['pairs_by_map']))
+resume cache hits 18 played 59
+same verdict, pairs, per-map classes as a: True
+EXIT 0
+
+## g. exit codes: usage errors are 3 (broken), never 1/2; adapter tests
+$ # expect exit 3
+$ python3 -I tools/eval/eval.py --bogus-option
+eval: usage error: the following arguments are required: base, head (exit 3)
+exit 3
+
+$ # expect exit 3
+$ python3 -I tools/eval/eval.py HEAD HEAD -j 0 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/g
+eval: usage error: -j must be >= 1 (exit 3)
+exit 3
+
+$ # expect exit 3
+$ python3 -I tools/eval/eval.py HEAD HEAD --max-pairs 5 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/g
+eval: usage error: --max-pairs below --min-pairs can never decide (exit 3)
+exit 3
+
+$ # expect exit 3
+$ python3 -I tools/eval/eval.py HEAD:no/such/path HEAD --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/g --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/g.json
+{"verdict": "BROKEN", "exit": 3, "reason": "build: TreeError: git cat-file -t e05ce2a9e5877b3b45ffbea656fe5b71900f9475:no/such/path: fatal: path 'no/such/path' does not exist in 'e05ce2a9e5877b3b45ffbea656fe5b71900f9475'", "pairs": null, "counts": null, "llr": null, "estimate": null, "wall_s": 0.1, "games_per_min": null, "games": null, "time_event_share": null, "test": {"elo0": null, "elo1": null, "lower": null, "upper": null}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/g.json
+exit 3
+
+$ python3 -I tools/eval/test_florent.py -v
+test_pattern (__main__.T.test_pattern) ... ok
+test_repo_bots (__main__.T.test_repo_bots) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.054s
+
+OK
+EXIT 0
+
+
+## note on d: the pgrep count of 1 above (and in acceptance.out) is the 'sh -c' line matching its own pattern; acceptance.sh now uses '[b]in/fcode run'. Re-check after the run:
+$ sh -c "pgrep -f '[b]in/fcode run' -a | grep -c '/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/review1/d/' || true"
+0
+EXIT 0

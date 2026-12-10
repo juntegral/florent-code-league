@@ -43,7 +43,8 @@ print("exit", r["exit"], r["reason"], "pairs", r["pairs"], "games played", r["ga
 print("scratch left:", os.listdir("%s/d/scratch" % sys.argv[1]) if os.path.isdir("%s/d/scratch" % sys.argv[1]) else [])
 sys.exit(0 if not bad and r["exit"] == 2 and len(files) == r["games"]["played"] else 1)
 PY
-run sh -c "pgrep -f 'fcode run' -a | grep -c '$S/d/' || true"
+# '[b]in/fcode run' does not match this sh -c line itself (earlier runs counted 1 for that reason)
+run sh -c "pgrep -f '[b]in/fcode run' -a | grep -c '$S/d/' || true"
 expect 1 $E HEAD:bots/v16 HEAD:bots/v16 --cache $S/d --out $S/d2.json
 [ -f $S/a.json ] && run python3 -I -c "import json; a=json.load(open('$S/a.json')); d=json.load(open('$S/d2.json')); print('resume cache hits', d['games']['cache_hits'], 'played', d['games']['played']); print('same verdict, pairs, per-map classes as a:', (a['verdict'],a['pairs'],a['pairs_by_map'])==(d['verdict'],d['pairs'],d['pairs_by_map']))"
 fi
