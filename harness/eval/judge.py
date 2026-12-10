@@ -313,7 +313,7 @@ def _run(adapter, a, runner, repo, cache_root, res, stop, t_start):
 
 def run_sameplay(adapter, a):
     """Replay cached games of an older tool key with the current tools (DESIGN 5.3).
-    Trust rests only on reproducible games (bots that cannot see machine speed, no time events): every one replayed
+    Trust rests only on reproducible games (bots that cannot vary by themselves, no time events): every one replayed
     must give the identical full game record (winner and digest), and at least MIN_SAMEPLAY of them must be replayed.
     Load-sensitive games (--noisy K of them) are replayed too but only reported: under load they change even with
     unchanged tools (DESIGN 7). With OLD equal to the current key this measures reproducibility and trusts nothing.
