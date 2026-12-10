@@ -1,0 +1,26 @@
+$ python3 -I experiments/2026-12-10-cheap-alarm/alarm.py <replay dir>
+== T scenes: is the alarm on at some round in [f-10, f+after]?
+M1 3a8dc32c g2 us=B f=16  G=hit@17  A1=hit@17  A2=hit@19  A3=miss  B=hit@15
+M2 8eb799a5 g4 us=A f=8  G=miss  A1=miss  A2=miss  A3=miss  B=miss
+M3 8a850dd8 g7 us=B f=9  G=miss  A1=miss  A2=miss  A3=miss  B=miss
+M4 8a850dd8 g7 us=B f=331  G=hit@323  A1=hit@325  A2=hit@323  A3=hit@330  B=hit@324
+M5 d85551c5 g6 us=B f=50  G=hit@50  A1=hit@52  A2=hit@50  A3=miss  B=hit@48
+M6 d85551c5 g6 us=B f=390  G=hit@380  A1=hit@381  A2=hit@380  A3=hit@386  B=hit@380
+hits: G 4/6  A1 4/6  A2 4/6  A3 2/6  B 4/6
+== flagged games: onsets outside every flag window
+3a8dc32c g2 rounds=186  G 0  A1 0  A2 1  A3 1  B 2
+8eb799a5 g4 rounds=1000  G 3  A1 3  A2 3  A3 2  B 14
+8a850dd8 g7 rounds=526  G 2  A1 1  A2 0  A3 2  B 2
+d85551c5 g6 rounds=1000  G 1  A1 1  A2 2  A3 2  B 10
+== control (won) games: on-fraction of rounds, onsets per 100 rounds
+3a8dc32c g5 us=B rounds=1000  G 0.014/2  A1 0.000/0  A2 0.000/0  A3 0.014/2  B 0.000/0
+8eb799a5 g1 us=A rounds=288  G 0.247/13  A1 0.059/2  A2 0.201/13  A3 0.035/1  B 0.774/6
+8a850dd8 g3 us=B rounds=1000  G 0.372/8  A1 0.053/7  A2 0.343/9  A3 0.049/6  B 0.857/2
+8a850dd8 g4 us=B rounds=245  G 0.249/9  A1 0.065/2  A2 0.180/8  A3 0.041/1  B 0.216/6
+8a850dd8 g6 us=B rounds=339  G 0.912/1  A1 0.015/1  A2 0.912/1  A3 0.029/1  B 0.906/1
+d85551c5 g1 us=B rounds=248  G 0.000/0  A1 0.000/0  A2 0.000/0  A3 0.000/0  B 0.000/0
+d85551c5 g4 us=B rounds=1000  G 0.016/1  A1 0.000/0  A2 0.000/0  A3 0.016/1  B 0.000/0
+d85551c5 g5 us=B rounds=1000  G 0.014/2  A1 0.000/0  A2 0.000/0  A3 0.014/2  B 0.000/0
+control total rounds=5120  G on=0.167 onsets/100r=0.70  A1 on=0.018 onsets/100r=0.23  A2 on=0.147 onsets/100r=0.61  A3 on=0.024 onsets/100r=0.27  B on=0.281 onsets/100r=0.29
+== verdict (PREREG.md section 4): undecided  [G hits 4, B hits 4, control on-fraction G 0.167, B 0.281]
+EXIT 0
