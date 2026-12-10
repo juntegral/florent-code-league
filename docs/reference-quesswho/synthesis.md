@@ -9,12 +9,12 @@
 다시 확인함(명령 출력과 일치):
 - subscribe-to-fish 커밋 하나 `d1277a2`, 본문 끝 `Claude-Session:` 줄, 345장·6,560짝·+399.6 Elo (`git log -1 --format=%B`, `subscribe-to-fish/README.md:12-17`).
 - 채택 규칙 "paired test against the version before it ... kept only if it won on fresh seeds and lost nowhere else" (`subscribe-to-fish/README.md:21-22`), 66규칙 ablation +20 Elo (`:40-41`), oracle 빌드 (`:43-45`), 클래스 로딩이 공식 엔진 시간을 지배 (`:113-116`), 따뜻한 워커 (`:117`).
-- GSPRT 식·분산 +1 평활·최소 20짝 (`subscribe-to-fish/tools/sprtmath.py:37-52`), 기본 elo1 10, `--ref`면 5 (`tools/sprt:55-63`, `:80`), 보낸 순서 앞부분만 셈 (`tools/sprt:21-22`).
+- GSPRT 식·분산 +1 평활·최소 20짝 (`subscribe-to-fish/tools/sprtmath.py:37-52`), 기본 elo1 10, `--ref`면 5 (`tools/sprt:58`(도움말), `:73`(논리)), 보낸 순서 앞부분만 셈 (`tools/sprt:21-22`).
 - 런타임 props 조율 (`engine/java/fish/Host.java:121-138`), 최종 봇에 `getProperty` 0건(grep), ablation 흔적 `src/awubot/robot/king/KingTraps.java:13-14`.
 - 지도: `maps/` 103장, `testmaps/gen` 80장, `testmaps/jitter` 166장(`ls | wc -l`), SKIP 4장 (`tools/fishlib.py:30`). 곧 6,560짝은 345장을 장당 약 19 seed로 되풀이한 것이다(계산 6560/345).
 - BattleCode2026: 164커밋, quesswho 162 (`git log --format=%an | sort | uniq -c`). `de3194e` 01-06 03:09 → `2764cc2` "Something works now" 06:55. `a035be7^` = `5efdefe Added bot16`, `git diff --stat 85c946e df7e6e1` 출력 없음. `tester/maps.txt` 4 → 3 → 24장(`2596cc7`, `2764cc2`, `8e315aa`), `allmaps.txt` 50장. 승률 커밋 제목 여섯(`git log | grep winrate`)과 `c7d7fea` "53% against bot17, 45% against bot16. Maybe time to start again at bot16".
 - 디버그 기권: `templates/RobotPlayer.java.j2:34-35`, `templates/Debug.java.j2:19-24`. 상수 스위치 `templates/Constants.java.j2:13-14`(USE_TRAPS, USE_CAT_TRAPS), `:32`(RAT_KING_ESCORT), `:39`(BAIT_CAT). 시험기의 gradle 명령에 seed 없음 (`tester/local_tester.py:68-78`), 자리 바꿔 두 번 (`:139-140`).
-- 준비 노트 (`postmortems/notes.txt`), Om Nom 출처 (`Makefile:1-4`). autoresearch 규칙 "Modify `train.py`. This is the only file you edit ... Modify the evaluation harness [CANNOT]" (`looped-transformer/program.md:24-30`).
+- 준비 노트 (`postmortems/notes.txt`), Om Nom 출처 (`Makefile:1-4`). Karpathy autoresearch 틀의 규칙 "Modify `train.py`. This is the only file you edit ... Modify the evaluation harness [CANNOT]"을 그가 가져다 씀(`looped-transformer/program.md:24-30`, 원본 틀).
 
 노트 고침:
 1. `bc2026-timeline.md:29` "엔진 판 올림이 시즌 중 19번": `java/engine_version.txt`를 바꾼 커밋은 01-06 뒤로 19개지만, 처음 들인 `de3194e`(01-06)와 시즌 뒤 정리 `f72d798`(02-07)이 들어 있다. 들인 뒤 시즌 안의 올림은 **17번**(`9bc24d4` 01-06 → `69750c6` 01-25)이다(명령: `git log --format='%h %ad' --date=short -- java/engine_version.txt`). 결론(규칙이 자주 바뀜)은 그대로다.
@@ -47,7 +47,7 @@ SPRT 비용 모의(그의 `sprtmath.py` 복사본, 판을 서로 독립으로 �
 | 아이디어 출처 | 개막 전 지난해 상위 팀 포스트모템을 부품별 노트로(`postmortems/notes.txt`), 공개 13일 안에 4–5개 구현(`bc2026-timeline.md:252-258`). 남의 코드 빌림을 주석에 적음(`templates/King.java.j2:197`). fish: 다른 파생 봇의 아이디어만(AGPL)(`README.md:47-49`). oracle·원인별 사망 통계로 "남은 Elo 위치"부터(`README.md:43-45`) | 진 판 → 글자 격자 → 이유, 상위 팀 판 1/3 이상, 넓은 방향 탐색 에이전트, 출처별 적중(`SCAFFOLD:148-151`, `MIT-PREP.md:18`). 지렛대를 먼저 잼(`SCAFFOLD:49`) | **우리가 더 넓다**(진단 고리, 출처별 셈). 없는 것: 개막 전 포스트모템 부품 노트, 남은 Elo 위치를 재는 oracle 엔진 |
 | 봇 구조·코드 생성·바이트코드 | Jinja 생성, 생성 파일 읽기 전용(`BattleCode2026/generator/jinja.py:466-475`), 통신 스키마 → 코드(`:48-134`), 구간별 바이트코드 계측 14곳(`templates/Debug.java.j2:29-37`), 남은 바이트코드로 마이크로 끊기(`templates/BabyMicro.java.j2:117`). 부작용: awubot `CellTracker.java` 43만 줄·18.6 MB(`wc -l`, `ls -la`) → 공식 엔진 시간 지배(`README.md:113-116`) | 한 턴 = 우선순위 사슬, 결정적 seed, 켜짐 표시, 팀 공유 뷰, 턴 연산 재기(`SCAFFOLD:199-200`), 상태 = 약속(`SCAFFOLD:48`), 문턱값 ①②③ 꼬리표(`MIT-PREP.md:25`) | **보완 관계.** 우리는 결정의 꼴이 낫고, 그는 바이트코드 공학이 낫다. 코드 생성은 시험 속도와 거래가 있다(추론) |
 | 디버깅·확인 | 디버그 빌드: 예외 = 즉시 기권, 시험기가 그 판 로그 전체 출력(`RobotPlayer.java.j2:34-35`, `tester/local_tester.py:98-103`). fish: 결정성, 매 라운드 상태 해시로 공식 엔진 대조(`tools/verify`), 나쁜 판을 공식 엔진 리플레이로(`tools/replay`) | 작동 관문(빌드, 턴 한도, 예외 0, 켜짐 표시)(`SCAFFOLD:153`), 판정 틀 검사(`MIT-PREP.md:15`), 글자 격자(`SCAFFOLD:77`) | **우리 관문이 더 넓고, 그의 기권 장치가 더 싸다.** 주의: 디버그 기권은 시험한 봇 ≠ 낸 봇이다(3절) |
-| 에이전트 사용 | BC2026(1월)은 흔적 없음(`other-game-repos.md:39`). 11월 fish는 Claude Code 세션(커밋 꼬리), 여러 에이전트가 한 기계를 나누는 slot 잠금(`tools/fishlib.py:422-509`). autoresearch: 고칠 파일 하나, 평가 하네스 수정 금지, keep/discard/reset, 멈추지 않음(`looped-transformer/program.md:24-30`, `:110-132`). 지시문은 9줄 금지 위주(`Turbo9000/AGENTS.md:1-9`) | 같은 짓기를 2–3 에이전트(`트리CLAUDE:70`), 넓은 탐색(`:71`), 모든 논증에 독립 검토, 트리 `CLAUDE.md` 143줄(`SCAFFOLD:257`) | **우리가 더 무겁다.** 그에게서 가져올 것: 판정 도구·지도·엔진을 짓기 에이전트가 못 고치게, 기계 전체 slot. 지시문을 짧게는 이미 우리 추천(`SCAFFOLD:257`) |
+| 에이전트 사용 | BC2026(1월)은 흔적 없음(`other-game-repos.md:39`). 11월 fish는 Claude Code 세션(커밋 꼬리), 여러 에이전트가 한 기계를 나누는 slot 잠금(`tools/fishlib.py:422-509`). Karpathy 틀을 가져온 program.md: 고칠 파일 하나, 평가 하네스 수정 금지, keep/discard/reset, 멈추지 않음(원본 틀, `looped-transformer/program.md:24-30`, `:110-132`). 그가 더한 것은 목표·대리 지표·잡음 줄(`:32`, `:34`, `:36`, `:123`). 지시문은 9줄 금지 위주(`Turbo9000/AGENTS.md:1-9`) | 같은 짓기를 2–3 에이전트(`트리CLAUDE:70`), 넓은 탐색(`:71`), 모든 논증에 독립 검토, 트리 `CLAUDE.md` 143줄(`SCAFFOLD:257`) | **우리가 더 무겁다.** 그에게서 가져올 것: 기계 전체 slot. ("판정 도구·지도·엔진을 짓기 에이전트가 못 고치게"는 autoresearch 틀의 말이고, fish에서는 구조로 생긴다: ref에서는 `src/awubot`만 가져오고(`tools/fishlib.py:204`, `:212`), `wt`일 때는 같은 체크아웃이 심판이다.) 지시문을 짧게는 이미 우리 추천(`SCAFFOLD:257`) |
 | 진 줄기 버리기 | 새 마이크로 줄기 2일 뒤 버리고 bot16에서 새 가지(`c7d7fea` → `a035be7`, 머지 트리 = 새 가지). 미끼는 6일 뒤 상수로 끔(`acd2569`). 66규칙 ablation으로 물려받은 규칙 지움(`README.md:40-41`) | 버린 시도는 되돌림(`트리CLAUDE:57`), 떨어지면 이유 찾고 못 고치면 뺌(`SCAFFOLD:165`), 정리 단계를 고리에 넣자는 말(`retro:16`) | **우리에게 기한이 없다.** 줄기 시간 상자와 주기 ablation이 없다. 다만 그가 버린 근거(53%/45%, 100판)는 잡음 안이었다(`bc2026-timeline.md:224`) |
 
 ## 2. 우리 계획에 넣을 것 (이기는 데 미칠 영향 순)
@@ -110,7 +110,7 @@ SPRT 비용 모의(그의 `sprtmath.py` 복사본, 판을 서로 독립으로 �
 - 고칠 글 `MIT-PREP.md:19` A9 끝에: `공식 지도마다 가까운 사본(벽·자원·시작점을 몇 칸 흔듦)을 확인 층으로 둔다. 판정 분포가 아니라 과적합 경보용`.
 
 ### R10. oracle 엔진(규칙 하나를 한 팀에만 굽힘) — 영향 중(진단), 노력 M, 조건부
-- 근거: x-ray(완전 시야), team(완전 공유)로 "남은 Elo가 어디 있나"를 먼저 잼(`tools/sprt:66-69`, `README.md:43-45`). 우리 "지렛대를 먼저 잰다"(`SCAFFOLD:49`)에 숫자를 준다(추론). 공식 엔진 소스를 고친 사본이 필요하다(그도 `GameMapIO`를 고쳤다, `subscribe-to-fish.md:126`).
+- 근거: x-ray(완전 시야), team(완전 공유)로 "남은 Elo가 어디 있나"를 먼저 잼(`tools/sprt:66-69`, `README.md:43-45`). 우리 "지렛대를 먼저 잰다"(`SCAFFOLD:49`)에 숫자를 준다(추론). 공식 엔진 소스를 고친 사본이 필요하다(그의 oracle은 fish의 C++ `World` 안에서 판마다 켜는 인자다, `world.cpp:698-724`, `main.cpp:111-117`. `GameMapIO` 고침은 시드용이다, `GameMapIO.java:54`, `Server.java:249`, `engine/README.md:34`).
 - 고칠 글: `SCAFFOLD-NOTES.md` 11절 1번 재료 끝에 `+ (2주차 이후, 엔진 사본이 있으면) oracle 판: 우리 쪽에만 시야·공유를 완전하게 주고 Elo 차를 잼 → 짓기 칸 순서를 정함`.
 
 R11(낮음, S): 규칙 주석에 본 판(지도_변형, 라운드)과 잰 확률, 버린 대안을 적게 짓기 지시문에 넣는다(`subscribe-to-fish.md:180-185`). 우리 "켜짐 표시"와 결정 기록을 코드 옆에 둔다.
@@ -155,3 +155,7 @@ R11(낮음, S): 규칙 주석에 본 판(지도_변형, 라운드)과 잰 확률
 멈춘 이유: 위 반박은 셋 모두 주장의 범위(R1 → 선택지, R3 → 측정 먼저)를 좁혔지만 방향을 뒤집지 않았다. 남은 것은 구현 세부(라이선스 확인, elo1 경계 시점)다.
 
 최종 입장: R2와 R3(측정 부분), R4는 노선 안이라 바로 MIT-PREP에 넣을 만하다. R1은 이기는 데 가장 크게 기여할 수 있으나 scaffold 무게(사용자 결정)에 닿으므로 A16 질문에 선택지로 붙여 올린다. R5–R9는 MIT 레포를 지을 때 11·12절에 넣는다.
+
+## 정정 (2026-12-10)
+- Karpathy 틀: simplicity criterion, NEVER STOP, keep/discard/reset은 원본 autoresearch `program.md`(`:37`, `:112`)에 있는 줄이다. 그의 사본(`looped-transformer/program.md:40`, `:132`)에서 그가 더한 것은 `:32`, `:34`, `:36`, `:123`이다.
+- sprt elo1 기본값: `tools/sprt:58`, `:73`을 확인했다. oracle 문맥과 판정 도구 금지 문장은 `fish-design-2026-12-10.md` 7절 근거로 고쳤다.
