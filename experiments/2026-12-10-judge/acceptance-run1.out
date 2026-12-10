@@ -1,0 +1,338 @@
+# commit cc24433, 2026-12-10T07:42:49Z, nproc 4, load 1.12 1.68 3.68
+
+## a. identical copies (v16 vs v16)
+$ # expect exit 1
+$ python3 -I tools/eval/eval.py HEAD:bots/v16 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/a --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/a.json
+{"verdict": "H0", "exit": 1, "reason": "LLR -2.9548 <= lower bound -2.9444", "pairs": 73, "counts": {"LL": 0, "LD": 0, "WL+DD": 73, "DW": 0, "WW": 0}, "llr": -2.954752, "estimate": {"units": 73, "mean": 0.5, "nelo": null, "nelo_95": null}, "wall_s": 552.4, "games_per_min": 8.36, "games": {"played": 77, "cache_hits": 0, "retries": 0, "time_event_games": 52, "counted_games": 146}, "time_event_share": 0.3562, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/a.json
+exit 1
+
+## b. idle fixture vs v16
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:tools/eval/fixtures/idle HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/b --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/b.json
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.6370 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 0, "DW": 0, "WW": 20}, "llr": 3.637023, "estimate": {"units": 20, "mean": 0.999875, "nelo": null, "nelo_95": null}, "wall_s": 39.0, "games_per_min": 64.57, "games": {"played": 42, "cache_hits": 0, "retries": 0, "time_event_games": 10, "counted_games": 40}, "time_event_share": 0.25, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/b.json
+exit 0
+
+## c. completion order: normal, then two random-delay orders over the same cache
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:bots/v15 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c0.json
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.2346 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 4, "DW": 0, "WW": 16}, "llr": 3.234629, "estimate": {"units": 20, "mean": 0.899915, "nelo": 490.9, "nelo_95": [383.22, 598.57]}, "wall_s": 123.3, "games_per_min": 19.95, "games": {"played": 41, "cache_hits": 0, "retries": 0, "time_event_games": 13, "counted_games": 40}, "time_event_share": 0.325, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c0.json
+exit 0
+
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:bots/v15 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c1.json --debug-delay 3 --debug-seed 1
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.2346 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 4, "DW": 0, "WW": 16}, "llr": 3.234629, "estimate": {"units": 20, "mean": 0.899915, "nelo": 490.9, "nelo_95": [383.22, 598.57]}, "wall_s": 23.7, "games_per_min": 0.0, "games": {"played": 0, "cache_hits": 41, "retries": 0, "time_event_games": 13, "counted_games": 40}, "time_event_share": 0.325, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c1.json
+exit 0
+
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:bots/v15 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c2.json --debug-delay 3 --debug-seed 2
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.2346 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 4, "DW": 0, "WW": 16}, "llr": 3.234629, "estimate": {"units": 20, "mean": 0.899915, "nelo": 490.9, "nelo_95": [383.22, 598.57]}, "wall_s": 22.4, "games_per_min": 0.0, "games": {"played": 0, "cache_hits": 41, "retries": 0, "time_event_games": 13, "counted_games": 40}, "time_event_share": 0.325, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/c2.json
+exit 0
+
+$ python3 -I - /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final
+H1 20 {'DW': 0, 'LD': 0, 'LL': 0, 'WL+DD': 4, 'WW': 16} llr_sequence [[20, 3.234628835]] games {'cache_hits': 0, 'counted_games': 40, 'played': 41, 'retries': 0, 'time_event_games': 13}
+H1 20 {'DW': 0, 'LD': 0, 'LL': 0, 'WL+DD': 4, 'WW': 16} llr_sequence [[20, 3.234628835]] games {'cache_hits': 41, 'counted_games': 40, 'played': 0, 'retries': 0, 'time_event_games': 13}
+H1 20 {'DW': 0, 'LD': 0, 'LL': 0, 'WL+DD': 4, 'WW': 16} llr_sequence [[20, 3.234628835]] games {'cache_hits': 41, 'counted_games': 40, 'played': 0, 'retries': 0, 'time_event_games': 13}
+identical verdict, LLR sequence, per-map classes: True
+EXIT 0
+
+## d. kill midway (SIGTERM after 150 s), then resume
+$ # expect exit 2
+$ timeout --preserve-status -s TERM 150 python3 -I tools/eval/eval.py HEAD:bots/v16 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d1.json
+{"verdict": "UNDECIDED", "exit": 2, "reason": "interrupted by signal 15", "pairs": 16, "counts": {"LL": 0, "LD": 0, "WL+DD": 16, "DW": 0, "WW": 0}, "llr": -0.642858, "estimate": {"units": 16, "mean": 0.5, "nelo": null, "nelo_95": null}, "wall_s": 150.1, "games_per_min": 6.79, "games": {"played": 17, "cache_hits": 0, "retries": 0, "time_event_games": 12, "counted_games": 32}, "time_event_share": 0.375, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d1.json
+exit 2
+
+$ python3 -I - /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final
+exit 2 interrupted by signal 15 pairs 16 games played 17 cache files 17 without a result 0
+scratch left: []
+EXIT 0
+
+$ sh -c pgrep -f 'fcode run' -a | grep -c '/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d/' || true
+1
+EXIT 0
+
+$ # expect exit 1
+$ python3 -I tools/eval/eval.py HEAD:bots/v16 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d2.json
+{"verdict": "H0", "exit": 1, "reason": "LLR -2.9548 <= lower bound -2.9444", "pairs": 73, "counts": {"LL": 0, "LD": 0, "WL+DD": 73, "DW": 0, "WW": 0}, "llr": -2.954752, "estimate": {"units": 73, "mean": 0.5, "nelo": null, "nelo_95": null}, "wall_s": 432.8, "games_per_min": 8.04, "games": {"played": 58, "cache_hits": 17, "retries": 0, "time_event_games": 60, "counted_games": 146}, "time_event_share": 0.411, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d2.json
+exit 1
+
+$ python3 -I -c import json; a=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/a.json')); d=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/d2.json')); print('resume cache hits', d['games']['cache_hits'], 'played', d['games']['played']); print('same verdict, pairs, per-map classes as a:', (a['verdict'],a['pairs'],a['pairs_by_map'])==(d['verdict'],d['pairs'],d['pairs_by_map']))
+resume cache hits 17 played 58
+same verdict, pairs, per-map classes as a: True
+EXIT 0
+
+## e. one-byte adapter change
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:tools/eval/fixtures/idle HEAD:tools/eval/fixtures/walker --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e1.json
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.5406 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 1, "DW": 0, "WW": 19}, "llr": 3.540599, "estimate": {"units": 20, "mean": 0.974904, "nelo": 1067.31, "nelo_95": [959.64, 1174.98]}, "wall_s": 38.4, "games_per_min": 65.58, "games": {"played": 42, "cache_hits": 0, "retries": 0, "time_event_games": 0, "counted_games": 40}, "time_event_share": 0.0, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e1.json
+exit 0
+
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:bots/v15 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e2.json
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.2346 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 4, "DW": 0, "WW": 16}, "llr": 3.234629, "estimate": {"units": 20, "mean": 0.899915, "nelo": 490.9, "nelo_95": [383.22, 598.57]}, "wall_s": 135.0, "games_per_min": 18.66, "games": {"played": 42, "cache_hits": 0, "retries": 0, "time_event_games": 11, "counted_games": 40}, "time_event_share": 0.275, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e2.json
+exit 0
+
+$ python3 -I tools/eval/eval.py keys --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl
+{
+ "tool_key": "a711df46a4995888cc5c0fd7",
+ "trusted": [
+  "a711df46a4995888cc5c0fd7"
+ ],
+ "set_aside": {}
+}
+EXIT 0
+
+$ printf "\n" >> tools/eval/florent.py   # one byte
+$ git diff --stat
+ harness/VENDORED.md   | 2 ++
+ tools/eval/florent.py | 1 +
+ 2 files changed, 3 insertions(+)
+EXIT 0
+
+$ python3 -I tools/eval/eval.py keys --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl
+{
+ "tool_key": "335430a38756601079661f6a",
+ "trusted": [
+  "335430a38756601079661f6a"
+ ],
+ "set_aside": {
+  "a711df46a4995888cc5c0fd7": 84
+ }
+}
+EXIT 0
+
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:tools/eval/fixtures/idle HEAD:tools/eval/fixtures/walker --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e3.json --no-cache-read
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.5406 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 1, "DW": 0, "WW": 19}, "llr": 3.540599, "estimate": {"units": 20, "mean": 0.974904, "nelo": 1067.31, "nelo_95": [959.64, 1174.98]}, "wall_s": 43.9, "games_per_min": 57.44, "games": {"played": 42, "cache_hits": 0, "retries": 0, "time_event_games": 0, "counted_games": 40}, "time_event_share": 0.0, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e3.json
+exit 0
+
+$ python3 -I -c import json; r=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e3.json')); print('before same-play: tool key', r['tool_key'], 'games', r['games'])
+before same-play: tool key 335430a38756601079661f6a games {'cache_hits': 0, 'counted_games': 40, 'played': 42, 'retries': 0, 'time_event_games': 0}
+EXIT 0
+
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py sameplay a711df46a4995888cc5c0fd7 --noisy 20 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl
+{
+ "old": "a711df46a4995888cc5c0fd7",
+ "new": "335430a38756601079661f6a",
+ "checked": 42,
+ "identical": 42,
+ "trusted": true,
+ "self_check": false,
+ "tally": {
+  "repro_same": 42,
+  "repro_differs": 0,
+  "noisy_same_record": 10,
+  "noisy_same_winner_only": 8,
+  "noisy_winner_differs": 2,
+  "errors": 0
+ },
+ "workers": 3,
+ "how": "replayed 42 reproducible games (bots that cannot vary by themselves, no time events; first 42 by sha256(game key) of 42) and 20 load-sensitive games of the old key's 84; trust needs every reproducible replay identical in winner and full game digest and at least 30 of them; 0 games skipped (map or build gone)",
+ "wall_s": 117.3,
+ "differences": [
+  {
+   "map": "maps/bank/b197_my_30x28.map26",
+   "reproducible": false,
+   "old": [
+    "A",
+    "8efa034d22bcd289",
+    2
+   ],
+   "new": [
+    "A",
+    "e174c0f073bf7f3a",
+    2,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b197_my_30x28.map26",
+   "reproducible": false,
+   "old": [
+    "A",
+    "8823e3e459be66fb",
+    1
+   ],
+   "new": [
+    "A",
+    "be5abb46f43e22cd",
+    1,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b267_rot_20x20.map26",
+   "reproducible": false,
+   "old": [
+    "A",
+    "aefa68f0ce5b1058",
+    0
+   ],
+   "new": [
+    "A",
+    "0e85859b376474cf",
+    0,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b288_my_30x30.map26",
+   "reproducible": false,
+   "old": [
+    "A",
+    "5d39ca94c64149f8",
+    0
+   ],
+   "new": [
+    "A",
+    "c3227f6cba4aa1cd",
+    2,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b113_rot_26x26.map26",
+   "reproducible": false,
+   "old": [
+    "A",
+    "b460eeedf9d72db9",
+    0
+   ],
+   "new": [
+    "A",
+    "5fbba302e3a7a500",
+    6,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b298_rot_48x32.map26",
+   "reproducible": false,
+   "old": [
+    "B",
+    "2984f55e64c22773",
+    84
+   ],
+   "new": [
+    "B",
+    "3894dda4f9dc0b94",
+    45,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b103_mx_48x32.map26",
+   "reproducible": false,
+   "old": [
+    "A",
+    "ca509d4d0f8d638d",
+    40
+   ],
+   "new": [
+    "B",
+    "86db821cd2797cd3",
+    63,
+    null
+   ]
+  },
+  {
+   "map": "maps/dev/gen_rot_30x20.map26",
+   "reproducible": false,
+   "old": [
+    "B",
+    "3011114c5a47e591",
+    0
+   ],
+   "new": [
+    "A",
+    "5bb4a86ab3326147",
+    10,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b100_rot_33x33.map26",
+   "reproducible": false,
+   "old": [
+    "B",
+    "89f342086a463b60",
+    0
+   ],
+   "new": [
+    "B",
+    "fbd1a2fccff7ea34",
+    18,
+    null
+   ]
+  },
+  {
+   "map": "maps/bank/b251_my_26x18.map26",
+   "reproducible": false,
+   "old": [
+    "A",
+    "d99dcd3bb080340b",
+    4
+   ],
+   "new": [
+    "A",
+    "46cda0a40e3c3873",
+    1,
+    null
+   ]
+  }
+ ]
+}
+exit 0
+
+$ python3 -I tools/eval/eval.py keys --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl
+{
+ "tool_key": "335430a38756601079661f6a",
+ "trusted": [
+  "335430a38756601079661f6a",
+  "a711df46a4995888cc5c0fd7"
+ ],
+ "set_aside": {}
+}
+EXIT 0
+
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:bots/v15 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e --ledger /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e-ledger.jsonl --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e4.json
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.3397 >= upper bound 2.9444", "pairs": 20, "counts": {"LL": 0, "LD": 0, "WL+DD": 3, "DW": 0, "WW": 17}, "llr": 3.339686, "estimate": {"units": 20, "mean": 0.924911, "nelo": 584.13, "nelo_95": [476.46, 691.8]}, "wall_s": 132.6, "games_per_min": 18.09, "games": {"played": 40, "cache_hits": 0, "retries": 0, "time_event_games": 20, "counted_games": 40}, "time_event_share": 0.5, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e4.json
+exit 0
+
+$ python3 -I -c import json; a=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e2.json')); b=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/e4.json')); print('tool keys', a['tool_key'], b['tool_key'], 'trusted', b['trusted_keys']); print('e4 games', b['games']); print('same verdict, LLR sequence, per-map classes as e2:', (a['verdict'],a['llr_sequence'],a['pairs_by_map'])==(b['verdict'],b['llr_sequence'],b['pairs_by_map']))
+tool keys a711df46a4995888cc5c0fd7 335430a38756601079661f6a trusted ['335430a38756601079661f6a', 'a711df46a4995888cc5c0fd7']
+e4 games {'cache_hits': 0, 'counted_games': 40, 'played': 40, 'retries': 0, 'time_event_games': 20}
+same verdict, LLR sequence, per-map classes as e2: False
+EXIT 0
+
+$ git checkout tools/eval/florent.py
+Updated 1 path from the index
+EXIT 0
+
+$ git status --short tools/eval
+EXIT 0
+
+## f. v15 vs v16 at the current commit
+$ # expect exit 0
+$ python3 -I tools/eval/eval.py HEAD:bots/v15 HEAD:bots/v16 --cache /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/f --out /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/f.json
+{"verdict": "H1", "exit": 0, "reason": "LLR 3.0818 >= upper bound 2.9444", "pairs": 21, "counts": {"LL": 1, "LD": 0, "WL+DD": 3, "DW": 0, "WW": 17}, "llr": 3.081791, "estimate": {"units": 21, "mean": 0.880916, "nelo": 355.81, "nelo_95": [250.73, 460.89]}, "wall_s": 170.7, "games_per_min": 16.52, "games": {"played": 47, "cache_hits": 0, "retries": 0, "time_event_games": 17, "counted_games": 42}, "time_event_share": 0.4048, "test": {"elo0": 0.0, "elo1": 50.0, "lower": -2.944439, "upper": 2.944439}}
+result: /tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/f.json
+exit 0
+
+$ python3 -I -c import json; r=json.load(open('/tmp/claude-0/-home-user/f0480472-2312-52e4-8cbb-31390a055a6d/scratchpad/judge/final/f.json')); print({k: r[k] for k in ('verdict','exit','reason','pairs','counts','llr','estimate','wall_s','games_per_min','time_event_share')}); print(r['test'])
+{'verdict': 'H1', 'exit': 0, 'reason': 'LLR 3.0818 >= upper bound 2.9444', 'pairs': 21, 'counts': {'DW': 0, 'LD': 0, 'LL': 1, 'WL+DD': 3, 'WW': 17}, 'llr': 3.081791, 'estimate': {'mean': 0.880916, 'nelo': 355.81, 'nelo_95': [250.73, 460.89], 'units': 21}, 'wall_s': 170.7, 'games_per_min': 16.52, 'time_event_share': 0.4048}
+{'alpha': 0.05, 'beta': 0.05, 'classes': 5, 'elo0': 0.0, 'elo1': 50.0, 'lower': -2.944439, 'max_pairs': 0, 'min_pairs': 20, 'model': 'normalized Elo, GSPRT', 'reg_eps': 0.001, 'unit': 'map, seats swapped, same seed', 'upper': 2.944439}
+EXIT 0
+

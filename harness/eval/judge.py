@@ -62,10 +62,11 @@ def tool_key(adapter):
                         "adapter": files_hash(adapter.source_files())})[:24]
 
 
-def game_key(tk, a_tree, b_tree, map_sha, seed, params):
-    """The physical game: (tool key, slot A tree, slot B tree, map bytes, seed, engine settings). Equivalent to
-    (BASE, HEAD, seat) for BASE != HEAD, and lets eval X Y, eval Y X and --ref share games (DESIGN 5.2)."""
-    return sha256_json([tk, a_tree, b_tree, map_sha, seed, params])
+def game_key(a_tree, b_tree, map_sha, seed, params):
+    """The physical game: (slot A tree, slot B tree, map bytes, seed, engine settings). Equivalent to (BASE, HEAD, seat)
+    for BASE != HEAD, and lets eval X Y, eval Y X and --ref share games. The tool key is not in it: it is the cache
+    folder (games/<tool key>/<game key>.json), so the same game can be looked up under a trusted older key (DESIGN 5.2)."""
+    return sha256_json([a_tree, b_tree, map_sha, seed, params])
 
 
 def map_units(adapter, salt):
@@ -165,7 +166,7 @@ def _run(adapter, a, runner, repo, cache_root, res, stop, t_start):
         if a.ref:
             plays += [("ref", bots["ref"], bots["base"], "A"), ("ref", bots["base"], bots["ref"], "B")]
         for role, ba, bb, seat in plays:
-            k = game_key(tk, ba["tree"], bb["tree"], m["sha"], a.seed, params)
+            k = game_key(ba["tree"], bb["tree"], m["sha"], a.seed, params)
             u["keys"].append((k, role, seat))
             if k not in games:
                 games[k] = {"a": ba, "b": bb, "map": m, "state": "new", "attempts": 0, "outcome": None}
