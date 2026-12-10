@@ -62,6 +62,7 @@ class LocalRunner:
     def _play(self, job_id, spec):
         with self.lock:
             if self.cancelled:
+                shutil.rmtree(spec.scratch, ignore_errors=True)
                 return RunResult(returncode=None, killed=True)
         env = dict(os.environ)
         env.update(spec.env)
