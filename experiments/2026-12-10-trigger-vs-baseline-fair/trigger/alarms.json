@@ -1,0 +1,5224 @@
+[
+ {
+  "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+  "us": "B",
+  "winner": "A",
+  "turns": 1000,
+  "status": {
+   "경제.원료-0|them": "fired",
+   "경제.놀린-돈|them": "fired",
+   "경제.끊긴-수확기|them": "fired",
+   "생산.일꾼-모자람|them": "fired",
+   "배치.코어-사선-빈칸|them": "fired",
+   "배치.여러-표적-자리|them": "fired",
+   "배치.자기-막힘|them": "fired",
+   "이동.가만히|them": "not fired",
+   "이동.점프-가름|them": "not fired",
+   "정보.다가오는-적|them": "fired",
+   "정보.같은-곳-죽음|them": "condition never met",
+   "정보.원료-쓰임|them": "condition never met",
+   "통신.위기-모임|them": "not fired",
+   "통신.겹친-수리|them": "not fired",
+   "교전.센티넬-걷기|them": "not fired",
+   "교전.시작한-걷기|them": "fired",
+   "교전.교환비|them": "not fired",
+   "수비.동선-자르기|them": "not fired",
+   "수비.헛된-수리|them": "not fired",
+   "템포.첫-투자|them": "fired",
+   "템포.두-시계|them": "condition never met",
+   "계산.시간-초과|them": "not fired",
+   "경제.원료-0|us": "condition never met",
+   "경제.놀린-돈|us": "fired",
+   "경제.끊긴-수확기|us": "fired",
+   "생산.일꾼-모자람|us": "not fired",
+   "배치.코어-사선-빈칸|us": "not fired",
+   "배치.여러-표적-자리|us": "fired",
+   "배치.자기-막힘|us": "fired",
+   "이동.가만히|us": "not fired",
+   "이동.점프-가름|us": "fired",
+   "정보.다가오는-적|us": "fired",
+   "정보.같은-곳-죽음|us": "not fired",
+   "정보.원료-쓰임|us": "not fired",
+   "통신.위기-모임|us": "condition never met",
+   "통신.겹친-수리|us": "not fired",
+   "교전.센티넬-걷기|us": "condition never met",
+   "교전.시작한-걷기|us": "fired",
+   "교전.교환비|us": "fired",
+   "수비.동선-자르기|us": "not fired (cut 2 not cheaper than first raid loss 3)",
+   "수비.헛된-수리|us": "condition never met",
+   "템포.첫-투자|us": "fired",
+   "템포.두-시계|us": "condition never met",
+   "계산.시간-초과|us": "not fired"
+  },
+  "alarms": [
+   {
+    "row": "경제.원료-0",
+    "side": "A",
+    "round": 284,
+    "until": 340,
+    "mag": 24,
+    "detail": "enemy ammo turret r284; by r340 our ammo-equivalent collected 0, stock 0 (< 24)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1240,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 0,
+    "until": 90,
+    "mag": 90,
+    "detail": "Ti >= harvester+3 conveyors for 90 rounds (payback 21) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -120,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 97,
+    "until": 205,
+    "mag": 108,
+    "detail": "Ti >= harvester+3 conveyors for 108 rounds (payback 28) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 680,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 65,
+    "until": 90,
+    "mag": 25,
+    "detail": "harvester (14, 6) unconnected since r65 (relink bound 2*dist=24)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 30,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "A",
+    "round": 6,
+    "until": 65,
+    "mag": 59,
+    "detail": "fewer builders than enemy (4 vs 5 at start) with Ti for one, 59 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -160,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "A",
+    "round": 68,
+    "until": 90,
+    "mag": 22,
+    "detail": "fewer builders than enemy (4 vs 5 at start) with Ti for one, 22 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 100,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "A",
+    "round": 97,
+    "until": 200,
+    "mag": 103,
+    "detail": "fewer builders than enemy (4 vs 5 at start) with Ti for one, 103 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 680,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "A",
+    "round": 284,
+    "until": 284,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (8,3); open lane tiles then 17",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1240,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "A",
+    "round": 34,
+    "until": 34,
+    "mag": 3,
+    "detail": "enemy spike at (15,5) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -440,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "A",
+    "round": 57,
+    "until": 57,
+    "mag": 6,
+    "detail": "enemy spike at (6,3) touches 6 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -130,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "A",
+    "round": 72,
+    "until": 86,
+    "mag": 14,
+    "detail": "our conveyor (8, 4) points into own spike for 14 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 190,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "A",
+    "round": 52,
+    "until": 57,
+    "mag": 5,
+    "detail": "enemy builder 501178282 near our core 5 rounds, unengaged, then built spike at (6,3)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -250,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 230,
+    "until": 999,
+    "mag": 36,
+    "detail": "enemy spike (23,15): we dealt 36 (max 40), last hit r230, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1260,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 408,
+    "until": 999,
+    "mag": 24,
+    "detail": "enemy spike (26,29): we dealt 24 (max 40), last hit r408, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1240,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 742,
+    "until": 999,
+    "mag": 216,
+    "detail": "enemy spike (27,24): we dealt 216 (max 40), last hit r742, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1130,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 742,
+    "until": 999,
+    "mag": 36,
+    "detail": "enemy spike (25,25): we dealt 36 (max 40), last hit r742, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1130,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 807,
+    "until": 999,
+    "mag": 72,
+    "detail": "enemy spike (28,24): we dealt 72 (max 40), last hit r807, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1250,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 769,
+    "until": 999,
+    "mag": 48,
+    "detail": "enemy spike (24,27): we dealt 48 (max 40), last hit r769, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1150,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 791,
+    "until": 999,
+    "mag": 48,
+    "detail": "enemy spike (19,26): we dealt 48 (max 40), last hit r791, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1210,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 831,
+    "until": 999,
+    "mag": 36,
+    "detail": "enemy spike (18,27): we dealt 36 (max 40), last hit r831, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1250,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "A",
+    "round": 100,
+    "until": 100,
+    "mag": 2,
+    "detail": "harvesters at r100: 5 vs 7",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 680,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 0,
+    "until": 102,
+    "mag": 102,
+    "detail": "Ti >= harvester+3 conveyors for 102 rounds (payback 25) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 120,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 95,
+    "until": 120,
+    "mag": 25,
+    "detail": "harvester (17, 25) unconnected since r95 (relink bound 2*dist=24)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -670,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 95,
+    "until": 125,
+    "mag": 30,
+    "detail": "harvester (16, 25) unconnected since r95 (relink bound 2*dist=26)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -670,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 95,
+    "until": 140,
+    "mag": 45,
+    "detail": "harvester (16, 16) unconnected since r95 (relink bound 2*dist=44)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -670,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 95,
+    "until": 140,
+    "mag": 45,
+    "detail": "harvester (17, 15) unconnected since r95 (relink bound 2*dist=44)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -670,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 95,
+    "until": 140,
+    "mag": 45,
+    "detail": "harvester (16, 17) unconnected since r95 (relink bound 2*dist=42)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -670,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 95,
+    "until": 145,
+    "mag": 50,
+    "detail": "harvester (7, 24) unconnected since r95 (relink bound 2*dist=46)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -670,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 100,
+    "until": 150,
+    "mag": 50,
+    "detail": "harvester (16, 15) unconnected since r100 (relink bound 2*dist=46)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -680,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 360,
+    "until": 410,
+    "mag": 50,
+    "detail": "harvester (6, 26) unconnected since r360 (relink bound 2*dist=48)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 61,
+    "until": 61,
+    "mag": 2,
+    "detail": "enemy spike at (24,17) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 50,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 76,
+    "until": 76,
+    "mag": 3,
+    "detail": "enemy spike at (29,23) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -290,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 89,
+    "until": 89,
+    "mag": 4,
+    "detail": "enemy spike at (25,29) touches 4 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -590,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 197,
+    "until": 197,
+    "mag": 2,
+    "detail": "enemy spike at (22,16) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1200,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 202,
+    "until": 202,
+    "mag": 4,
+    "detail": "enemy spike at (24,17) touches 4 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1220,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 213,
+    "until": 213,
+    "mag": 3,
+    "detail": "enemy spike at (15,16) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1230,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 220,
+    "until": 220,
+    "mag": 2,
+    "detail": "enemy spike at (25,16) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 239,
+    "until": 239,
+    "mag": 2,
+    "detail": "enemy spike at (21,17) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1250,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 276,
+    "until": 276,
+    "mag": 4,
+    "detail": "enemy spike at (26,19) touches 4 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 352,
+    "until": 352,
+    "mag": 3,
+    "detail": "enemy spike at (24,26) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1190,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 417,
+    "until": 417,
+    "mag": 3,
+    "detail": "enemy spike at (8,23) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1250,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 432,
+    "until": 432,
+    "mag": 4,
+    "detail": "enemy spike at (14,24) touches 4 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 436,
+    "until": 436,
+    "mag": 3,
+    "detail": "enemy spike at (16,27) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 456,
+    "until": 456,
+    "mag": 5,
+    "detail": "enemy spike at (28,24) touches 5 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 486,
+    "until": 486,
+    "mag": 4,
+    "detail": "enemy spike at (17,26) touches 4 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 494,
+    "until": 494,
+    "mag": 3,
+    "detail": "enemy spike at (19,27) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 501,
+    "until": 501,
+    "mag": 3,
+    "detail": "enemy spike at (28,24) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1250,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 505,
+    "until": 505,
+    "mag": 2,
+    "detail": "enemy spike at (24,26) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1250,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 568,
+    "until": 568,
+    "mag": 2,
+    "detail": "enemy spike at (23,28) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 737,
+    "until": 737,
+    "mag": 2,
+    "detail": "enemy spike at (26,24) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1130,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 120,
+    "until": 130,
+    "mag": 10,
+    "detail": "our conveyor (22, 17) points into own spike for 10 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 238,
+    "until": 286,
+    "mag": 48,
+    "detail": "our conveyor (26, 18) points into own spike for 48 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 500,
+    "until": 506,
+    "mag": 6,
+    "detail": "our conveyor (27, 23) points into own spike for 6 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 470,
+    "until": 510,
+    "mag": 40,
+    "detail": "our conveyor (23, 27) points into own spike for 40 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 566,
+    "until": 742,
+    "mag": 176,
+    "detail": "our conveyor (27, 23) points into own spike for 176 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 746,
+    "until": 999,
+    "mag": 254,
+    "detail": "our conveyor (27, 23) points into own spike until the end",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1130,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 772,
+    "until": 999,
+    "mag": 228,
+    "detail": "our conveyor (23, 27) points into own spike until the end",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1150,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "B",
+    "round": 0,
+    "until": 27,
+    "mag": 9.6,
+    "detail": "no early builder within radius 4 of the map centre by r27 (closest 9.6; centre distance 24)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 120,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 69,
+    "until": 76,
+    "mag": 7,
+    "detail": "enemy builder 180287729 near our core 7 rounds, unengaged, then built spike at (29,23)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -130,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 69,
+    "until": 89,
+    "mag": 20,
+    "detail": "enemy builder 180287729 near our core 20 rounds, unengaged, then built spike at (25,29)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -130,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 344,
+    "until": 363,
+    "mag": 19,
+    "detail": "enemy builder 642370906 near our core 19 rounds, unengaged, then built spike at (25,28)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1180,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 489,
+    "until": 568,
+    "mag": 79,
+    "detail": "enemy builder 180287729 near our core 79 rounds, unengaged, then built spike at (23,28)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1250,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 794,
+    "until": 798,
+    "mag": 4,
+    "detail": "enemy builder 937506061 near our core 4 rounds, unengaged, then built spike at (29,23)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1220,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "B",
+    "round": 282,
+    "until": 999,
+    "mag": 144,
+    "detail": "enemy spike (25,16): we dealt 144 (max 40), last hit r282, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 50,
+    "until": 99,
+    "mag": 95,
+    "detail": "in our zone r50-99: we lost 95, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 290,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 200,
+    "until": 249,
+    "mag": 67,
+    "detail": "in our zone r200-249: we lost 87, enemy lost 20",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1200,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 250,
+    "until": 299,
+    "mag": 62,
+    "detail": "in our zone r250-299: we lost 62, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 350,
+    "until": 399,
+    "mag": 12,
+    "detail": "in our zone r350-399: we lost 32, enemy lost 20",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1200,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 450,
+    "until": 499,
+    "mag": 33,
+    "detail": "in our zone r450-499: we lost 73, enemy lost 40",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 500,
+    "until": 549,
+    "mag": 35,
+    "detail": "in our zone r500-549: we lost 65, enemy lost 30",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1240,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "B",
+    "round": 200,
+    "until": 200,
+    "mag": 1170,
+    "detail": "Ti collected at r200: 830 vs 2000 (0.41)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1200,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_3",
+    "who": "us"
+   }
+  ],
+  "extra": {
+   "lane_series": {
+    "A": [
+     [
+      25,
+      21
+     ],
+     [
+      180,
+      17
+     ],
+     [
+      245,
+      17
+     ],
+     [
+      310,
+      14
+     ],
+     [
+      390,
+      14
+     ],
+     [
+      490,
+      14
+     ],
+     [
+      595,
+      14
+     ],
+     [
+      665,
+      14
+     ],
+     [
+      730,
+      14
+     ],
+     [
+      795,
+      14
+     ],
+     [
+      860,
+      14
+     ],
+     [
+      925,
+      17
+     ],
+     [
+      990,
+      17
+     ]
+    ],
+    "B": [
+     [
+      30,
+      25
+     ],
+     [
+      110,
+      15
+     ],
+     [
+      180,
+      18
+     ],
+     [
+      250,
+      18
+     ],
+     [
+      325,
+      18
+     ],
+     [
+      395,
+      16
+     ],
+     [
+      465,
+      15
+     ],
+     [
+      535,
+      13
+     ],
+     [
+      605,
+      14
+     ],
+     [
+      675,
+      14
+     ],
+     [
+      745,
+      14
+     ],
+     [
+      880,
+      10
+     ],
+     [
+      970,
+      10
+     ]
+    ]
+   },
+   "fc": {
+    "A": 24,
+    "B": 28
+   },
+   "cuts": {
+    "A": {
+     "k": 2,
+     "tiles": [
+      [
+       27,
+       23
+      ],
+      [
+       23,
+       27
+      ]
+     ],
+     "episodes": [
+      24,
+      96,
+      160,
+      368,
+      376,
+      416,
+      452,
+      468,
+      472,
+      500
+     ]
+    },
+    "B": {
+     "k": 2,
+     "tiles": [
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       4
+      ]
+     ],
+     "episodes": [
+      28,
+      52,
+      316,
+      716,
+      778,
+      836,
+      908
+     ]
+    }
+   }
+  }
+ },
+ {
+  "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+  "us": "B",
+  "winner": "A",
+  "turns": 1000,
+  "status": {
+   "경제.원료-0|them": "fired",
+   "경제.놀린-돈|them": "fired",
+   "경제.끊긴-수확기|them": "fired",
+   "생산.일꾼-모자람|them": "condition never met",
+   "배치.코어-사선-빈칸|them": "fired",
+   "배치.여러-표적-자리|them": "fired",
+   "배치.자기-막힘|them": "not fired",
+   "이동.가만히|them": "not fired",
+   "이동.점프-가름|them": "condition never met",
+   "정보.다가오는-적|them": "fired",
+   "정보.같은-곳-죽음|them": "condition never met",
+   "정보.원료-쓰임|them": "fired",
+   "통신.위기-모임|them": "not fired",
+   "통신.겹친-수리|them": "not fired",
+   "교전.센티넬-걷기|them": "fired",
+   "교전.시작한-걷기|them": "fired",
+   "교전.교환비|them": "not fired",
+   "수비.동선-자르기|them": "not fired (cut 11 not cheaper than first raid loss 6)",
+   "수비.헛된-수리|them": "not fired",
+   "템포.첫-투자|them": "not fired",
+   "템포.두-시계|them": "condition never met",
+   "계산.시간-초과|them": "not fired",
+   "경제.원료-0|us": "condition never met",
+   "경제.놀린-돈|us": "fired",
+   "경제.끊긴-수확기|us": "fired",
+   "생산.일꾼-모자람|us": "fired",
+   "배치.코어-사선-빈칸|us": "not fired",
+   "배치.여러-표적-자리|us": "fired",
+   "배치.자기-막힘|us": "fired",
+   "이동.가만히|us": "not fired",
+   "이동.점프-가름|us": "condition never met",
+   "정보.다가오는-적|us": "fired",
+   "정보.같은-곳-죽음|us": "fired",
+   "정보.원료-쓰임|us": "not fired",
+   "통신.위기-모임|us": "condition never met",
+   "통신.겹친-수리|us": "not fired",
+   "교전.센티넬-걷기|us": "condition never met",
+   "교전.시작한-걷기|us": "fired",
+   "교전.교환비|us": "fired",
+   "수비.동선-자르기|us": "not fired (cut 11 not cheaper than first raid loss 40)",
+   "수비.헛된-수리|us": "condition never met",
+   "템포.첫-투자|us": "fired",
+   "템포.두-시계|us": "condition never met",
+   "계산.시간-초과|us": "not fired"
+  },
+  "alarms": [
+   {
+    "row": "경제.원료-0",
+    "side": "A",
+    "round": 61,
+    "until": 117,
+    "mag": 24,
+    "detail": "enemy ammo turret r61; by r117 our ammo-equivalent collected 0, stock 0 (< 24)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 600,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 0,
+    "until": 26,
+    "mag": 26,
+    "detail": "Ti >= harvester+3 conveyors for 26 rounds (payback 18) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 180,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 690,
+    "until": 720,
+    "mag": 30,
+    "detail": "harvester (7, 14) unconnected since r690 (relink bound 2*dist=26)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 660,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "A",
+    "round": 61,
+    "until": 61,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (3,9); open lane tiles then 19",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 600,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "A",
+    "round": 62,
+    "until": 62,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (9,3); open lane tiles then 19",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 590,
+     "core_hp_change": 18,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "A",
+    "round": 64,
+    "until": 64,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (4,7); open lane tiles then 19",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 630,
+     "core_hp_change": 50,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "A",
+    "round": 18,
+    "until": 18,
+    "mag": 3,
+    "detail": "enemy spike at (8,2) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 330,
+     "core_hp_change": -118,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "A",
+    "round": 29,
+    "until": 61,
+    "mag": 32,
+    "detail": "enemy builder 589624972 near our core 32 rounds, unengaged, then built sentinel at (3,9)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 430,
+     "core_hp_change": -128,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "A",
+    "round": 29,
+    "until": 64,
+    "mag": 35,
+    "detail": "enemy builder 589624972 near our core 35 rounds, unengaged, then built sentinel at (4,7)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 430,
+     "core_hp_change": -128,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "A",
+    "round": 69,
+    "until": 84,
+    "mag": 15,
+    "detail": "enemy builder 731616037 near our core 15 rounds, unengaged, then built spike at (7,6)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 620,
+     "core_hp_change": 142,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "A",
+    "round": 69,
+    "until": 99,
+    "mag": 30,
+    "detail": "enemy builder 731616037 near our core 30 rounds, unengaged, then built spike at (9,7)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 620,
+     "core_hp_change": 142,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "A",
+    "round": 192,
+    "until": 205,
+    "mag": 13,
+    "detail": "enemy builder 200660293 near our core 13 rounds, unengaged, then built spike at (9,9)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 760,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "A",
+    "round": 327,
+    "until": 372,
+    "mag": 45,
+    "detail": "enemy builder 803530589 near our core 45 rounds, unengaged, then built sentinel at (0,8)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 750,
+     "core_hp_change": -18,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "정보.원료-쓰임",
+    "side": "A",
+    "round": 122,
+    "until": 999,
+    "mag": 20,
+    "detail": "collected 20 voltium from r122, never fired an ammo turret",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 740,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "A",
+    "round": 62,
+    "until": 90,
+    "mag": 126,
+    "detail": "sentinel (3,9) shot our core 7 times from r62; lived 28 rounds (limit 19, 3 concurrent); our first hit on it r79",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 590,
+     "core_hp_change": 18,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "A",
+    "round": 65,
+    "until": 85,
+    "mag": 90,
+    "detail": "sentinel (4,7) shot our core 5 times from r65; lived 20 rounds (limit 19, 3 concurrent); our first hit on it r73",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 620,
+     "core_hp_change": 78,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 751,
+    "until": 999,
+    "mag": 120,
+    "detail": "enemy spike (11,8): we dealt 120 (max 40), last hit r751, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 740,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 765,
+    "until": 999,
+    "mag": 24,
+    "detail": "enemy spike (9,9): we dealt 24 (max 40), last hit r765, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 710,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 0,
+    "until": 62,
+    "mag": 62,
+    "detail": "Ti >= harvester+3 conveyors for 62 rounds (payback 19) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -180,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 45,
+    "until": 60,
+    "mag": 15,
+    "detail": "harvester (14, 7) unconnected since r45 (relink bound 2*dist=12)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -550,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 530,
+    "until": 540,
+    "mag": 10,
+    "detail": "harvester (9, 8) unconnected since r530 (relink bound 2*dist=10)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -720,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "B",
+    "round": 2,
+    "until": 62,
+    "mag": 60,
+    "detail": "fewer builders than enemy (2 vs 3 at start) with Ti for one, 60 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -180,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 15,
+    "until": 15,
+    "mag": 2,
+    "detail": "enemy spike at (8,7) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -320,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 143,
+    "until": 143,
+    "mag": 2,
+    "detail": "enemy spike at (8,10) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 157,
+    "until": 157,
+    "mag": 3,
+    "detail": "enemy spike at (9,9) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 205,
+    "until": 205,
+    "mag": 2,
+    "detail": "enemy spike at (11,8) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 219,
+    "until": 219,
+    "mag": 2,
+    "detail": "enemy spike at (11,9) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 246,
+    "until": 246,
+    "mag": 2,
+    "detail": "enemy spike at (9,8) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 415,
+    "until": 415,
+    "mag": 3,
+    "detail": "enemy spike at (10,9) touches 3 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 720,
+    "until": 720,
+    "mag": 2,
+    "detail": "enemy spike at (9,8) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -770,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 742,
+    "until": 742,
+    "mag": 2,
+    "detail": "enemy spike at (10,9) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -740,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 244,
+    "until": 256,
+    "mag": 12,
+    "detail": "our conveyor (10, 8) points into own spike for 12 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -770,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 438,
+    "until": 570,
+    "mag": 132,
+    "detail": "our conveyor (10, 8) points into own spike for 132 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -710,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 580,
+    "until": 602,
+    "mag": 22,
+    "detail": "our conveyor (10, 8) points into own spike for 22 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 612,
+    "until": 628,
+    "mag": 16,
+    "detail": "our conveyor (10, 8) points into own spike for 16 rounds",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 9,
+    "until": 15,
+    "mag": 6,
+    "detail": "enemy builder 320857287 near our core 6 rounds, unengaged, then built spike at (8,7)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 67,
+    "until": 72,
+    "mag": 5,
+    "detail": "enemy builder 68118540 near our core 5 rounds, unengaged, then built spike at (5,6)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -630,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 150,
+    "until": 157,
+    "mag": 7,
+    "detail": "enemy builder 36478990 near our core 7 rounds, unengaged, then built spike at (9,9)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 201,
+    "until": 205,
+    "mag": 4,
+    "detail": "enemy builder 313481288 near our core 4 rounds, unengaged, then built spike at (11,8)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 201,
+    "until": 219,
+    "mag": 18,
+    "detail": "enemy builder 313481288 near our core 18 rounds, unengaged, then built spike at (11,9)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 237,
+    "until": 246,
+    "mag": 9,
+    "detail": "enemy builder 471769158 near our core 9 rounds, unengaged, then built spike at (9,8)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 403,
+    "until": 415,
+    "mag": 12,
+    "detail": "enemy builder 320857287 near our core 12 rounds, unengaged, then built spike at (10,9)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 551,
+    "until": 557,
+    "mag": 6,
+    "detail": "enemy builder 24087819 near our core 6 rounds, unengaged, then built spike at (8,7)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 558,
+    "until": 561,
+    "mag": 3,
+    "detail": "enemy builder 577169075 near our core 3 rounds, unengaged, then built spike at (11,7)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 704,
+    "until": 707,
+    "mag": 3,
+    "detail": "enemy builder 36478990 near our core 3 rounds, unengaged, then built spike at (8,7)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 707,
+    "until": 720,
+    "mag": 13,
+    "detail": "enemy builder 471769158 near our core 13 rounds, unengaged, then built spike at (9,8)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 704,
+    "until": 742,
+    "mag": 38,
+    "detail": "enemy builder 36478990 near our core 38 rounds, unengaged, then built spike at (10,9)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.같은-곳-죽음",
+    "side": "B",
+    "round": 152,
+    "until": 152,
+    "mag": 1,
+    "detail": "second builder killed by a hidden mine at/next to (7,2)",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.같은-곳-죽음",
+    "side": "B",
+    "round": 470,
+    "until": 470,
+    "mag": 1,
+    "detail": "second builder killed by a hidden mine at/next to (8,5)",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "정보.같은-곳-죽음",
+    "side": "B",
+    "round": 706,
+    "until": 706,
+    "mag": 1,
+    "detail": "second builder killed by a hidden mine at/next to (7,2)",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -700,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "B",
+    "round": 133,
+    "until": 478,
+    "mag": 48,
+    "detail": "enemy spike (7,7): we dealt 48 (max 40), last hit r133, it lived to 478",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -750,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 0,
+    "until": 49,
+    "mag": 40,
+    "detail": "in our zone r0-49: we lost 40, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -180,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 700,
+    "until": 749,
+    "mag": 12,
+    "detail": "in our zone r700-749: we lost 72, enemy lost 60",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -730,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "B",
+    "round": 100,
+    "until": 100,
+    "mag": 3,
+    "detail": "harvesters at r100: 1 vs 4",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -710,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "B",
+    "round": 200,
+    "until": 200,
+    "mag": 2180,
+    "detail": "Ti collected at r200: 0 vs 2180 (0.00)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_4",
+    "who": "us"
+   }
+  ],
+  "extra": {
+   "lane_series": {
+    "A": [
+     [
+      10,
+      27
+     ],
+     [
+      75,
+      14
+     ],
+     [
+      105,
+      13
+     ],
+     [
+      205,
+      13
+     ],
+     [
+      235,
+      13
+     ],
+     [
+      340,
+      13
+     ],
+     [
+      370,
+      13
+     ],
+     [
+      465,
+      14
+     ],
+     [
+      570,
+      18
+     ],
+     [
+      620,
+      18
+     ],
+     [
+      655,
+      18
+     ],
+     [
+      700,
+      18
+     ],
+     [
+      815,
+      18
+     ]
+    ],
+    "B": [
+     [
+      30,
+      29
+     ],
+     [
+      120,
+      19
+     ],
+     [
+      190,
+      18
+     ],
+     [
+      260,
+      18
+     ],
+     [
+      340,
+      15
+     ],
+     [
+      440,
+      13
+     ],
+     [
+      515,
+      12
+     ],
+     [
+      600,
+      12
+     ],
+     [
+      670,
+      11
+     ],
+     [
+      750,
+      11
+     ],
+     [
+      820,
+      11
+     ],
+     [
+      890,
+      11
+     ],
+     [
+      970,
+      11
+     ]
+    ]
+   },
+   "fc": {
+    "A": 6,
+    "B": 28
+   },
+   "cuts": {
+    "A": {
+     "k": 11,
+     "tiles": [
+      [
+       10,
+       10
+      ],
+      [
+       11,
+       10
+      ],
+      [
+       10,
+       11
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       10,
+       12
+      ],
+      [
+       13,
+       10
+      ],
+      [
+       10,
+       13
+      ],
+      [
+       14,
+       11
+      ],
+      [
+       11,
+       14
+      ],
+      [
+       15,
+       12
+      ],
+      [
+       12,
+       15
+      ]
+     ],
+     "episodes": [
+      6,
+      24,
+      58,
+      100,
+      142,
+      206,
+      268,
+      326,
+      406,
+      458
+     ]
+    },
+    "B": {
+     "k": 11,
+     "tiles": [
+      [
+       5,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "episodes": [
+      28,
+      48,
+      52,
+      80,
+      94,
+      200,
+      310,
+      394,
+      484,
+      532
+     ]
+    }
+   }
+  }
+ },
+ {
+  "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+  "us": "B",
+  "winner": "A",
+  "turns": 1000,
+  "status": {
+   "경제.원료-0|them": "condition never met",
+   "경제.놀린-돈|them": "fired",
+   "경제.끊긴-수확기|them": "not fired",
+   "생산.일꾼-모자람|them": "fired",
+   "배치.코어-사선-빈칸|them": "condition never met",
+   "배치.여러-표적-자리|them": "condition never met",
+   "배치.자기-막힘|them": "not fired",
+   "이동.가만히|them": "not fired",
+   "이동.점프-가름|them": "fired",
+   "정보.다가오는-적|them": "condition never met",
+   "정보.같은-곳-죽음|them": "condition never met",
+   "정보.원료-쓰임|them": "condition never met",
+   "통신.위기-모임|them": "condition never met",
+   "통신.겹친-수리|them": "condition never met",
+   "교전.센티넬-걷기|them": "condition never met",
+   "교전.시작한-걷기|them": "condition never met",
+   "교전.교환비|them": "fired",
+   "수비.동선-자르기|them": "condition never met",
+   "수비.헛된-수리|them": "condition never met",
+   "템포.첫-투자|them": "fired",
+   "템포.두-시계|them": "condition never met",
+   "계산.시간-초과|them": "fired",
+   "경제.원료-0|us": "condition never met",
+   "경제.놀린-돈|us": "fired",
+   "경제.끊긴-수확기|us": "fired",
+   "생산.일꾼-모자람|us": "fired",
+   "배치.코어-사선-빈칸|us": "condition never met",
+   "배치.여러-표적-자리|us": "condition never met",
+   "배치.자기-막힘|us": "not fired",
+   "이동.가만히|us": "fired",
+   "이동.점프-가름|us": "fired",
+   "정보.다가오는-적|us": "condition never met",
+   "정보.같은-곳-죽음|us": "condition never met",
+   "정보.원료-쓰임|us": "condition never met",
+   "통신.위기-모임|us": "condition never met",
+   "통신.겹친-수리|us": "condition never met",
+   "교전.센티넬-걷기|us": "condition never met",
+   "교전.시작한-걷기|us": "condition never met",
+   "교전.교환비|us": "fired",
+   "수비.동선-자르기|us": "condition never met",
+   "수비.헛된-수리|us": "condition never met",
+   "템포.첫-투자|us": "not fired",
+   "템포.두-시계|us": "condition never met",
+   "계산.시간-초과|us": "not fired"
+  },
+  "alarms": [
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 0,
+    "until": 967,
+    "mag": 967,
+    "detail": "Ti >= harvester+3 conveyors for 967 rounds (payback 33) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -80,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "A",
+    "round": 6,
+    "until": 200,
+    "mag": 194,
+    "detail": "fewer builders than enemy (4 vs 5 at start) with Ti for one, 194 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -90,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "A",
+    "round": 0,
+    "until": 22,
+    "mag": 12.9,
+    "detail": "no early builder within radius 4 of the map centre by r22 (closest 12.9; centre distance 19)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -80,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "A",
+    "round": 200,
+    "until": 249,
+    "mag": 30,
+    "detail": "in our zone r200-249: we lost 30, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 100,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "A",
+    "round": 450,
+    "until": 499,
+    "mag": 90,
+    "detail": "in our zone r450-499: we lost 90, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 670,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "A",
+    "round": 650,
+    "until": 699,
+    "mag": 30,
+    "detail": "in our zone r650-699: we lost 30, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 930,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "A",
+    "round": 100,
+    "until": 100,
+    "mag": 6,
+    "detail": "harvesters at r100: 16 vs 22",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -680,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "A",
+    "round": 200,
+    "until": 200,
+    "mag": 1770,
+    "detail": "Ti collected at r200: 6780 vs 8550 (0.79)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 100,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "계산.시간-초과",
+    "side": "A",
+    "round": 0,
+    "until": 999,
+    "mag": 47,
+    "detail": "tle_turns 47, max_exec_us 11166",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -80,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 58,
+    "until": 219,
+    "mag": 161,
+    "detail": "Ti >= harvester+3 conveyors for 161 rounds (payback 47) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 440,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 85,
+    "until": 105,
+    "mag": 20,
+    "detail": "harvester (39, 21) unconnected since r85 (relink bound 2*dist=20)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 660,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 170,
+    "until": 200,
+    "mag": 30,
+    "detail": "harvester (27, 10) unconnected since r170 (relink bound 2*dist=28)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 360,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "B",
+    "round": 262,
+    "until": 445,
+    "mag": 183,
+    "detail": "fewer builders than enemy (4 vs 5 at start) with Ti for one, 183 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -470,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "B",
+    "round": 448,
+    "until": 695,
+    "mag": 247,
+    "detail": "fewer builders than enemy (1 vs 5 at start) with Ti for one, 247 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -660,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "B",
+    "round": 34,
+    "until": 45,
+    "mag": 11,
+    "detail": "builder idle at (40, 20) for 11 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 200,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "B",
+    "round": 0,
+    "until": 22,
+    "mag": 16.5,
+    "detail": "no early builder within radius 4 of the map centre by r22 (closest 16.5; centre distance 19)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 80,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 250,
+    "until": 299,
+    "mag": 30,
+    "detail": "in our zone r250-299: we lost 30, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -420,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 300,
+    "until": 349,
+    "mag": 90,
+    "detail": "in our zone r300-349: we lost 90, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -420,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "13186980-ffe2-49b3-970a-79e8f18fd86b_game_5",
+    "who": "us"
+   }
+  ],
+  "extra": {
+   "lane_series": {
+    "A": [],
+    "B": []
+   },
+   "fc": {
+    "A": 1000,
+    "B": 1000
+   }
+  }
+ },
+ {
+  "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+  "us": "B",
+  "winner": "A",
+  "turns": 1000,
+  "status": {
+   "경제.원료-0|them": "condition never met",
+   "경제.놀린-돈|them": "fired",
+   "경제.끊긴-수확기|them": "not fired",
+   "생산.일꾼-모자람|them": "fired",
+   "배치.코어-사선-빈칸|them": "condition never met",
+   "배치.여러-표적-자리|them": "condition never met",
+   "배치.자기-막힘|them": "not fired",
+   "이동.가만히|them": "fired",
+   "이동.점프-가름|them": "fired",
+   "정보.다가오는-적|them": "condition never met",
+   "정보.같은-곳-죽음|them": "condition never met",
+   "정보.원료-쓰임|them": "condition never met",
+   "통신.위기-모임|them": "condition never met",
+   "통신.겹친-수리|them": "condition never met",
+   "교전.센티넬-걷기|them": "condition never met",
+   "교전.시작한-걷기|them": "condition never met",
+   "교전.교환비|them": "fired",
+   "수비.동선-자르기|them": "condition never met",
+   "수비.헛된-수리|them": "condition never met",
+   "템포.첫-투자|them": "not fired",
+   "템포.두-시계|them": "condition never met",
+   "계산.시간-초과|them": "not fired",
+   "경제.원료-0|us": "condition never met",
+   "경제.놀린-돈|us": "fired",
+   "경제.끊긴-수확기|us": "fired",
+   "생산.일꾼-모자람|us": "condition never met",
+   "배치.코어-사선-빈칸|us": "condition never met",
+   "배치.여러-표적-자리|us": "condition never met",
+   "배치.자기-막힘|us": "fired",
+   "이동.가만히|us": "not fired",
+   "이동.점프-가름|us": "fired",
+   "정보.다가오는-적|us": "condition never met",
+   "정보.같은-곳-죽음|us": "condition never met",
+   "정보.원료-쓰임|us": "fired",
+   "통신.위기-모임|us": "condition never met",
+   "통신.겹친-수리|us": "condition never met",
+   "교전.센티넬-걷기|us": "condition never met",
+   "교전.시작한-걷기|us": "condition never met",
+   "교전.교환비|us": "condition never met",
+   "수비.동선-자르기|us": "condition never met",
+   "수비.헛된-수리|us": "condition never met",
+   "템포.첫-투자|us": "fired",
+   "템포.두-시계|us": "condition never met",
+   "계산.시간-초과|us": "not fired"
+  },
+  "alarms": [
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 0,
+    "until": 18,
+    "mag": 18,
+    "detail": "Ti >= harvester+3 conveyors for 18 rounds (payback 18) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 210,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "A",
+    "round": 3,
+    "until": 18,
+    "mag": 15,
+    "detail": "fewer builders than enemy (3 vs 4 at start) with Ti for one, 15 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 220,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "A",
+    "round": 68,
+    "until": 975,
+    "mag": 907,
+    "detail": "fewer builders than enemy (4 vs 5 at start) with Ti for one, 907 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1280,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 968,
+    "until": 976,
+    "mag": 8,
+    "detail": "builder idle at (8, 0) for 8 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 31,
+     "ti_margin_change": 980,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "A",
+    "round": 0,
+    "until": 33,
+    "mag": 12.1,
+    "detail": "no early builder within radius 4 of the map centre by r33 (closest 12.1; centre distance 30)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 210,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "A",
+    "round": 50,
+    "until": 99,
+    "mag": 60,
+    "detail": "in our zone r50-99: we lost 60, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 920,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "A",
+    "round": 100,
+    "until": 149,
+    "mag": 30,
+    "detail": "in our zone r100-149: we lost 30, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1820,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "A",
+    "round": 950,
+    "until": 999,
+    "mag": 30,
+    "detail": "in our zone r950-999: we lost 30, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 49,
+     "ti_margin_change": 1660,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 0,
+    "until": 26,
+    "mag": 26,
+    "detail": "Ti >= harvester+3 conveyors for 26 rounds (payback 21) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -210,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 42,
+    "until": 178,
+    "mag": 136,
+    "detail": "Ti >= harvester+3 conveyors for 136 rounds (payback 45) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -780,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 180,
+    "until": 951,
+    "mag": 771,
+    "detail": "Ti >= harvester+3 conveyors for 771 rounds (payback 49) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1500,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 30,
+    "until": 45,
+    "mag": 15,
+    "detail": "harvester (34, 27) unconnected since r30 (relink bound 2*dist=12)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -540,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 95,
+    "until": 130,
+    "mag": 35,
+    "detail": "harvester (30, 17) unconnected since r95 (relink bound 2*dist=34)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1760,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 110,
+    "until": 140,
+    "mag": 30,
+    "detail": "harvester (18, 31) unconnected since r110 (relink bound 2*dist=30)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1840,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 114,
+    "until": 999,
+    "mag": 886,
+    "detail": "our conveyor (22, 18) points into wall/void until the end",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1840,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "B",
+    "round": 244,
+    "until": 999,
+    "mag": 756,
+    "detail": "our conveyor (22, 32) points into own harvester until the end",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1520,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "B",
+    "round": 0,
+    "until": 33,
+    "mag": 7.5,
+    "detail": "no early builder within radius 4 of the map centre by r33 (closest 7.5; centre distance 30)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -210,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "정보.원료-쓰임",
+    "side": "B",
+    "round": 155,
+    "until": 999,
+    "mag": 1820,
+    "detail": "collected 1820 voltium from r155, never fired an ammo turret",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1490,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "B",
+    "round": 100,
+    "until": 100,
+    "mag": 4,
+    "detail": "harvesters at r100: 20 vs 24",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1820,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "B",
+    "round": 200,
+    "until": 200,
+    "mag": 4440,
+    "detail": "Ti collected at r200: 5630 vs 10070 (0.56)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1500,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_3",
+    "who": "us"
+   }
+  ],
+  "extra": {
+   "lane_series": {
+    "A": [],
+    "B": []
+   },
+   "fc": {
+    "A": 1000,
+    "B": 1000
+   }
+  }
+ },
+ {
+  "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+  "us": "B",
+  "winner": "A",
+  "turns": 176,
+  "status": {
+   "경제.원료-0|them": "not fired",
+   "경제.놀린-돈|them": "not fired",
+   "경제.끊긴-수확기|them": "not fired",
+   "생산.일꾼-모자람|them": "not fired",
+   "배치.코어-사선-빈칸|them": "not fired",
+   "배치.여러-표적-자리|them": "fired",
+   "배치.자기-막힘|them": "not fired",
+   "이동.가만히|them": "not fired",
+   "이동.점프-가름|them": "not fired",
+   "정보.다가오는-적|them": "not fired",
+   "정보.같은-곳-죽음|them": "condition never met",
+   "정보.원료-쓰임|them": "not fired",
+   "통신.위기-모임|them": "condition never met",
+   "통신.겹친-수리|them": "condition never met",
+   "교전.센티넬-걷기|them": "condition never met",
+   "교전.시작한-걷기|them": "fired",
+   "교전.교환비|them": "not fired",
+   "수비.동선-자르기|them": "not fired (cut 6 not cheaper than first raid loss 29)",
+   "수비.헛된-수리|them": "condition never met",
+   "템포.첫-투자|them": "fired",
+   "템포.두-시계|them": "condition never met",
+   "계산.시간-초과|them": "not fired",
+   "경제.원료-0|us": "not fired",
+   "경제.놀린-돈|us": "fired",
+   "경제.끊긴-수확기|us": "fired",
+   "생산.일꾼-모자람|us": "not fired",
+   "배치.코어-사선-빈칸|us": "fired",
+   "배치.여러-표적-자리|us": "fired",
+   "배치.자기-막힘|us": "not fired",
+   "이동.가만히|us": "not fired",
+   "이동.점프-가름|us": "not fired",
+   "정보.다가오는-적|us": "fired",
+   "정보.같은-곳-죽음|us": "condition never met",
+   "정보.원료-쓰임|us": "not fired",
+   "통신.위기-모임|us": "not fired",
+   "통신.겹친-수리|us": "not fired",
+   "교전.센티넬-걷기|us": "fired",
+   "교전.시작한-걷기|us": "not fired",
+   "교전.교환비|us": "fired",
+   "수비.동선-자르기|us": "not fired (cut 6 not cheaper than first raid loss 40)",
+   "수비.헛된-수리|us": "fired",
+   "템포.첫-투자|us": "not fired",
+   "템포.두-시계|us": "condition never met",
+   "계산.시간-초과|us": "not fired"
+  },
+  "alarms": [
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "A",
+    "round": 63,
+    "until": 63,
+    "mag": 4,
+    "detail": "enemy spike at (10,4) touches 4 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -190,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 25,
+    "until": 175,
+    "mag": 48,
+    "detail": "enemy spike (17,14): we dealt 48 (max 40), last hit r25, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -110,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "them"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "A",
+    "round": 100,
+    "until": 100,
+    "mag": 2,
+    "detail": "harvesters at r100: 5 vs 7",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 50,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 0,
+    "until": 29,
+    "mag": 29,
+    "detail": "Ti >= harvester+3 conveyors for 29 rounds (payback 20) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -10,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 20,
+    "until": 45,
+    "mag": 25,
+    "detail": "harvester (25, 10) unconnected since r20 (relink bound 2*dist=24)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 90,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 85,
+    "until": 115,
+    "mag": 30,
+    "detail": "harvester (23, 7) unconnected since r85 (relink bound 2*dist=26)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 130,
+     "core_hp_change": -90,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 103,
+    "until": 103,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (25,20); open lane tiles then 25",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -70,
+     "core_hp_change": -86,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 154,
+    "until": 154,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (22,25); open lane tiles then 25",
+    "stars": 3,
+    "after": {
+     "h": 21,
+     "ti_margin_change": -280,
+     "core_hp_change": -414,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 166,
+    "until": 166,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (21,25); open lane tiles then 24",
+    "stars": 3,
+    "after": {
+     "h": 9,
+     "ti_margin_change": -150,
+     "core_hp_change": -268,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 170,
+    "until": 170,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (21,24); open lane tiles then 22",
+    "stars": 3,
+    "after": {
+     "h": 5,
+     "ti_margin_change": -70,
+     "core_hp_change": -176,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 12,
+    "until": 12,
+    "mag": 2,
+    "detail": "enemy spike at (17,15) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 70,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 89,
+    "until": 89,
+    "mag": 2,
+    "detail": "enemy spike at (14,22) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 100,
+     "core_hp_change": -86,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 79,
+    "until": 103,
+    "mag": 24,
+    "detail": "enemy builder 576561019 near our core 24 rounds, unengaged, then built sentinel at (25,20)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 150,
+     "core_hp_change": -114,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 79,
+    "until": 154,
+    "mag": 75,
+    "detail": "enemy builder 576561019 near our core 75 rounds, unengaged, then built sentinel at (22,25)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 150,
+     "core_hp_change": -114,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 82,
+    "until": 161,
+    "mag": 79,
+    "detail": "enemy builder 576561019 near our core 79 rounds, unengaged, then built sentinel at (25,24)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 140,
+     "core_hp_change": -102,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 87,
+    "until": 166,
+    "mag": 79,
+    "detail": "enemy builder 576561019 near our core 79 rounds, unengaged, then built sentinel at (21,25)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 90,
+     "core_hp_change": -86,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 91,
+    "until": 170,
+    "mag": 79,
+    "detail": "enemy builder 576561019 near our core 79 rounds, unengaged, then built sentinel at (21,24)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 50,
+     "core_hp_change": -86,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "정보.다가오는-적",
+    "side": "B",
+    "round": 95,
+    "until": 174,
+    "mag": 79,
+    "detail": "enemy builder 373179940 near our core 79 rounds, unengaged, then built sentinel at (17,23)",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 0,
+     "core_hp_change": -86,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 155,
+    "until": 175,
+    "mag": 198,
+    "detail": "sentinel (22,25) shot our core 11 times from r155; lived 21 rounds (limit 14, 4 concurrent); our first hit on it none",
+    "stars": 3,
+    "after": {
+     "h": 20,
+     "ti_margin_change": -280,
+     "core_hp_change": -396,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 162,
+    "until": 175,
+    "mag": 126,
+    "detail": "sentinel (25,24) shot our core 7 times from r162; lived 14 rounds (limit 14, 4 concurrent); our first hit on it none",
+    "stars": 3,
+    "after": {
+     "h": 13,
+     "ti_margin_change": -210,
+     "core_hp_change": -324,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 167,
+    "until": 175,
+    "mag": 90,
+    "detail": "sentinel (21,25) shot our core 5 times from r167; lived 9 rounds (limit 14, 4 concurrent); our first hit on it none",
+    "stars": 3,
+    "after": {
+     "h": 8,
+     "ti_margin_change": -140,
+     "core_hp_change": -236,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 171,
+    "until": 175,
+    "mag": 54,
+    "detail": "sentinel (21,24) shot our core 3 times from r171; lived 5 rounds (limit 14, 4 concurrent); our first hit on it none",
+    "stars": 3,
+    "after": {
+     "h": 4,
+     "ti_margin_change": -70,
+     "core_hp_change": -126,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 50,
+    "until": 99,
+    "mag": 63,
+    "detail": "in our zone r50-99: we lost 63, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 260,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 100,
+    "until": 149,
+    "mag": 170,
+    "detail": "in our zone r100-149: we lost 200, enemy lost 30",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -50,
+     "core_hp_change": -86,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 150,
+    "until": 199,
+    "mag": 100,
+    "detail": "in our zone r150-199: we lost 100, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 25,
+     "ti_margin_change": -310,
+     "core_hp_change": -414,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   },
+   {
+    "row": "수비.헛된-수리",
+    "side": "B",
+    "round": 155,
+    "until": 176,
+    "mag": 52,
+    "detail": "core took 466 over r155-176; we healed 52 (11%) and dealt 0 to its shooters",
+    "stars": 3,
+    "after": {
+     "h": 20,
+     "ti_margin_change": -280,
+     "core_hp_change": -396,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_5",
+    "who": "us"
+   }
+  ],
+  "extra": {
+   "lane_series": {
+    "A": [
+     [
+      50,
+      27
+     ],
+     [
+      55,
+      27
+     ],
+     [
+      60,
+      27
+     ],
+     [
+      65,
+      27
+     ]
+    ],
+    "B": [
+     [
+      10,
+      36
+     ],
+     [
+      20,
+      33
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      70,
+      25
+     ],
+     [
+      80,
+      25
+     ],
+     [
+      90,
+      25
+     ],
+     [
+      100,
+      25
+     ],
+     [
+      110,
+      24
+     ],
+     [
+      120,
+      25
+     ],
+     [
+      130,
+      25
+     ],
+     [
+      140,
+      25
+     ],
+     [
+      150,
+      25
+     ],
+     [
+      160,
+      24
+     ],
+     [
+      170,
+      22
+     ]
+    ]
+   },
+   "fc": {
+    "A": 22,
+    "B": 8
+   },
+   "cuts": {
+    "A": {
+     "k": 6,
+     "tiles": [
+      [
+       17,
+       2
+      ],
+      [
+       18,
+       1
+      ],
+      [
+       19,
+       0
+      ],
+      [
+       11,
+       23
+      ],
+      [
+       12,
+       24
+      ],
+      [
+       13,
+       25
+      ]
+     ],
+     "episodes": [
+      22,
+      50
+     ]
+    },
+    "B": {
+     "k": 6,
+     "tiles": [
+      [
+       8,
+       23
+      ],
+      [
+       7,
+       24
+      ],
+      [
+       6,
+       25
+      ],
+      [
+       14,
+       2
+      ],
+      [
+       13,
+       1
+      ],
+      [
+       12,
+       0
+      ]
+     ],
+     "episodes": [
+      8,
+      66
+     ]
+    }
+   }
+  }
+ },
+ {
+  "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+  "us": "B",
+  "winner": "A",
+  "turns": 164,
+  "status": {
+   "경제.원료-0|them": "not fired",
+   "경제.놀린-돈|them": "not fired",
+   "경제.끊긴-수확기|them": "not fired",
+   "생산.일꾼-모자람|them": "not fired",
+   "배치.코어-사선-빈칸|them": "condition never met",
+   "배치.여러-표적-자리|them": "condition never met",
+   "배치.자기-막힘|them": "not fired",
+   "이동.가만히|them": "fired",
+   "이동.점프-가름|them": "not fired",
+   "정보.다가오는-적|them": "condition never met",
+   "정보.같은-곳-죽음|them": "condition never met",
+   "정보.원료-쓰임|them": "not fired",
+   "통신.위기-모임|them": "condition never met",
+   "통신.겹친-수리|them": "not fired",
+   "교전.센티넬-걷기|them": "condition never met",
+   "교전.시작한-걷기|them": "fired",
+   "교전.교환비|them": "condition never met",
+   "수비.동선-자르기|them": "condition never met",
+   "수비.헛된-수리|them": "condition never met",
+   "템포.첫-투자|them": "fired",
+   "템포.두-시계|them": "condition never met",
+   "계산.시간-초과|them": "not fired",
+   "경제.원료-0|us": "not fired",
+   "경제.놀린-돈|us": "fired",
+   "경제.끊긴-수확기|us": "fired",
+   "생산.일꾼-모자람|us": "not fired",
+   "배치.코어-사선-빈칸|us": "fired",
+   "배치.여러-표적-자리|us": "fired",
+   "배치.자기-막힘|us": "not fired",
+   "이동.가만히|us": "not fired",
+   "이동.점프-가름|us": "fired",
+   "정보.다가오는-적|us": "not fired",
+   "정보.같은-곳-죽음|us": "condition never met",
+   "정보.원료-쓰임|us": "not fired",
+   "통신.위기-모임|us": "fired",
+   "통신.겹친-수리|us": "not fired",
+   "교전.센티넬-걷기|us": "fired",
+   "교전.시작한-걷기|us": "not fired",
+   "교전.교환비|us": "fired",
+   "수비.동선-자르기|us": "condition never met",
+   "수비.헛된-수리|us": "not fired",
+   "템포.첫-투자|us": "not fired",
+   "템포.두-시계|us": "condition never met",
+   "계산.시간-초과|us": "not fired"
+  },
+  "alarms": [
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 13,
+    "until": 20,
+    "mag": 7,
+    "detail": "builder idle at (5, 12) for 7 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -110,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 33,
+    "until": 40,
+    "mag": 7,
+    "detail": "builder idle at (15, 10) for 7 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -320,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 45,
+    "until": 59,
+    "mag": 14,
+    "detail": "builder idle at (26, 8) for 14 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -310,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 16,
+    "until": 60,
+    "mag": 44,
+    "detail": "builder idle at (7, 10) for 44 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -120,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 47,
+    "until": 62,
+    "mag": 15,
+    "detail": "builder idle at (26, 11) for 15 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -320,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 40,
+    "until": 63,
+    "mag": 23,
+    "detail": "builder idle at (21, 11) for 23 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -330,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 59,
+    "until": 69,
+    "mag": 10,
+    "detail": "builder idle at (27, 8) for 10 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -330,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 73,
+    "until": 80,
+    "mag": 7,
+    "detail": "builder idle at (9, 7) for 7 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -280,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 77,
+    "until": 88,
+    "mag": 11,
+    "detail": "builder idle at (8, 16) for 11 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -220,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 82,
+    "until": 89,
+    "mag": 7,
+    "detail": "builder idle at (34, 9) for 7 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -180,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 89,
+    "until": 95,
+    "mag": 6,
+    "detail": "builder idle at (34, 10) for 6 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -160,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 89,
+    "until": 100,
+    "mag": 11,
+    "detail": "builder idle at (9, 16) for 11 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -160,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 95,
+    "until": 102,
+    "mag": 7,
+    "detail": "builder idle at (34, 11) for 7 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -150,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 102,
+    "until": 109,
+    "mag": 7,
+    "detail": "builder idle at (34, 12) for 7 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -140,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "A",
+    "round": 122,
+    "until": 138,
+    "mag": 16,
+    "detail": "builder idle at (26, 11) for 16 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 41,
+     "ti_margin_change": 0,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 22,
+    "until": 163,
+    "mag": 36,
+    "detail": "enemy spike (28,11): we dealt 36 (max 40), last hit r22, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -170,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "교전.시작한-걷기",
+    "side": "A",
+    "round": 82,
+    "until": 163,
+    "mag": 48,
+    "detail": "enemy spike (24,6): we dealt 48 (max 40), last hit r82, it lived to end",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -180,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "A",
+    "round": 100,
+    "until": 100,
+    "mag": 1,
+    "detail": "harvesters at r100: 8 vs 9",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -140,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "them"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 0,
+    "until": 30,
+    "mag": 30,
+    "detail": "Ti >= harvester+3 conveyors for 30 rounds (payback 20) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 60,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 45,
+    "until": 70,
+    "mag": 25,
+    "detail": "Ti >= harvester+3 conveyors for 25 rounds (payback 24) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 310,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "B",
+    "round": 45,
+    "until": 70,
+    "mag": 25,
+    "detail": "harvester (26, 17) unconnected since r45 (relink bound 2*dist=22)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 310,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 109,
+    "until": 109,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (35,12); open lane tiles then 18",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 70,
+     "core_hp_change": -444,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 117,
+    "until": 117,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (33,16); open lane tiles then 16",
+    "stars": 3,
+    "after": {
+     "h": 46,
+     "ti_margin_change": 10,
+     "core_hp_change": -470,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 122,
+    "until": 122,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (33,14); open lane tiles then 15",
+    "stars": 3,
+    "after": {
+     "h": 41,
+     "ti_margin_change": 0,
+     "core_hp_change": -450,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "배치.코어-사선-빈칸",
+    "side": "B",
+    "round": 133,
+    "until": 133,
+    "mag": 1,
+    "detail": "enemy sentinel placed on our core lane tile (33,15); open lane tiles then 14",
+    "stars": 3,
+    "after": {
+     "h": 30,
+     "ti_margin_change": 0,
+     "core_hp_change": -442,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 44,
+    "until": 44,
+    "mag": 2,
+    "detail": "enemy spike at (25,7) touches 2 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 330,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "배치.여러-표적-자리",
+    "side": "B",
+    "round": 152,
+    "until": 152,
+    "mag": 6,
+    "detail": "enemy spike at (31,15) touches 6 of our harvester/belt tiles",
+    "stars": 2,
+    "after": {
+     "h": 11,
+     "ti_margin_change": -40,
+     "core_hp_change": -154,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "B",
+    "round": 0,
+    "until": 18,
+    "mag": 9.6,
+    "detail": "no early builder within radius 4 of the map centre by r18 (closest 9.6; centre distance 15)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 60,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "통신.위기-모임",
+    "side": "B",
+    "round": 110,
+    "until": 120,
+    "mag": 30,
+    "detail": "core first hit r110 by [(35, 12)]; nearest builder 8 steps; nobody adjacent to a shooter by r120",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 60,
+     "core_hp_change": -422,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 118,
+    "until": 157,
+    "mag": 324,
+    "detail": "sentinel (33,16) shot our core 18 times from r118; lived 39 rounds (limit 19, 3 concurrent); our first hit on it r150",
+    "stars": 3,
+    "after": {
+     "h": 45,
+     "ti_margin_change": 10,
+     "core_hp_change": -464,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 134,
+    "until": 154,
+    "mag": 144,
+    "detail": "sentinel (33,15) shot our core 8 times from r134; lived 20 rounds (limit 19, 3 concurrent); our first hit on it r145",
+    "stars": 3,
+    "after": {
+     "h": 29,
+     "ti_margin_change": -10,
+     "core_hp_change": -418,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 141,
+    "until": 163,
+    "mag": 216,
+    "detail": "sentinel (29,15) shot our core 12 times from r141; lived 23 rounds (limit 19, 3 concurrent); our first hit on it none",
+    "stars": 3,
+    "after": {
+     "h": 22,
+     "ti_margin_change": -10,
+     "core_hp_change": -362,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "교전.센티넬-걷기",
+    "side": "B",
+    "round": 159,
+    "until": 163,
+    "mag": 54,
+    "detail": "sentinel (30,15) shot our core 3 times from r159; lived 5 rounds (limit 28, 2 concurrent); our first hit on it none",
+    "stars": 3,
+    "after": {
+     "h": 4,
+     "ti_margin_change": -30,
+     "core_hp_change": -56,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 100,
+    "until": 149,
+    "mag": 30,
+    "detail": "in our zone r100-149: we lost 90, enemy lost 60",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 140,
+     "core_hp_change": -300,
+     "side_won_game": false
+    },
+    "game": "dbd5a2ec-3ded-4905-8b3e-f727c32e01b3_game_6",
+    "who": "us"
+   }
+  ],
+  "extra": {
+   "lane_series": {
+    "A": [],
+    "B": [
+     [
+      10,
+      30
+     ],
+     [
+      20,
+      26
+     ],
+     [
+      30,
+      26
+     ],
+     [
+      40,
+      25
+     ],
+     [
+      50,
+      25
+     ],
+     [
+      60,
+      25
+     ],
+     [
+      70,
+      21
+     ],
+     [
+      80,
+      18
+     ],
+     [
+      90,
+      18
+     ],
+     [
+      100,
+      18
+     ],
+     [
+      110,
+      16
+     ],
+     [
+      120,
+      15
+     ],
+     [
+      130,
+      14
+     ],
+     [
+      140,
+      14
+     ],
+     [
+      150,
+      13
+     ],
+     [
+      160,
+      15
+     ]
+    ]
+   },
+   "fc": {
+    "A": 164,
+    "B": 6
+   }
+  }
+ },
+ {
+  "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+  "us": "A",
+  "winner": "B",
+  "turns": 1000,
+  "status": {
+   "경제.원료-0|us": "condition never met",
+   "경제.놀린-돈|us": "fired",
+   "경제.끊긴-수확기|us": "fired",
+   "생산.일꾼-모자람|us": "condition never met",
+   "배치.코어-사선-빈칸|us": "condition never met",
+   "배치.여러-표적-자리|us": "condition never met",
+   "배치.자기-막힘|us": "fired",
+   "이동.가만히|us": "not fired",
+   "이동.점프-가름|us": "fired",
+   "정보.다가오는-적|us": "condition never met",
+   "정보.같은-곳-죽음|us": "condition never met",
+   "정보.원료-쓰임|us": "fired",
+   "통신.위기-모임|us": "condition never met",
+   "통신.겹친-수리|us": "condition never met",
+   "교전.센티넬-걷기|us": "condition never met",
+   "교전.시작한-걷기|us": "condition never met",
+   "교전.교환비|us": "condition never met",
+   "수비.동선-자르기|us": "condition never met",
+   "수비.헛된-수리|us": "condition never met",
+   "템포.첫-투자|us": "fired",
+   "템포.두-시계|us": "condition never met",
+   "계산.시간-초과|us": "not fired",
+   "경제.원료-0|them": "condition never met",
+   "경제.놀린-돈|them": "fired",
+   "경제.끊긴-수확기|them": "not fired",
+   "생산.일꾼-모자람|them": "fired",
+   "배치.코어-사선-빈칸|them": "condition never met",
+   "배치.여러-표적-자리|them": "condition never met",
+   "배치.자기-막힘|them": "not fired",
+   "이동.가만히|them": "fired",
+   "이동.점프-가름|them": "fired",
+   "정보.다가오는-적|them": "condition never met",
+   "정보.같은-곳-죽음|them": "condition never met",
+   "정보.원료-쓰임|them": "condition never met",
+   "통신.위기-모임|them": "condition never met",
+   "통신.겹친-수리|them": "condition never met",
+   "교전.센티넬-걷기|them": "condition never met",
+   "교전.시작한-걷기|them": "condition never met",
+   "교전.교환비|them": "fired",
+   "수비.동선-자르기|them": "condition never met",
+   "수비.헛된-수리|them": "condition never met",
+   "템포.첫-투자|them": "not fired",
+   "템포.두-시계|them": "condition never met",
+   "계산.시간-초과|them": "not fired"
+  },
+  "alarms": [
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 0,
+    "until": 25,
+    "mag": 25,
+    "detail": "Ti >= harvester+3 conveyors for 25 rounds (payback 21) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -190,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 35,
+    "until": 135,
+    "mag": 100,
+    "detail": "Ti >= harvester+3 conveyors for 100 rounds (payback 41) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -600,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "A",
+    "round": 162,
+    "until": 954,
+    "mag": 792,
+    "detail": "Ti >= harvester+3 conveyors for 792 rounds (payback 47) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1250,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 30,
+    "until": 45,
+    "mag": 15,
+    "detail": "harvester (8, 1) unconnected since r30 (relink bound 2*dist=12)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -520,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 80,
+    "until": 100,
+    "mag": 20,
+    "detail": "harvester (13, 2) unconnected since r80 (relink bound 2*dist=20)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1770,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 120,
+    "until": 150,
+    "mag": 30,
+    "detail": "harvester (10, 11) unconnected since r120 (relink bound 2*dist=30)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1780,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 130,
+    "until": 175,
+    "mag": 45,
+    "detail": "harvester (16, 12) unconnected since r130 (relink bound 2*dist=44)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1670,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 175,
+    "until": 220,
+    "mag": 45,
+    "detail": "harvester (20, 8) unconnected since r175 (relink bound 2*dist=44)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1180,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.끊긴-수확기",
+    "side": "A",
+    "round": 180,
+    "until": 225,
+    "mag": 45,
+    "detail": "harvester (12, 16) unconnected since r180 (relink bound 2*dist=44)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1150,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "배치.자기-막힘",
+    "side": "A",
+    "round": 150,
+    "until": 999,
+    "mag": 850,
+    "detail": "our conveyor (3, 12) points into own harvester until the end",
+    "stars": 3,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1360,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "A",
+    "round": 0,
+    "until": 33,
+    "mag": 13.5,
+    "detail": "no early builder within radius 4 of the map centre by r33 (closest 13.5; centre distance 30)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -190,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "정보.원료-쓰임",
+    "side": "A",
+    "round": 166,
+    "until": 999,
+    "mag": 2690,
+    "detail": "collected 2690 voltium from r166, never fired an ammo turret",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1220,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "A",
+    "round": 100,
+    "until": 100,
+    "mag": 4,
+    "detail": "harvesters at r100: 20 vs 24",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1950,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "템포.첫-투자",
+    "side": "A",
+    "round": 200,
+    "until": 200,
+    "mag": 4510,
+    "detail": "Ti collected at r200: 5560 vs 10070 (0.55)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": -1150,
+     "core_hp_change": 0,
+     "side_won_game": false
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "us"
+   },
+   {
+    "row": "경제.놀린-돈",
+    "side": "B",
+    "round": 0,
+    "until": 18,
+    "mag": 18,
+    "detail": "Ti >= harvester+3 conveyors for 18 rounds (payback 18) with empty Ti ore in our zone",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 190,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "B",
+    "round": 3,
+    "until": 18,
+    "mag": 15,
+    "detail": "fewer builders than enemy (3 vs 4 at start) with Ti for one, 15 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 200,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   },
+   {
+    "row": "생산.일꾼-모자람",
+    "side": "B",
+    "round": 68,
+    "until": 975,
+    "mag": 907,
+    "detail": "fewer builders than enemy (4 vs 5 at start) with Ti for one, 907 rounds",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1530,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   },
+   {
+    "row": "이동.가만히",
+    "side": "B",
+    "round": 968,
+    "until": 976,
+    "mag": 8,
+    "detail": "builder idle at (27, 35) for 8 rounds before contact",
+    "stars": 1,
+    "after": {
+     "h": 31,
+     "ti_margin_change": 790,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   },
+   {
+    "row": "이동.점프-가름",
+    "side": "B",
+    "round": 0,
+    "until": 33,
+    "mag": 12.1,
+    "detail": "no early builder within radius 4 of the map centre by r33 (closest 12.1; centre distance 30)",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 190,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 50,
+    "until": 99,
+    "mag": 60,
+    "detail": "in our zone r50-99: we lost 60, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1010,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 100,
+    "until": 149,
+    "mag": 30,
+    "detail": "in our zone r100-149: we lost 30, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 50,
+     "ti_margin_change": 1950,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   },
+   {
+    "row": "교전.교환비",
+    "side": "B",
+    "round": 950,
+    "until": 999,
+    "mag": 30,
+    "detail": "in our zone r950-999: we lost 30, enemy lost 0",
+    "stars": 2,
+    "after": {
+     "h": 49,
+     "ti_margin_change": 1340,
+     "core_hp_change": 0,
+     "side_won_game": true
+    },
+    "game": "8eecc810-c5f4-480c-bed6-6791d493e339_game_1",
+    "who": "them"
+   }
+  ],
+  "extra": {
+   "lane_series": {
+    "A": [],
+    "B": []
+   },
+   "fc": {
+    "A": 1000,
+    "B": 1000
+   }
+  }
+ }
+]

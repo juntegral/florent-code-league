@@ -1,0 +1,11 @@
+[
+  {"name": "입구 부하 상한이 새어 코어 입구가 포화됨", "cards": ["C02", "C04"], "root": "nav.chain_field(nav.py:261-267)가 줄을 받을지 일꾼 저마다의 기억으로 센 load(mem.loads, mem.py:315-358) < 4로만 거른다. 그래서 실제 부하가 12까지 올라도 그 줄이 수신기로 남고, 빈 코어 맞닿은 칸은 늘 더 비싸게 계산되어 새 입구가 열리지 않는다."},
+  {"name": "모든 줄이 포화되면 펄스가 멈춰 Ti 재고가 쌓임", "cards": ["C03", "C11"], "root": "econ.s_pulse(econ.py:186-209)는 load가 1 이하이거나 PULSE_SHARED(3) 이하인 줄의 하베스터만 후보로 삼고, 후보가 없으면 return False로 끝난다. 펄스용 빈 줄이나 새 입구를 만드는 다음 수가 없다."},
+  {"name": "적 센티넬 사선 위 재건", "cards": ["C06", "C08"], "root": "econ.s_repair(econ.py:92)와 pick_ore(econ.py:377)는 위험 칸을 spike_danger(적 가시 8칸)로만 거르고, 센티넬·거너 사선은 보지 않는다. ban은 짓기에 실패할 때만 걸리므로, 지은 뒤 바로 죽는 칸을 계속 다시 짓는다."},
+  {"name": "reserve()의 반격 센티넬 비축 조건", "cards": ["C09", "C13"], "root": "defense.py:81의 'alarm < 100 and (r < 80 or not race())'는 적이 올 수 있는 지도에서 코어가 맞기 전에는 비축을 0으로 둔다. 37186ce가 일부러 넣은 결정이고 주석(83-84)은 옛 동작을 설명한다."},
+  {"name": "Ti 수입 없이 볼티움부터 캠", "cards": ["C10", "C12"], "root": "econ.pick_ore의 vpen(econ.py:395)이 Ti 하베스터 유무를 보지 않고 nvolt < 2 and ammo < 200이면 볼티움에 -6 가점을 준다."},
+  {"name": "공성 진입 탄 문턱이 코어를 끝낼 탄보다 낮음", "cards": ["C12"], "root": "core.py:15·98은 SIEGE_AMMO = 120만으로 SIEGE에 든다. 이는 코어 500HP를 깨는 데 필요한 280탄에 못 미치고, Ti 수입도 보지 않는다(C12의 두 번째 원인)."},
+  {"name": "적 컨베이어에만 붙은 우리 하베스터 방치", "cards": ["C01"], "root": "linked()(econ.py:337-345)와 mem.sense(mem.py:207-229)는 우리 줄만 보고, 하베스터 출력이 이웃 적 컨베이어로 새는 경우는 어디서도 검사하지 않는다."},
+  {"name": "끊긴 우리 줄 칸에 우리 스파이크를 세움", "cards": ["C05"], "root": "act_bot/act_spike/act_turret(defense.py:348·306·250)의 후보 거르기는 buildable과 cuts(걷기만 봄)뿐이다. 부서진 줄 칸이나 우리 컨베이어의 출구 칸도 빼지 않고, act_bot의 guard 점수는 오히려 줄 한가운데를 고르게 한다."},
+  {"name": "치유받는 적 가시에 우리 가시 하나만 둠", "cards": ["C07"], "root": "act_spike(defense.py:283-302)는 적 가시 둘레에 우리 가시가 하나라도 있으면 치유만 하거나 return False로 돌아간다. 가시 한 개(3/라운드)가 적 치유(4/라운드)를 못 이겨도 두 번째 가시를 짓지 않는다."}
+]

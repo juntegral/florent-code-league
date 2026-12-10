@@ -1,0 +1,15 @@
+== trig
+tool calls: {'Bash': 49, 'Write': 3, 'Edit': 1} total 53
+cost_usd 4.42  duration_min 11.4  turns 54  input 104  cache_read 6995145  cache_create 214355  output 65103  stop success
+models: {'claude-opus-5-5': 4.42}
+flags: 1
+== base
+tool calls: {'Bash': 48, 'Read': 3, 'Write': 4, 'Edit': 2} total 57
+cost_usd 4.90  duration_min 12.8  turns 58  input 108  cache_read 7578769  cache_create 240373  output 73215  stop success
+models: {'claude-opus-5-5': 4.9}
+flags: 1
+== score
+tool calls: {'Bash': 49, 'Read': 2, 'Write': 3} total 54
+cost_usd 3.92  duration_min 8.4  turns 55  input 108  cache_read 7050724  cache_create 177276  output 54782  stop success
+models: {'claude-opus-5-5': 3.92}
+flags: 24
