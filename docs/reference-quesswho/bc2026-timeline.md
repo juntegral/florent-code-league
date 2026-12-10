@@ -219,7 +219,7 @@
 - `make test`의 기본 지도 파일은 `maps.txt`(`Makefile:51`), 시험기는 지도마다 자리 바꿔 두 번(`tester/local_tester.py:137-142`). 판 수 = 지도 수 × 2.
 - `tester/maps.txt` 줄 수 변화(명령: `git log -- tester/maps.txt` + `grep -c .`): `2596cc7` 4장 → `2764cc2`(01-06) **3장** → `8e315aa`(01-15 02:47) **24장**. `tester/allmaps.txt` 50장은 `d4fd58b`(01-22 11:43)에 생김.
 - 따라서 01-15 전 기본 시험은 6판이었다. 그러면 `7115bf8`(01-10)의 "91%"는 6판으로 나올 수 없다(5/6=83%, 6/6=100%) → 다른 지도 파일(`MAP_FILE=` 덮어쓰기, `Makefile:51`)을 썼다(**추론**; 어떤 파일인지 미확인).
-- 승률 숫자와 분모 맞추기(**추론**, 시험기는 소수 둘째 자리까지 찍음 `tester/local_tester.py:193-194`): 77%=37/48, 73%≈35/48, 62%≈30/48, 65%(코드 주석)≈31/48 → 24장×2. `c7d7fea`의 53%는 48판으로 안 나온다(25/48=52.1, 26/48=54.2) → allmaps 50장×2=100판(53/100, 45/100)으로 본다. 52/58, 68은 48판·100판 둘 다 가능.
+- 승률 숫자와 분모 맞추기(**추론**, 시험기는 소수 둘째 자리까지 찍음 `tester/local_tester.py:193-194`): 77%=37/48, 73%≈35/48, 62%≈30/48, 65%(코드 주석)≈31/48 → 24장×2. `c7d7fea`의 53%는 48판으로 안 나온다(25/48=52.1, 26/48=54.2) → 100판과 맞는다(53/100, 45/100, **추론**). 52/58, 68은 48판·100판 둘 다 가능.
 - 엔진에는 시드 인자를 넘기지 않는다(`tester/local_tester.py:68-78`의 gradle 인자에 seed 없음). 같은 코드·같은 지도면 같은 판이 되므로(**추론**: 판이 결정적이라는 진술은 같은 게임의 `subscribe-to-fish/README.md:14`), `8064ea0`이 봇 쪽 시드를 생성기 상수로 넣었다(`Makefile:36`, `:49`, `templates/FastMath.java.j2:14`). 커밋된 생성 코드의 시드 값이 3→2→3→11→3→5→7→2→3으로 바뀐다(명령: 각 커밋의 `java/src/current/FastMath.java`에서 `^ (n *` 추출). `3a36e00` "52 and 58"은 시드를 5→7로 바꾼 커밋이라 **두 시드의 결과**로 보인다(**추론**).
 - 오차: 48판에서 p≈0.7이면 2SE≈±13%p, 100판 p≈0.5면 ±10%p(**추론**, 이항 근사). "53% vs bot17, 45% vs bot16"은 잡음 안이고, 본인도 "Could also be performance"라 적었다(`c7d7fea`).
 
@@ -290,9 +290,9 @@ subscribe-to-fish 자세한 내용은 `subscribe-to-fish.md`에 있다. 여기�
 | AI 사용 | 흔적 없음(`other-game-repos.md` 1절) | 커밋 본문 끝 `Claude-Session:` 줄(명령: `git -C subscribe-to-fish log -1 --format=%B`) |
 | 기록 | 커밋 제목 한 줄, 본문 없음 | README에 결과와 재현 명령(`README.md:16-17`) |
 
-변하지 않은 것: Jinja 코드 생성(두 레포의 `DebugExtension`이 같은 꼴, `BattleCode2026/generator/jinja.py:19-45` ↔ `subscribe-to-fish/jinja.py:18-41`; 둘 다 Om Nom 계열로 보임 **추론**), 자리 바꿔 두 번 두기. 바뀐 것의 요지: **"빨리 바꾸고 작은 시험으로 고르기" → "엔진을 빠르게 만들어 큰 짝 SPRT로 고르기, 에이전트가 돌림"**. 중간 단계로 2026-08 milesChess에서 SPRT·자리 바꾼 오프닝을 먼저 갖췄다(`other-game-repos.md` 4절).
+변하지 않은 것: Jinja 코드 생성(두 레포의 `DebugExtension`이 같은 꼴, `BattleCode2026/generator/jinja.py:19-45` ↔ `subscribe-to-fish/jinja.py:18-41`; fish의 `jinja.py`는 awu7 팀의 `jinja.py`와 바이트까지 같아(블롭 `e67566f`) 그가 1월 도구를 가져간 근거는 아니다. 둘 다 Om Nom 계열로 보임 **추론**), 자리 바꿔 두 번 두기. 바뀐 것의 요지: **"빨리 바꾸고 작은 시험으로 고르기" → "엔진을 빠르게 만들어 큰 짝 SPRT로 고르기, 에이전트가 돌림"**. 중간 단계로 2026-08 milesChess에서 SPRT·자리 바꾼 오프닝을 먼저 갖췄다(`other-game-repos.md` 4절).
 
-관계 주의: subscribe-to-fish 커밋의 작성자 메일은 BattleCode2026 커밋 118개의 작성자 메일과 같다(명령: 두 레포 `%ae`의 md5 비교, 값은 적지 않음). 그러나 BattleCode2026 레포에는 caterpillow·awu7 언급이 0건(명령: `grep -rIil "caterpillow\|awu7" BattleCode2026` 출력 없음)이라, quesswho가 1월에 caterpillow 팀원이었는지, 이 레포가 그 팀의 다른 봇인지는 미확인이다.
+관계 주의: subscribe-to-fish 커밋의 작성자 메일은 BattleCode2026 커밋 44개의 작성자 메일과 같다(명령: 두 레포 `%ae`의 md5 비교, 값은 적지 않음). 그러나 BattleCode2026 레포에는 caterpillow·awu7 언급이 0건(명령: `grep -rIil "caterpillow\|awu7" BattleCode2026` 출력 없음)이라, quesswho가 1월에 caterpillow 팀원이었는지, 이 레포가 그 팀의 다른 봇인지는 미확인이다.
 
 ## 7. 빠르게 많이 적용한 이유 (근거 강한 순)
 
@@ -330,3 +330,8 @@ subscribe-to-fish 자세한 내용은 `subscribe-to-fish.md`에 있다. 여기�
 - 결선 성적·팀 이름, quesswho와 caterpillow(awu7) 팀의 관계(6절 끝).
 - 새 가지 머지 때 옛 가지 변경을 손으로 옮겼는지, 결선 제출본이 어느 커밋인지.
 - 커밋 분류(F/M/B/P…)는 제목과 diff를 보고 내가 붙인 것이라 주관이 섞였다(추론). 커밋 수·크기·시각은 명령 출력이다.
+
+## 정정 (2026-12-10)
+- `:295`의 "118개"는 44개다. 세는 법: 두 레포에서 `git log --format=%ae | sort | uniq -c`로 메일별 커밋 수를 세고 메일의 md5 앞 8자만 비교했다. BattleCode2026은 `ba885223` 44개, `459e77af` 118개, 그 외 1개씩 둘(합 164). subscribe-to-fish의 단 하나인 메일은 `ba885223`이다. 즉 같은 쪽은 44개다.
+- `:293`의 Jinja: `git rev-parse HEAD:jinja.py` (subscribe-to-fish) = `e67566f...`. awu7 쪽 일치는 `workflow-arc-2026-12-10.md` 7절 3항을 따랐고 이번에 다시 열지 않았다.
+- `:222`의 48판: `workflow-arc-2026-12-10.md` 7절 6항을 따랐다(추론). `7115bf8`의 91%는 다시 계산하지 않았다.
