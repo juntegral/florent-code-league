@@ -15,7 +15,7 @@ from harness.eval import judge  # noqa: E402
 
 # elo1 (normalized Elo of H1) for this map pool: the smallest bound whose test still decides before the 349 maps run
 # out in at least 9 of 10 runs at elo0 and at elo1 (oc_sim.py, harness/eval/DESIGN.md 4.3).
-DEFAULTS = {"elo1": 35.0, "seed": 1, "sample": 60,
+DEFAULTS = {"elo1": 50.0, "seed": 1, "sample": 60,
             "cache": os.path.join(os.path.expanduser("~"), ".cache", "judge-eval", "florent")}
 
 if __name__ == "__main__":
