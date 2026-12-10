@@ -1,0 +1,13 @@
+Fixed classification rule, written before the per-game classes were computed (2026-12-10).
+Applies to every LOST game (win==0 from our seat). Checkpoint features: cp['200'] = at round 200.
+Order matters; first match wins.
+T  TIME/BUG   : win condition is not core_destroyed / titanium_* (forfeit, timeout, error) -> none expected;
+                TLE/exception counts are not columns of these records, so they cannot be seen (stated, not assumed 0).
+D1 DEFENSE-CORE: win condition core_destroyed (our core killed by the enemy) and first core hit recorded.
+D2 DEFENSE-LINE: tiebreak loss (titanium_collected, r1000) AND contact by r200 AND Ti ratio at r200 (us/them) < 0.8.
+                contact = enemy spikes standing on our half >= 3 OR our line pieces lost >= 20 (by r200).
+A  ATTACK-FAILED: tiebreak loss, not D2, and our raiders hit the enemy core at least once (first_ecore_hit not None).
+E  ECONOMY     : tiebreak loss, not D2/A, no contact by r200 (income behind without an attack).
+U  UNCLEAR     : everything else (tiebreak loss with contact but r200 ratio >= 0.8; no r200 checkpoint).
+Defense share = (D1 + D2) / classified losses. Strict share = D1 / classified losses.
+Sensitivity (stated afterwards): contact thresholds spikes>=2 or lines>=10, ratio<1.0.
