@@ -38,3 +38,8 @@
 - `synthesis.md`, `blog-and-other-repos.md`가 그의 규칙으로 적은 simplicity criterion, "removing something...", NEVER STOP은 karpathy/autoresearch 원본(`068d93d`)에 있는 줄이다. 그가 더한 줄은 목표, 대리 지표와 실제 목표의 분리, 잡음 규칙(`program.md:32`, `:34`, `:36`, `:123`)이다.
 - awu7/battlecode-2026(커밋 557개)에 quesswho 커밋은 0개다. jan29 봇의 저자는 그 팀(awu 등)이다. fish의 `tools/`, `engine/`은 1월 뒤에 만들어졌고 누가 지었는지는 미확인이다.
 - x-ray oracle은 적 함정을 보여 주지 않는다(`engine/src/host/jvm.cpp:49`). `tools/verify`의 기본 지도는 `maps/` 전부가 아니라 pool이다(`:95`). jitter 사본은 스냅숏에 지도당 2장이다. `bc2026-timeline.md:295`의 "118개"는 44개다. `other-game-repos.md:95`의 태그 기준판 규칙은 Adrian Tudev가 썼다.
+
+### DM 초안 독립 검토 (2026-12-10, Opus, 마일스 입장으로 읽기)
+- 3단락의 사실 넷(bc26에서는 출력을 읽고 직접 판정, fish는 규칙이 판정, 엔진을 고치면 캐시를 재생 표본으로 확인한 뒤에야 되살림, 고장 난 판은 "no"가 아님, 도구는 에이전트 여럿이 한 기계를 나눠 쓰는 것을 전제)은 참이다. 근거: `local_tester.py:193-194`, `tools/sprt:24-25`, `:110-113`, `:240-242`, `fishlib.py:259-261`, `:288-291`, `:424-427`, `:463-464`.
+- 5A("your repos don't show the stretch between bc26 and fish")는 거짓이다. 그 사이가 공개 레포에 있다: looped-transformer `de415fc`(07-22) 잡음 규칙, milesChess `c25f3e5`(08-08) SPRT, Turbo9000(08) SPRT·AGENTS.md. 비공개인 UNSW 셋업을 묻는 꼴이기도 하다. 그래서 5B(지금 무엇을 직접 정하고 무엇을 에이전트에게 맡기나)를 고른다.
+- 말투: "wasn't X, it was Y"는 AI 문장 티가 나고, "still reading"은 내려다보는 말투다. 둘 다 뺐다. "your setup answers"는 oracle 빌드도 다음 할 일을 찾는 도구라서 "mostly answers"로 고쳤다.
