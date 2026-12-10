@@ -31,6 +31,7 @@ BETA = 0.05         # false acceptance of H0 at elo1 (same; DESIGN 4.1)
 ELO0 = 0.0          # H0: HEAD is not stronger (DESIGN 4.2)
 MIN_PAIRS = 20      # no verdict before this many scored units (DESIGN 4.4, oc_sim.py)
 ATTEMPTS = 2        # a game that fails is played once more; failing twice makes the run broken (DESIGN 4.5)
+MIN_SAMEPLAY = 30   # reproducible replays needed before an old tool key is trusted (DESIGN 5.3)
 
 
 def sha256_json(x):
@@ -311,28 +312,31 @@ def _run(adapter, a, runner, repo, cache_root, res, stop, t_start):
 
 
 def run_sameplay(adapter, a):
-    """Replay a sample of an older tool key's games with the current tools; trust the old key only when every replayed
-    game is identical (winner and full game digest). Appends one ledger line either way (DESIGN 5.3)."""
+    """Replay cached games of an older tool key with the current tools (DESIGN 5.3).
+    Trust rests only on reproducible games (bots that cannot see machine speed, no time events): every one replayed
+    must give the identical full game record (winner and digest), and at least MIN_SAMEPLAY of them must be replayed.
+    Load-sensitive games (--noisy K of them) are replayed too but only reported: under load they change even with
+    unchanged tools (DESIGN 7). With OLD equal to the current key this measures reproducibility and trusts nothing.
+    Appends one ledger line either way."""
     tk = tool_key(adapter)
     cache = GameCache(os.path.abspath(a.cache), tk, ledger_of(adapter, a))
     old = a.old_key
     entries = cache.entries(old)
-    if not entries:
-        print("no games under tool key %s" % old)
-        return EXIT_BROKEN
     maps = {m["sha"]: m for m in map_units(adapter, "")}
     builds = os.path.join(cache.root, "builds")
-    usable, skipped = [], {"missing_build_or_map": 0}
-    for e in entries:
+    repro, noisy, missing = [], [], 0
+    for e in sorted(entries, key=lambda e: hashlib.sha256(e["key"].encode()).hexdigest()):   # fixed, content-blind
         if e["map_sha"] not in maps or not all(os.path.isdir(os.path.join(builds, t)) for t in (e["a_tree"], e["b_tree"])):
-            skipped["missing_build_or_map"] += 1
-            continue
-        usable.append(e)
-    # reproducible games first (their whole record must match), then by sha256(game key): a fixed, content-blind order
-    usable.sort(key=lambda e: (bool(e.get("load_sensitive")), hashlib.sha256(e["key"].encode()).hexdigest()))
-    sample = usable[:a.sample]
-    if len(sample) < a.sample:
-        print("only %d usable games (need %d); nothing trusted" % (len(sample), a.sample))
+            missing += 1
+        elif e.get("load_sensitive"):
+            noisy.append(e)
+        else:
+            repro.append(e)
+    sample = repro[:a.sample] + noisy[:a.noisy]
+    n_repro = min(len(repro), a.sample)
+    if n_repro < MIN_SAMEPLAY and old != tk:
+        print("tool key %s has %d reproducible games (need %d); nothing trusted. Play the adapter's canary pair under "
+              "the old tools first (DESIGN 5.3)." % (old, len(repro), MIN_SAMEPLAY))
         return EXIT_UNDECIDED
     runner = LocalRunner(a.workers)
     os.makedirs(os.path.join(cache.root, "scratch"), exist_ok=True)
@@ -340,36 +344,52 @@ def run_sameplay(adapter, a):
         scratch = tempfile.mkdtemp(prefix="s-", dir=os.path.join(cache.root, "scratch"))
         runner.submit(i, adapter.spec(os.path.join(builds, e["a_tree"]), os.path.join(builds, e["b_tree"]),
                                       maps[e["map_sha"]]["path"], e["seed"], scratch))
-    same, diffs, t0, digest_checked = 0, [], time.time(), 0
+    t0 = time.time()
+    tally = {"repro_same": 0, "repro_differs": 0, "noisy_same_record": 0, "noisy_same_winner_only": 0,
+             "noisy_winner_differs": 0, "errors": 0}
+    diffs = []
     for _ in sample:
         ev = None
         while ev is None:
             ev = runner.get(timeout=1)
         i, rr = ev
         e = sample[i]
-        o = adapter.parse(rr) if not (rr.spawn_error or rr.timed_out) else None
-        # a game whose play can depend on machine speed must keep its winner; any other game its whole record
-        need_digest = not e.get("load_sensitive") and not (o is not None and o.time_events > 0)
-        digest_checked += need_digest
-        if o is not None and not o.error and o.winner == e["winner"] and (o.digest == e["digest"] or not need_digest):
-            same += 1
-        if o is None or o.error or o.digest != e["digest"]:
-            diffs.append({"map": e["map"], "load_sensitive": e.get("load_sensitive"), "old": [e["winner"], e["digest"][:16], e.get("time_events")],
+        o = None
+        if not (rr.spawn_error or rr.timed_out):
+            try:
+                o = adapter.parse(rr)
+            except Exception:
+                o = None
+        if o is None or o.error:
+            tally["errors"] += 1
+            same_rec = same_w = False
+        else:
+            same_w = o.winner == e["winner"]
+            same_rec = same_w and o.digest == e["digest"]
+        if i < n_repro:
+            tally["repro_same" if same_rec else "repro_differs"] += 1
+        else:
+            tally["noisy_same_record" if same_rec else ("noisy_same_winner_only" if same_w else
+                                                         "noisy_winner_differs")] += 1
+        if not same_rec:
+            diffs.append({"map": e["map"], "reproducible": i < n_repro,
+                          "old": [e["winner"], e["digest"][:16], e.get("time_events")],
                           "new": None if o is None else [o.winner, o.digest[:16], o.time_events, o.error]})
     runner.close()
-    row = {"old": old, "new": tk, "checked": len(sample), "identical": same, "digest_checked": digest_checked,
-           "digest_differs": sum(1 for d in diffs if d["new"] is not None and d["new"][1] != d["old"][1]),
-           "self_check": old == tk,
-           "how": "replayed %d of %d games of the old key (reproducible games first, then by sha256(game key)) with "
-                  "%d workers; identical = same winner, and for the %d games that cannot depend on machine speed also "
-                  "the same full game digest; skipped %s" % (len(sample), len(entries), a.workers, digest_checked,
-                                                             json.dumps(skipped)),
+    ok = old != tk and tally["repro_differs"] == 0 and tally["errors"] == 0 and n_repro >= MIN_SAMEPLAY
+    row = {"old": old, "new": tk, "checked": n_repro if ok else 0, "identical": tally["repro_same"] if ok else 0,
+           "trusted": ok, "self_check": old == tk, "tally": tally, "workers": a.workers,
+           "how": "replayed %d reproducible games (bots that read no clock, no time events; first %d by sha256(game "
+                  "key) of %d) and %d load-sensitive games of the old key's %d; trust needs every reproducible "
+                  "replay identical in winner and full game digest and at least %d of them; %d games skipped (map or "
+                  "build gone)" % (n_repro, n_repro, len(repro), len(sample) - n_repro, len(entries), MIN_SAMEPLAY,
+                                   missing),
            "wall_s": round(time.time() - t0, 1)}
     if diffs:
-        row["differences"] = diffs[:10]
+        row["differences"] = diffs[:12]
     cache.append_ledger(row)
     print(json.dumps(row, indent=1))
-    return 0 if same == len(sample) else EXIT_H0
+    return 0 if ok or (old == tk and tally["repro_differs"] == 0) else EXIT_H0
 
 
 def parser(defaults):
@@ -399,7 +419,8 @@ def parser(defaults):
     r.add_argument("--debug-seed", type=int, default=0)
     s = sub.choices["sameplay"]
     s.add_argument("old_key")
-    s.add_argument("--sample", type=int, default=defaults.get("sample", 60))
+    s.add_argument("--sample", type=int, default=defaults.get("sample", 60), help="reproducible games to replay")
+    s.add_argument("--noisy", type=int, default=0, help="load-sensitive games to replay, reported only")
     return ap
 
 
