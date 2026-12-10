@@ -28,6 +28,7 @@
 ## 세션 밖 대화
 
 - AlexT(PTN, gg wp)와의 디스코드 DM 원문(2026-12-05 – 12-09), 사용자가 붙여 넣음: [alext-dm-2026-12.md](alext-dm-2026-12.md).
+- Miles(s0miles, GitHub quesswho)에게 보낸 첫 DM(2026-12-10 10:16 KST), 사용자가 보낸 화면에서 옮김: [miles-dm-2026-12.md](miles-dm-2026-12.md).
 
 ## 효과가 좋았던 것을 나중에 골라 볼 때
 
