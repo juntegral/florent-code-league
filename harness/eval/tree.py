@@ -39,20 +39,29 @@ def resolve(repo, spec, default_path):
 
 
 def content_hash(root):
-    """sha256 over every file under root: relative path, kind (file / executable / symlink) and bytes, in sorted order."""
+    """sha256 over every entry under root: relative path, kind and bytes, in sorted order.
+    Kinds: f file, x executable, l symlink (to a file or a folder; its target text, never followed), d empty folder.
+    Folders that hold something are implied by their entries' paths, so they add nothing: the hash of a tree without
+    empty folders or folder symlinks is the same as before those two kinds were added."""
     h = hashlib.sha256()
-    for base, dirs, files in os.walk(root):
+
+    def add(rel, kind, data):
+        h.update(rel.encode() + b"\0" + kind + b"\0" + str(len(data)).encode() + b"\0" + data)
+
+    for base, dirs, files in os.walk(root):     # followlinks=False: a symlinked folder is listed in dirs, not entered
         dirs.sort()
-        for f in sorted(files):
-            p = os.path.join(base, f)
+        entries = sorted([(f, False) for f in files] + [(d, True) for d in dirs if os.path.islink(os.path.join(base, d))])
+        for name, _ in entries:
+            p = os.path.join(base, name)
             rel = os.path.relpath(p, root).replace(os.sep, "/")
             if os.path.islink(p):
-                kind, data = b"l", os.readlink(p).encode()
+                add(rel, b"l", os.readlink(p).encode())
             else:
-                kind = b"x" if os.access(p, os.X_OK) else b"f"
                 with open(p, "rb") as fh:
-                    data = fh.read()
-            h.update(rel.encode() + b"\0" + kind + b"\0" + str(len(data)).encode() + b"\0" + data)
+                    add(rel, b"x" if os.access(p, os.X_OK) else b"f", fh.read())
+        dirs[:] = [d for d in dirs if not os.path.islink(os.path.join(base, d))]
+        if base != root and not files and not dirs and not entries:
+            add(os.path.relpath(base, root).replace(os.sep, "/"), b"d", b"")
     return h.hexdigest()
 
 

@@ -12,6 +12,8 @@ A unit's result is a class index 0..K-1 with value a_i = i / (K - 1) in [0, 1]:
   --ref mode   K = 9: HEAD's pair points minus REF's pair points on the same unit (-2 .. 2 in steps of .5).
 The test is on the t-value t = (mu - 1/2) / sigma of that distribution. Normalized Elo per game is
   nElo = (800 / ln 10) * t_game, and a unit of g games has t_unit = sqrt(g) * t_game (Fishtest's pentanomial rule, g = 2).
+In --ref mode the unit is a difference of two independent g-game blocks; then t_unit = sqrt(g / 2) * (t_HEAD - t_REF)
+(derivation in DESIGN.md 5.4), so the reported nElo is HEAD's edge over REF, not 1/sqrt(2) of it.
 """
 import math
 
@@ -93,32 +95,41 @@ def mle_t_value(pdfhat, ref, t, max_iter=100, tol=1e-12):
     return pdf
 
 
-def t_unit(nelo, unit_games):
-    return nelo / NELO_PER_NT * math.sqrt(unit_games)
+def unit_scale(unit_games, diff=False):
+    """t of one unit per t of one game (DESIGN.md 5.4). A block of g independent games: sqrt(g). A difference of two
+    independent g-game blocks scored on [0, 1] (--ref): sqrt(g / 2), in terms of the per-game difference t_H - t_R."""
+    return math.sqrt(unit_games / 2.0) if diff else math.sqrt(unit_games)
 
 
-def llr(counts, nelo0, nelo1, unit_games=2):
+def t_unit(nelo, unit_games, diff=False):
+    return nelo / NELO_PER_NT * unit_scale(unit_games, diff)
+
+
+def llr(counts, nelo0, nelo1, unit_games=2, diff=False):
     """Generalized log-likelihood ratio of H1 (nElo = nelo1) against H0 (nElo = nelo0) for the unit counts."""
     if sum(counts) == 0:
         return 0.0
     n, pdf = to_pdf(counts)
-    t0, t1 = t_unit(nelo0, unit_games), t_unit(nelo1, unit_games)
+    t0, t1 = t_unit(nelo0, unit_games, diff), t_unit(nelo1, unit_games, diff)
     p0, p1 = mle_t_value(pdf, 0.5, t0), mle_t_value(pdf, 0.5, t1)
     return n * sum(pdf[i][1] * math.log(p1[i][1] / p0[i][1]) for i in range(len(pdf)))
 
 
-def llr_alt(counts, nelo0, nelo1, unit_games=2):
-    """Closed-form approximation (Van den Bergh section 4.2, Fishtest `LLR_normalized_alt`); used only to cross-check."""
+def llr_alt(counts, nelo0, nelo1, unit_games=2, diff=False):
+    """Closed-form approximation (Van den Bergh section 4.2, Fishtest `LLR_normalized_alt`); used only to cross-check.
+    Per-game t = t_unit / unit_scale and an effective game count unit_scale^2 * N (= g * N in direct mode, as in
+    Fishtest)."""
     n, pdf = to_pdf(counts)
     mu, var = stats(pdf)
-    sigma_pg = math.sqrt(unit_games * var)
-    games = unit_games * n
+    sc = unit_scale(unit_games, diff)
+    sigma_pg = sc * math.sqrt(var)
+    games = sc * sc * n
     nt0, nt1 = nelo0 / NELO_PER_NT, nelo1 / NELO_PER_NT
     nt = (mu - 0.5) / sigma_pg
     return games / 2.0 * math.log((1 + (nt - nt0) ** 2) / (1 + (nt - nt1) ** 2))
 
 
-def estimate(counts, unit_games=2, z=1.96):
+def estimate(counts, unit_games=2, z=1.96, diff=False):
     """Mean score per game, normalized Elo and an approximate 95% interval (SE of t_unit about 1/sqrt(N)).
     Reporting only; the verdict is the LLR."""
     raw_n = sum(counts)
@@ -128,7 +139,8 @@ def estimate(counts, unit_games=2, z=1.96):
     mu, var = stats(pdf)
     if max(counts) == raw_n:        # every unit in one class: the spread is only the pseudo-count, nElo would be noise
         return {"units": raw_n, "mean": round(mu, 6), "nelo": None, "nelo_95": None}
-    nt = (mu - 0.5) / math.sqrt(unit_games * var)
-    half = z / math.sqrt(raw_n) / math.sqrt(unit_games)
+    sc = unit_scale(unit_games, diff)
+    nt = (mu - 0.5) / math.sqrt(var) / sc
+    half = z / math.sqrt(raw_n) / sc
     return {"units": raw_n, "mean": round(mu, 6), "nelo": round(NELO_PER_NT * nt, 2),
             "nelo_95": [round(NELO_PER_NT * (nt - half), 2), round(NELO_PER_NT * (nt + half), 2)]}

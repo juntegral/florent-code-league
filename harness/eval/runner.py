@@ -74,6 +74,10 @@ class LocalRunner:
             shutil.rmtree(spec.scratch, ignore_errors=True)
             return RunResult(returncode=None, spawn_error=str(e))
         with self.lock:
+            # cancel_all may have run between the check above and Popen; it could not see this process, so kill it
+            # here (otherwise close() would wait for the whole game, up to its time limit)
+            if self.cancelled:
+                _killpg(p)
             self.procs[job_id] = p
         timed_out = False
         try:

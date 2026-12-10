@@ -7,7 +7,7 @@ Layout under the cache root (outside git):
 The tool key hashes the engine identity, the core's source and the adapter's source. A new tool key starts an empty
 folder: older folders are set aside (kept, not read). The ledger (a file in the competition repo, not part of any hash,
 so editing it keeps the cache) lists older tool keys whose games were replayed on a newer tool key with identical
-results; only those older folders are read again, after the current one.
+results; only those older folders are read again, after the current one, and only for reproducible games.
 """
 import json
 import os
@@ -60,16 +60,24 @@ class GameCache:
         self.read = read
         os.makedirs(self.dir, exist_ok=True)
 
-    def get(self, key):
+    def get(self, key, old_ok=True):
+        """The cached game, from the current key's folder or a trusted older one.
+        Trust in an older key was earned only on reproducible games (DESIGN 5.3), so an older folder answers only when
+        old_ok (the caller's current judgement that neither bot may vary by itself) and the entry itself was recorded as
+        not load-sensitive (no time events, bots not may_vary then). Other games from older keys are misses."""
         if not self.read:
             return None
         for tk in self.trusted:
+            if tk != self.tool_key and not old_ok:
+                continue
             p = os.path.join(self.games_root, tk, key + ".json")
             try:
                 with open(p, encoding="utf-8") as f:
                     e = json.load(f)
             except (OSError, ValueError):
                 continue            # missing or unreadable: a miss, never an error
+            if tk != self.tool_key and e.get("load_sensitive", True):
+                continue            # a load-sensitive game was never checked by the same-play replay
             if e.get("key") == key and e.get("winner") in ("A", "B", "draw") and not e.get("error"):
                 e["_from"] = tk
                 return e

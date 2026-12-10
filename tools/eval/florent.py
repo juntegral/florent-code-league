@@ -24,13 +24,24 @@ import statehash  # noqa: E402
 TLE_MS = 10            # the server's turn limit (fcode run --help: "server uses 10"); CLAUDE.md "--tle 10"
 REPLAY = "r.replay26"
 # A bot can play differently from run to run by itself when its source
-#  - reads machine time: calls the CPU-time API or imports time (the engine measures thread CPU time per turn;
-#    bots/v15 and bots/v16 decide how much to compute from it), or
-#  - draws from the unseeded module-level generator (random.shuffle, from random import ...; bots/starter does this,
-#    and check e found all 42 of its replays differed while every winner matched). A private random.Random(seed) is fine.
-# Such games are not reproducible move for move.
-MAY_VARY = re.compile(rb"get_cpu_time_elapsed|^\s*(import time|from time import|from random import)"
-                      rb"|\brandom\.(?!Random\b)[A-Za-z_]+\s*\(", re.M)
+#  - reads machine time: calls the CPU-time API, or imports time or datetime in any form (`import time`,
+#    `import os, time`, `from time import`, `import datetime`), since the engine measures thread CPU time per turn and
+#    bots/v15 and bots/v16 decide how much to compute from it, or
+#  - draws from an unseeded generator: the module-level one (random.shuffle, from random import ...; bots/starter does
+#    this, and check e found all 42 of its replays differed while every winner matched), `random` imported under another
+#    name (`import random as r`: the alias's calls cannot be told apart, so the import itself counts), a private
+#    generator made without a seed (`random.Random()`), or OS entropy (SystemRandom, os.urandom, secrets, uuid1/uuid4).
+#    A private random.Random(<seed>) is fine.
+# Such games are not reproducible move for move. The pattern errs on the side of "may vary": a false positive only
+# keeps a game out of same-play trust (DESIGN 5.3), a false negative would let an unchecked game be trusted.
+MAY_VARY = re.compile(
+    rb"get_cpu_time_elapsed"
+    rb"|^[ \t]*import[ \t][^#\n]*\b(time|datetime)\b"                # import time / import os, time / import datetime
+    rb"|^[ \t]*from[ \t]+(time|datetime|random)[ \t]+import\b"
+    rb"|^[ \t]*import[ \t][^#\n]*\brandom[ \t]+as\b"                # import random as r
+    rb"|\brandom\.(?!Random\b)[A-Za-z_]+[ \t]*\("                    # random.shuffle(...), random.seed(...)
+    rb"|\bRandom[ \t]*\([ \t]*\)"                                  # random.Random() without a seed
+    rb"|\b(SystemRandom|urandom|secrets|uuid1|uuid4)\b", re.M)
 
 
 def _venv():
@@ -71,8 +82,9 @@ class FlorentAdapter(Adapter):
         return os.path.join(HERE, "same-play.jsonl")
 
     def engine_identity(self):
-        """fcode version + sha256 of every file of the installed fcode package (the Rust engine .so, _types.py, CLI)
-        + the interpreter the venv runs on. Any change there is a new engine."""
+        """fcode version (dist-info name and its METADATA Version) + sha256 of every file of the installed fcode package
+        (the Rust engine .so, _types.py, CLI) + the interpreter the venv runs on (full sys.version and a sha256 of the
+        executable's bytes: bots run on it and turns are timed in CPU time). Any change there is a new engine."""
         if self._engine is None:
             h = hashlib.sha256()
             for base, dirs, files in os.walk(self.pkg):
@@ -82,8 +94,18 @@ class FlorentAdapter(Adapter):
                     with open(p, "rb") as fh:
                         h.update(os.path.relpath(p, self.pkg).encode() + b"\0" + fh.read() + b"\0")
             dist = sorted(glob.glob(os.path.join(os.path.dirname(self.pkg), "fcode-*.dist-info")))
-            self._engine = {"fcode": [os.path.basename(d) for d in dist], "files": h.hexdigest(),
-                            "python": os.path.basename(os.path.realpath(os.path.join(self.venv, "bin", "python")))}
+            versions = []
+            for d in dist:
+                with open(os.path.join(d, "METADATA"), encoding="utf-8") as f:
+                    versions += [ln.split(":", 1)[1].strip() for ln in f if ln.startswith("Version:")][:1]
+            py = os.path.realpath(os.path.join(self.venv, "bin", "python"))
+            with open(py, "rb") as f:
+                py_sha = hashlib.sha256(f.read()).hexdigest()
+            py_ver = subprocess.run([py, "-I", "-c", "import sys; print(sys.version)"], capture_output=True, text=True,
+                                    check=True).stdout.strip()
+            self._engine = {"fcode": [os.path.basename(d) for d in dist], "fcode_version": versions,
+                            "files": h.hexdigest(), "python": os.path.basename(py), "python_version": py_ver,
+                            "python_sha256": py_sha}
         return self._engine
 
     def source_files(self):
