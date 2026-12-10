@@ -88,6 +88,10 @@ def load1():
         return None
 
 
+def ledger_of(adapter, a):
+    return getattr(a, "ledger", None) or adapter.ledger_path()
+
+
 class Interrupted(Exception):
     pass
 
@@ -122,7 +126,7 @@ def _broken(res, why, t_start):
 
 def _run(adapter, a, runner, repo, cache_root, res, stop, t_start):
     tk = tool_key(adapter)
-    cache = GameCache(cache_root, tk, adapter.ledger_path(), read=not a.no_cache_read)
+    cache = GameCache(cache_root, tk, ledger_of(adapter, a), read=not a.no_cache_read)
     builds = os.path.join(cache_root, "builds")
     bots = {}
     roles = [("base", a.base), ("head", a.head)] + ([("ref", a.ref)] if a.ref else [])
@@ -310,7 +314,7 @@ def run_sameplay(adapter, a):
     """Replay a sample of an older tool key's games with the current tools; trust the old key only when every replayed
     game is identical (winner and full game digest). Appends one ledger line either way (DESIGN 5.3)."""
     tk = tool_key(adapter)
-    cache = GameCache(os.path.abspath(a.cache), tk, adapter.ledger_path())
+    cache = GameCache(os.path.abspath(a.cache), tk, ledger_of(adapter, a))
     old = a.old_key
     entries = cache.entries(old)
     if not entries:
@@ -376,6 +380,7 @@ def parser(defaults):
         p = sub.add_parser(name)
         p.add_argument("--cache", default=cache_default)
         p.add_argument("-j", "--workers", type=int, default=default_workers())
+        p.add_argument("--ledger", help="same-play ledger file (default: the adapter's, in the repo)")
     r = sub.choices["run"]
     r.add_argument("base")
     r.add_argument("head")
@@ -406,7 +411,7 @@ def main(adapter, argv=None, defaults=None):
     a = parser(defaults).parse_args(argv)
     if a.cmd == "keys":
         tk = tool_key(adapter)
-        c = GameCache(os.path.abspath(a.cache), tk, adapter.ledger_path())
+        c = GameCache(os.path.abspath(a.cache), tk, ledger_of(adapter, a))
         print(json.dumps({"tool_key": tk, "trusted": c.trusted, "set_aside": c.aside()}, indent=1))
         return 0
     if a.cmd == "sameplay":

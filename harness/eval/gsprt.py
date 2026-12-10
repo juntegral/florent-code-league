@@ -126,6 +126,8 @@ def estimate(counts, unit_games=2, z=1.96):
         return {"units": raw_n}
     n, pdf = to_pdf(counts)
     mu, var = stats(pdf)
+    if max(counts) == raw_n:        # every unit in one class: the spread is only the pseudo-count, nElo would be noise
+        return {"units": raw_n, "mean": round(mu, 6), "nelo": None, "nelo_95": None}
     nt = (mu - 0.5) / math.sqrt(unit_games * var)
     half = z / math.sqrt(raw_n) / math.sqrt(unit_games)
     return {"units": raw_n, "mean": round(mu, 6), "nelo": round(NELO_PER_NT * nt, 2),
