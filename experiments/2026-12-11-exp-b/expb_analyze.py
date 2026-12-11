@@ -172,6 +172,29 @@ def presence_fit(rows, win, title):
     print("- %s: 판 %d, 잃은 조각 = %.2f + %.2f × (체류/1천), 상관 r = %.2f" % (title, len(rows), c[0], c[1], rr))
 
 
+def tle_check(rows, win):
+    """Do time-out flags differ by our offence level?  And do they track loss?"""
+    print("\n### 4. 시간 초과 표시(TLE)가 공격 수준마다 다른가\n")
+    print("| 우리 | 판 | 우리 TLE/판 | TLE>0 판 % | 상대 TLE/판 | 잃은 조각/판 (TLE=0) | 잃은 조각/판 (TLE>0) |")
+    print("|---|---|---|---|---|---|---|")
+    for L in LEVELS + ["D1", "D2"]:
+        rs = [r for r in rows if r["us"] == L and r["opp"] in OPPS]
+        if not rs:
+            continue
+        t = np.asarray([r["us_m"]["tle"] for r in rs], float)
+        ot = np.asarray([r["opp_m"]["tle"] for r in rs], float)
+        lost = np.asarray([g(r, "us", "harv_lost", win) + g(r, "us", "line_lost", win) for r in rs], float)
+        z, p = lost[t == 0], lost[t > 0]
+        print("| %s | %d | %s | %.0f | %s | %s | %s |" % (
+            L, len(rs), fmt(*mci(t), d=2), 100 * (t > 0).mean(), fmt(*mci(ot), d=2),
+            "%.2f" % z.mean() if len(z) else "-", "%.2f" % p.mean() if len(p) else "-"))
+    rs = [r for r in rows if r["us"] in LEVELS and r["opp"] in OPPS]
+    if len(rs) > 3:
+        lv = np.asarray([LEVELS.index(r["us"]) for r in rs], float)
+        t = np.asarray([r["us_m"]["tle"] for r in rs], float)
+        print("\n- 공격 수준(0–3)과 우리 TLE 수의 상관 r = %.3f (판 %d)" % (np.corrcoef(lv, t)[0, 1], len(rs)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rows")
@@ -203,6 +226,7 @@ def main():
     presence_fit(rev, a.win, "우리 L2 대 상대 L0–L3 합침")
     for o in OPPS:
         presence_fit([r for r in rows if r["us"] in LEVELS and r["opp"] == o], a.win, "우리 L0–L3 대 %s" % o)
+    tle_check(rows, a.win)
     errs = [r for r in rows if r.get("err")]
     print("\n- 오류(stderr에 Traceback/V16ERR/Error) 판: %d / %d" % (len(errs), len(rows)))
     for r in errs[:5]:
