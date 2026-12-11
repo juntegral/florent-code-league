@@ -1840,31 +1840,6 @@ class DefenseMixin:
                     ray.add(((ddx > 0) - (ddx < 0), (ddy > 0) - (ddy < 0)))
         best, bsc, bstand, bdir = None, None, None, None
         cands = {}
-        # One counter on a line through several enemy turrets aimed at our core kills them one after another: a
-        # sentinel's line is never blocked (docs/florent-docs.md 1092) and reaches 5 straight / 4 diagonal (r^2 32), a
-        # gunner's stops at the first target and reaches 3 / 2 (r^2 13), the next one in line is shot once the first
-        # dies. Local v16 vs v75 (bank/dev 698 games): in the 176 attacked losses 5.1 enemy sentinels shot our core and
-        # one tile's line held 2.3 of them on average (experiments/2026-12-11-exp-a). Each turret more on the line is
-        # worth `ext` steps of walk: a counter saved is its price in Ti, i.e. HEAL_AMOUNT 4 HP of core heal per Ti,
-        # against a step's delay costing SENTINEL_DAMAGE / SENTINEL_FIRE_COOLDOWN = 9 HP a round per enemy turret on
-        # our core: ext = 4 * price / (9 * aimed).
-        aimed = {i for i, (kk, rr) in m.eturret.items() if kk in (K_SENT, K_GUN) and m.bt[i] == T_ENEMY
-                 and r - rr <= 5 and self.hits_core(i, kk)}
-        price = ct.get_gunner_cost() if gun else ct.get_sentinel_cost()
-        ext = GameConstants.HEAL_AMOUNT * price / float(
-            GameConstants.SENTINEL_DAMAGE // GameConstants.SENTINEL_FIRE_COOLDOWN * max(1, len(aimed)))
-
-        def cover(sx, sy, dx, dy):
-            n = 0
-            for j in range(1, (2 if dx and dy else 3) + 1 if gun else (4 if dx and dy else 5) + 1):
-                if not m.inb(sx + dx * j, sy + dy * j):
-                    break
-                q = m.idx(sx + dx * j, sy + dy * j)
-                if q in aimed or q == t:
-                    n += 1
-                elif gun and (m.env[q] in (E_WALL, E_UNK) or m.bk[q] != K_NONE):
-                    break
-            return max(1, n)
         for k, (dx, dy) in sorted(enumerate(D8), key=lambda kd: m.d8.index(kd[1])):   # seat-frame order
             if gun:
                 reach = 2 if dx and dy else 3
@@ -1895,20 +1870,15 @@ class DefenseMixin:
                 # walked steps, not Manhattan: round our own spikes by the turret the Manhattan-nearest site flipped
                 # with each step (local senja B vs v75 seed 1 r183-r185, gunner site (14,16) / (13,16) by turns)
                 dist = min(field.get(v, 99) for v in stands)
-                if dist > (8 if gun else 16):
-                    continue
-                cov = cover(sx, sy, dx, dy)
-                sc = dist - ext * (cov - 1)
-                if s not in cands or sc < cands[s][0]:
-                    cands[s] = (sc, stands, DIR8[k], cov, dist)
-                if bsc is None or sc < bsc:
-                    best, bsc, bstand, bdir = s, sc, stands, DIR8[k]
-        keep = self.keep_pick(("cs", t), r, {s: v[0] for s, v in cands.items()})
+                if s not in cands or dist < cands[s][0]:
+                    cands[s] = (dist, stands, DIR8[k])
+                if bsc is None or dist < bsc:
+                    best, bsc, bstand, bdir = s, dist, stands, DIR8[k]
+        keep = self.keep_pick(("cs", t), r, {s: v[0] for s, v in cands.items() if v[0] <= (8 if gun else 16)})
         if keep is not None:
-            best, (bsc, bstand, bdir, _, _) = keep, cands[keep]
-        if best is None:
+            best, (bsc, bstand, bdir) = keep, cands[keep]
+        if best is None or bsc > (8 if gun else 16):
             return False
-        bcov = cands[best][3]
         self.picks[("cs", t)] = (best, r, gun)
         if here in bstand:
             p = m.pos(best)
@@ -1921,14 +1891,14 @@ class DefenseMixin:
                 if ct.can_build_gunner(p, bdir):
                     ct.build_gunner(p, bdir)
                     self.ban[("cs", t)] = r + 20
-                    self.mark(ct, "HIT.gunner", m.xy(best), "vs", m.xy(t), "cov=%d" % bcov)
+                    self.mark(ct, "HIT.gunner", m.xy(best), "vs", m.xy(t))
                     log.dot(ct, p, (255, 128, 0))
                     return (t, J_DEF)
                 return False
             if ct.can_build_sentinel(p, bdir):
                 ct.build_sentinel(p, bdir)
                 self.ban[("cs", t)] = r + 40
-                self.mark(ct, "HIT.sentinel", m.xy(best), "vs", m.xy(t), "cov=%d" % bcov)
+                self.mark(ct, "HIT.sentinel", m.xy(best), "vs", m.xy(t))
                 log.dot(ct, p, (128, 0, 255))
                 return (t, J_DEF)
             return (t, J_DEF)          # in place: wait for the titanium
