@@ -660,6 +660,7 @@ class DefenseMixin:
         return out
 
     def s_defend(self, ct, r):
+        return False                              # exp-b D2: no local defence answers (side spikes, heals, guards)
         m = self.mem
         here = self.me(ct)
         tl = self.threat_list(r)
@@ -1409,7 +1410,24 @@ class DefenseMixin:
             # stand in 149 of them, 1 or less in 124 (experiments/2026-12-04-idle/count.py)
             waits = not self.busy_chain() or (self.spike_need and (self.earning() or self.unseal))
             healed = self.heal_piece(ct, e, reach=3 if waits else 1)
-            return healed                         # exp-b D1: v156 DEF.prewalk reverted (no walk to the side site's stand)
+            # ... and with a side site known, the builder that would only wait (no chain of its, or the spike hits one
+            # of our core inlets: ring) waits on the site's safe stand, so the spike goes up the round the titanium is
+            # there instead of a walk later (delay = max(walk, wait), not their sum). Local v75 4 games (integ2,
+            # experiments/2026-12-04-dspeed): inlet spikes picked a median 8 rounds after they appear, our side spike a
+            # median 26.5 rounds after the pick, the picker 3-10 steps off; hallands B: 267 DEF.noact on enemy spikes
+            # with a median 13-29 Ti (the builder dropped the target after a strike cycle, picked another, walked back).
+            # Stands here are safe ones only (risky_ok needs the titanium). No hop: lam 0, the hop's price is Ti.
+            if healed or best is None or not (ring or not self.busy_chain()):
+                return healed
+            if here in bstand:
+                return (e, J_DEF)
+            if self.def_go(ct, bstand, "spike", 0, 0, avoid_danger=True):
+                if self.ban.get(("prewalk", e), -1) <= m.round:
+                    self.ban[("prewalk", e)] = m.round + SPIKE_STRIKE
+                    self.mark(ct, "DEF.prewalk", m.xy(best), "vs", m.xy(e), "ti=%d" % ct.get_global_resources(),
+                              "ring=%d" % ring)
+                return (e, J_DEF)
+            return False
         if here in bstand:
             p = m.pos(best)
             if m.bk[best] == K_MINE and m.bt[best] == T_OWN and ct.can_destroy(p):
