@@ -18,6 +18,12 @@ Definitions (team T = the defender, O = the other team):
   tle          T unit turns flagged tled in the replay.
   *_w200 / *_w500   opp_home_wr, away_wr, harv_hit, harv_lost, line_hit, line_lost counted only in rounds < 200 / < 500
                (fixed windows: a game that ends earlier contributes what happened before its end).
+  (added 12-11, main-session review: split "pinned at home" / "built fewer, died" / "came and died fast")
+  entries_home O builder entries into T's half (a visit = consecutive rounds an O builder stands on T's half;
+               an entry is the first round of a visit, including a builder placed there).
+  visits_died  O visits on T's half that ended with that O builder removed (killed while visiting).
+  visit_med / visit_mean   median / mean visit length in rounds (O visits on T's half; open visits close at game end).
+  bot_wr       T builder-rounds anywhere.   home_wr  T builder-rounds on T's own half.   builders_lost  T builders removed.
 Win (measure ma) comes from the replay's winner field."""
 import json
 import os
@@ -47,10 +53,13 @@ def metrics(path):
     bots = {}       # builder id -> team (live)
     hit = set()
     keys = ("opp_home_wr", "away_wr", "harv_hit", "harv_lost", "line_hit", "line_lost", "opp_spikes_home", "core_dmg",
-            "harv_built", "line_built", "builders_built", "tle", "harv_lost_any", "line_lost_any")
-    WK = ("opp_home_wr", "away_wr", "harv_hit", "harv_lost", "line_hit", "line_lost")
+            "harv_built", "line_built", "builders_built", "tle", "harv_lost_any", "line_lost_any",
+            "visits_died", "bot_wr", "builders_lost", "entries_home", "home_wr")
+    WK = ("opp_home_wr", "away_wr", "harv_hit", "harv_lost", "line_hit", "line_lost", "entries_home", "home_wr")
     keys = keys + tuple("%s_w%d" % (k, w) for w in (200, 500) for k in WK)
     out = {t: {k: 0 for k in keys} for t in ("A", "B")}
+    visit = {}      # O builder id -> (defender half, start round) while visiting
+    vlens = {"A": [], "B": []}  # keyed by defender
 
     def add(t, k, r):
         o = out[t]
@@ -110,7 +119,13 @@ def metrics(path):
             elif "remove_entity" in u:
                 i = u["remove_entity"].get("id", 0)
                 e = ents.pop(i, None)
-                bots.pop(i, None)
+                bt = bots.pop(i, None)
+                if bt is not None:
+                    out[bt]["builders_lost"] += 1
+                    v = visit.pop(i, None)
+                    if v is not None:
+                        vlens[v[0]].append(r - v[1])
+                        out[v[0]]["visits_died"] += 1
                 if e and (e[1] == "harvester" or e[1] in LINE):
                     k = "harv" if e[1] == "harvester" else "line"
                     out[e[0]][k + "_lost_any"] += 1
@@ -125,12 +140,28 @@ def metrics(path):
         for i, t in bots.items():
             e = ents[i]
             h = half(e[2], e[3])
+            out[t]["bot_wr"] += 1
+            v = visit.get(i)
+            if v is not None and v[0] != h:
+                vlens[v[0]].append(r - v[1])
+                del visit[i]
+                v = None
             if h is None:
                 continue
             if h == t:
+                add(t, "home_wr", r)
                 continue
+            if v is None:
+                visit[i] = (h, r)
+                add(h, "entries_home", r)
             add(t, "away_wr", r)
             add(h, "opp_home_wr", r)
+    for i, v in visit.items():
+        vlens[v[0]].append(len(turns) - v[1])
+    for t in ("A", "B"):
+        L = sorted(vlens[t])
+        out[t]["visit_med"] = L[len(L) // 2] if L else 0
+        out[t]["visit_mean"] = round(sum(L) / len(L), 2) if L else 0
     w = rp.get("winner")
     return {"turns": len(turns), "winner": decode.team_name(w) if w is not None else None,
             "win_condition": rp.get("win_condition"), "A": out["A"], "B": out["B"]}

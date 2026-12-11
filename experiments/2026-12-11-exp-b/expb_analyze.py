@@ -172,6 +172,59 @@ def presence_fit(rows, win, title):
     print("- %s: 판 %d, 잃은 조각 = %.2f + %.2f × (체류/1천), 상관 r = %.2f" % (title, len(rows), c[0], c[1], rr))
 
 
+def gm(r, side, k, win="full"):
+    m = r["us_m" if side == "us" else "opp_m"]
+    kk = k if win == "full" or (k + "_" + win) not in m else "%s_%s" % (k, win)
+    return m[kk]
+
+
+def split_presence(rows, win, boot, rng):
+    """Main-session review 12-11: split presence (= entries x dwell) and add our own home builder-rounds.
+    Only pairs whose rows all carry the new keys (the runner restarted with them from pair 27)."""
+    new = [r for r in rows if "entries_home" in r["us_m"]]
+    have = defaultdict(int)
+    for r in new:
+        have[r["pair"]] += 1
+    tot = defaultdict(int)
+    for r in rows:
+        tot[r["pair"]] += 1
+    full = {p for p in have if have[p] == tot[p] and tot[p] >= 60}
+    sub = [r for r in new if r["pair"] in full]
+    print("\n### 5. 체류 쪼개기 (새 지표, 모든 칸이 새 지표를 가진 짝 %d개, 판 %d, 창 %s)\n" % (len(full), len(sub), win))
+    if not sub:
+        return
+    print("| 우리 | 상대 | 판 | 상대 체류 | 상대 들어온 수 | 방문 길이 평균 | 방문 중 죽음 | 상대 일꾼-라운드 전체 | 상대 지은 일꾼 | 우리 집 체류 | 우리 지은 하베 | 잃은 하베+줄 |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    groups = [(L, o) for o in OPPS for L in LEVELS] + [(L, "5종") for L in LEVELS + ["D1", "D2"]] + [("L2", o) for o in LEVELS]
+    for L, o in groups:
+        rs = [r for r in sub if r["us"] == L and (r["opp"] == o or (o == "5종" and r["opp"] in OPPS))]
+        if not rs:
+            continue
+        col = lambda f, d=0: fmt(*mci([f(r) for r in rs]), d=d)
+        print("| %s | %s | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            L, o, len(rs), col(lambda r: gm(r, "us", "opp_home_wr", win)), col(lambda r: gm(r, "us", "entries_home", win), 1),
+            col(lambda r: r["us_m"]["visit_mean"], 1), col(lambda r: r["us_m"]["visits_died"], 1),
+            col(lambda r: r["opp_m"]["bot_wr"]), col(lambda r: r["opp_m"]["builders_built"], 1),
+            col(lambda r: gm(r, "us", "home_wr", win)), col(lambda r: r["us_m"]["harv_built"], 1),
+            col(lambda r: gm(r, "us", "harv_lost", win) + gm(r, "us", "line_lost", win), 1)))
+    rr = [r for r in sub if r["us"] in LEVELS and r["opp"] in OPPS]
+    models = [("없음", []),
+              ("체류", [lambda r: gm(r, "us", "opp_home_wr", win) / 1e3]),
+              ("체류 + 우리 집 체류", [lambda r: gm(r, "us", "opp_home_wr", win) / 1e3, lambda r: gm(r, "us", "home_wr", win) / 1e3]),
+              ("들어온 수 + 방문 길이", [lambda r: gm(r, "us", "entries_home", win) / 10, lambda r: r["us_m"]["visit_mean"] / 10]),
+              ("체류 + 판 길이", [lambda r: gm(r, "us", "opp_home_wr", win) / 1e3, lambda r: r["turns"] / 100]),
+              ("체류 + 우리 집 체류 + 판 길이", [lambda r: gm(r, "us", "opp_home_wr", win) / 1e3, lambda r: gm(r, "us", "home_wr", win) / 1e3, lambda r: r["turns"] / 100])]
+    print("\n잃은 하베+줄 ~ 공격 수준 + 상대 고정효과 + 공변량 (판 %d). 칸: L1/L2/L3 − L0 계수, 그 뒤 공변량 계수\n" % len(rr))
+    print("| 공변량 | L1 − L0 | L2 − L0 | L3 − L0 | 공변량 계수 |")
+    print("|---|---|---|---|---|")
+    y = np.asarray([gm(r, "us", "harv_lost", win) + gm(r, "us", "line_lost", win) for r in rr], float)
+    for name, fs in models:
+        X = np.asarray([[1.0] + [1.0 if r["us"] == L else 0.0 for L in LEVELS[1:]]
+                        + [1.0 if r["opp"] == o else 0.0 for o in OPPS[1:]] + [f(r) for f in fs] for r in rr])
+        c = ols(X, y)
+        print("| %s | %.2f | %.2f | %.2f | %s |" % (name, c[1], c[2], c[3], ", ".join("%.2f" % v for v in c[len(c) - len(fs):]) if fs else "-"))
+
+
 def tle_check(rows, win):
     """Do time-out flags differ by our offence level?  And do they track loss?"""
     print("\n### 4. 시간 초과 표시(TLE)가 공격 수준마다 다른가\n")
@@ -227,6 +280,7 @@ def main():
     for o in OPPS:
         presence_fit([r for r in rows if r["us"] in LEVELS and r["opp"] == o], a.win, "우리 L0–L3 대 %s" % o)
     tle_check(rows, a.win)
+    split_presence(rows, a.win, a.boot, rng)
     errs = [r for r in rows if r.get("err")]
     print("\n- 오류(stderr에 Traceback/V16ERR/Error) 판: %d / %d" % (len(errs), len(rows)))
     for r in errs[:5]:
