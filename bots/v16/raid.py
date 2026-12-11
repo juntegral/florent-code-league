@@ -1194,7 +1194,7 @@ class RaidMixin:
         # before r150 only: our enemy-side mines from r150 in the 70 server v130/v133 games vs the top 5 were 356
         # mines, 7,583 Ti, 5 enemy builders killed (r<150: 205, 2,884 Ti, 5 kills;
         # experiments/2026-12-04-v16-prune/minecat.out)
-        if not trail or self.pulse_need or ct.get_current_round() >= 150:
+        if not trail or self.pulse_need or ct.get_current_round() >= 150 or self.board.mines_off():
             return False
         try:
             if ct.get_global_resources() < ct.get_mine_cost() + keep:

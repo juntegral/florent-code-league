@@ -8,6 +8,7 @@ import econ
 import log
 import raid
 import sentry
+import comms
 from comms import Board
 from const import (DEFEND, EXPAND, K_BAR, K_GUN, K_SENT, K_SPIKE, OPEN, RACE, SIEGE, STANCE_NAME, TH_BOT, TH_HARV, TH_LINE,
                    J_SIEGE, N_CLAIM, T_ENEMY, T_OWN, TH_SENTRY, TH_SPIKE, TH_TURRET, TH_WALL, TURRETS)
@@ -56,6 +57,7 @@ class Core:
         self.last_in = 0         # last round a titanium delivery showed
         self.first_threat = None
         self.hp_hist = []
+        self.mwatch = {}         # comms.mine_watch state
         self.last_hit = -100
         self.heal = 0
         self.pulse = 0
@@ -87,6 +89,7 @@ class Core:
         b.read(ct)
         m = self.mem
         m.sense(ct, r)
+        comms.mine_watch(self.mwatch, ct, m, b)
         ti = ct.get_global_resources()
         # ---- home threats: what the core sees plus fresh reports near the core
         threat = 0

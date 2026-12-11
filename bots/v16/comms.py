@@ -1,5 +1,5 @@
 """The 16-slot team store (docs/build-v16-2026-12-02.md 2.3). Writes show from the next round (R-STORE-03)."""
-from const import (J_SIEGE, N_CLAIM, N_THREAT, S_CLAIM0, S_ECORE, S_SPAWN, S_STANCE, S_THREAT0)
+from const import (J_SIEGE, K_MINE, N_CLAIM, N_THREAT, S_CLAIM0, S_ECORE, S_SPAWN, S_STANCE, S_THREAT0, T_OWN)
 
 
 def age(r, stamp):
@@ -115,14 +115,34 @@ class Board:
                 best, best_age = k, a
         if best is None:
             return
+        hi = self.writes.get(S_THREAT0 + best, self.words[S_THREAT0 + best]) & HI_MASK
         self.put(ct, S_THREAT0 + best, (kind & 7) | ((x & 63) << 3) | ((y & 63) << 9) | ((r & 1023) << 15)
-                 | ((d & 3) << 25))
+                 | ((d & 3) << 25) | hi)
 
     def clear_threat(self, ct, x, y):
         for k in range(N_THREAT):
             v = self.words[S_THREAT0 + k]
             if (v & 7) and ((v >> 3) & 63) == x and ((v >> 9) & 63) == y:
-                self.put(ct, S_THREAT0 + k, 0)
+                self.put(ct, S_THREAT0 + k, v & HI_MASK)
+
+    # our mines: found by the enemy / went off (bits 27-29 / 30-31 of the first threat word; mine_watch)
+    def mine_marks(self):
+        v = self.writes.get(S_THREAT0, self.words[S_THREAT0])
+        return (v >> 27) & 7, (v >> 30) & 3
+
+    def add_mine_mark(self, ct, kill):
+        v = self.writes.get(S_THREAT0, self.words[S_THREAT0])
+        f, k = (v >> 27) & 7, (v >> 30) & 3
+        if kill:
+            k = min(3, k + 1)
+        else:
+            f = min(7, f + 1)
+        self.put(ct, S_THREAT0, (v & ~HI_MASK & 0xFFFFFFFF) | (f << 27) | (k << 30))
+
+    def mines_off(self):
+        """No more mines: the enemy has found MINES_FOUND of ours and none went off (mine_watch)."""
+        f, k = self.mine_marks()
+        return k == 0 and f >= MINES_FOUND
 
     # claims
     def claims(self, r, max_age, skip=-1):
@@ -230,3 +250,35 @@ def hint_tiles(W, H, code):
     c = code - 1
     x0, y0 = (c % nx) * cs, (c // nx) * cs
     return [y * W + x for y in range(y0, min(H, y0 + cs)) for x in range(x0, min(W, x0 + cs))]
+
+
+HI_MASK = 0xF8000000      # bits 27-31 of the threat words (kept by put_threat / clear_threat)
+# A mine is hidden and kills the first enemy builder on it (MINE_DAMAGE 40 = its HP), but an enemy builder beside it
+# finds it (can_fire on an empty-looking tile, bots/_probe/rules_probe.py; bots/v15/mines.py does so) and hits it out
+# (MINE_MAX_HP 5): an opponent that probes never steps on one, and each mine still costs MINE_BASE_COST 6 Ti x scale
+# and adds 1% to every price. Local v16 vs v75 (v1 maps, 120 games): our 1,546 mines killed 2 enemy builders; b238 A:
+# 12 of 15 hit out within 2-3 rounds of being laid; server v130/v133 vs the top five: 531 home mines, 3 kills
+# (defense.s_holes). Three finds with no kill: the enemy probes.
+MINES_FOUND = 3
+
+
+def mine_watch(st, ct, m, board):
+    """One unit's look at our mines in its sight (core and builders alike). A mine of ours gone since last round: the
+    enemy builder that was beside it is nowhere in sight now -> it went off (a kill); that builder still in sight ->
+    hit out (found; an action and a move exclude each other in a round, so the hitter has not walked off).
+    st: the unit's own dict (last round's mines in sight and enemy builders by tile)."""
+    own = {i for i in m.vis if m.bk[i] == K_MINE and m.bt[i] == T_OWN}
+    prev = st.get("mines", set())
+    gone = prev - own
+    if gone:
+        vis = set(m.vis)
+        ids = set(m.ebot.values())
+        eprev = st.get("ebot", {})
+        for t in gone:
+            if t not in vis:
+                continue
+            near = [j for j in [t] + list(m.nb8(t)) if j in eprev]
+            if not near:
+                continue
+            board.add_mine_mark(ct, any(eprev[j] not in ids for j in near))
+    st["mines"], st["ebot"] = own, dict(m.ebot)

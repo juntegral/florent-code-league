@@ -1914,7 +1914,7 @@ class DefenseMixin:
         # vs the top 5 were 531 mines, 10,877 Ti and 3 enemy builders killed (192 / 4,259 Ti / 1 from r600); in the
         # losses s_holes was 7,649 Ti, the largest mine share, and its gate (Ti >= cost + 300) took the pulse stock
         # (experiments/2026-12-04-v16-prune/minecat.out, scratchpad agC/losses.md 4)
-        if self.phase == OPEN or r < 150 or r >= 600 or self.pulse_need:
+        if self.phase == OPEN or r < 150 or r >= 600 or self.pulse_need or self.board.mines_off():
             return False
         return self.holes(ct, r)
 
@@ -1925,7 +1925,7 @@ class DefenseMixin:
         v16: 0.1 by r30, median 14 tiles out, 0.18 kills. On sognefjord the enemy walks up and spikes the core entrance
         from r9-r19 (Merch, TF, Pantheon); Fable and Merch at home mine that ring from r8 and are not spiked. A mine
         is 6 Ti, hidden, and kills the first enemy builder on it (docs/florent-docs.md 1270-1290)."""
-        if r >= 150 or not self.contact or not self.guard() or self.busy_chain():
+        if r >= 150 or not self.contact or not self.guard() or self.busy_chain() or self.board.mines_off():
             # only once an enemy has been at our home (core stance contact): laid from the start on every map the
             # guard's lost economy cost 13,990 -> 13,377 Ti a game on the 90 local games (gotland r30: 6 -> 3
             # harvesters); a chain half laid is finished first

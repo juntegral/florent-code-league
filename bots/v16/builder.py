@@ -17,6 +17,7 @@ from fcode import EntityType
 import hop
 import log
 import nav
+import comms
 from comms import Board
 from const import (CARD, CD, D8, DEFEND, N_CLAIM, E_EMPTY, E_TI, E_UNK, E_VOID, E_VOLT, E_WALL, J_DEF, J_FIX, J_HEAL, J_PULSE, J_MINE, J_ORE, J_SIEGE,
                    K_BAR, K_CONV, K_CORE, K_GUN, K_HARV, K_LAU, K_MINE, K_NONE, K_SENT, K_SPIKE, K_SPLIT, OPEN, RACE, SIEGE,
@@ -381,6 +382,9 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
                         self.slot = k
                         break
         m.sense(ct, r)
+        if not hasattr(self, "mwatch"):
+            self.mwatch = {}
+        comms.mine_watch(self.mwatch, ct, m, self.board)
         for uid, j, i in m.spk_new:
             self.mark(ct, "DEF.spiker", uid, "n=%d" % m.spiker[uid][0], m.xy(j), "spike", m.xy(i))
         self.note_stock(ct, r)        # defense.py: a delivery seen in the stock lifts the zero-income hold
@@ -614,7 +618,7 @@ class Builder(DefenseMixin, EconMixin, RaidMixin, PruneMixin, SentryMixin, WallS
         prev = self.eprev
         self.eprev_last = prev            # last round's enemy builder tiles (standmine.py: walking in)
         self.eprev = {u: i for i, u in m.ebot.items()}
-        if not m.ebot or not ct.can_act() or self.spare(ct, r) < ct.get_mine_cost():
+        if not m.ebot or not ct.can_act() or self.board.mines_off() or self.spare(ct, r) < ct.get_mine_cost():
             return False
         here = self.me(ct)
         W = m.W

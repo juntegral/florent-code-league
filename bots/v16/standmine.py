@@ -117,7 +117,7 @@ class StandMineMixin:
         for t, (k, _) in m.eturret.items():
             if k == K_SPIKE:
                 spiked.add(t)
-        if m.core is None or not ct.can_act() or not m.harv:
+        if m.core is None or not ct.can_act() or not m.harv or self.board.mines_off():
             return False
         if self.sentry is None and self.siege_member():
             return False
