@@ -1,0 +1,8 @@
+head: games 400 wins 275 (0.688) kinds {'win': 275, 'core_sentinel': 101, 'titanium_collected': 23, 'core_other': 1} tle 1077 tb 0
+   pairs (LL,-,split,-,WW) [33, 0, 59, 0, 108]
+base: games 400 wins 269 (0.672) kinds {'win': 269, 'core_sentinel': 109, 'titanium_collected': 22} tle 777 tb 0
+   pairs (LL,-,split,-,WW) [35, 0, 61, 0, 104]
+gate B: sentinel core-kill losses head 101 base 109; discordant head-only 16 base-only 24; one-sided sign p = 0.1341
+wins: head-only 26 base-only 20, two-sided sign p = 0.4614
+head: core-shooting enemy sentinels in losses 572, removed 265
+base: core-shooting enemy sentinels in losses 579, removed 244
