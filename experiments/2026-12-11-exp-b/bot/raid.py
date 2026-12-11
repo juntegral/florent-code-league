@@ -30,12 +30,11 @@ RAID_IDX = 1          # the first builder (born r0): speed is the life of a raid
 RAID_IDX2 = 5         # the late raider: odd (never a siege builder, raid.siege_role) and not 3 mod 4 (never the home guard,
 #                       defense.guard): as builder 3 the guard became the raider at RAID_LATE and s_defend skipped most
 #                       threats for it from then on (siege_member), so nobody guarded (health check 2026-12-04)
-RAID_IDX3 = 9         # exp-b L3: a third raider (odd, 1 mod 4: never siege nor home guard)
-RAID_LATE = 0         # exp-b L3: from the start (was 400); its start: the economy is laid out; TF placed 30 of its 64 line spikes after r400
+RAID_LATE = 400       # its start: the economy is laid out; TF placed 30 of its 64 line spikes after r400
 RAID_HOLD = 8         # rounds by a new spike: two strikes (12 + 12) kill a 20 HP conveyor; then on to the next spot
 RAID_WALK = 40        # rounds a walk toward r6 / far goals may last before they are given up
 RAID_LOOK = 100       # rounds before the raider looks again at an enemy harvester site
-RAID_LIVE = 8         # exp-b L3: was 4; raid spikes alive at most (+10% to every price each; TF late: 5-7 alive aland/lofoten A, 1 dovre)
+RAID_LIVE = 4         # raid spikes alive at most (+10% to every price each; TF late: 5-7 alive aland/lofoten A, 1 dovre)
 RAID_KEEP = 80        # a raid spike stands at least this long (TF line spikes: median life 86)
 RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF line spikes: median life 86)
 # guarding a contested raid spike (server v139/v140 vs Clankers, 14 games, scratchpad agK/raid/ana3.py, ana4.py): 84 of our
@@ -93,7 +92,7 @@ class RaidMixin:
             # from RAID_LATE a second raider (TF: 4+ builders spiked our lines in aland A; our first raider died at
             # r260 / r34 / r152 in server aland / dovre / lofoten A and no one took its place)
             ct = getattr(self, "_ct", None)
-            if self.idx not in (RAID_IDX2, RAID_IDX3) or ct is None or ct.get_current_round() < RAID_LATE:
+            if self.idx != RAID_IDX2 or ct is None or ct.get_current_round() < RAID_LATE:
                 return False
         return self.mem.pit is None
 
