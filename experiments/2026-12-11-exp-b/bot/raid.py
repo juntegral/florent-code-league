@@ -84,6 +84,7 @@ class RaidMixin:
     def raider(self):
         """The raider while its raid is open: opening builder RAID_IDX on a board without a pit (walking only: a bot
         can never walk across a pit, docs "Islands")."""
+        return False                          # exp-b L0: no raider at all (no offense)
         if getattr(self, "raid_off", None) is not None:
             return False                      # left the role: no raid spot it could reach for RAID_KEEP rounds (s_raid)
         if getattr(self, "reinf", None) is not None:
