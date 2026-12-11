@@ -10,6 +10,7 @@ Row: {cell, us, opp, pair, map, seed, seat, winner_us (1/0/None), turns, win_con
 import argparse
 import json
 import os
+import queue
 import random
 import subprocess
 import sys
@@ -50,14 +51,33 @@ def errlines(txt):
     return [ln[:200] for ln in txt.splitlines() if ("Traceback" in ln or "V16ERR" in ln or "Error" in ln)][:5]
 
 
+# EXPB_PIN=1: each game runs under `taskset -c <core>` on a core of its own (a free core taken from a pool of os.cpu_count()).
+PIN = os.environ.get("EXPB_PIN") == "1"
+CORES = queue.Queue()
+for _c in range(os.cpu_count() or 1):
+    CORES.put(_c)
+
+
 def play(bots, us, opp, k, mp, sd, seat, scratch):
     a, b = (us, opp) if seat == "A" else (opp, us)
     rp = os.path.join(scratch, "%s_%s_%d_%s.replay26" % (us, opp, k, seat))
+    core = CORES.get() if PIN else None
+    try:
+        return _play(bots, us, opp, k, mp, sd, seat, rp, core)
+    finally:
+        if core is not None:
+            CORES.put(core)
+
+
+def _play(bots, us, opp, k, mp, sd, seat, rp, core):
     t0 = time.time()
-    p = subprocess.run([FCODE, "run", os.path.join(bots, a), os.path.join(bots, b), os.path.join(ROOT, mp), "--seed",
+    pre = ["taskset", "-c", str(core)] if core is not None else []
+    p = subprocess.run(pre + [FCODE, "run", os.path.join(bots, a), os.path.join(bots, b), os.path.join(ROOT, mp), "--seed",
                         str(sd), "--tle", "10", "--json", "--replay", rp], capture_output=True, text=True, timeout=1800)
     row = {"cell": "%s:%s" % (us, opp), "us": us, "opp": opp, "pair": k, "map": os.path.basename(mp), "seed": sd,
            "seat": seat, "secs": round(time.time() - t0, 1)}
+    if core is not None:
+        row["core"] = core
     try:
         m = expb_metrics.metrics(rp)
     except Exception as e:  # noqa: BLE001

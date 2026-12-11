@@ -193,18 +193,19 @@ def split_presence(rows, win, boot, rng):
     print("\n### 5. 체류 쪼개기 (새 지표, 모든 칸이 새 지표를 가진 짝 %d개, 판 %d, 창 %s)\n" % (len(full), len(sub), win))
     if not sub:
         return
-    print("| 우리 | 상대 | 판 | 상대 체류 | 상대 들어온 수 | 방문 길이 평균 | 방문 중 죽음 | 상대 일꾼-라운드 전체 | 상대 지은 일꾼 | 우리 집 체류 | 우리 지은 하베 | 잃은 하베+줄 |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    print("| 우리 | 상대 | 판 | 상대 체류 | 상대 들어온 수 | 방문 길이 평균 | 방문 중 죽음 | 상대 일꾼-라운드 전체 | 상대 지은 일꾼 | 상대 일꾼/100라운드 | 우리 집 체류 | 우리 지은 하베 | 잃은 하베+줄 |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     groups = [(L, o) for o in OPPS for L in LEVELS] + [(L, "5종") for L in LEVELS + ["D1", "D2"]] + [("L2", o) for o in LEVELS]
     for L, o in groups:
         rs = [r for r in sub if r["us"] == L and (r["opp"] == o or (o == "5종" and r["opp"] in OPPS))]
         if not rs:
             continue
         col = lambda f, d=0: fmt(*mci([f(r) for r in rs]), d=d)
-        print("| %s | %s | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        print("| %s | %s | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
             L, o, len(rs), col(lambda r: gm(r, "us", "opp_home_wr", win)), col(lambda r: gm(r, "us", "entries_home", win), 1),
             col(lambda r: r["us_m"]["visit_mean"], 1), col(lambda r: r["us_m"]["visits_died"], 1),
             col(lambda r: r["opp_m"]["bot_wr"]), col(lambda r: r["opp_m"]["builders_built"], 1),
+            col(lambda r: 100.0 * r["opp_m"]["builders_built"] / max(1, r["turns"]), 2),
             col(lambda r: gm(r, "us", "home_wr", win)), col(lambda r: r["us_m"]["harv_built"], 1),
             col(lambda r: gm(r, "us", "harv_lost", win) + gm(r, "us", "line_lost", win), 1)))
     rr = [r for r in sub if r["us"] in LEVELS and r["opp"] in OPPS]
