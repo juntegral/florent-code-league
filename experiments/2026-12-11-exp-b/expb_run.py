@@ -63,13 +63,13 @@ def play(bots, us, opp, k, mp, sd, seat, scratch):
     rp = os.path.join(scratch, "%s_%s_%d_%s.replay26" % (us, opp, k, seat))
     core = CORES.get() if PIN else None
     try:
-        return _play(bots, us, opp, k, mp, sd, seat, rp, core)
+        return _play(bots, us, opp, k, mp, sd, seat, rp, core, a, b)
     finally:
         if core is not None:
             CORES.put(core)
 
 
-def _play(bots, us, opp, k, mp, sd, seat, rp, core):
+def _play(bots, us, opp, k, mp, sd, seat, rp, core, a, b):
     t0 = time.time()
     pre = ["taskset", "-c", str(core)] if core is not None else []
     p = subprocess.run(pre + [FCODE, "run", os.path.join(bots, a), os.path.join(bots, b), os.path.join(ROOT, mp), "--seed",
