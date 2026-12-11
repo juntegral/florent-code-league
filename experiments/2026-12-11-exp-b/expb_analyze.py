@@ -226,6 +226,32 @@ def split_presence(rows, win, boot, rng):
         print("| %s | %.2f | %.2f | %.2f | %s |" % (name, c[1], c[2], c[3], ", ".join("%.2f" % v for v in c[len(c) - len(fs):]) if fs else "-"))
 
 
+def where_opp(rows):
+    """Where the opponent's builders stand per round, first 500 rounds (fixed window: no game-length confound).
+    opp home = their builders on their own half, opp on ours = on our half. Pooled ratio sum / sum(min(500, turns)),
+    CI by bootstrap over games. New-metric pairs only."""
+    sub = [r for r in rows if "home_wr" in r["opp_m"]]
+    print("\n### 6. 상대 일꾼은 어디에 있나 (500라운드 창, 라운드당 평균 일꾼 수, 판 %d)\n" % len(sub))
+    print("| 우리 | 상대 | 판 | 상대 자기 쪽 | 상대 우리 쪽 | 우리 자기 쪽 | 우리 상대 쪽 |")
+    print("|---|---|---|---|---|---|---|")
+    rng = np.random.default_rng(3)
+    for o in OPPS + ["5종"]:
+        for L in LEVELS + ["D1", "D2"]:
+            rs = [r for r in sub if r["us"] == L and (r["opp"] == o or (o == "5종" and r["opp"] in OPPS))]
+            if not rs:
+                continue
+            den = np.asarray([min(500, r["turns"]) for r in rs], float)
+            cells = []
+            for side, k in (("opp_m", "home_wr_w500"), ("opp_m", "away_wr_w500"), ("us_m", "home_wr_w500"), ("us_m", "away_wr_w500")):
+                num = np.asarray([r[side][k] for r in rs], float)
+                bs = []
+                for _ in range(300):
+                    ix = rng.integers(0, len(rs), len(rs))
+                    bs.append(num[ix].sum() / den[ix].sum())
+                cells.append("%.2f [%.2f, %.2f]" % (num.sum() / den.sum(), np.percentile(bs, 2.5), np.percentile(bs, 97.5)))
+            print("| %s | %s | %d | %s |" % (L, o, len(rs), " | ".join(cells)))
+
+
 def tle_check(rows, win):
     """Do time-out flags differ by our offence level?  And do they track loss?"""
     print("\n### 4. 시간 초과 표시(TLE)가 공격 수준마다 다른가\n")
@@ -282,6 +308,7 @@ def main():
         presence_fit([r for r in rows if r["us"] in LEVELS and r["opp"] == o], a.win, "우리 L0–L3 대 %s" % o)
     tle_check(rows, a.win)
     split_presence(rows, a.win, a.boot, rng)
+    where_opp(rows)
     errs = [r for r in rows if r.get("err")]
     print("\n- 오류(stderr에 Traceback/V16ERR/Error) 판: %d / %d" % (len(errs), len(rows)))
     for r in errs[:5]:
