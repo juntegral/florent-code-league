@@ -194,6 +194,8 @@ For your follow up, that's why I prompted agents to focus on large macro changes
 A good way to think about features is that you want your bot to be modeled after the engine as closely as possible. For example, most people will use heuristics like "heal sentinel if it has less than X health and we are within Y tiles". But a better way to do this would be to calculate whether or not you could keep it alive based on how many enemy turrets could damage it, turns it will take to reach the sentinel, etc. FCL has really lenient limits on runtime per turn, so you can and should calculate as much stuff as possible rather than using heuristics
 90. I also recommend checking out my cambridge battlecode repo: https://github.com/AlexT101/cambc-autumn
 91. One thing I did was make a cambc-rules.yaml file that contains every game rule. If an agent is ever confused about how the game works, it checks the engine and updates the file with that behavior. And every agent has this rules file added to their context from the first turn. It's very helpful because agents literally never misunderstand the game rules, and you can also read the file yourself to get a better understanding
-92. Quasar [NURO]  (사용자가 보냄, 시각 미확인)
+92. Quasar [NURO],  — 2026. 12. 11. 08:27
 thank you so much, this is way more than i expected 🙏 i'll go through cambc-autumn properly and try out some of these ideas myself to really understand them, then get back to you once i've thought it through. really appreciate you taking the time
+93. AlexT [PTN],  — 2026. 12. 11. 09:54
+Yeah of course!
 ```
