@@ -16,6 +16,8 @@ Definitions (team T = the defender, O = the other team):
   opp_spikes_home  O spikes placed on T's half.  core_dmg  damage taken by T's core.
   harv_built / line_built  T pieces placed (exposure).  builders_built  T builder bots placed.
   tle          T unit turns flagged tled in the replay.
+  *_w200 / *_w500   opp_home_wr, away_wr, harv_hit, harv_lost, line_hit, line_lost counted only in rounds < 200 / < 500
+               (fixed windows: a game that ends earlier contributes what happened before its end).
 Win (measure ma) comes from the replay's winner field."""
 import json
 import os
@@ -46,7 +48,17 @@ def metrics(path):
     hit = set()
     keys = ("opp_home_wr", "away_wr", "harv_hit", "harv_lost", "line_hit", "line_lost", "opp_spikes_home", "core_dmg",
             "harv_built", "line_built", "builders_built", "tle", "harv_lost_any", "line_lost_any")
+    WK = ("opp_home_wr", "away_wr", "harv_hit", "harv_lost", "line_hit", "line_lost")
+    keys = keys + tuple("%s_w%d" % (k, w) for w in (200, 500) for k in WK)
     out = {t: {k: 0 for k in keys} for t in ("A", "B")}
+
+    def add(t, k, r):
+        o = out[t]
+        o[k] += 1
+        if r < 500:
+            o[k + "_w500"] += 1
+            if r < 200:
+                o[k + "_w200"] += 1
     for c in mp.get("cores", []):
         x, y = decode._pos(c.get("position"))
         ents[c.get("id", 0)] = [decode.team_name(c.get("team", 0)), "core", x, y, 500]
@@ -94,7 +106,7 @@ def metrics(path):
                         elif e[1] == "harvester" or e[1] in LINE:
                             if i not in hit:
                                 hit.add(i)
-                                out[e[0]]["harv_hit" if e[1] == "harvester" else "line_hit"] += 1
+                                add(e[0], "harv_hit" if e[1] == "harvester" else "line_hit", r)
             elif "remove_entity" in u:
                 i = u["remove_entity"].get("id", 0)
                 e = ents.pop(i, None)
@@ -103,7 +115,7 @@ def metrics(path):
                     k = "harv" if e[1] == "harvester" else "line"
                     out[e[0]][k + "_lost_any"] += 1
                     if e[4] <= 0:
-                        out[e[0]][k + "_lost"] += 1
+                        add(e[0], k + "_lost", r)
             elif "bot_output" in u:
                 bo = u["bot_output"]
                 if bo.get("tled"):
@@ -117,8 +129,8 @@ def metrics(path):
                 continue
             if h == t:
                 continue
-            out[t]["away_wr"] += 1
-            out[h]["opp_home_wr"] += 1
+            add(t, "away_wr", r)
+            add(h, "opp_home_wr", r)
     w = rp.get("winner")
     return {"turns": len(turns), "winner": decode.team_name(w) if w is not None else None,
             "win_condition": rp.get("win_condition"), "A": out["A"], "B": out["B"]}
