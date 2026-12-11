@@ -30,11 +30,12 @@ RAID_IDX = 1          # the first builder (born r0): speed is the life of a raid
 RAID_IDX2 = 5         # the late raider: odd (never a siege builder, raid.siege_role) and not 3 mod 4 (never the home guard,
 #                       defense.guard): as builder 3 the guard became the raider at RAID_LATE and s_defend skipped most
 #                       threats for it from then on (siege_member), so nobody guarded (health check 2026-12-04)
-RAID_LATE = 400       # its start: the economy is laid out; TF placed 30 of its 64 line spikes after r400
+RAID_IDX3 = 9         # exp-b L3: a third raider (odd, 1 mod 4: never siege nor home guard)
+RAID_LATE = 0         # exp-b L3: from the start (was 400); its start: the economy is laid out; TF placed 30 of its 64 line spikes after r400
 RAID_HOLD = 8         # rounds by a new spike: two strikes (12 + 12) kill a 20 HP conveyor; then on to the next spot
 RAID_WALK = 40        # rounds a walk toward r6 / far goals may last before they are given up
 RAID_LOOK = 100       # rounds before the raider looks again at an enemy harvester site
-RAID_LIVE = 4         # raid spikes alive at most (+10% to every price each; TF late: 5-7 alive aland/lofoten A, 1 dovre)
+RAID_LIVE = 8         # exp-b L3: was 4; raid spikes alive at most (+10% to every price each; TF late: 5-7 alive aland/lofoten A, 1 dovre)
 RAID_KEEP = 80        # a raid spike stands at least this long (TF line spikes: median life 86)
 RAID_FORGET = 150     # a raid spike not seen for this long no longer counts (TF line spikes: median life 86)
 # guarding a contested raid spike (server v139/v140 vs Clankers, 14 games, scratchpad agK/raid/ana3.py, ana4.py): 84 of our
@@ -84,13 +85,16 @@ class RaidMixin:
     def raider(self):
         """The raider while its raid is open: opening builder RAID_IDX on a board without a pit (walking only: a bot
         can never walk across a pit, docs "Islands")."""
-        return False                          # exp-b L0: no raider at all (no offense)
         if getattr(self, "raid_off", None) is not None:
             return False                      # left the role: no raid spot it could reach for RAID_KEEP rounds (s_raid)
         if getattr(self, "reinf", None) is not None:
             return self.mem.pit is None       # a reinforcement raider (want_reinf / reinf_check): all its life
         if self.idx != RAID_IDX:
-            return False                      # exp-b L1: the early raider only (no late raider)
+            # from RAID_LATE a second raider (TF: 4+ builders spiked our lines in aland A; our first raider died at
+            # r260 / r34 / r152 in server aland / dovre / lofoten A and no one took its place)
+            ct = getattr(self, "_ct", None)
+            if self.idx not in (RAID_IDX2, RAID_IDX3) or ct is None or ct.get_current_round() < RAID_LATE:
+                return False
         return self.mem.pit is None
 
     def raid_prey(self, t):
@@ -995,9 +999,7 @@ class RaidMixin:
         Each unit's ledger knows the half it has seen: a raider's has few of our harvesters (its lead read -235 at r51
         on TF puppet lofoten A, its "lead" fired at once), a home builder's few of our cuts on them; so the raider asks
         only when stuck and the home builders on lead / cut.
-        One request word at a time (the TH_SENTRY threat slot with dir = reason).
-        exp-b L1: no reinforcement raiders are asked for."""
-        return
+        One request word at a time (the TH_SENTRY threat slot with dir = reason)."""
         m = self.mem
         hist = getattr(self, "lhist", None)
         if hist is None:
@@ -1326,7 +1328,8 @@ class RaidMixin:
         defence, core heals). Server v130/v133 top-5: with the role for every even builder for the rest of the game, 7
         losses had SIEGE on and 0 siege sentinels; even builders acted in 2.2% of their rounds against 7.9% for odd
         ones (Fable aland A, 9 of them died, lost on tiebreak by 140 Ti; scratchpad agC/siege3.py)."""
-        return False                          # exp-b L1: no siege builders
+        if self.phase != SIEGE or self.idx is None or self.idx % 2 != 0 or self.raider() or self.core_fire():
+            return False
         ct = self._ct
         r = ct.get_current_round()
         c = getattr(self, "_srole", None)
@@ -1473,7 +1476,6 @@ class RaidMixin:
         that beat our defence in every dev game; docs/build-v16-2026-12-02.md 4.3). Claim bit 26 (self.sflag): in SIEGE
         this builder does siege work (the core's leave clock starts at the first one); outside it, a builder near the
         enemy core holds a buildable siege tile (the core's re-entry)."""
-        return False                          # exp-b L1: no siege work (no siege sentinels, no re-entry flag)
         if not self.siege_role():
             m = self.mem
             ec = m.enemy_core_guess()
