@@ -166,6 +166,7 @@ class Core:
         self.hp_hist = self.hp_hist[-7:]
         drop = max(0, self.hp_hist[0] - hp)
         rate = drop / float(len(self.hp_hist) - 1 or 1)
+        self.rate = rate
         heal = 0
         if drop > 0:
             heal = min(7, int(rate / 4.0) + 2)
@@ -354,6 +355,19 @@ class Core:
         m = self.mem
         alone = self.heal >= 3 and r - self.last_hit < 6 and ti >= cost + 10 and \
             not any(m.core_cheb(i, m.core) <= 3 for i in m.obot)
+        # The core still drops by a heal's worth a round with the builders it has by it: one more healer. The ring of a
+        # 2x2 core has 8 tiles a builder heals it from (heal: orthogonally adjacent only, docs/florent-docs.md 1028);
+        # each heals HEAL_AMOUNT 4 a round for 1 Ti, and every 4 HP healed costs the attacker 10 * 4 / 18 = 2.2 ammo
+        # more (SENTINEL_AMMO_COST per SENTINEL_DAMAGE): healers outlast an attacker's ammo. Local v16 vs v75 (bank/dev
+        # 698 games): attacked losses healed the core 14.7 times in the 30 rounds after the first enemy sentinel stood
+        # (won games 23.2) with 72 Ti in hand and 120 more coming in (experiments/2026-12-11-exp-a). Within the claim
+        # slots only (N_CLAIM, below).
+        near = sum(1 for i in m.obot if m.core_cheb(i, m.core) <= 3)
+        more = self.heal >= 3 and r - self.last_hit < 6 and getattr(self, "rate", 0) >= GameConstants.HEAL_AMOUNT \
+            and near < 8 and ti >= cost + 10
+        if more and not alone:
+            log.dl(ct, "SPAWN.healer", "ti=%d" % ti, "rate=%.1f" % self.rate, "near=%d" % near)
+        alone = alone or more
         # one claim word per builder (N_CLAIM = 8, comms): with every claim slot live a new builder shares a slot with a
         # live one (its claims, heartbeat and the alive count all merge), and alive() (claims + recent spawns) never
         # reaches sentry.SENTRY_MAX = 12, so sentries and reinforcement raiders were spawned past it (local gotland A
