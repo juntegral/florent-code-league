@@ -1,0 +1,129 @@
+"""exp-b measurement: one .replay26 -> per-team presence / loss numbers (P2-FINDINGS 4.2 measures, rebuilt here).
+
+Usage: python3 -I expb_metrics.py REPLAY [...]   (prints one JSON line per replay)
+Library: metrics(path) -> {"turns", "winner", "win_condition", "A": {...}, "B": {...}}.
+
+Definitions (team T = the defender, O = the other team):
+  half         a tile is on T's half when its squared distance to T's core centre is smaller than to O's core centre
+               (cores are 2x2, header position = top-left tile, so the centre is pos + 0.5). Ties count for neither.
+  opp_home_wr  O builder-rounds on T's half: per round (state after that round's updates), the number of O builder bots
+               standing on T's half, summed over the game.                                               (measure ga)
+  away_wr      T builder-rounds on O's half (the same count the other way).                              (measure ra)
+  harv_hit     T harvesters that took damage at least once (distinct entities).                          (measure na)
+  harv_lost    T harvesters removed with hp <= 0 (killed; a harvester removed at hp > 0 = own destroy, not counted).
+  line_hit / line_lost   the same for T conveyors + splitters.
+  harv_lost_of_hit / line_lost_of_hit   lost / hit (per game; pooled ratios are computed in the analysis). (measure da)
+  opp_spikes_home  O spikes placed on T's half.  core_dmg  damage taken by T's core.
+  harv_built / line_built  T pieces placed (exposure).  builders_built  T builder bots placed.
+  tle          T unit turns flagged tled in the replay.
+Win (measure ma) comes from the replay's winner field."""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "replay"))
+import decode  # noqa: E402
+
+LINE = ("conveyor", "splitter")
+
+
+def metrics(path):
+    rp = decode.read_replay(path)
+    mp = rp.get("map", {})
+    cores = {}
+    for c in mp.get("cores", []):
+        x, y = decode._pos(c.get("position"))
+        cores[decode.team_name(c.get("team", 0))] = (x + 0.5, y + 0.5)
+    ca, cb = cores["A"], cores["B"]
+
+    def half(x, y):
+        da = (x - ca[0]) ** 2 + (y - ca[1]) ** 2
+        db = (x - cb[0]) ** 2 + (y - cb[1]) ** 2
+        return "A" if da < db else "B" if db < da else None
+
+    ents = {}       # id -> [team, kind, x, y, hp]
+    bots = {}       # builder id -> team (live)
+    hit = set()
+    keys = ("opp_home_wr", "away_wr", "harv_hit", "harv_lost", "line_hit", "line_lost", "opp_spikes_home", "core_dmg",
+            "harv_built", "line_built", "builders_built", "tle", "harv_lost_any", "line_lost_any")
+    out = {t: {k: 0 for k in keys} for t in ("A", "B")}
+    for c in mp.get("cores", []):
+        x, y = decode._pos(c.get("position"))
+        ents[c.get("id", 0)] = [decode.team_name(c.get("team", 0)), "core", x, y, 500]
+    turns = rp.get("turns", [])
+    for r, turn in enumerate(turns):
+        for u in turn.get("updates", []):
+            if "place_entity" in u:
+                e = u["place_entity"].get("entity", {})
+                kind = decode._kind_of(e)
+                if kind is None:
+                    continue
+                i = e.get("id", 0)
+                if i in ents:
+                    continue
+                x, y = decode._pos(e.get("position"))
+                t = decode.team_name(e.get("team", 0))
+                ents[i] = [t, kind, x, y, e.get("hp", 0)]
+                o = out[t]
+                if kind == "builder_bot":
+                    bots[i] = t
+                    o["builders_built"] += 1
+                elif kind == "harvester":
+                    o["harv_built"] += 1
+                elif kind in LINE:
+                    o["line_built"] += 1
+                elif kind == "spike":
+                    h = half(x, y)
+                    if h is not None and h != t:
+                        out[h]["opp_spikes_home"] += 1
+            elif "move_builder_bot" in u:
+                m = u["move_builder_bot"]
+                e = ents.get(m.get("id", 0))
+                if e:
+                    e[2], e[3] = decode._pos(m.get("to"))
+            elif "update_hp" in u:
+                h = u["update_hp"]
+                i = h.get("id", 0)
+                e = ents.get(i)
+                d = h.get("delta", 0)
+                if e:
+                    e[4] += d
+                    if d < 0:
+                        if e[1] == "core":
+                            out[e[0]]["core_dmg"] += -d
+                        elif e[1] == "harvester" or e[1] in LINE:
+                            if i not in hit:
+                                hit.add(i)
+                                out[e[0]]["harv_hit" if e[1] == "harvester" else "line_hit"] += 1
+            elif "remove_entity" in u:
+                i = u["remove_entity"].get("id", 0)
+                e = ents.pop(i, None)
+                bots.pop(i, None)
+                if e and (e[1] == "harvester" or e[1] in LINE):
+                    k = "harv" if e[1] == "harvester" else "line"
+                    out[e[0]][k + "_lost_any"] += 1
+                    if e[4] <= 0:
+                        out[e[0]][k + "_lost"] += 1
+            elif "bot_output" in u:
+                bo = u["bot_output"]
+                if bo.get("tled"):
+                    e = ents.get(bo.get("id", 0))
+                    if e:
+                        out[e[0]]["tle"] += 1
+        for i, t in bots.items():
+            e = ents[i]
+            h = half(e[2], e[3])
+            if h is None:
+                continue
+            if h == t:
+                continue
+            out[t]["away_wr"] += 1
+            out[h]["opp_home_wr"] += 1
+    w = rp.get("winner")
+    return {"turns": len(turns), "winner": decode.team_name(w) if w is not None else None,
+            "win_condition": rp.get("win_condition"), "A": out["A"], "B": out["B"]}
+
+
+if __name__ == "__main__":
+    for p in sys.argv[1:]:
+        print(json.dumps(metrics(p)))
