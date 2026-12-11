@@ -970,16 +970,6 @@ class EconMixin:
         vneed = self.volt_need()
         vf = getattr(self, "vflow", None)
         vflow = self.phase == SIEGE and vf is not None and vf[0] > 0 and nvolt < min(vneed, vf[1])
-        # Voltium first once the Ti-first rule is met (3 Ti harvesters) and no Voltium harvester feeds the core: ammo
-        # is the only answer that outruns a sentinel wave. An enemy sentinel has SENTINEL_MAX_HP 40; ours kills it in
-        # ceil(40 / SENTINEL_DAMAGE 18) = 3 shots = COUNTER_AMMO 30 ammo, a gunner in ceil(40 / 7) = 6 shots = 24
-        # ammo, while builders do 2 a hit (20 hits) and a spike 12 every 4 rounds. One Voltium harvester gives a
-        # stack (10) every 4 rounds = 5 ammo a round, i.e. one sentinel kill every 6 rounds. Local v16 vs v75
-        # (bank/dev, 75 games with enemy sentinels by our core): ammo >= 30 when the first one stood -> 17 of 35 won,
-        # under 30 -> 7 of 40; in the lost ones median 5 sentinels, our ammo 0, and no Voltium harvester ever in most
-        # (our Voltium 10+ steps away lost to nearer Ti every pick). Not on race maps (no enemy reaches us).
-        if nti >= 3 and not self.race() and not any(m.env[h] == E_VOLT and h not in m.broken for h in m.harv):
-            vflow = True
         best, bsc, bL = None, None, 0
         # ore left by plan_chain because every route to it closes a free inlet (ban "seal") comes only after the rest
         sealed = {o for o in cands if self.ban.get(("seal", o), -1) > r}
