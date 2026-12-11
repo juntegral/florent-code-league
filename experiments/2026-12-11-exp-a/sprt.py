@@ -50,6 +50,7 @@ def main():
     ap.add_argument("--order-seed", type=int, default=1)
     ap.add_argument("--max-pairs", type=int, default=0)
     ap.add_argument("--keep-replays")
+    ap.add_argument("--no-stop", action="store_true", help="play all (max-pairs) maps; the verdict is still the first crossing")
     a = ap.parse_args()
     maps = sorted(glob.glob(os.path.join(a.maps_dir, "*.map26")))
     random.Random(a.order_seed).shuffle(maps)
@@ -94,7 +95,8 @@ def main():
             if state["verdict"] is None and (state["llr"] >= hi or state["llr"] <= lo):
                 state["verdict"] = "H1" if state["llr"] >= hi else "H0"
                 state["at_pairs"] = list(counts)
-                stop.set()
+                if not a.no_stop:
+                    stop.set()
             n = sum(counts)
             sc = sum(i * c for i, c in enumerate(counts)) / (4.0 * n)
             print("pair %4d %-40s %s  counts %s score %.3f llr %+.3f [%.2f, %.2f]%s" % (
