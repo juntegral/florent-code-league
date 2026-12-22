@@ -199,3 +199,27 @@ thank you so much, this is way more than i expected 🙏 i'll go through cambc-a
 93. AlexT [PTN],  — 2026. 12. 11. 09:54
 Yeah of course!
 ```
+
+## 2026-12-21 이어짐 (KST)
+
+- 사용자가 2026-12-21 13:00–13:05 KST에 보냈다("보냈어", 화면 한 장). 아래는 보내기 직전에 확정한 글이다. 화면 속 글자와 한 자씩 대조하지는 않았다(미확인).
+- 2026-12-22 현재 답이 없다.
+- 고쳐 말할 점: "beat my previous best bots ~80% on 300 unseen maps"는 우리가 만든 생성 지도 기준이다. 공식 지도 43장에서는 v3 1등 상대로 약 63%였다(`juntegral/mitbc27-scaffold` `experiments/2026-12-21-mapgen-check/MAPCHECK.md`). 다음에 이야기할 때 덧붙이는 것이 정확하다.
+
+```text
+94. Quasar [NURO],  — 2026. 12. 21. 13:0x
+back with results. went through cambc-autumn and ran a few days of clean-room experiments on bc26.
+
+for context, before this i was running a heavy process: strategy/decision cards distilled from papers and past battlecode-style games (with conditions for when each holds and breaks), where agents had to pick a card and write out a justification before any change. when i A/B tested that against a lightweight setup — just tools (fast engine, map gen, multi-opponent runner) and a one-line starting angle — the lightweight setup won on unseen maps, and even the agents that had the cards barely opened them. so the data pushed me toward dropping the heavy process on my own, which ended up converging a lot with what you described.
+95. a few concrete findings from the runs:
+- the agent that started straight from the rules and engine came up with one of the biggest leaps. its prompt was just a one-line direction pointing it there, nothing about how. on its own, it built an adversarial opponent specifically to expose and fix its own weaknesses.
+- parallel agents + porting features onto the winner over two rounds beat my previous best bots ~80% on 300 unseen maps.
+- one ops finding on my side: hiding the time limit from agents and cutting runs externally completely removed late-run slacking (zero nudges needed over 4–5h).
+96. four big-picture things i'm still trying to figure out on my side, curious how you handled them:
+
+1) big pivots: once something works, my agents default to small local tweaks around it. when your bot completely shifted strategy, did you have to set that direction yourself, or did an agent ever propose and execute a full pivot on its own?
+2) tools: did you build your measurement/analysis tools up front, or let agents write what they needed as they went? which tool ended up mattering most?
+97. 3) between rounds: once a merge round finishes and you have a new base, how did you decide what to ask the next batch of worktrees? targeting specific weaknesses from summaries/stats, or mostly rerunning the same general prompt? and did your base prompt carry any direction, like a concept you wanted continued, or did new worktrees start from the code alone? i ran into this myself: a long run produces a concept worth continuing, but putting it in the prompt locks the next agents onto it.
+4) local opponents: what did your agents measure against locally — only earlier versions of your own bot, or a pool of deliberately different styles? and was the number of games per change fixed by your tooling or left to the agents? curious what made local results carry over to the ladder when you barely played on it.
+98. next week i'm moving this loop onto a dedicated server so game throughput stops being the bottleneck (right now agents only fit a few full test batches per 5h). if there's any general workflow setup you're curious about before mitbc starts, lmk — happy to run it on my side and share the numbers while we're still in pre-comp prep.
+```
